@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/test_front_end.hpp
  *
- * $Id: test_front_end.hpp,v 1.14 2003/06/15 02:12:06 christian Exp $
+ * $Id: test_front_end.hpp,v 1.15 2003/06/15 10:58:34 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -33,12 +33,19 @@
 
 
 #ifndef TEST_FAILED_ASSERT_ACTION
-#  define TEST_FAILED_ASSERT_ACTION(LEVEL,NAME,NR_WHAT,STR_WHAT) throw NAME(STR_WHAT)
+#  define TEST_FAILED_ASSERT_ACTION(NAME,COND) throw NAME(#COND)
 #endif
 
+#ifndef TEST_FAILED_ASSERT_ACTION1
+#  define TEST_FAILED_ASSERT_ACTION1(NAME,COND,EXCEP_WHAT) throw NAME(EXCEP_WHAT)
+#endif
 
 #ifndef TEST_FAILED_CHECK_ACTION
-#  define TEST_FAILED_CHECK_ACTION(LEVEL,NAME,NR_WHAT,STR_WHAT) throw NAME(STR_WHAT)
+#  define TEST_FAILED_CHECK_ACTION(NAME,COND) throw NAME(#COND)
+#endif
+
+#ifndef TEST_FAILED_CHECK_ACTION1
+#  define TEST_FAILED_CHECK_ACTION1(NAME,COND,EXCEP_WHAT) throw NAME(EXCEP_WHAT)
 #endif
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -112,20 +119,20 @@
 
 #define TEST_ASSERT(NAME,COND) \
   DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_TEST,NAME, \
-                          0,"condition=\"" #COND "\" excep.name=\"" #NAME "\"",COND,TEST_FAILED_ASSERT_ACTION)
-#define TEST_ASSERT1(NAME,COND,STR_WHAT) \
+                          0,"condition=\"" #COND "\" excep.name=\"" #NAME "\"",COND,TEST_FAILED_ASSERT_ACTION(NAME,COND))
+#define TEST_ASSERT1(NAME,COND,EXCEP_WHAT) \
   DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_TEST,NAME, \
                           0,\
-                          ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
-                          COND,TEST_FAILED_ASSERT_ACTION)
+                          ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (EXCEP_WHAT) + "\"",\
+                          COND,TEST_FAILED_ASSERT_ACTION1(NAME,COND,EXCEP_WHAT))
 #define TEST_CHECK(NAME,COND) \
   DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_TEST,NAME, \
-                          0,"condition=\"" #COND "\" excep.name=\"" #NAME "\"",COND,TEST_FAILED_CHECK_ACTION)
+                          0,"condition=\"" #COND "\" excep.name=\"" #NAME "\"",COND,TEST_FAILED_CHECK_ACTION(NAME,COND))
 #define TEST_CHECK1(NAME,COND,STR_WHAT) \
   DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_TEST,NAME, \
                          0,\
                          ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
-                         COND,TEST_FAILED_CHECK_ACTION)
+                         COND,TEST_FAILED_CHECK_ACTION1(NAME,COND,STR_WHAT))
 
 
 #define TEST_CLASS_INVARINACE_ENTER DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER

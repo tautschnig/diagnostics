@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/run_test_suite_traversal.cpp
  * @brief [LEVEL: pre-alpha] Implementation @ref Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.cpp,v 1.14 2003/06/15 01:33:50 christian Exp $
+ * $Id: run_test_suite_traversal.cpp,v 1.15 2003/06/15 10:58:35 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -112,7 +112,8 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
 	DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
 			     "case=\"" + test_case_path
 			     + " excep.name=\"" + e.name()
-			     + " excep.what=\"" + e.what());
+			     + " excep.what=\"" + e.what()
+			     + "\"");
     }
     catch(...){
 	// It is an error to end a test case with an exception.

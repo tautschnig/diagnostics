@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/front_end.hpp
  *
- * $Id: front_end.hpp,v 1.11 2003/06/15 02:12:05 christian Exp $
+ * $Id: front_end.hpp,v 1.12 2003/06/15 10:58:33 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -42,13 +42,23 @@
 #  define DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY 0
 #endif
 
+
 #ifndef DIAGNOSTICS_FAILED_ASSERT_ACTION
-#  define DIAGNOSTICS_FAILED_ASSERT_ACTION(LEVEL,NAME,NR_WHAT,STR_WHAT) throw NAME(STR_WHAT)
+#  define DIAGNOSTICS_FAILED_ASSERT_ACTION(LEVEL,NAME,COND) throw NAME(#COND)
+#endif
+
+#ifndef DIAGNOSTICS_FAILED_ASSERT_ACTION1
+#  define DIAGNOSTICS_FAILED_ASSERT_ACTION1(LEVEL,NAME,COND,EXCEP_WHAT) throw NAME(EXCEP_WHAT)
 #endif
 
 #ifndef DIAGNOSTICS_FAILED_CHECK_ACTION
-#  define DIAGNOSTICS_FAILED_CHECK_ACTION(LEVEL,NAME,NR_WHAT,STR_WHAT) throw NAME(STR_WHAT)
+#  define DIAGNOSTICS_FAILED_CHECK_ACTION(LEVEL,NAME,COND) throw NAME(#COND)
 #endif
+
+#ifndef DIAGNOSTICS_FAILED_CHECK_ACTION1
+#  define DIAGNOSTICS_FAILED_CHECK_ACTION1(LEVEL,NAME,COND,EXCEP_WHAT) throw NAME(EXCEP_WHAT)
+#endif
+
 
 #ifndef DIAGNOSTICS_NR_WHAT_DEFAULT
 #  define DIAGNOSTICS_NR_WHAT_DEFAULT 0
@@ -117,25 +127,25 @@
                             DIAGNOSTICS_NR_WHAT_DEFAULT,\
                             "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
                             (COND),\
-                            DIAGNOSTICS_FAILED_ASSERT_ACTION)
-#  define DIAGNOSTICS_AUDIT_ASSERT1(NAME,COND,STR_WHAT) \
+                            DIAGNOSTICS_FAILED_ASSERT_ACTION(::diagnostics::LEVEL_AUDIT,NAME,COND))
+#  define DIAGNOSTICS_AUDIT_ASSERT1(NAME,COND,EXCEP_WHAT) \
     DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_AUDIT,NAME,\
                             DIAGNOSTICS_NR_WHAT_DEFAULT,\
-                            ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
+                            ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (EXCEP_WHAT) + "\"",\
                             (COND),\
-                            DIAGNOSTICS_FAILED_ASSERT_ACTION)
+                            DIAGNOSTICS_FAILED_ASSERT_ACTION1(::diagnostics::LEVEL_AUDIT,NAME,COND,EXCEP_WHAT))
 #  define DIAGNOSTICS_AUDIT_CHECK(NAME,COND) \
     DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_AUDIT,NAME,\
                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
                            "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
                            (COND),\
-                           DIAGNOSTICS_FAILED_CHECK_ACTION)
+                           DIAGNOSTICS_FAILED_CHECK_ACTION(::diagnostics::LEVEL_AUDIT,NAME,COND))
 #  define DIAGNOSTICS_AUDIT_CHECK1(NAME,COND,STR_WHAT) \
     DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_AUDIT,NAME,\
                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
                            ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
                            (COND),\
-                           DIAGNOSTICS_FAILED_CHECK_ACTION)
+                           DIAGNOSTICS_FAILED_CHECK_ACTION1(::diagnostics::LEVEL_AUDIT,NAME,COND,STR_WHAT))
 
 #  define DIAGNOSTICS_AUDIT_CLASS_INVARINACE_ENTER DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
 #  define DIAGNOSTICS_AUDIT_CLASS_INVARINACE_EXIT  \
@@ -233,25 +243,25 @@
                             DIAGNOSTICS_NR_WHAT_DEFAULT,\
                             "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
                             (COND),\
-                            DIAGNOSTICS_FAILED_ASSERT_ACTION)
+                            DIAGNOSTICS_FAILED_ASSERT_ACTION(::diagnostics::LEVEL_DEBUG,NAME,COND))
 #  define DIAGNOSTICS_DEBUG_ASSERT1(NAME,COND,STR_WHAT) \
     DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_DEBUG,NAME,\
                             DIAGNOSTICS_NR_WHAT_DEFAULT,\
                             ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
                             (COND),\
-                            DIAGNOSTICS_FAILED_ASSERT_ACTION)
+                            DIAGNOSTICS_FAILED_ASSERT_ACTION1(::diagnostics::LEVEL_DEBUG,NAME,COND,STR_WHAT))
 #  define DIAGNOSTICS_DEBUG_CHECK(NAME,COND) \
     DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_DEBUG,NAME,\
                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
                            "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
                            (COND),\
-                           DIAGNOSTICS_FAILED_CHECK_ACTION)
+                           DIAGNOSTICS_FAILED_CHECK_ACTION(::diagnostics::LEVEL_DEBUG,NAME,COND))
 #  define DIAGNOSTICS_DEBUG_CHECK1(NAME,COND,STR_WHAT) \
     DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_DEBUG,NAME,\
                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
                            ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
                            (COND),\
-                           DIAGNOSTICS_FAILED_CHECK_ACTION)
+                           DIAGNOSTICS_FAILED_CHECK_ACTION1(::diagnostics::LEVEL_DEBUG,NAME,COND,STR_WHAT))
 
 #  define DIAGNOSTICS_DEBUG_CLASS_INVARINACE_ENTER DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
 #  define DIAGNOSTICS_DEBUG_CLASS_INVARINACE_EXIT  \
@@ -351,13 +361,13 @@
                             DIAGNOSTICS_NR_WHAT_DEFAULT,\
                             "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
                             (COND),\
-                            DIAGNOSTICS_FAILED_ASSERT_ACTION)
+                            DIAGNOSTICS_FAILED_ASSERT_ACTION(::diagnostics::LEVEL_PROD,NAME,COND))
 #  define DIAGNOSTICS_PROD_ASSERT1(NAME,COND,STR_WHAT) \
     DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_PROD,NAME,\
                             DIAGNOSTICS_NR_WHAT_DEFAULT,\
                             ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
                             (COND),\
-                            DIAGNOSTICS_FAILED_ASSERT_ACTION)
+                            DIAGNOSTICS_FAILED_ASSERT_ACTION1(::diagnostics::LEVEL_PROD,NAME,COND,STR_WHAT))
 
 #  define DIAGNOSTICS_PROD_CLASS_INVARINACE_ENTER DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
 #  define DIAGNOSTICS_PROD_CLASS_INVARINACE_EXIT  \
@@ -386,20 +396,20 @@
                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
                            "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
                            (COND),\
-                           DIAGNOSTICS_FAILED_CHECK_ACTION)
+                           DIAGNOSTICS_FAILED_CHECK_ACTION(::diagnostics::LEVEL_PROD,NAME,COND))
 #  define DIAGNOSTICS_PROD_CHECK1(NAME,COND,STR_WHAT) \
     DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_PROD,NAME,\
                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
                            ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
                            (COND),\
-                           DIAGNOSTICS_FAILED_CHECK_ACTION)
+                           DIAGNOSTICS_FAILED_CHECK_ACTION1(::diagnostics::LEVEL_PROD,NAME,COND,STR_WHAT))
 
 #else
 
 #  define DIAGNOSTICS_PROD_CHECK(NAME,COND) \
-    do { if(!(COND)) DIAGNOSTICS_FAILED_CHECK_ACTION(LEVEL,NAME,DIAGNOSTICS_NR_WHAT_DEFAULT,#COND); } while(false)
+    do { if(!(COND)) { DIAGNOSTICS_FAILED_CHECK_ACTION(::diagnostics::LEVEL_PROD,NAME,COND); } } while(false)
 #  define DIAGNOSTICS_PROD_CHECK1(NAME,COND,STR_WHAT) \
-    do { if(!(COND)) DIAGNOSTICS_FAILED_CHECK_ACTION(LEVEL,NAME,DIAGNOSTICS_NR_WHAT_DEFAULT,(STR_WHAT)); } while(false)
+    do { if(!(COND)) { DIAGNOSTICS_FAILED_CHECK_ACTION1(::diagnostics::LEVEL_PROD,NAME,COND,STR_WHAT); } } while(false)
 
 #endif
 

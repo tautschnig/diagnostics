@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/assert_annotations.hpp
  *
- * $Id: assert_annotation.hpp,v 1.5 2003/06/15 01:33:36 christian Exp $
+ * $Id: assert_annotation.hpp,v 1.6 2003/06/15 10:58:30 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -23,10 +23,8 @@
  * @param COND The condition which to be asserted. This condition will
  * be evaluated exactly once.
  *
- * @param ACTION must be a macro which takes four parameters, namely
- * @a LEVEL, @a ACTION_PARAM, @a NR_WHAT and @a STR_WHAT. It can do
- * whatever the client likes it to do -- most of the time I let it
- * throw @a ACTION_PARAM(@a STR_WHAT).
+ * @param ACTION can be statement (not entailed by a semi-colon) which
+ * has to be executed in the case of a failing assertion. 
  *
  * @test library/interface/macros/assert_annotation.t.cpp
  *
@@ -34,7 +32,7 @@
 #define DIAGNOSTICS_BASE_ASSERT(LEVEL,ACTION_PARAM,NR_WHAT,STR_WHAT,COND,ACTION) \
     do { if(!(COND)) { \
          DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_FAILED_ASSERTION,(NR_WHAT),(STR_WHAT)); \
-         ACTION((LEVEL),ACTION_PARAM,(NR_WHAT),(STR_WHAT)); \
+         ACTION; \
       } \
     } while(false)
 
