@@ -4,7 +4,7 @@
  * DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT
  *
- * $Id: exceptionless_block_annotation.t.cpp,v 1.8 2003/07/13 22:10:43 christian Exp $
+ * $Id: exceptionless_block_annotation.t.cpp,v 1.9 2003/08/03 18:25:54 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -65,7 +65,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	throw Test_Exception("what"); \
 	DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL_PROD,20,rethrow,EXPLICIT_TE, ::diagnostics::Exception,STR_WHAT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT;	 \
-	TEST_THROWING_BLOCK_EXIT1(Test_Exception,"what"); \
+	TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("what")); \
  \
 	TEST_THROWING_BLOCK_ENTER; \
 	TEST_NO_IMPLICIT_LOGGING_ENTER; \
@@ -89,7 +89,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	throw Test_Exception("what1"); \
 	DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL_TEST,50,rethrow,EXPLICIT_TE,int,STR_WHAT_INT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT;	 \
-	TEST_THROWING_BLOCK_EXIT1(Test_Exception,"what1"); \
+	TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("what1")); \
     } \
     else { \
 	TEST_EXCEPTIONLESS_BLOCK_ENTER; \

@@ -4,7 +4,7 @@
  * @brief [LEVEL: alpha] Implementation of the compliance test for
  * @ref diagnostics::unittest::Test_Data_Adaptor
  *
- * $Id: test_data_adaptor.ts.cpp,v 1.7 2003/07/28 19:28:57 christian Exp $
+ * $Id: test_data_adaptor.ts.cpp,v 1.8 2003/08/03 18:25:56 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -73,15 +73,8 @@ void Test_Data_Adaptor_Compliance::operator()(Test_Data & test_data) const
     TEST_ASSERT(Test_Exception,m_adaptor->backend()==&source);
 
 
-    try {
-	TEST_ASSERT(Test_Exception,m_adaptor->get("1")=="A");
-    } 
-    catch(Test_System_Exception & t){
-	TEST_ASSERT1(Test_Exception,false,"caught Test_System_Exception '" + t.what() + "' where none should come");
-    }
-    catch(...){
-	TEST_TRACE("m_adaptor->get(\"1\") caused an exception (not an Test_System_Exception)");
-    }
+    // we can access the 1
+    TEST_ASSERT(Test_Exception,m_adaptor->get("1")=="A");
 
     // compare data of Test_Data_Source
     TEST_ASSERT(Test_Exception,data==source.data());
