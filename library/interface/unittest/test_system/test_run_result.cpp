@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_run_result.cpp
  * @brief [LEVEL: alpha] Implementation of @ref Test_Run_Result class
  *
- * $Id: test_run_result.cpp,v 1.2 2003/04/27 13:23:23 christian Exp $
+ * $Id: test_run_result.cpp,v 1.3 2003/05/07 22:49:24 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -10,6 +10,8 @@
 #include <diagnostics/unittest/test_system/test_run_result.hpp>
 
 #include <diagnostics/unittest/test_exception.hpp>
+
+#include "library/source/util/to_string.hpp"
 
 #include <iomanip>
 
@@ -115,9 +117,8 @@ bool Test_Run_Result::operator==(Self const & other) const
 
 void Test_Run_Result::add_record(Record const & record) 
 { 
-    /**
-     * @todo use some to_string
-     */
+    using ::diagnostics::internal::to_string;
+
     switch(record.type()){
 	case TYPE_TESTCASE_ENTER:
 	    if(m_abstract_state==STATE_EMPTY) {
@@ -125,7 +126,7 @@ void Test_Run_Result::add_record(Record const & record)
 		m_abstract_state=STATE_INCOMPLETE;
 	    }
 	    else 
-		throw Test_System_Exception("Recursive Test_Case: " + record.name());
+		throw Test_System_Exception("Recursive Test_Case: " + to_string(record));
 	    break;
 	case TYPE_TESTCASE_EXIT:
 	    if(m_abstract_state==STATE_INCOMPLETE) {
@@ -145,9 +146,9 @@ void Test_Run_Result::add_record(Record const & record)
 #endif
 	    }
 	    else if(m_abstract_state==STATE_EMPTY)
-		throw Test_System_Exception("Trace empty" + record.name());
+		throw Test_System_Exception("Trace empty" + to_string(record));
 	    else 
-		throw Test_System_Exception("Trace already complete " + record.name());
+		throw Test_System_Exception("Trace already complete " + to_string(record));
 	    break;
 	case TYPE_FAILED_CHECK:
 	    if(m_abstract_state==STATE_INCOMPLETE) {
@@ -155,9 +156,9 @@ void Test_Run_Result::add_record(Record const & record)
 		if(record.level()==LEVEL_TEST) ++m_invalidation_count;
 	    }
 	    else if(m_abstract_state==STATE_EMPTY)
-		throw Test_System_Exception("Trace empty" + record.name());
+		throw Test_System_Exception("Trace empty" + to_string(record));
 	    else 
-		throw Test_System_Exception("Trace already complete " + record.name());
+		throw Test_System_Exception("Trace already complete " + to_string(record));
 	    break;
 	case TYPE_FAILED_ASSERTION:
 	    if(m_abstract_state==STATE_INCOMPLETE) {
@@ -165,9 +166,9 @@ void Test_Run_Result::add_record(Record const & record)
 		++m_failure_count;
 	    }
 	    else if(m_abstract_state==STATE_EMPTY)
-		throw Test_System_Exception("Trace empty" + record.name());
+		throw Test_System_Exception("Trace empty" + to_string(record));
 	    else 
-		throw Test_System_Exception("Trace already complete " + record.name());
+		throw Test_System_Exception("Trace already complete " + to_string(record));
 	    break;
 	case TYPE_UNEXPECTED_EXCEPTION:
 	case TYPE_WRONG_EXCEPTION:
@@ -177,9 +178,9 @@ void Test_Run_Result::add_record(Record const & record)
 		if(record.level()==LEVEL_TEST) ++m_failure_count;
 	    }
 	    else if(m_abstract_state==STATE_EMPTY)
-		throw Test_System_Exception("Trace empty" + record.name());
+		throw Test_System_Exception("Trace empty" + to_string(record));
 	    else 
-		throw Test_System_Exception("Trace already complete " + record.name());
+		throw Test_System_Exception("Trace already complete " + to_string(record));
 	    break;
 	case TYPE_TRACE_BINARY:
 	case TYPE_TRACE:
@@ -192,9 +193,9 @@ void Test_Run_Result::add_record(Record const & record)
 	    if(m_abstract_state==STATE_INCOMPLETE) 
 		m_records.push_back(record);
 	    else if(m_abstract_state==STATE_EMPTY)
-		throw Test_System_Exception("Trace empty" + record.name());
+		throw Test_System_Exception("Trace empty" + to_string(record));
 	    else 
-		throw Test_System_Exception("Trace already complete " + record.name());
+		throw Test_System_Exception("Trace already complete " + to_string(record));
 	    break;
 	case TYPE_LOG_OPEN:
 	case TYPE_LOG_CLOSE:
