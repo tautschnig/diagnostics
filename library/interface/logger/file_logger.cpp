@@ -9,7 +9,7 @@ File_Logger::~File_Logger()
 
 File_Logger::File_Logger(::std::string const & file_name) :
     Super(m_file_stream),
-    m_file_stream(file_name.c_str())
+    m_file_stream(file_name.c_str(),::std::ios::app)
 {
 }
 
