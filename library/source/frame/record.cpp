@@ -1,5 +1,5 @@
 
-#include <diagnostics/record.hpp>
+#include <diagnostics/frame/record.hpp>
 
 
 DIAGNOSTICS_NAMESPACE_BEGIN;

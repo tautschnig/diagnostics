@@ -1,8 +1,8 @@
 
-#ifndef DIAGNOSTICS__CONFIG_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__CONFIG_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__FRAME__CONFIG_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__FRAME__CONFIG_HPP__INCLUDE_GUARD
 
-#include <diagnostics/namespace.hpp>
+#include <diagnostics/frame/namespace.hpp>
 
 #ifndef DIAGNOSTICS_USE_ACE
 #  define DIAGNOSTICS_USE_ACE 1

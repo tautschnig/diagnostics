@@ -1,8 +1,8 @@
 
-#include <diagnostics/logging_facility.hpp>
-#include <diagnostics/logging_config.hpp>
-#include <diagnostics/logger.hpp>
-#include <diagnostics/record.hpp>
+#include <diagnostics/frame/logging_facility.hpp>
+#include <diagnostics/frame/logging_config.hpp>
+#include <diagnostics/frame/logger.hpp>
+#include <diagnostics/frame/record.hpp>
 
 #if DIAGNOSTICS_USE_ACE == 1
 #  include <ace/OS.h>

@@ -1,10 +1,10 @@
 
-#ifndef DIAGNOSTICS__LOGGING_CONFIG_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__LOGGING_CONFIG_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__FRAME__LOGGING_CONFIG_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__FRAME__LOGGING_CONFIG_HPP__INCLUDE_GUARD
 
-#include <diagnostics/config.hpp>
-#include <diagnostics/logger.hpp>
-#include <diagnostics/record.hpp>
+#include <diagnostics/frame/config.hpp>
+#include <diagnostics/frame/logger.hpp>
+#include <diagnostics/frame/record.hpp>
 
 #include <vector>
 

@@ -1,10 +1,10 @@
 
-#ifndef DIAGNOSTICS__LOGGING_FACILITY_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__LOGGING_FACILITY_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__FRAME__LOGGING_FACILITY_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__FRAME__LOGGING_FACILITY_HPP__INCLUDE_GUARD
 
-#include <diagnostics/namespace.hpp>
-#include <diagnostics/level.hpp>
-#include <diagnostics/type.hpp>
+#include <diagnostics/frame/namespace.hpp>
+#include <diagnostics/frame/level.hpp>
+#include <diagnostics/frame/type.hpp>
 
 #include <string>
 

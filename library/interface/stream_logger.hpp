@@ -2,8 +2,8 @@
 #ifndef DIAGNOSTICS__STREAM_LOGGER_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__STREAM_LOGGER_HPP__INCLUDE_GUARD
 
-#include <diagnostics/config.hpp>
-#include <diagnostics/logger.hpp>
+#include <diagnostics/frame/config.hpp>
+#include <diagnostics/frame/logger.hpp>
 
 #include <iostream>
 

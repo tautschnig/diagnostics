@@ -2,9 +2,11 @@
 #ifndef DIAGNOSTICS__MACROS__BASE_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__MACROS__BASE_HPP__INCLUDE_GUARD
 
-#include <diagnostics/namespace.hpp>
+#include <diagnostics/frame/namespace.hpp>
+#include <diagnostics/frame/logging_facility.hpp>
+
 #include <diagnostics/macros/config.hpp>
-#include <diagnostics/logging_facility.hpp>
+
 
 #define DIAGNOSTICS_LOGGING_FACILITY_LOG_(LEVEL,TYPE,NAME,WHAT) \
 ::DIAGNOSTICS_NAMESPACE::Logging_Facility::log( \

@@ -1,10 +1,10 @@
 
-#ifndef DIAGNOSTICS__RECORD_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__RECORD_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__FRAME__RECORD_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__FRAME__RECORD_HPP__INCLUDE_GUARD
 
-#include <diagnostics/config.hpp>
-#include <diagnostics/level.hpp>
-#include <diagnostics/type.hpp>
+#include <diagnostics/frame/config.hpp>
+#include <diagnostics/frame/level.hpp>
+#include <diagnostics/frame/type.hpp>
 
 #include <string>
 

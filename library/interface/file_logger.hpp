@@ -2,7 +2,7 @@
 #ifndef DIAGNOSTICS__FILE_LOGGER_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__FILE_LOGGER_HPP__INCLUDE_GUARD
 
-#include <diagnostics/config.hpp>
+#include <diagnostics/frame/config.hpp>
 #include <diagnostics/stream_logger.hpp>
 
 #include <string>

@@ -1,5 +1,5 @@
 
-#include <diagnostics/logger.hpp>
+#include <diagnostics/frame/logger.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
