@@ -34,5 +34,15 @@
            throw NAME(WHAT)
 #endif
 
+#ifndef DIAGNOSTICS_FAILED_CHECK_ACTION
+#  define DIAGNOSTICS_FAILED_CHECK_ACTION(LEVEL,NAME,COND) \
+           throw NAME(#COND)
+#endif
+
+#ifndef DIAGNOSTICS_FAILED_CHECK_ACTION1
+#  define DIAGNOSTICS_FAILED_CHECK_ACTION1(LEVEL,NAME,COND,WHAT) \
+           throw NAME(WHAT)
+#endif
+
 
 #endif
