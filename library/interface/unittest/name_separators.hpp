@@ -1,10 +1,10 @@
 /**
  * @file diagnostics/unittest/name_separators.hpp 
  *
- * @brief [LEVEL: alpha] @ref name_adheres_convention and @ref
- * path_adheres_convention
+ * @brief [LEVEL: alpha] @ref name_adheres_convention, @ref
+ * path_adheres_convention, and @ref mask_adheres_convention
  *
- * $Id: name_separators.hpp,v 1.2 2003/05/06 12:01:29 christian Exp $
+ * $Id: name_separators.hpp,v 1.3 2003/05/06 12:02:17 christian Exp $
  * 
  * @author Christian Schallhart
  *
