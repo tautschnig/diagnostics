@@ -1,7 +1,7 @@
 /**
  * @file "library/source/frame/logging_implementation.hpp"
  *
- * $Id: logging_implementation.hpp,v 1.2 2003/04/24 01:18:11 christian Exp $
+ * $Id: logging_implementation.hpp,v 1.3 2003/05/10 18:28:47 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -180,7 +180,8 @@ private:
     /*
      * @brief time when the singleton is constructed
      */
-    ACE_Time_Value m_startup_time;
+    Sec_t m_startup_sec;
+    Usec_t m_startup_usec;
 #endif
 };
 

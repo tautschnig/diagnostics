@@ -1,7 +1,7 @@
 /**
  * @file "library/source/frame/logging_implementation.cpp"
  *
- * $Id: logging_implementation.cpp,v 1.2 2003/04/24 01:18:11 christian Exp $
+ * $Id: logging_implementation.cpp,v 1.3 2003/05/10 18:28:47 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -14,15 +14,14 @@
 #include <diagnostics/frame/set_initial_loggers.hpp>
 #include <diagnostics/frame/logging_config_exception.hpp>
 
+#include "library/source/frame/platform.hpp"
+
 #include <cstdlib> // for atexit
 
 #include <sstream>
 #include <vector>
 #include <iostream>
 
-#if DIAGNOSTICS_USE_ACE == 1
-#  include <ace/Synch.h>
-#endif
 
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -30,13 +29,14 @@ INTERNAL_NAMESPACE_BEGIN;
 
 
 Logging_Implementation::Logging_Implementation()
-#if DIAGNOSTICS_USE_ACE == 1
-    : m_pid(ACE_OS::getpid()),
-      m_startup_time(ACE_OS::gettimeofday())
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+    : m_pid(Platform::get_pid())
 #endif
 {
-#if DIAGNOSTICS_USE_ACE == 1
-    if(ACE_OS::hostname(m_hostname,m_hostname_max_len)) {
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+    Platform::get_time(m_startup_sec,m_startup_usec);
+
+    if(Platform::get_hostname(m_hostname,m_hostname_max_len)) {
 	DIAGNOSTICS_PANIC_LOG_INTERNAL("Error getting hostname -- aborting","");
 	abort();
     }
@@ -53,8 +53,8 @@ Logging_Implementation::Logging_Implementation()
 
     // sending initial message
     ::std::ostringstream what;
-#if DIAGNOSTICS_USE_ACE == 1
-    what << "diagnostics startup time " << m_startup_time.sec() << "-" << m_startup_time.usec();
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+    what << "diagnostics startup time " << m_startup_sec << "-" << m_startup_usec;
 #endif
     try {
 	log(LEVEL_PROD,TYPE_LOG_OPEN,"Starting Logging Framework",what.str(),"","",1);
@@ -122,8 +122,8 @@ void Logging_Implementation::register_logger(Logger * const logger)
     }
     // sending initial message
     ::std::ostringstream what;
-#if DIAGNOSTICS_USE_ACE == 1
-    what << "diagnostics startup time " << m_startup_time.sec() << "-" << m_startup_time.usec();
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+    what << "diagnostics startup time " << m_startup_sec << "-" << m_startup_usec;
 #endif
     DIAGNOSTICS_RECORD(LEVEL_PROD,TYPE_LOG_OPEN,"Starting Logger",what.str(),"","",0);
 
@@ -150,7 +150,7 @@ void Logging_Implementation::unregister_logger(Logger * const logger)
 	    return;
 	}
     }
-    throw Logging_Config_Exception("logger already not registered");
+    throw Logging_Config_Exception("logger not registered");
 }
 
 void Logging_Implementation::panic_log(::std::string const & name,
