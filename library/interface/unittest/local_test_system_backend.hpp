@@ -1,9 +1,15 @@
 /**
  * @file diagnostics/unittest/local_test_system_backend.hpp
  *
- * @brief [LEVEL: pre-alpha] Macro to start a @ref Local_Test_System. 
+ * @brief [LEVEL: pre-alpha] Macro to start a @ref Local_Test_System
+ * and to initialize the @ref Logging_Config with a @ref
+ * File_Logger. Provides insulation from all involved interfaces.
  *
- * $Id: local_test_system_backend.hpp,v 1.2 2003/05/20 20:40:13 christian Exp $
+ * Clients have also the option to write their own insulation
+ * wrapers. If they do so, they can use another configuration for
+ * their testing while providing complilte-time independence.
+ *
+ * $Id: local_test_system_backend.hpp,v 1.3 2003/05/20 22:53:21 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -13,36 +19,46 @@
 #include <diagnostics/frame/set_initial_loggers.hpp>
 #include <diagnostics/unittest/build_test_suite.hpp>
 
-// helpers for @ref TEST_SUITE_RUN
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
-INTERNAL_NAMESPACE_BEGIN;
-void local_test_system_backend_set_initial_loggers(::std::vector<Logger *> & loggers);
-int local_test_system_backend_main(int argc,char ** argv,int const debug_level,Test_Suite *const suite);
-INTERNAL_NAMESPACE_END;
+
+/**
+ * @class Local_Test_System_Backend
+ *
+ * @brief This class provides two methods, one for setting an initial
+ * logger (a @ref File_Logger on "test/diagnostics.log") and a main
+ * function which starts a @ref Local_Test_System based on the
+ * command-line arguments, build-level of the client executable and
+ * given test-suite. The main reason for this wrapper is insulation --
+ * any change in the interfaces of the file-logger or of the @ref
+ * Local_Test_System should force us to recompile a client. 
+ */
+struct Local_Test_System_Backend
+{
+    static void set_initial_loggers(::std::vector<Logger *> & loggers);
+    static int main(int argc,char ** argv,int const build_level,Test_Suite *const suite);
+};
+
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 
 /**
- * @brief starts the test environment
+ * @brief starts a test environment using the methods of @ref
+ * Local_Test_System_Backend
  *
- * Provides @ref set_initial_loggers and contains a main function
- * which submits the result of build_test_suite() into a @ref
- * Local_Test_System. Then controll is passed to @ref
- * Local_Test_System::run.
  */
 #define LOCAL_TEST_SYSTEM_BACKEND \
 DIAGNOSTICS_NAMESPACE_BEGIN; \
 void set_initial_loggers(::std::vector<Logger *> & loggers) \
 { \
-   ::diagnostics::unittest::internal::local_test_system_backend_set_initial_loggers(loggers); \
+   ::diagnostics::unittest::Local_Test_System_Backend::set_initial_loggers(loggers); \
 } \
 DIAGNOSTICS_NAMESPACE_END;\
 \
 int main(int argc,char ** argv) \
 { \
-    return ::diagnostics::unittest::internal::local_test_system_backend_main(argc,argv,DEBUG__LEVEL__,build_test_suite()); \
+    return ::diagnostics::unittest::Local_Test_System_Backend::main(argc,argv,DEBUG__LEVEL__,build_test_suite()); \
 } \
 
 #endif
