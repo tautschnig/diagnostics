@@ -3,7 +3,7 @@
 #define DIAGNOSTICS__FILE_LOGGER_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/config.hpp>
-#include <diagnostics/stream_logger.hpp>
+#include <diagnostics/logger/stream_logger.hpp>
 
 #include <string>
 #include <fstream>
