@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref Local_Test_System_Backend
  *
- * $Id: local_test_system_backend.cpp,v 1.4 2003/05/21 11:37:14 christian Exp $
+ * $Id: local_test_system_backend.cpp,v 1.5 2003/05/22 18:52:22 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -11,8 +11,10 @@
 #include <diagnostics/unittest/local_test_system_backend.hpp>
 
 #include <diagnostics/frame/logging_config.hpp>
+#include <diagnostics/frame/logging_facility.hpp>
 #include <diagnostics/frame/logging_config_exception.hpp>
 #include <diagnostics/logger/file_logger.hpp>
+
 
 #include <diagnostics/unittest/test_exception.hpp>
 
@@ -31,35 +33,30 @@ void Local_Test_System_Backend::set_initial_loggers(::std::vector<Logger *> & lo
 } 
 
 
-int Local_Test_System_Backend::main(int argc,char ** argv,int const debug_level,Test_Suite *const suite)
-try 
-   { 
-       Logging_Config::init();
-       Local_Test_System test_system(static_cast<Level_t>(debug_level), 
-				     argc,argv,"test/test.dat","test/result.log"); 
-       test_system.add(suite); 
-       test_system.run(); 
-       return 0; 
-   } 
-catch(::diagnostics::unittest::Test_System_Exception & e) 
-{ 
-    ::std::cerr << "An Error occurred -- caught Test_System_Exception with what '" 
-		<< e.what() 
-		<< "'" << ::std::endl; 
-    return -1;
+int Local_Test_System_Backend::main(int const argc,char const * const * const argv,int const debug_level,Test_Suite *const suite) 
+{
+    int result(0);
+    try 
+	{
+	    Logging_Config::init();
+	    Local_Test_System test_system(static_cast<Level_t>(debug_level), 
+					  argc,argv,"test/test.dat","test/result.log"); 
+	    test_system.add(suite); 
+	    test_system.run(); 
+	} 
+    catch(::diagnostics::Exception & e) { 
+	DIAGNOSTICS_PANIC_LOG(e.name(),e.what());
+	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,e.name(),e.what());
+	result=-1;
+    }
+    catch(...) { 
+	DIAGNOSTICS_PANIC_LOG("Unknown Exception","");
+	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,"Unknown Exception","");
+	result=-1;
+    }
+    return result; 
 }
-catch(::diagnostics::Logging_Config_Exception & e) 
-{ 
-    ::std::cerr << "An Error occurred -- caught Logging_Config_Exception with what '" 
-		<< e.what() 
-		<< "'" << ::std::endl; 
-    return -1;
-}
-catch(...) 
-{ 
-    ::std::cerr << "An Error occurred -- caught an unknown exception" << ::std::endl; 
-    return -1;
-}
+
 
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
