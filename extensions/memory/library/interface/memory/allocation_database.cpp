@@ -28,13 +28,15 @@ class Allocation_Database_Implementation
     static int m_check_nesting;
     Tick_t m_creation_tick;
     Allocations_t m_allocations;
+    ::std::size_t m_size;
 private:
     friend class Allocation_Database;
     
     Allocation_Database_Implementation()
 	:  m_log_nesting(0),
 	   m_creation_tick(0),
-	   m_allocations()
+	   m_allocations(),
+	   m_size(0)
     {
     }
 
@@ -50,6 +52,7 @@ public:
     inline void register_new_call(void * const p, ::std::size_t const len) 
     {
 	m_allocations[p]=Allocation_Record(len,++m_creation_tick);
+	m_size+=len;
 	if(m_log_nesting!=0)
 	    MEMORY_LOG(TYPE_TRACE,
 		       "[MEMORY] Allocation",
@@ -65,13 +68,21 @@ public:
 		      "[MEMORY] Deallocation of unkown block",
 		      "Block:" + to_string(p));
 	else {
-	    m_allocations.erase(pos);
+	    m_size-=pos->second.m_len;
 	    if(m_log_nesting!=0)
 		MEMORY_LOG(TYPE_TRACE,"[MEMORY] Deallocation",
 			   "Block:" + to_string(p)
 			   + " Size: " + to_string(pos->second.m_len)
 			   + " Tick:" + to_string(pos->second.m_creation_tick));
+	    m_allocations.erase(pos);
 	}
+    }
+
+    inline void balance(::std::size_t & size,
+			Tick_t & number)
+    {
+	size=m_size;
+	number=m_allocations.size();
     }
 
     inline void balance(Tick_t const start_from,
@@ -96,9 +107,11 @@ public:
 	    MEMORY_LOG(TYPE_TRACE,
 		       "[MEMORY] Reset",
 		       "old tick: "+to_string(m_creation_tick)
-		       +"number of blocks: "+to_string(m_allocations.size()));
+		       +" number of blocks: "+to_string(m_allocations.size())
+		       +" total size: "+to_string(m_size));
 	m_allocations=Allocations_t();
 	m_creation_tick=0;
+	m_size=0;
     }
 
     inline void check_on(bool const logging)
@@ -120,6 +133,8 @@ public:
 		       +" log_nesting: " + to_string(logging ? (m_log_nesting-1) : m_log_nesting));
 
 	--m_check_nesting;
+	// we reset the database if no checking/logging is going on
+	if(m_check_nesting==0) reset();
 	if(logging) --m_log_nesting;
     }
    
@@ -158,6 +173,15 @@ void Allocation_Database::balance(Tick_t const start_from,
     Allocation_Database_Implementation::instance()->balance(start_from,size,number);
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
 }
+
+void Allocation_Database::balance(::std::size_t & size,
+				  Tick_t & number)
+{
+    DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER;
+    Allocation_Database_Implementation::instance()->balance(size,number);
+    DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
+}
+
 
 void Allocation_Database::reset()
 {

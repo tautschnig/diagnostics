@@ -23,6 +23,9 @@ public:
     static void balance(Tick_t const start_from,
 			::std::size_t & size,
 			Tick_t & number);
+
+    static void balance(::std::size_t & size,
+			Tick_t & number);
 };
 
 
