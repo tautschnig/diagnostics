@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/lib_front_end.hpp
  *
- * $Id: lib_front_end.hpp,v 1.9 2003/07/14 12:58:14 christian Exp $
+ * $Id: lib_front_end.hpp,v 1.10 2003/07/14 13:19:04 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -440,5 +440,7 @@
 
 #endif
 
+
+#define XXX_METHOD_GUARD(STR_WHAT) XXX_AUDIT_METHOD_GUARD(STR_WHAT); XXX_AUDIT_CLASS_INVARIANCE_GUARD 
 
 #endif
