@@ -1,9 +1,7 @@
 
 #include <diagnostics/unittest.hpp>
 
-#include "library/source/unittest/test_system/list_test_suite_traversal.hpp"
-
-#include <sstream>
+#include "executables/util/dump_test_suite.hpp"
 
 TESTING_NAMESPACE_BEGIN;
 using namespace diagnostics;
@@ -28,19 +26,6 @@ void test_function(Test_Data & test_data)
 {
     // just to check for the call
     throw Test_Exception("xxx");
-}
-
-::std::string dump_test_suite(Test_Suite * test_suite,::std::string const & mask, Level_t const level)
-{
-    typedef List_Test_Suite_Traversal::Test_List_Results_t Results_t;
-    Results_t results;
-    List_Test_Suite_Traversal trav(results);
-    trav.traverse(*test_suite,mask,level);
-    Results_t::const_iterator cur(results.begin());
-    Results_t::const_iterator const end(results.end());
-    ::std::ostringstream stream;
-    for(;cur!=end;++cur) stream << *cur << '\n';
-    return stream.str();
 }
 
     

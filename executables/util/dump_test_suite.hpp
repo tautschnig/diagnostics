@@ -16,7 +16,7 @@ TESTING_NAMESPACE_BEGIN;
 {
     typedef ::diagnostics::unittest::List_Test_Suite_Traversal::Test_List_Results_t Results_t;
     Results_t results;
-    List_Test_Suite_Traversal trav(results);
+    ::diagnostics::unittest::List_Test_Suite_Traversal trav(results);
     trav.traverse(*test_suite,mask,level);
     Results_t::const_iterator cur(results.begin());
     Results_t::const_iterator const end(results.end());
