@@ -3,14 +3,16 @@
  *
  * @brief [LEVEL: alpha] Implementation of the @ref Stream_Logger class
  *
- * $Id: stream_logger.cpp,v 1.4 2003/05/12 09:39:48 christian Exp $
+ * $Id: stream_logger.cpp,v 1.5 2003/05/17 23:36:44 christian Exp $
  *
  * @author Christian Schallhart
  */
 
 #include <diagnostics/logger/stream_logger.hpp>
 
-#include <diagnostics/macros/panic_log.hpp>
+// for DIAGNOSTICS_PANIC_LOG
+#include <diagnostics/frame/logging_facility.hpp>
+
 #include <diagnostics/frame/record.hpp>
 
 #include <diagnostics/frame/logging_config_exception.hpp>

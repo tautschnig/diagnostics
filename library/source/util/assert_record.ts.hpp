@@ -2,6 +2,8 @@
 #ifndef DIAGNOSTICS__SOURCE__UTIL__ASSERT_RECORD_TS___INCLUDE_GUARD
 #define DIAGNOSTICS__SOURCE__UTIL__ASSERT_RECORD_TS___INCLUDE_GUARD
 
+#include <diagnostics/frame/record.hpp>
+
 #define TEST_ASSERT_RECORD(LEVEL,TYPE,NAME,WHAT,BASE,FILE,LINE) do {\
     TEST_ASSERT(Test_Exception,current->level()==LEVEL); \
     TEST_ASSERT(Test_Exception,current->type()==TYPE); \

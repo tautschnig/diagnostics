@@ -1,8 +1,9 @@
 /**
- * @file library/interface/macros/block_annotation.t.cpp
- * @brief [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_ASSERT
+ * @file library/interface/macros/block_annotation.t.cpp @brief
+ * [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_BLOCK_ENTER and @ref
+ * DIAGNOSTICS_BASE_BLOCK_EXIT
  *
- * $Id: block_annotation.t.cpp,v 1.1 2003/05/17 21:53:22 christian Exp $
+ * $Id: block_annotation.t.cpp,v 1.2 2003/05/17 23:36:45 christian Exp $
  *
  * @author Christian Schallhart
  */

@@ -2,7 +2,7 @@
  * @file library/interface/macros/check_annotationt.cpp
  * @brief [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_CHECK
  *
- * $Id: check_annotation.t.cpp,v 1.1 2003/05/17 21:43:32 christian Exp $
+ * $Id: check_annotation.t.cpp,v 1.2 2003/05/17 23:36:46 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -28,7 +28,6 @@ TEST_NAMESPACE_BEGIN;
 TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 using namespace unittest;
 using ::diagnostics::unittest::internal::Current_Test_Logger;
-using ::diagnostics::internal::to_string;
 
 
 #define AC_THROW(LEVEL,NAME,WHAT) throw NAME(WHAT)

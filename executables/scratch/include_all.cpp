@@ -1,9 +1,14 @@
+
+#include <diagnostics/configuration.hpp>
+
+
+#if 0
+
 //#define DIAGNOSTICS_EXCEPTION_TYPE excep
 #define DIAGNOSTICS_FAILED_ASSERT_ACTION(LEVEL,NAME,COND) ((void)0)
 #define DIAGNOSTICS_FAILED_ASSERT_ACTION1(LEVEL,NAME,COND,WHAT) ((void)0)
 
 #include <diagnostics/macros/front_end.hpp>
-#include <diagnostics/configuration.hpp>
 #include <diagnostics/logger/stream_logger.hpp>
 #include <diagnostics/logger/file_logger.hpp>
 
@@ -253,5 +258,19 @@ int main()
     test_system.add(test_suite);
     test_system.run();
 
+    return 0;
+}
+
+#endif
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+void set_initial_loggers(::std::vector<Logger *> & loggers)
+{
+}
+DIAGNOSTICS_NAMESPACE_END;
+
+
+int main()
+{
     return 0;
 }

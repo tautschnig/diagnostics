@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_logger.cpp
  * @brief [LEVEL: alpha] Implementation of @ref Test_Logger Class 
  *
- * $Id: test_logger.cpp,v 1.4 2003/05/16 00:19:11 christian Exp $
+ * $Id: test_logger.cpp,v 1.5 2003/05/17 23:36:51 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -12,7 +12,8 @@
 #include <diagnostics/unittest/test_system/test_run_result.hpp>
 #include <diagnostics/unittest/test_exception.hpp>
 
-#include <diagnostics/macros/panic_log.hpp>
+// for DIAGNOSTICS_PANIC_LOG
+#include <diagnostics/frame/logging_facility.hpp>
 
 
 #include "library/source/util/to_string.hpp"

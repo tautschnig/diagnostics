@@ -1,5 +1,9 @@
 #include <diagnostics/macros/front_end.hpp>
 #include <diagnostics/configuration.hpp>
+
+
+#if 0
+
 #include <diagnostics/logger/stream_logger.hpp>
 #include <diagnostics/logger/file_logger.hpp>
 
@@ -13,11 +17,6 @@
 
 
 
-DIAGNOSTICS_NAMESPACE_BEGIN;
-void set_initial_loggers(::std::vector<Logger *> & loggers)
-{
-}
-DIAGNOSTICS_NAMESPACE_END;
 
 
 using namespace diagnostics;
@@ -191,5 +190,18 @@ int main()
 	//
 	//file_test_data_source.save("test_data1");
     
+    return 0;
+}
+
+#endif
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+void set_initial_loggers(::std::vector<Logger *> & loggers)
+{
+}
+DIAGNOSTICS_NAMESPACE_END;
+
+int main()
+{
     return 0;
 }

@@ -1,7 +1,7 @@
 /**
  * @file "library/source/frame/logging_implementation.hpp"
  *
- * $Id: logging_implementation.hpp,v 1.3 2003/05/10 18:28:47 christian Exp $
+ * $Id: logging_implementation.hpp,v 1.4 2003/05/17 23:36:53 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -12,7 +12,7 @@
 #define DIAGNOSTICS__SOURCE__FRAME__LOGGING_IMPLEMENTATION_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/config.hpp>
-#include <diagnostics/macros/config.hpp>
+#include <diagnostics/frame/pp_config.hpp>
 
 // used in the implementation by value
 #include <diagnostics/frame/logger.hpp>

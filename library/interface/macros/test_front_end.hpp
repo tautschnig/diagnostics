@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/test_front_end.hpp
  *
- * $Id: test_front_end.hpp,v 1.6 2003/05/11 15:54:41 christian Exp $
+ * $Id: test_front_end.hpp,v 1.7 2003/05/17 23:36:49 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -10,10 +10,61 @@
 #ifndef DIAGNOSTICS__MACROS__TEST_FRONT_END_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__MACROS__TEST_FRONT_END_HPP__INCLUDE_GUARD
 
-#include <diagnostics/macros/base.hpp>
+#include <diagnostics/macros/check_annotation.hpp>
+#include <diagnostics/macros/assert_annotation.hpp>
+#include <diagnostics/macros/block_annotation.hpp>
+#include <diagnostics/macros/invariance_annotation.hpp>
+#include <diagnostics/macros/throwing_block_annotation.hpp>
+#include <diagnostics/macros/exceptionless_block_annotation.hpp>
+
+////////////////////////////////////////////////////////////////////////////////
+
+// config
+
+#ifndef TEST_BASE_EXCEPTION_TYPE
+#  define TEST_BASE_EXCEPTION_TYPE ::diagnostics::Exception
+#  include <diagnostics/exception.hpp>
+#  define TEST_BASE_EXCEPTION_NAME(EX) (EX.name())
+#  define TEST_BASE_EXCEPTION_WHAT(EX) (EX.what())
+#endif
+
+#ifndef TEST_HANDLE_TEST_EXCEPTION_EXPLICITLY
+#  define TEST_HANDLE_TEST_EXCEPTION_EXPLICITLY 0
+#endif
+
+
+#ifndef TEST_FAILED_ASSERT_ACTION
+#  define TEST_FAILED_ASSERT_ACTION(LEVEL,NAME,WHAT) throw NAME(WHAT)
+#endif
+
+
+#ifndef TEST_FAILED_CHECK_ACTION
+#  define TEST_FAILED_CHECK_ACTION(LEVEL,NAME,WHAT) throw NAME(WHAT)
+#endif
+
+
+////////////////////////////////////////////////////////////////////////////////
+
+// derived config
+
+
+#if TEST_HANDLE_TEST_EXCEPTION_EXPLICITLY == 1
+#  include <diagnostics/unittest/test_exception.hpp>
+#endif
+
+#ifndef TEST_BASE_EXCEPTION_NAME
+#  warning TEST_BASE_EXCEPTION_NAME not defined
+#endif
+
+#ifndef TEST_BASE_EXCEPTION_WHAT
+#  warning TEST_BASE_EXCEPTION_WHAT not defined
+#endif
+
+////////////////////////////////////////////////////////////////////////////////
 
 #define TEST_TRACE(NAME,WHAT)        DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TRACE,NAME,WHAT)
 #define TEST_BINARY_TRACE(NAME,WHAT) DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TRACE_BINARY,NAME,WHAT)
+
 
 #define TEST_BLOCK_ENTER(NAME,WHAT)  \
   DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_TEST,\
@@ -39,19 +90,37 @@
                                WHAT)
 #define TEST_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 
-#define TEST_ASSERT(NAME,COND)       DIAGNOSTICS_BASE_ASSERT(LEVEL_TEST,NAME,COND)
-#define TEST_ASSERT1(NAME,COND,WHAT) DIAGNOSTICS_BASE_ASSERT1(LEVEL_TEST,NAME,COND,WHAT)
+////////////////////////////////////////////////////////////////////////////////
 
-#define TEST_CHECK(NAME,COND)       DIAGNOSTICS_BASE_CHECK(LEVEL_TEST,NAME,COND)
-#define TEST_CHECK1(NAME,COND,WHAT) DIAGNOSTICS_BASE_CHECK1(LEVEL_TEST,NAME,COND,WHAT)
+#define TEST_ASSERT(NAME,COND)       DIAGNOSTICS_BASE_ASSERT(LEVEL_TEST,NAME,COND,#COND,TEST_FAILED_ASSERT_ACTION)
+#define TEST_ASSERT1(NAME,COND,WHAT) DIAGNOSTICS_BASE_ASSERT(LEVEL_TEST,NAME,COND,WHAT,TEST_FAILED_ASSERT_ACTION)
+#define TEST_CHECK(NAME,COND)        DIAGNOSTICS_BASE_CHECK(LEVEL_TEST,NAME,COND,#COND,TEST_FAILED_CHECK_ACTION)
+#define TEST_CHECK1(NAME,COND,WHAT)  DIAGNOSTICS_BASE_CHECK(LEVEL_TEST,NAME,COND,WHAT,TEST_FAILED_CHECK_ACTION)
+
 
 #define TEST_CLASS_INVARINACE_ENTER DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
-#define TEST_CLASS_INVARINACE_EXIT  DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT
+#define TEST_CLASS_INVARINACE_EXIT  DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL_TEST,\
+                                                                           TEST_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
+                                                                           TEST_BASE_EXCEPTION_TYPE,\
+                                                                           TEST_BASE_EXCEPTION_NAME,\
+                                                                           TEST_BASE_EXCEPTION_WHAT)
 
 #define TEST_EXCEPTIONLESS_BLOCK_ENTER  DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER
-#define TEST_EXCEPTIONLESS_BLOCK_EXIT   DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL_TEST,false)
+#define TEST_EXCEPTIONLESS_BLOCK_EXIT   DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL_TEST,\
+                                                                                  false,\
+                                                                                  TEST_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
+                                                                                  TEST_BASE_EXCEPTION_TYPE,\
+                                                                                  TEST_BASE_EXCEPTION_NAME,\
+                                                                                  TEST_BASE_EXCEPTION_WHAT)
 
 #define TEST_THROWING_BLOCK_ENTER       DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER
-#define TEST_THROWING_BLOCK_EXIT(EXCEP) DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_TEST,EXCEP,false)
+#define TEST_THROWING_BLOCK_EXIT(EXCEP) DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_TEST,\
+                                                                             EXCEP,\
+                                                                             false,\
+                                                                             TEST_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
+                                                                             TEST_BASE_EXCEPTION_TYPE,\
+                                                                             TEST_BASE_EXCEPTION_NAME,\
+                                                                             TEST_BASE_EXCEPTION_WHAT)
+
 
 #endif

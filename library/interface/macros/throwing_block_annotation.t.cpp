@@ -4,7 +4,7 @@
  * DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT
  *
- * $Id: throwing_block_annotation.t.cpp,v 1.1 2003/05/17 22:55:57 christian Exp $
+ * $Id: throwing_block_annotation.t.cpp,v 1.2 2003/05/17 23:36:50 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -133,7 +133,6 @@ void throwing_block(Test_Data & data)
     ++current;
     TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_WRONG_EXCEPTION,"Test_Exception [expected int]","what");//9
     ++current;
-
 
 
     TEST_ASSERT(Test_Exception,current+1==records.end()); // skip LOG_CLOSE

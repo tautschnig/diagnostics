@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_logger.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Logger
  *
- * $Id: test_logger.t.cpp,v 1.4 2003/05/16 00:19:13 christian Exp $
+ * $Id: test_logger.t.cpp,v 1.5 2003/05/17 23:36:52 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -242,17 +242,17 @@ void cmp_records(Test_Run_Result::Records_t const & orig,
  */
 void check_passive(Test_Logger & logger)
 {
-#define CHECK_PASSIVE_LOGGING_I(TYPE) \
+#define CHECK_PASSIVE_LOGGING_I(TYPE) do { \
 	logger.log(CSTR_RECORD("ignored",LEVEL_PROD,TYPE)); \
-        TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE) \
+        TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE); \
 	logger.log(CSTR_RECORD("ignored",LEVEL_DEBUG,TYPE)); \
-        TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE) \
+        TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE); \
 	logger.log(CSTR_RECORD("ignored",LEVEL_AUDIT,TYPE)); \
-        TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE) \
+        TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE); \
 	logger.log(CSTR_RECORD("ignored",LEVEL_TEST,TYPE)); \
-        TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE)
+        TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE); } while(false)
 
-#define CHECK_PASSIVE_LOGGING \
+#define CHECK_PASSIVE_LOGGING do {\
         CHECK_PASSIVE_LOGGING_I(TYPE_BLOCK_ENTER); \
         CHECK_PASSIVE_LOGGING_I(TYPE_BLOCK_EXIT); \
         CHECK_PASSIVE_LOGGING_I(TYPE_PROCEDURE_ENTER); \
@@ -266,7 +266,7 @@ void check_passive(Test_Logger & logger)
         CHECK_PASSIVE_LOGGING_I(TYPE_WRONG_EXCEPTION); \
         CHECK_PASSIVE_LOGGING_I(TYPE_MISSING_EXCEPTION); \
         CHECK_PASSIVE_LOGGING_I(TYPE_LOG_OPEN); \
-	CHECK_PASSIVE_LOGGING_I(TYPE_LOG_CLOSE);
+	CHECK_PASSIVE_LOGGING_I(TYPE_LOG_CLOSE); } while(false)
 
     // passive?
     TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE); 
