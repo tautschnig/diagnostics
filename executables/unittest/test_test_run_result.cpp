@@ -2,7 +2,7 @@
  * @file executables/unittest/test_test_run_result.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Run_Result
  *
- * $Id: test_test_run_result.cpp,v 1.1 2003/04/22 19:57:15 christian Exp $
+ * $Id: test_test_run_result.cpp,v 1.2 2003/04/23 01:20:43 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -245,5 +245,7 @@ NORMAL_TEST_CASE(Correct_Trace_Processing<Empty_Trace_1sec_1usec_With_Carry>(),L
 NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_One_Failure>(),LEVEL_PROD);
 NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_One_Invalidation>(),LEVEL_PROD);
 NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_One_Failed_Check>(),LEVEL_PROD);
+NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_All_Level_Type_Combinations>(),LEVEL_PROD);
+NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_All_Level_Type_Combinations_Times_2>(),LEVEL_PROD);
 TEST_SUITE_END;
 
