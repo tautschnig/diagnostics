@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: logging_config.hpp,v 1.3 2003/03/16 02:43:01 christian Exp $
+ * $Id: logging_config.hpp,v 1.4 2003/03/18 00:10:59 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -32,7 +32,10 @@ public:
 	: Super(what)
     {
     }
-    virtual char const * name() const throw();
+    /**
+     * @throw never
+     */
+    virtual char const * name() const;
 };
 
 /**
@@ -83,8 +86,7 @@ public:
      * @arg or if an internal problem occurs.
      *
      */
-    static void register_logger(Logger * const logger) 
-	throw(Logging_Config_Exception);
+    static void register_logger(Logger * const logger);
 
     /**
      * @brief Unregisters a new logger in the logging framework.
@@ -104,8 +106,7 @@ public:
      * @arg or if an internal problem occurs.
      *
      */
-    static void unregister_logger(Logger * const logger) 
-	throw(Logging_Config_Exception);
+    static void unregister_logger(Logger * const logger);
 
     /**
      * @brief Enforces the initialization of the logging
@@ -115,8 +116,7 @@ public:
      * @throw Logging_Config_Exception @arg if an internal problem
      * occurs, @arg or if the call is nested.
      */
-    static void init()
-	throw(Logging_Config_Exception);
+    static void init();
 
     /**
      * @brief Places in @a loggers the initial set of loggers
@@ -124,9 +124,10 @@ public:
      *
      * If a problem occurs, this method can use the @ref
      * DIAGNOSTICS_PANIC_LOG macro -- but is not allowed to throw. 
+     *
+     * @throw never
      */
-    static void set_initial_logger(::std::vector<Logger *> & loggers)
-	throw();
+    static void set_initial_logger(::std::vector<Logger *> & loggers);
 };
 
 DIAGNOSTICS_NAMESPACE_END;

@@ -7,7 +7,7 @@
 #include <diagnostics/unittest/test_suite.hpp>
 #include <diagnostics/unittest/test_data.hpp>
 
-#include <diagnostics/unittest/test_system/test_logger.hpp>
+#include "library/source/unittest/test_system/test_logger.hpp"
 
 #include <string>
 #include <iostream>
@@ -18,22 +18,36 @@ UNITTEST_NAMESPACE_BEGIN;
 class Test_System_Core
 {
 public:
+    /**
+     * @throw Test_System_Exception
+     */
     Test_System_Core(::std::ostream & protocol_stream,
 		     Test_Suite  * const test_suite,
 		     Test_Data   * const test_data,
-		     Test_Logger * const test_logger)
-	throw(Test_System_Exception);
-    
+		     Test_Logger * const test_logger);
+
+    /**
+     * @throw never
+     */
     ~Test_System_Core();
-    
+
+    /**
+     * @throw Test_System_Exception
+     */    
     void run(::std::string const & mask,
-		 Level_t const level)
-	throw(Test_System_Exception);
+	     Level_t const level);
+
+    /**
+     * @throw Test_System_Exception
+     */
     void list(::std::string const & mask,
-	      Level_t const level)
-	throw(Test_System_Exception);
-    void info()
-	throw(Test_System_Exception);
+	      Level_t const level);
+
+    /**
+     * @throw Test_System_Exception
+     */
+    void info();
+
 private:
     ::std::ostream & m_protocol_stream;
     Test_Suite  * const m_test_suite;

@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: logging_facility.cpp,v 1.5 2003/03/16 02:43:06 christian Exp $
+ * $Id: logging_facility.cpp,v 1.6 2003/03/18 00:11:06 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -28,7 +28,6 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 char const * Logging_Config_Exception::name() const 
-    throw()
 {
     return "Logging_Config_Exception";
 }
@@ -64,11 +63,10 @@ private:
      * @ref set_initial_logger to obtain the initial set of loggers sends
      * them a @ref type_log_open message. 
      *
-     * @throw never throws -- it aborts on problems after using @ref
+     * @throw never -- it aborts on problems after using @ref
      * DIAGNOSTICS_PANIC_LOG.
      */
-    Logging_Facility_Internal()
-	throw();
+    Logging_Facility_Internal();
 
     /**
      * @brief Shuts the logging framework down
@@ -76,11 +74,11 @@ private:
      * Sends a @ref type_log_close to all loggers, calls their @ref
      * Logger::close method and unregisters them.
      *
-     * @throw never throws -- it tries to go on and calls @ref
+     * @throw never -- it tries to go on and calls @ref
      * DIAGNOSTICS_PANIC_LOG
      */
-    ~Logging_Facility_Internal()
-	throw();
+    ~Logging_Facility_Internal();
+    
 
     /**
      * @brief To avoid warning since cstr and dstr are both private.
@@ -120,8 +118,8 @@ public:
      * It has no try/catch -- that's at the level of @ref Logging_Facility::log,
      * i.e., a panic_log is wrapped around. All other specs are identical.
      *
-     * This method should never throw -- if the registered loggers do
-     * not throw, it will not throw.
+     * @throw this method lets the exceptions of the loggers (WHICH
+     * SHOULD NOT OCCUR) pass through
      */
     inline void log(Level_t const level,
 		    Type_t const type,
@@ -172,7 +170,6 @@ private:
 ////////////////////////////////////////////////////////////////////////////////
 
 Logging_Facility_Internal::Logging_Facility_Internal()
-    throw()
 #if DIAGNOSTICS_USE_ACE == 1
     : m_pid(ACE_OS::getpid()),
       m_startup_time(ACE_OS::gettimeofday())
@@ -209,7 +206,6 @@ Logging_Facility_Internal::Logging_Facility_Internal()
 }
 
 Logging_Facility_Internal::~Logging_Facility_Internal()
-    throw()
 {
     // sending final message
     try {
@@ -448,7 +444,6 @@ void Logging_Facility::log(Level_t const level,
 			   char const * const base_file_name,
 			   char const * const file_name,
 			   int const line) 
-    throw()
     try
 {
     // writes to panic log if nesting occurs
@@ -486,7 +481,6 @@ catch(...)
 ////////////////////////////////////////////////////////////////////////////////
 
 void Logging_Config::register_logger(Logger * const logger)
-    throw(Logging_Config_Exception)
 {
     // Throws if nesting occurs
     DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD1("in Logging_Config::register_logger");
@@ -500,7 +494,6 @@ void Logging_Config::register_logger(Logger * const logger)
 
 
 void Logging_Config::unregister_logger(Logger * const logger)
-    throw(Logging_Config_Exception)
 {
     // Throws if nesting occurs.
     DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD1("in Logging_Config::unregister_logger");
@@ -513,7 +506,6 @@ void Logging_Config::unregister_logger(Logger * const logger)
 
 
 void Logging_Config::init()
-    throw(Logging_Config_Exception)
 {
     // Throws if nesting occurs.
     DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD1("in Logging_Config::init");

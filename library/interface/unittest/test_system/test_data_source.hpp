@@ -14,18 +14,28 @@ UNITTEST_NAMESPACE_BEGIN;
 class Test_Data_Source 
 {
 public:
-    virtual ~Test_Data_Source()
-	throw();
+    /**
+     * @throw never
+     */
+    virtual ~Test_Data_Source();
     
+    /**
+     * @throw Test_System_Exception
+     */
     virtual bool exists_entry(::std::string const & id) const 
-	throw(Test_System_Exception) 
 	=0;
+
+    /**
+     * @throw Test_System_Exception
+     * @throw Test_Exception
+     */
     virtual ::std::string const & get_entry(::std::string const & id) const 
-	throw(Test_System_Exception,
-	      Test_Exception)
 	=0;
+
+    /**
+     * @throw Test_System_Exception
+     */
     virtual void set_entry(::std::string const & id, ::std::string const & value) 
-	throw(Test_System_Exception)
 	=0;
     
 };

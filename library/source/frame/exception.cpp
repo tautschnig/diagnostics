@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: exception.cpp,v 1.5 2003/03/16 02:43:06 christian Exp $
+ * $Id: exception.cpp,v 1.6 2003/03/18 00:11:06 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -12,7 +12,6 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 Exception::~Exception()
-    throw()
 {
 }
 

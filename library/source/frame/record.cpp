@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: record.cpp,v 1.5 2003/03/16 15:13:03 christian Exp $
+ * $Id: record.cpp,v 1.6 2003/03/18 00:11:06 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -30,8 +30,6 @@ Record::Record(Level_t const level,
 	       char const * const hostname
 #endif
 	       ) 
-    throw() 
-    try 
     : m_level(level),
       m_type(type),
       m_name(name),
@@ -49,14 +47,8 @@ Record::Record(Level_t const level,
 #endif
 {
 }
-catch(...)
-{
-    DIAGNOSTICS_PANIC_LOG("unexcepted exception in Record::Record(...)","");
-}
 
 Record::Record(Self const & other) 
-    throw()
-    try 
     : m_level(other.m_level),
       m_type(other.m_type),
       m_name(other.m_name),
@@ -73,10 +65,6 @@ Record::Record(Self const & other)
       m_hostname(other.m_hostname)
 #endif
 {
-}
-catch(...)
-{
-    DIAGNOSTICS_PANIC_LOG("unexcepted exception in Record::Record(Self const & other)","");
 }
 
 

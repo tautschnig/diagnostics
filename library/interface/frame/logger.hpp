@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: logger.hpp,v 1.2 2003/03/16 02:43:01 christian Exp $
+ * $Id: logger.hpp,v 1.3 2003/03/18 00:10:59 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -40,14 +40,18 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 class Logger
 {
 public:
-    virtual ~Logger()
-	throw();
+    /**
+     * @throw never
+     */
+    virtual ~Logger();
     
     /**
      * @brief Logs a record. 
+     *
+     * @throw never
      */
-    virtual void log(Record const & record) 
-	throw()=0;
+    virtual void log(Record const & record)
+	=0;
     
     /** 
      * @brief Called by the framework, if the framework is shutting down,
@@ -56,9 +60,11 @@ public:
      * Once this method is called, no other method on the Logger will
      * be invoked again (not even the destructor). This happens
      * immediately before the process exits. 
+     *
+     * @throw never
      */
     virtual void close()
-	throw()=0;
+	=0;
 };
 
 

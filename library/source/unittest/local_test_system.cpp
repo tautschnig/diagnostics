@@ -134,7 +134,6 @@ Local_Test_System::Local_Test_System(int const argc,
 				     char const * const * argv,
 				     ::std::string const & default_test_data_file_name,
 				     ::std::string const & default_result_log_file_name) 
-    throw(Test_System_Exception)
     : m_impl(new Local_Test_System_Implementation(argc,
 						  argv,
 						  default_test_data_file_name,
@@ -144,27 +143,23 @@ Local_Test_System::Local_Test_System(int const argc,
 
     
 Local_Test_System::~Local_Test_System() 
-    throw()
 {
     delete m_impl;
 }
 
     
 void Local_Test_System::add(Test_Suite * const test_suite) 
-    throw(Test_System_Exception)
 {
     m_impl->add(test_suite);
 }
 
 void Local_Test_System::add(Test_Case * const test_case) 
-    throw(Test_System_Exception)
 {
     m_impl->add(test_case);
 }
 
 
 void Local_Test_System::run() 
-    throw(Test_System_Exception)
 {
     m_impl->run();
 }

@@ -13,17 +13,24 @@ class Stream_Logger :
     public Logger
 {
 public:
-    virtual ~Stream_Logger() 
-	throw();
+    /**
+     * @throw never
+     */
+    virtual ~Stream_Logger();
     
-    Stream_Logger(::std::ostream & stream) 
-	throw();
     
-    virtual void log(Record const & record) 
-	throw();
+    Stream_Logger(::std::ostream & stream);
 
-    virtual void close()
-	throw();
+    
+    /**
+     * @throw never
+     */
+    virtual void log(Record const & record);
+
+    /**
+     * @throw never
+     */
+    virtual void close();
 private:
     ::std::ostream & m_stream;
 };

@@ -15,7 +15,13 @@ class Test_Run_Result
 {
     typedef Test_Run_Result Self;
 public:
+    /**
+     * @throw never
+     */
     Test_Run_Result();
+    /**
+     * @throw never
+     */
     Test_Run_Result(::std::string const & name,
 		    int const failures,
 		    int const invalidations,
@@ -28,7 +34,13 @@ public:
 #endif
 		    );
     
+    /**
+     * @throw never
+     */
     Test_Run_Result(Self const & other);
+    /**
+     * @throw never
+     */
     Self & operator=(Self const & other);
 
 

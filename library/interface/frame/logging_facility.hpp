@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: logging_facility.hpp,v 1.4 2003/03/16 15:13:00 christian Exp $
+ * $Id: logging_facility.hpp,v 1.5 2003/03/18 00:10:59 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -51,7 +51,7 @@ public:
      * then presented to each @ref Logger which is registered to the
      * logging framework (via @ref Logging_Config::register_logger).
      *
-     * @throw never throws -- internal errors are reported via
+     * @throw never -- internal errors are reported via
      * @a panic_log
      *
      * @attention The first call @ref Logging_Facility::log or to one
@@ -64,8 +64,7 @@ public:
 		    ::std::string const & what,
 		    char const * const base_file_name,
 		    char const * const file_name,
-		    int const line) 
-	throw();
+		    int const line);
 
     /**
      * @brief panic_log is used inside of the logging framework and by
@@ -74,7 +73,7 @@ public:
      * For the arguments, see @ref log. The effect of calling @ref
      * panic_log is simple: The arugments are printed via ::std::cerr. 
      *
-     * @throw never throws -- and if it throws, everything is lost. 
+     * @throw never -- and if it throws, everything is lost. 
      */
     static void panic_log(::std::string const & name,
 			  ::std::string const & what,

@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: level.hpp,v 1.5 2003/03/16 02:43:01 christian Exp $
+ * $Id: level.hpp,v 1.6 2003/03/18 00:10:59 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -81,7 +81,7 @@ typedef enum {
  * level is unkown, i.e., a value not defined in the enum is passed,
  * "UNK" is returned.
  *
- * @throw never throws (not declared for efficiency)
+ * @throw never 
  */
 inline char const * level_to_string(Level_t const level) 
 {

@@ -17,19 +17,41 @@ UNITTEST_NAMESPACE_BEGIN;
 class Test_Case
 {
 protected:
+    /**
+     * @throw Test_System_Exception
+     */
     Test_Case(::std::string const & name,
 	      int const timeout,
-	      bool const is_rerunable) 
-	throw(Test_System_Exception);
+	      bool const is_rerunable);
 public:
-    virtual ~Test_Case()
-	throw();
+    /**
+     * @throw never
+     */
+    virtual ~Test_Case();
 
+
+    /**
+     * @throw anything
+     */
     virtual void run(Test_Data & test_data) const=0;
-    virtual bool is_testable_at(Level_t const level) const throw()=0;
 
+    /**
+     * @throw never
+     */
+    virtual bool is_testable_at(Level_t const level) const=0;
+
+    /**
+     * @throw never
+     */
     ::std::string const & name() const         { return m_name; }
+    /**
+     * @throw never
+     */
     int                   timeout() const      { return m_timeout; }
+    
+    /**
+     * @throw never
+     */
     bool                  is_rerunable() const { return m_is_rerunable; }
 private:
     ::std::string const m_name;

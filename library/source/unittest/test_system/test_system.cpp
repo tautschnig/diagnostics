@@ -5,7 +5,6 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
 Test_System::~Test_System()
-    throw()
 {
 }
 

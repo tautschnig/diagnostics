@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: std_exception.hpp,v 1.3 2003/03/16 02:42:59 christian Exp $
+ * $Id: std_exception.hpp,v 1.4 2003/03/18 00:10:58 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -25,21 +25,22 @@ class Std_Exception :
 {
 protected:
     /**
-     * @throw never throws -- left away for efficiency.
+     * @throw never
      */
     inline Std_Exception(::std::string const & what) :
 	m_what(what)
     {
     }
 public:
-    virtual ~Std_Exception()
-	throw();
+    /**
+     * @throw never
+     */
+    virtual ~Std_Exception();
 
     /**
-     * @throw never throws -- left away for efficiency.
+     * @throw never
      */    
-    virtual ::std::string const & what() const throw();
-
+    virtual ::std::string const & what() const;
 protected:
     ::std::string m_what;
 };

@@ -17,23 +17,33 @@ class Local_Test_System :
     public Test_System
 {
 public:
+    /**
+     * @throw Test_System_Exception
+     */
     Local_Test_System(int const argc,
 		      char const * const * argv,
 		      ::std::string const & default_test_data_file_name,
-		      ::std::string const & default_result_log_file_name)
-	throw(Test_System_Exception);
+		      ::std::string const & default_result_log_file_name);
     
-    virtual ~Local_Test_System()
-	throw();
+    /**
+     * @throw never
+     */
+    virtual ~Local_Test_System();
     
-    virtual void add(Test_Suite * const test_suite) 
-	throw(Test_System_Exception);
+    
+    /**
+     * @throw Test_System_Exception
+     */
+    virtual void add(Test_Suite * const test_suite);
+    /**
+     * @throw Test_System_Exception
+     */
+    virtual void add(Test_Case * const test_case);
 
-    virtual void add(Test_Case * const test_case) 
-	throw(Test_System_Exception);
-    
-    virtual void run()
-	throw(Test_System_Exception);
+    /**
+     * @throw Test_System_Exception
+     */
+    virtual void run();
 private:
     Local_Test_System_Implementation * m_impl;
 };

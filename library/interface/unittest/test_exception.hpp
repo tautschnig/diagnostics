@@ -12,22 +12,34 @@ class Test_Exception :
     public Std_Exception
 {
 public:
+    /**
+     * @throw never
+     */
     inline Test_Exception(::std::string const & what) :
 	Std_Exception(what)
     {
     }
-    virtual char const * name() const throw();
+    /**
+       @throw never
+     */
+    virtual char const * name() const;
 };
 
 class Test_System_Exception :
     public Std_Exception
 {
 public:
+    /**
+     * @throw never
+     */
     inline Test_System_Exception(::std::string const & what) :
 	Std_Exception(what)
     {
     }
-    virtual char const * name() const throw();
+    /**
+     * @throw never
+     */
+    virtual char const * name() const;
 };
 
 

@@ -4,19 +4,16 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 Stream_Logger::~Stream_Logger()
-    throw()
 {
 }
 
 
 Stream_Logger::Stream_Logger(::std::ostream & stream) 
-    throw() :
-    m_stream(stream)
+    : m_stream(stream)
 {
 }
 
 void Stream_Logger::log(Record const & record)
-    throw()
 {
     char const * const level_str(level_to_string(record.level()));
     char const * const type_str(type_to_string(record.type()));
@@ -41,7 +38,6 @@ void Stream_Logger::log(Record const & record)
 }
 
 void Stream_Logger::close()
-    throw()
 {
 }
 

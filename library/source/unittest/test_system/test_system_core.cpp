@@ -14,7 +14,6 @@ Test_System_Core::Test_System_Core(::std::ostream & protocol_stream,
 				   Test_Suite  * const test_suite,
 				   Test_Data   * const test_data,
 				   Test_Logger * const test_logger) 
-    throw(Test_System_Exception)
     : m_protocol_stream(protocol_stream), 
       m_test_suite(test_suite),
       m_test_data(test_data),
@@ -30,7 +29,6 @@ Test_System_Core::~Test_System_Core()
     
 void Test_System_Core::run(::std::string const & mask,
 			   Level_t const level)
-    throw(Test_System_Exception)
 {
     m_protocol_stream << "------------------------------------------------------------------------------" << ::std::endl
 		      << "RUN with mask " << mask 
@@ -63,7 +61,6 @@ void Test_System_Core::run(::std::string const & mask,
 
 void Test_System_Core::list(::std::string const & mask,
 			    Level_t const level)
-    throw(Test_System_Exception)
 {
     m_protocol_stream << "------------------------------------------------------------------------------" << ::std::endl
 		      << "LIST with mask " << mask 
@@ -81,7 +78,6 @@ void Test_System_Core::list(::std::string const & mask,
 }
 
 void Test_System_Core::info()
-    throw(Test_System_Exception)
 {
 }
 

@@ -6,7 +6,6 @@ UNITTEST_NAMESPACE_BEGIN;
 
 
 Test_Data_Source::~Test_Data_Source()
-    throw()
 {
 }
 

@@ -6,7 +6,6 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
 Test_Suite::Test_Suite(::std::string const & name) 
-    throw(Test_System_Exception) 
     : m_name(name)
       
 {
@@ -21,7 +20,6 @@ Test_Suite::Test_Suite(::std::string const & name)
 }
 
 Test_Suite::~Test_Suite()
-    throw()
 {
     {
 	Test_Cases_t::iterator current(m_test_cases.begin());
@@ -37,7 +35,6 @@ Test_Suite::~Test_Suite()
 }
 
 void Test_Suite::add(Test_Case* const test_case) 
-    throw(Test_System_Exception)
 {
     if(test_case==NULL)	throw Test_System_Exception("test_case==NULL");
     
@@ -52,7 +49,6 @@ void Test_Suite::add(Test_Case* const test_case)
 }
 
 void Test_Suite::add(Test_Suite* const test_suite) 
-    throw(Test_System_Exception)
 {
     if(test_suite==NULL) throw Test_System_Exception("test_suite==NULL");
 

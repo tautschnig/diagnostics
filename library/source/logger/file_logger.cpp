@@ -4,7 +4,6 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 File_Logger::~File_Logger()
-    throw()
 {
 }
 
@@ -15,7 +14,6 @@ File_Logger::File_Logger(::std::string const & file_name) :
 }
 
 void File_Logger::close()
-    throw()
 {
     m_file_stream.close();
 }

@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: record.hpp,v 1.5 2003/03/16 15:13:00 christian Exp $
+ * $Id: record.hpp,v 1.6 2003/03/18 00:10:59 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -37,7 +37,7 @@ public:
     /**
      * @brief assembly cstr  -- copies everything
      *
-     * @throw never throws -- if problems occurs, @ref
+     * @throw never -- if problems occurs, @ref
      * DIAGNOSTICS_PANIC_LOG is used.
      */
     Record(Level_t const level,
@@ -55,17 +55,16 @@ public:
 	   Usec_t const usec,
 	   char const * const hostname
 #endif
-	   ) 
-	throw();
+	   );
 
     /**
      * @brief copy cstr -- copies everything
      *
-     * @throw never throws -- if problems occurs, @ref
+     * @throw never -- if problems occurs, @ref
      * DIAGNOSTICS_PANIC_LOG is used.
      */
-    Record(Self const &) 
-	throw();
+    Record(Self const &);
+
 
     inline Level_t               level()        const   { return m_level; }
     inline Type_t                type()         const   { return m_type; }

@@ -15,6 +15,9 @@ class Test_List_Result
 {
     typedef Test_List_Result Self;
 public:
+    /**
+     * @throw never
+     */
     Test_List_Result();
     Test_List_Result(::std::string const & name,
 		     int const timeout,
@@ -24,9 +27,14 @@ public:
 		     bool const is_testable_at_audit
 		     );
     
+    /**
+     * @throw never
+     */
     Test_List_Result(Self const & other);
+    /**
+     * @throw never
+     */
     Self & operator=(Self const & other);
-
 
     ::std::string const & test_case_name() const { return m_test_case_name; }
     int timeout() const { return m_timeout; }

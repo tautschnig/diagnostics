@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: exception.hpp,v 1.5 2003/03/16 02:42:59 christian Exp $
+ * $Id: exception.hpp,v 1.6 2003/03/18 00:10:58 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -22,18 +22,23 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 class Exception
 {
 public:
-    virtual ~Exception()
-	throw();
+    /**
+     * @throw never
+     */
+    virtual ~Exception();
+    
 
     /**
      * @brief returns the case for the trouble.
+     * @throw never
      */
-    virtual ::std::string const & what() const throw() =0;
+    virtual ::std::string const & what() const =0;
 
     /**
      * @brief returns the name of the exception
+     * @throw never
      */
-    virtual char const * name() const throw() =0;
+    virtual char const * name() const =0;
 };
 
 

@@ -8,7 +8,6 @@ UNITTEST_NAMESPACE_BEGIN;
 Test_Case::Test_Case(::std::string const & name,
 		     int const timeout,
 		     bool const is_rerunable) 
-    throw(Test_System_Exception)
     : m_name(name),
       m_timeout(timeout),
       m_is_rerunable(is_rerunable)
@@ -24,7 +23,6 @@ Test_Case::Test_Case(::std::string const & name,
 }
 
 Test_Case::~Test_Case()
-    throw()
 {
 }
 

@@ -12,17 +12,27 @@ UNITTEST_NAMESPACE_BEGIN;
 class Test_System
 {
 public:
-    virtual ~Test_System()
-	throw();
-    
+    /**
+     * @throw never
+     */
+    virtual ~Test_System();
+
+    /**
+     * @throw Test_System_Exception
+     */
     virtual void add(Test_Suite * const test_suite)
-	throw(Test_System_Exception)
 	=0;
+
+    /**
+     * @throw Test_System_Exception
+     */
     virtual void add(Test_Case * const test_case)
-	throw(Test_System_Exception)
 	=0;
+
+    /**
+     * @throw Test_System_Exception
+     */
     virtual void run()
-	throw(Test_System_Exception)
 	=0;
 };
 

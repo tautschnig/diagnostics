@@ -14,16 +14,23 @@ UNITTEST_NAMESPACE_BEGIN;
 class Test_Data
 {
 public:
-    virtual ~Test_Data()
-	throw();
+    /**
+     * @throw never
+     */
+    virtual ~Test_Data();
 
+    /**
+     * @throw Test_Exception
+     * @throw Test_System_Exception
+     */
     virtual ::std::string const & get(::std::string const & id) const 
-	throw(Test_Exception,
-	      Test_System_Exception) 
 	=0;
+
+    /**
+     * @throw Test_Exception
+     * @throw Test_System_Exception
+     */
     virtual bool compare(::std::string const & id,::std::string const & data) 
-	throw(Test_Exception,
-	      Test_System_Exception) 
 	=0;
 };
 

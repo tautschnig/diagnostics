@@ -10,7 +10,6 @@
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 void Logging_Config::set_initial_logger(::std::vector<Logger *> & loggers)
-    throw()
 {
 }
 DIAGNOSTICS_NAMESPACE_END;
