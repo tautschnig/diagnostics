@@ -1,8 +1,10 @@
 /**
  * @file library/interface/unittest/test_case_cstr.cpp
- * @brief [LEVEL: alpha] implementation @ref Test_Case_Cstr interface 
  *
- * $Id: test_case_cstr.cpp,v 1.2 2003/05/08 14:09:08 christian Exp $
+ * @brief [LEVEL: alpha] implementation of
+ * diagnostics/unittest/test_case_cstr.hpp methods
+ *
+ * $Id: test_case_cstr.cpp,v 1.3 2003/05/08 14:36:59 christian Exp $
  * 
  * @author Christian Schallhart
  */
