@@ -1,3 +1,11 @@
+/**
+ * @file diagnostics/interface/unittest/test_system/file_test_data_source.cpp
+ * @brief [LEVEL: alpha] Implementation @ref File_Test_Data_Source class
+ *
+ * $Id: file_test_data_source.cpp,v 1.2 2003/05/07 11:07:29 christian Exp $
+ * 
+ * @author Christian Schallhart
+ */
 
 #include <diagnostics/unittest/test_system/file_test_data_source.hpp>
 
@@ -28,7 +36,6 @@ void File_Test_Data_Source::init(::std::string const & file_name)
     m_file_name=file_name;
 }
 
-
 void File_Test_Data_Source::load(::std::string const & file_name) 
 {
     using namespace ::diagnostics::internal;
@@ -45,6 +52,7 @@ void File_Test_Data_Source::load(::std::string const & file_name)
     Data_t new_data;
     if(!read(file,new_data)) throw Test_System_Exception("Error while reading " + file_name);
 
+    // nothing changed in this about this line -- no exceptions down here
     m_initialized=false;
     m_file_name=file_name;
     ::std::swap(m_data,new_data);
@@ -76,8 +84,21 @@ void File_Test_Data_Source::save(::std::string const & file_name)
 
     if(!file.good()) throw Test_System_Exception("Error while writing " + file_name);
 
+    // nothing changed in this about this line -- no exceptions down here
     m_file_name=file_name;
     m_modified=false;
+}
+
+bool File_Test_Data_Source::is_modified() const 
+{ 
+    if(!m_initialized) throw Test_System_Exception("Uninitialized File_Test_Data_Source");
+    return m_modified; 
+}
+
+::std::string const & File_Test_Data_Source::file_name() const 
+{ 
+    if(!m_initialized) throw Test_System_Exception("Uninitialized File_Test_Data_Source");
+    return m_file_name; 
 }
 
 

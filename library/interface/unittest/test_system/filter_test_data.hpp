@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/filter_test_data.hpp
  * @brief [LEVEL: alpha] @ref Filter_Test_Data class
  *
- * $Id: filter_test_data.hpp,v 1.2 2003/04/28 18:27:12 christian Exp $
+ * $Id: filter_test_data.hpp,v 1.3 2003/05/07 11:07:29 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -24,7 +24,7 @@ UNITTEST_NAMESPACE_BEGIN;
  * Test_Data::get and @ref Test_Data::compare are delegated to the
  * backend, but all ids are prefixed with a configurable string. 
  *
- * @test library/source/unittest/test_system/filter_test_data.t.cpp
+ * @test library/interface/unittest/test_system/filter_test_data.t.cpp
  *
  * @nosubgrouping
  */
