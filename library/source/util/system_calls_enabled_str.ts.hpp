@@ -1,0 +1,15 @@
+#ifndef DIAGNOSTICS_UTIL_SYSTEM_CALLS_ENABLED_TS__INCLUDE_GUARD
+#define DIAGNOSTICS_UTIL_SYSTEM_CALLS_ENABLED_TS__INCLUDE_GUARD
+
+#include <diagnostics/frame/config.hpp>
+
+/**
+ * @brief used to distinguish test data with/without syscalls
+ */
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#  define DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR ""
+#else
+#  define DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "NOSYSCALLS"
+#endif
+
+#endif
