@@ -1,7 +1,7 @@
 /**
  * @file "library/source/frame/logging_mutex.hpp"
  *
- * $Id: logging_mutex.hpp,v 1.2 2003/05/10 18:28:47 christian Exp $
+ * $Id: logging_mutex.hpp,v 1.3 2003/05/22 14:28:53 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -74,7 +74,7 @@ DIAGNOSTICS_NAMESPACE_END;
  *
  * @todo throw if the mutex is messed up
  */
-#  define DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(NAME) INTERNAL_NAMESPACE::Lock_Guard NAME
+#  define DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(NAME) ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Lock_Guard NAME
 
 /**
  * @brief returns true if nesting occured
