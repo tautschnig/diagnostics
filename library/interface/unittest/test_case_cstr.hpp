@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: pre-alpha] Macros to construct Test_Suites. 
  *
- * $Id: test_case_cstr.hpp,v 1.16 2003/05/07 11:07:08 christian Exp $
+ * $Id: test_case_cstr.hpp,v 1.17 2003/05/07 22:51:23 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -95,33 +95,25 @@
 #define TEST_INTERNAL_TO_STRING_1(A) #A
 
 /**
- * @brief Opening a Test_Suite.
+ * @brief Building a Standard @ref Test_Suite.
  *
- * Provides @ref set_initial_loggers and begins a main
- * function which sets up the @ref Test_Suite @a /NAME/fct, @a
- * /NAME/fct/normal, @a /NAME/fct/abnormal and @a /NAME/nonfct and
- * submits it into a @ref Local_Test_System. The corresponding tail
- * @ref TEST_SUITE_END will pass controll to @ref
- * Local_Test_System::run.
- *
- * @param NAME the name of the root Test_Suite
+ * Used to build a @ref Test_Suite which contains up the @ref
+ * Test_Suite @a /NAME/fct, @a /NAME/fct/normal, @a
+ * /NAME/fct/abnormal, @a /NAME/nonfct and @a /NAME/impl_test_suite.
+ * This @ref Test_Suite will be returned by TEST_SUITE_END -- where
+ * NAME the name of the root Test_Suite.
  */
 #define TEST_SUITE_BEGIN \
-DIAGNOSTICS_NAMESPACE_BEGIN; \
-void set_initial_loggers(::std::vector<Logger *> & loggers) \
+::diagnostics::unittest::Test_Suite* build_test_suite() \
 { \
-  loggers.push_back(new File_Logger("test/diagnostic.log")); \
-} \
-DIAGNOSTICS_NAMESPACE_END;\
-\
-int main(int argc,char ** argv) \
-try \
-   { \
-   ::diagnostics::Logging_Config::init(); \
    TEST_INTERNAL_BUILD_TEST_SYSTEM(TEST_INTERNAL_TO_STRING(TEST_COMPONENT_NAME)); \
    using namespace :: TEST_COMPONENT_NAMESPACE; \
    using namespace :: TEST_COMPONENT_NAMESPACE :: TEST_NAMESPACE; \
    using namespace :: TEST_COMPONENT_NAMESPACE :: TEST_NAMESPACE :: TEST_COMPONENT_TEST_NAMESPACE
+
+#define TEST_SUITE_END \
+   return test_suite; \
+}
 
 DIAGNOSTICS_NAMESPACE_BEGIN; 
 UNITTEST_NAMESPACE_BEGIN;
@@ -223,12 +215,28 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 /**
- * @brief Tail for @ref TEST_SUITE_BEGIN.
+ * @brief starts the test environment
+ *
+ * Provides @ref set_initial_loggers and contains a main function
+ * which submits the result of build_test_suite() into a @ref
+ * Local_Test_System. Then controll is passed to @ref
+ * Local_Test_System::run.
  */
-#define TEST_SUITE_END \
+
+#define TEST_SUITE_RUN \
+DIAGNOSTICS_NAMESPACE_BEGIN; \
+void set_initial_loggers(::std::vector<Logger *> & loggers) \
+{ \
+  loggers.push_back(new File_Logger("test/diagnostic.log")); \
+} \
+DIAGNOSTICS_NAMESPACE_END;\
+\
+int main(int argc,char ** argv) \
+try \
+   { \
    ::diagnostics::unittest::Local_Test_System test_system(static_cast< ::diagnostics::Level_t>(DEBUG__LEVEL__), \
                                                           argc,argv,"test/test.dat","test/result.log"); \
-   test_system.add(test_suite); \
+   test_system.add(build_test_suite()); \
    test_system.run(); \
    return 0; \
    } \

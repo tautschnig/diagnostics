@@ -2,7 +2,7 @@
  * @file library/interface/test/func_test_case.t.cpp
  * @brief [LEVEL: alpha] testing @ref Func_Test_Case
  *
- * $Id: func_test_case.t.cpp,v 1.3 2003/04/27 23:50:43 christian Exp $
+ * $Id: func_test_case.t.cpp,v 1.4 2003/05/07 22:51:23 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -82,3 +82,5 @@ TEST_SUITE_BEGIN;
 TEST_NORMAL_CASE(&composition_from_function,LEVEL_PROD);
 TEST_NORMAL_CASE(&composition_from_object,LEVEL_PROD);
 TEST_SUITE_END;
+
+TEST_SUITE_RUN;

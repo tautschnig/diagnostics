@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_suite.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Suite
  *
- * $Id: test_suite.t.cpp,v 1.3 2003/04/27 13:23:20 christian Exp $
+ * $Id: test_suite.t.cpp,v 1.4 2003/05/07 22:51:23 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -184,3 +184,5 @@ TEST_ABNORMAL_CASE(&invalid_suite_adds,LEVEL_PROD);
 TEST_ABNORMAL_CASE(&case_seperator,LEVEL_PROD);
 TEST_ABNORMAL_CASE(&data_seperator,LEVEL_PROD);
 TEST_SUITE_END;
+
+TEST_SUITE_RUN;

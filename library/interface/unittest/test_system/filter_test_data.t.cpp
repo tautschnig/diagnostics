@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/filter_test_data.t.cpp
  * @brief [LEVEL: alpha] testing @ref Filter_Test_Data
  *
- * $Id: filter_test_data.t.cpp,v 1.2 2003/04/28 18:27:12 christian Exp $
+ * $Id: filter_test_data.t.cpp,v 1.3 2003/05/07 22:51:27 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -142,3 +142,4 @@ TEST_NORMAL_CASE(&zero_filtering,LEVEL_PROD);
 TEST_NORMAL_CASE(&filtering,LEVEL_PROD);
 TEST_SUITE_END;
 
+TEST_SUITE_RUN;

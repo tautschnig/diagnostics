@@ -2,7 +2,7 @@
  * @file "library/interface/unittest/std_test_case.t.cpp"
  * @brief [LEVEL: alpha] testing @ref Std_Test_Case
  *
- * $Id: std_test_case.t.cpp,v 1.3 2003/04/27 13:23:20 christian Exp $
+ * $Id: std_test_case.t.cpp,v 1.4 2003/05/07 22:51:23 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -169,3 +169,5 @@ TEST_ABNORMAL_CASE(&data_seperator,LEVEL_PROD);
 TEST_ABNORMAL_CASE(&timeout_lt_0,LEVEL_PROD);
 TEST_ABNORMAL_CASE(&is_testable_at_LEVEL_TEST,LEVEL_PROD);
 TEST_SUITE_END;
+
+TEST_SUITE_RUN;

@@ -2,7 +2,7 @@
  * @file "library/interface/frame/record.t.cpp"
  * @brief [LEVEL: alpha] testing @ref Record
  *
- * $Id: record.t.cpp,v 1.2 2003/04/27 13:23:15 christian Exp $
+ * $Id: record.t.cpp,v 1.3 2003/05/07 22:51:16 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -152,3 +152,5 @@ TEST_NORMAL_CASE(&assembly_cstr,LEVEL_PROD);
 TEST_NORMAL_CASE(&stream_operator,LEVEL_PROD);
 TEST_NORMAL_CASE(&comparison,LEVEL_PROD);
 TEST_SUITE_END;
+
+TEST_SUITE_RUN;

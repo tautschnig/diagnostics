@@ -3,7 +3,7 @@
  * @brief [LEVEL: alpha] testing @ref name_adheres_convention and @ref
  * path_adheres_convention
  *
- * $Id: name_separators.t.cpp,v 1.1 2003/05/06 12:01:14 christian Exp $
+ * $Id: name_separators.t.cpp,v 1.2 2003/05/07 22:51:23 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -188,3 +188,5 @@ TEST_NORMAL_CASE(&test_path_adheres_convention,LEVEL_PROD);
 TEST_NORMAL_CASE(&test_mask_adheres_convention,LEVEL_PROD);
 TEST_IMPL_CASE(&case_seperator_twice_is_data_seperator);
 TEST_SUITE_END;
+
+TEST_SUITE_RUN;

@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_suite_traversal.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Suite_Traversal
  *
- * $Id: test_suite_traversal.t.cpp,v 1.4 2003/04/30 13:31:58 christian Exp $
+ * $Id: test_suite_traversal.t.cpp,v 1.5 2003/05/07 22:51:27 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -244,3 +244,4 @@ TEST_NORMAL_CASE(&throwing_test_suite_traversal,LEVEL_PROD);
 TEST_ABNORMAL_CASE(&incorrect_masks,LEVEL_PROD);
 TEST_SUITE_END;
 
+TEST_SUITE_RUN;

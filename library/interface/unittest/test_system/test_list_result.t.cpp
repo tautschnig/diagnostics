@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_list_result.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_List_Result
  *
- * $Id: test_list_result.t.cpp,v 1.2 2003/04/27 13:23:23 christian Exp $
+ * $Id: test_list_result.t.cpp,v 1.3 2003/05/07 22:51:27 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -162,3 +162,5 @@ TEST_NORMAL_CASE(&all_combinations,LEVEL_PROD);
 TEST_ABNORMAL_CASE(&is_testable_at,LEVEL_PROD);
 TEST_ABNORMAL_CASE(&assembly_cstr,LEVEL_PROD);
 TEST_SUITE_END;
+
+TEST_SUITE_RUN;

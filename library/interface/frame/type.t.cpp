@@ -2,7 +2,7 @@
  * @file "library/interface/frame/type.t.cpp"
  * @brief [LEVEL: alpha] testing type.hpp
  *
- * $Id: type.t.cpp,v 1.2 2003/04/27 13:23:15 christian Exp $
+ * $Id: type.t.cpp,v 1.3 2003/05/07 22:51:16 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -35,3 +35,5 @@ DIAGNOSTICS_NAMESPACE_END;
 TEST_SUITE_BEGIN;
 TEST_NORMAL_CASE(&test_type_to_string,LEVEL_PROD);
 TEST_SUITE_END;
+
+TEST_SUITE_RUN;

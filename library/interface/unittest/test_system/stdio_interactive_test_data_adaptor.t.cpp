@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/stdio_interactive_test_data_adaptor.t.cpp
  * @brief [LEVEL: pre-alpha] testing @ref Stdio_Interactive_Test_Data_Adaptor
  *
- * $Id: stdio_interactive_test_data_adaptor.t.cpp,v 1.1 2003/04/30 12:58:47 christian Exp $
+ * $Id: stdio_interactive_test_data_adaptor.t.cpp,v 1.2 2003/05/07 22:51:27 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -86,3 +86,4 @@ TEST_NORMAL_CASE(Test_Data_Adaptor_Compliance(new Stdio_Interactive_Test_Data_Ad
 //TEST_NORMAL_CASE(&get_compare,LEVEL_PROD);
 TEST_SUITE_END;
 
+TEST_SUITE_RUN;

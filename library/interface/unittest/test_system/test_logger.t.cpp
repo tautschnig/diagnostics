@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_logger.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Logger
  *
- * $Id: test_logger.t.cpp,v 1.1 2003/04/27 13:23:23 christian Exp $
+ * $Id: test_logger.t.cpp,v 1.2 2003/05/07 22:51:27 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -513,3 +513,4 @@ TEST_ABNORMAL_CASE(&record_sequence_double_enter,LEVEL_PROD);
 TEST_ABNORMAL_CASE(&wrong_build_level,LEVEL_PROD);
 TEST_SUITE_END;
 
+TEST_SUITE_RUN;

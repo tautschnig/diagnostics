@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/file_test_data_source.t.cpp
  * @brief [LEVEL: alpha] testing @ref File_Test_Data_Source
  *
- * $Id: file_test_data_source.t.cpp,v 1.2 2003/05/07 22:09:28 christian Exp $
+ * $Id: file_test_data_source.t.cpp,v 1.3 2003/05/07 22:51:27 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -211,3 +211,4 @@ source->init(NONEXISTINGTESTFILENAME);
 TEST_NORMAL_CASE(Test_Data_Source_Compliance(source, new File_Test_Data_Source),LEVEL_PROD);
 TEST_SUITE_END;
 
+TEST_SUITE_RUN;
