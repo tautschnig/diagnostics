@@ -264,7 +264,8 @@ DIAGNOSTICS_NAMESPACE_END;
 		break;
 	    case TYPE_FAILED_CHECK:
 		for(int i=0;i<indentation;++i) stream << ' ';
-		stream << "FAILED CHECK: "
+		stream << (cur_rec->level()==LEVEL_TEST ? "FAILED_CHECK [" : "failed_check [")
+		       << level_to_string(cur_rec->level()) << "]: "
 		       << cur_rec->name() << " " 
 		       << cur_rec->what() << " ["
 		       << cur_rec->base_file_name() << " "
@@ -273,7 +274,8 @@ DIAGNOSTICS_NAMESPACE_END;
 		break;
 	    case TYPE_FAILED_ASSERTION:
 		for(int i=0;i<indentation;++i) stream << ' ';
-		stream << "FAILED ASSERTION: "
+		stream << "FAILED_ASSERTION ["
+		       << level_to_string(cur_rec->level()) << "]: "
 		       << cur_rec->name() << " " 
 		       << cur_rec->what() << " ["
 		       << cur_rec->base_file_name() << " "
@@ -282,7 +284,8 @@ DIAGNOSTICS_NAMESPACE_END;
 		break;
 	    case TYPE_UNEXPECTED_EXCEPTION:
 		for(int i=0;i<indentation;++i) stream << ' ';
-		stream << "UNEXPECTED EXCEPTION: "
+		stream << (cur_rec->level()==LEVEL_TEST ? "UNEXPECTED_EXCEPTION [": "unexpected_exception [")
+		       << level_to_string(cur_rec->level()) << "]: "
 		       << cur_rec->name() << " " 
 		       << cur_rec->what() << " ["
 		       << cur_rec->base_file_name() << " "
@@ -291,7 +294,8 @@ DIAGNOSTICS_NAMESPACE_END;
 		break;
 	    case TYPE_WRONG_EXCEPTION:
 		for(int i=0;i<indentation;++i) stream << ' ';
-		stream << "WRONG EXCEPTION: "
+		stream << (cur_rec->level()==LEVEL_TEST ? "WRONG_EXCEPTION [": "wrong_exception [")
+		       << level_to_string(cur_rec->level()) << "]: "
 		       << cur_rec->name() << " " 
 		       << cur_rec->what() << " ["
 		       << cur_rec->base_file_name() << " "
@@ -300,7 +304,8 @@ DIAGNOSTICS_NAMESPACE_END;
 		break;
 	    case TYPE_MISSING_EXCEPTION:
 		for(int i=0;i<indentation;++i) stream << ' ';
-		stream << "MISSING EXCEPTION: "
+		stream << (cur_rec->level()==LEVEL_TEST ? "MISSING_EXCEPTION [": "missing_exception [")
+		       << level_to_string(cur_rec->level()) << "]: "
 		       << cur_rec->name() << " ["
 		       << cur_rec->base_file_name() << " "
 		       << cur_rec->file_name() << " "
@@ -308,12 +313,14 @@ DIAGNOSTICS_NAMESPACE_END;
 		break;
 	    case TYPE_TRACE_BINARY:
 		for(int i=0;i<indentation;++i) stream << ' ';
-		stream << "trace_binary: " 
+		stream << "trace_binary [" 
+		       << level_to_string(cur_rec->level()) << "]: "
 		       << cur_rec->name() << '\n';
 		break;
 	    case TYPE_TRACE:
 		for(int i=0;i<indentation;++i) stream << ' ';
-		stream << "trace: "
+		stream << "trace ["
+		       << level_to_string(cur_rec->level()) << "]: "
 		       << cur_rec->name() << " " 
 		       << cur_rec->what() << '\n';
 		break;
@@ -321,7 +328,8 @@ DIAGNOSTICS_NAMESPACE_END;
 	    case TYPE_BLOCK_ENTER:
 	    case TYPE_PROCEDURE_ENTER:
 		for(int i=0;i<indentation;++i) stream << ' ';
-		stream << type_to_string(cur_rec->type()) << " : "
+		stream << type_to_string(cur_rec->type()) << " ["
+		       << level_to_string(cur_rec->level()) << "]: "
 		       << cur_rec->name() << " " 
 		       << cur_rec->what() << '\n';
 		indentation+=2;
@@ -331,7 +339,8 @@ DIAGNOSTICS_NAMESPACE_END;
 	    case TYPE_METHOD_EXIT:
 		indentation-=2;
 		for(int i=0;i<indentation;++i) stream << ' ';
-		stream << type_to_string(cur_rec->type()) << " : "
+		stream << type_to_string(cur_rec->type()) << " ["
+		       << level_to_string(cur_rec->level()) << "]: "
 		       << cur_rec->name() << " " 
 		       << cur_rec->what() << '\n';
 		break;
