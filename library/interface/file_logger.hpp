@@ -1,0 +1,26 @@
+
+#ifndef DIAGNOSTICS__FILE_LOGGER_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__FILE_LOGGER_HPP__INCLUDE_GUARD
+
+#include <diagnostics/config.hpp>
+#include <diagnostics/stream_logger.hpp>
+
+#include <string>
+#include <fstream>
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+
+class File_Logger :
+    public Stream_Logger
+{
+    typedef Stream_Logger Super;
+public:
+    File_Logger(::std::string const & file_Name);
+private:
+    ofstream m_file_stream;
+};
+
+
+DIAGNOSTICS_NAMESPACE_END;
+
+#endif
