@@ -1,11 +1,11 @@
 /**
  * @file diagnostics/configuration.hpp
  *
- * $Id: configuration.hpp,v 1.7 2003/05/11 15:50:32 christian Exp $
+ * $Id: configuration.hpp,v 1.8 2003/05/11 15:54:22 christian Exp $
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] The include-files for configuring the
+ * @brief [LEVEL: alpha] Use-Case: The include-files for configuring the
  * diagnostics framework. This is also used to serve as an external
  * include guard.
  */
