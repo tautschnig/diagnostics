@@ -28,10 +28,10 @@ public:
  
     typedef ::std::vector<Test_Case*> Test_Cases_t;
     typedef ::std::vector<Test_Suite*> Test_Suites_t;
-    Test_Suites_t const & test_suites() const throw() { return m_test_suites; }
-    Test_Cases_t  const & test_cases()  const throw() { return m_test_cases; }
+    Test_Suites_t const & test_suites() const { return m_test_suites; }
+    Test_Cases_t  const & test_cases()  const { return m_test_cases; }
     
-    ::std::string const & name() const throw() { return m_name; }
+    ::std::string const & name() const { return m_name; }
 private:
     ::std::string const m_name;
     Test_Cases_t m_test_cases;

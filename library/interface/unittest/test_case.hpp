@@ -28,9 +28,9 @@ public:
     virtual void run(Test_Data & test_data) const=0;
     virtual bool is_testable_at(Level_t const level) const throw()=0;
 
-    ::std::string const & name() const throw()          { return m_name; }
-    int                   timeout() const throw()       { return m_timeout; }
-    bool                  is_rerunable()  const throw() { return m_is_rerunable; }
+    ::std::string const & name() const         { return m_name; }
+    int                   timeout() const      { return m_timeout; }
+    bool                  is_rerunable() const { return m_is_rerunable; }
 private:
     ::std::string const m_name;
     int const m_timeout;
