@@ -14,6 +14,11 @@
 #  define INTERNAL_NAMESPACE_END }
 #endif
 
+#ifndef UNNAMED_NAMESPACE_BEGIN
+#  define UNNAMED_NAMESPACE_BEGIN namespace {
+#  define UNNAMED_NAMESPACE_END }
+#endif
+
 
 #endif
 
