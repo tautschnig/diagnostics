@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/run_test_suite_traversal.hpp
  * @brief [LEVEL: pre-alpha] @ref Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.hpp,v 1.5 2003/04/30 13:45:07 christian Exp $
+ * $Id: run_test_suite_traversal.hpp,v 1.6 2003/05/10 18:28:37 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -29,6 +29,9 @@ class Test_Run_Result;
 class Test_Logger;
 
 
+/**
+ * long distance friend of @ref Current_Test_Logger (DfT)
+ */
 class Run_Test_Suite_Traversal :
     public Test_Suite_Traversal
 {

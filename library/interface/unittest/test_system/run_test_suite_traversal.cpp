@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/run_test_suite_traversal.cpp
  * @brief [LEVEL: pre-alpha] Implementation @ref Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.cpp,v 1.5 2003/05/10 17:20:52 christian Exp $
+ * $Id: run_test_suite_traversal.cpp,v 1.6 2003/05/10 18:28:37 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -15,10 +15,13 @@
 #include <diagnostics/frame/logging_facility.hpp>
 
 #include <diagnostics/unittest/test_case.hpp>
+#include <diagnostics/unittest/test_exception.hpp>
 #include <diagnostics/unittest/test_system/test_logger.hpp>
 #include <diagnostics/unittest/name_separators.hpp>
 
 #include <diagnostics/unittest/test_system/filter_test_data.hpp>
+
+#include "library/source/unittest/test_system/current_test_logger.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
@@ -40,7 +43,10 @@ void Run_Test_Suite_Traversal::enter_hook(Test_Suite const & test_suite,
 					  ::std::string const & mask,
 					  Level_t const level)
 {
-    m_logger=new Test_Logger(m_build_level,m_results);
+    // creating the logger, storing it and placing it in the Current_Test_Logger. 
+    internal::Current_Test_Logger::m_logger
+	=m_logger
+	=new Test_Logger(m_build_level,m_results);
     // registering the logger
     Logging_Config::register_logger(m_logger);
 }
@@ -52,6 +58,9 @@ void Run_Test_Suite_Traversal::exit_hook(Test_Suite const & test_suite,
 {
     // unregister the logger -- testing is done
     Logging_Config::unregister_logger(m_logger);
+    // also remove it from the Current_Test_Logger -- to prevent incorrect usage. 
+    internal::Current_Test_Logger::m_logger=NULL;
+
     delete m_logger;
 }
 
@@ -73,6 +82,9 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
     Logging_Facility::log(LEVEL_TEST,TYPE_TESTCASE_ENTER,test_case_path,"","","",1);
     try {
 	test_case.run(test_data);
+    }
+    catch(Test_System_Exception & e){
+	throw; // ok, that's our problem.
     }
     catch(...){
 	// it's the job of the testcase to know which exceptions are
