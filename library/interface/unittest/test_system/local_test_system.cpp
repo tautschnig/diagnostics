@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Local_Test_System Class
  *
- * $Id: local_test_system.cpp,v 1.3 2003/07/28 19:28:57 christian Exp $
+ * $Id: local_test_system.cpp,v 1.4 2003/08/18 12:29:46 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -171,7 +171,7 @@ void Local_Test_System_Implementation::run(::std::string const & mask,
     int const success (total-failed_test_case_count-invalid_test_case_count);
 
 #   define PRINT_FRACTION(F) ::std::setw(3) << (F) << " (" << ::std::setw(3) \
-                             << static_cast<int>((total!=0 ? ((100*(F))/total) : 0)) << "%)" 
+                             << static_cast<int>((total!=0 ? ((100*(F))/total) : 100)) << "%)" 
 #   define PRINT_FOOTER(STREAM) \
     STREAM << "--------------------------------------------------------------------------------\n" \
            << "Finished run with mask " \
