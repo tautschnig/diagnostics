@@ -2,15 +2,16 @@
 
 OK:
 
-  -- provide the remaining tests/documentation for the interface classes
-  -- provide documentation for the macros and provide an exmaple (per-lib macros)
+  //-- provide the remaining tests/documentation for the interface classes
+  //-- provide documentation for the macros and provide an exmaple (per-lib macros)
+  //-- clean up logging frame (hide ACE calls better)
 
-  -- complete walk through -- every file in library/interface
+
   -- first stable version reached
 
   -- use it
 
-  -- clean up logging frame (hide ACE calls better)
+  -- complete walk through -- every file in library/interface
 
   -- clean up Local_Test_System_Implementation or provide a better implementation
 
