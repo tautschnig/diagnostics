@@ -4,7 +4,8 @@
 
 #include <diagnostics/annotations.hpp>
 #include <diagnostics/configuration.hpp>
-#include <diagnostics/test_annotations.hpp>
+
+#include <diagnostics/unittest.hpp>
 
 #include <iostream>
 
@@ -84,12 +85,14 @@ public:
 	AUDIT_BLOCK_EXIT;
 	AUDIT_METHOD_EXIT;
     }
+
+#if DEBUG__LEVEL__ == 2
     void m_class_invariance() const
     {
 	cout << "invar check" << endl;
 	return;
     }
-
+#endif
     void bla() 
     {
 	AUDIT_METHOD_ENTER("");
@@ -97,6 +100,27 @@ public:
 	cout << "haha" << endl;
 	AUDIT_CLASS_INVARINACE_EXIT;
 	AUDIT_METHOD_EXIT;
+    }
+    
+};
+
+
+class Test_Case1 :
+    public Test_Case
+{
+    typedef Test_Case Super;
+public:
+    Test_Case1() :
+	Super("Test_Case1",
+	      0,
+	      level_audit,
+	      true)
+    {
+    }
+
+    virtual void run(Test_Data & test_data) const
+    {
+	throw 5;
     }
     
 };
@@ -161,5 +185,16 @@ int main()
     
 
     xyz.bla();
+
+    Test_Suite test_suite("test_suite");
+    test_suite.add(new Test_Case1);
+
+    Test_Controller test_controller;
+    test_controller.run(0,
+			NULL,
+			test_suite,
+			"result_log",
+			"test_data");
+    
     return 0;
 }

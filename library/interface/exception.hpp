@@ -4,6 +4,8 @@
 
 #include <diagnostics/frame/namespace.hpp>
 
+#include <string>
+
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 class Excpetion

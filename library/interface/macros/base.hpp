@@ -49,24 +49,44 @@ DIAGNOSTICS_LOGGING_FACILITY_LOG_(::DIAGNOSTICS_NAMESPACE::LEVEL, ::DIAGNOSTICS_
 DIAGNOSTICS_NAMESPACE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;
 
-template<Type_t TYPE_ENTER,Type_t TYPE_EXIT,Level_t LEVEL>
+template<Type_t TYPE_ENTER,Type_t TYPE_EXIT,Level_t LEVEL,int LINE>
 class Block_Guard
 {
 public:
     Block_Guard(::std::string const & name,
-		::std::string const & what) :
+		::std::string const & what,
+		char const * const base_file_name,
+		char const * const file_name) :
 	m_name(name),
-	m_what(what)
+	m_what(what),
+	m_base_file_name(base_file_name),
+	m_file_name(file_name)
     {
-	DIAGNOSTICS_LOGGING_FACILITY_LOG_(LEVEL,TYPE_ENTER,m_name,m_what);
+	::DIAGNOSTICS_NAMESPACE::Logging_Facility::log
+	      (LEVEL, 
+	       TYPE_ENTER,
+	       m_name,
+	       m_what,
+	       m_base_file_name,
+	       m_file_name,
+	       LINE);
     }
     ~Block_Guard()
     {
-	DIAGNOSTICS_LOGGING_FACILITY_LOG_(LEVEL,TYPE_EXIT,m_name,m_what);
+	::DIAGNOSTICS_NAMESPACE::Logging_Facility::log
+	      (LEVEL, 
+	       TYPE_EXIT,
+	       m_name,
+	       m_what,
+	       m_base_file_name,
+	       m_file_name,
+	       LINE);
     }
 private:
     ::std::string const m_name;
     ::std::string const m_what;
+    char const * const m_base_file_name;
+    char const * const m_file_name;
 };
 
 
@@ -78,8 +98,9 @@ DIAGNOSTICS_NAMESPACE_END;
           { ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Block_Guard< \
                           ::DIAGNOSTICS_NAMESPACE::TYPE_ENTER, \
                           ::DIAGNOSTICS_NAMESPACE::TYPE_EXIT, \
-                          ::DIAGNOSTICS_NAMESPACE::LEVEL> \
-				internal__block_guard(NAME,WHAT); { 
+                          ::DIAGNOSTICS_NAMESPACE::LEVEL, \
+                          __LINE__ > \
+				internal__block_guard(NAME,WHAT, DIAGNOSTICS_BASE_FILE, __FILE__); { 
 #define DIAGNOSTICS_BLOCK_EXIT } }
 
 
