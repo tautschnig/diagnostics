@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/test_front_end.hpp
  *
- * $Id: test_front_end.hpp,v 1.8 2003/05/18 15:23:04 christian Exp $
+ * $Id: test_front_end.hpp,v 1.9 2003/05/18 23:17:34 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -143,6 +143,19 @@
                                                TEST_BASE_EXCEPTION_TYPE,\
                                                TEST_BASE_EXCEPTION_NAME,\
                                                TEST_BASE_EXCEPTION_WHAT)
+
+#define TEST_THROWING_BLOCK_EXIT2(EXCEP,PRED) \
+          DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_TEST,\
+                                               EXCEP,\
+                                               PRED, \
+                                               TEST_BASE_EXCEPTION_NAME, \
+                                               TEST_BASE_EXCEPTION_WHAT, \
+                                               false,\
+                                               TEST_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
+                                               TEST_BASE_EXCEPTION_TYPE,\
+                                               TEST_BASE_EXCEPTION_NAME,\
+                                               TEST_BASE_EXCEPTION_WHAT)
+
 
 
 #endif
