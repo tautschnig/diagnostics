@@ -56,7 +56,7 @@ public:
 	m_size+=len;
 	if(m_log_nesting!=0)
 	    MEMORY_LOG(TYPE_TRACE,
-		       "[MEMORY] Allocation",
+		       "Memory_Allocation",
 		       "Block:" + to_string(p)
 		       + " Size: " + to_string(len)
 		       + " Tick:" + to_string(m_creation_tick));
@@ -66,12 +66,12 @@ public:
 	Allocations_t::iterator const pos(m_allocations.find(p));
 	if(pos==m_allocations.end()) 
 	    MEMORY_LOG(TYPE_FAILED_ASSERTION,
-		      "[MEMORY] Unknown Block Deallocation",
+		      "Memory_Unknown_Block_Deallocation",
 		      "Block:" + to_string(p));
 	else {
 	    m_size-=pos->second.m_len;
 	    if(m_log_nesting!=0)
-		MEMORY_LOG(TYPE_TRACE,"[MEMORY] Deallocation",
+		MEMORY_LOG(TYPE_TRACE,"Memory_Deallocation",
 			   "Block:" + to_string(p)
 			   + " Size: " + to_string(pos->second.m_len)
 			   + " Tick:" + to_string(pos->second.m_creation_tick));
@@ -105,7 +105,7 @@ public:
     inline void reset()
     {
 	MEMORY_LOG_SYS(TYPE_TRACE,
-		       "[MEMORY] Reset",
+		       "Memory_Reset",
 		       "old tick: "+to_string(m_creation_tick)
 		       +" number of blocks: "+to_string(m_allocations.size())
 		       +" total size: "+to_string(m_size));

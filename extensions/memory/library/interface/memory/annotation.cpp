@@ -14,11 +14,11 @@ UNNAMED_NAMESPACE_BEGIN;
 char const * block_name(bool const log,bool const check)
 {
     if(log) 
-	return "[MEMORY] Logging";
+	return "Memory_Logging";
     else if(check)
-	return "[MEMORY] Balance";
+	return "Memory_Balance";
     else 
-	return "[MEMORY] Analysis";
+	return "Memory_Analysis";
 }
 
 UNNAMED_NAMESPACE_END;
@@ -93,7 +93,7 @@ void Allocation_Balance_Guard_Base::assert_balance(Level_t const level,int const
 	Logging_Facility::log
 	    (level,
 	     TYPE_FAILED_ASSERTION,
-	     "[MEMORY] Memory Leak",
+	     "Memory_Leak",
 	     to_string(size) + " bytes in " + to_string(number) + " blocks not deallocated"
 	     +context,
 	     m_base_file_name,
@@ -113,7 +113,7 @@ void Allocation_Balance_Guard_Base::assert_balance(Level_t const level,int const
 	Logging_Facility::log
 	    (level,
 	     TYPE_FAILED_ASSERTION,
-	     "[MEMORY] Disallowed Deallocation",
+	     "Memory_Unowned_Block_Deallocation",
 	     to_string(m_entering_total_size-total_size) + " bytes in " 
 	     + to_string(m_entering_total_number-total_number) + " unowned blocks deallocated"
 	     + context,
@@ -133,7 +133,7 @@ void Allocation_Balance_Guard_Base::log_balance(Level_t const level,int const li
     Logging_Facility::log
 	(level,
 	 TYPE_TRACE,
-	 "[MEMORY] Balance",
+	 "Memory_Balance",
 	 to_string(size) + " bytes in " 
 	 + to_string(number) + " blocks currently allocated " 
 	 "(wrt. the block starting at line " + to_string(base_line)+")" ,
@@ -152,7 +152,7 @@ void Allocation_Balance_Guard_Base::log_total_balance(Level_t const level,int co
     Logging_Facility::log
 	(level,
 	 TYPE_TRACE,
-	 "[MEMORY] Toal Balance",
+	 "Memory_Total Balance",
 	 to_string(size) + " bytes in " 
 	 + to_string(number) + " blocks currently allocated "
 	 "(wrt. the block starting at line " + to_string(base_line)+")" ,
