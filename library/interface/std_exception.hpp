@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/std_exception.hpp
  *
- * $Id: std_exception.hpp,v 1.7 2003/07/28 19:28:47 christian Exp $
+ * $Id: std_exception.hpp,v 1.8 2003/08/03 18:25:42 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -62,8 +62,8 @@ protected:
 public:
     /**
      * @throw never
-     */    
-    virtual ::std::string const & what() const;
+     */
+    virtual char const * what() const;
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////

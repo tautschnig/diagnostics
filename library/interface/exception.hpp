@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/exception.hpp
  *
- * $Id: exception.hpp,v 1.10 2003/07/28 19:28:47 christian Exp $
+ * $Id: exception.hpp,v 1.11 2003/08/03 18:25:42 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -16,6 +16,9 @@
 // used in the interface by reference
 #include <string>
 
+// used as base class
+#include <exception>
+
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 /**
@@ -24,6 +27,7 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
  * @brief Abstract base class for all exceptions. 
  */
 class Exception
+    : public ::std::exception
 {
     ////////////////////////////////////////////////////////////////////////////////
     /**
@@ -51,7 +55,7 @@ public:
      *
      * @throw never
      */
-    virtual ::std::string const & what() const =0;
+    virtual char const * what() const =0;
 
     /**
      * @brief returns the name of the exception
