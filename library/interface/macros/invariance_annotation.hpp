@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/invariance_annotation.hpp
  *
- * $Id: invariance_annotation.hpp,v 1.8 2003/07/14 12:58:12 christian Exp $
+ * $Id: invariance_annotation.hpp,v 1.9 2003/07/28 01:03:10 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -179,6 +179,8 @@ DIAGNOSTICS_NAMESPACE_END;
 #define DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT \
           } } while(false)
 
+
+#define DIAGNOSTICS_BASE_CLASS_INVARIANCE_ASSERT this->m_class_invariance()
 
 
 #endif
