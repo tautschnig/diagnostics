@@ -1,11 +1,13 @@
 
 #include <diagnostics/unittest/test_controller.hpp>
-//#include "library/source/testing/moduletest/testdata.hpp"
-#include <diagnostics/macros/test_front_end.hpp>
+
 #include <diagnostics/frame/logging_config.hpp>
+#include <diagnostics/macros/test_front_end.hpp>
 #include <diagnostics/logger/stream_logger.hpp>
 
 #include "library/source/unittest/test_logger.hpp"
+#include "library/source/unittest/name_separators.hpp"
+
 
 #include <fstream>
 
@@ -80,10 +82,11 @@ void Test_Controller::run(Test_Case const * const test_case, ::std::vector< ::st
 {
     if(test_case->test_level()!=level && level!=level_test) return;
 
-    ::std::string test_case_path("::");
+
+    ::std::string test_case_path(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR);
     ::std::vector< ::std::string>::const_iterator current(path.begin());
     ::std::vector< ::std::string>::const_iterator const end(path.end());
-    for(;current!=end;++current) test_case_path+= (*current) + "::";
+    for(;current!=end;++current) test_case_path+= (*current) + DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR;
     test_case_path+=test_case->name();
 
     Test_Data *t;
