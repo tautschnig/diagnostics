@@ -38,7 +38,8 @@ struct Empty_Trace_0sec_0usec
 	return result;
     }
 
-    static void check(::diagnostics::unittest::Test_Run_Result const & t)
+    static void check(::diagnostics::unittest::Test_Run_Result const & t,
+		      bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -84,7 +85,8 @@ struct Empty_Trace_1sec_1usec_No_Carry
 	return result;
     }
 
-    static void check(::diagnostics::unittest::Test_Run_Result const & t)
+    static void check(::diagnostics::unittest::Test_Run_Result const & t,
+		      bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -130,7 +132,8 @@ struct Empty_Trace_1sec_1usec_With_Carry
 	return result;
     }
     
-    static void check(::diagnostics::unittest::Test_Run_Result const & t)
+    static void check(::diagnostics::unittest::Test_Run_Result const & t,
+		      bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -161,7 +164,8 @@ struct Trace_With_One_Failure
 	return result;
     }
     
-    static void check(::diagnostics::unittest::Test_Run_Result const & t)
+    static void check(::diagnostics::unittest::Test_Run_Result const & t,
+		      bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -192,7 +196,8 @@ struct Trace_With_One_Invalidation
 	return result;
     }
     
-    static void check(::diagnostics::unittest::Test_Run_Result const & t)
+    static void check(::diagnostics::unittest::Test_Run_Result const & t,
+		      bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -224,7 +229,8 @@ struct Trace_With_One_Failed_Check
 	return result;
     }
     
-    static void check(::diagnostics::unittest::Test_Run_Result const & t)
+    static void check(::diagnostics::unittest::Test_Run_Result const & t,
+		      bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -236,7 +242,7 @@ struct Trace_With_One_Failed_Check
 	TEST_ASSERT(Test_Exception,t.sec()==0);
 	TEST_ASSERT(Test_Exception,t.usec()==0);
 #endif
-	TEST_ASSERT(Test_Exception,t.records().size()==3);
+	TEST_ASSERT(Test_Exception,t.records().size()== (logging ? 2 : 3));
     }
 };
 
@@ -257,7 +263,8 @@ struct Trace_With_All_Level_Type_Combinations
 	return result;
     }
     
-    static void check(::diagnostics::unittest::Test_Run_Result const & t)
+    static void check(::diagnostics::unittest::Test_Run_Result const & t,
+		      bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -269,7 +276,7 @@ struct Trace_With_All_Level_Type_Combinations
 	TEST_ASSERT(Test_Exception,t.sec()==0);
 	TEST_ASSERT(Test_Exception,t.usec()==0);
 #endif
-	TEST_ASSERT(Test_Exception,t.records().size()==13*4+2);
+	TEST_ASSERT(Test_Exception,t.records().size()==(logging ? (16+2) : (13*4+2)));
     }
 };
 
@@ -378,7 +385,8 @@ struct Trace_With_All_Level_Type_Combinations_Times_2
 	return result;
     }
     
-    static void check(::diagnostics::unittest::Test_Run_Result const & t)
+    static void check(::diagnostics::unittest::Test_Run_Result const & t,
+		      bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -390,7 +398,7 @@ struct Trace_With_All_Level_Type_Combinations_Times_2
 	TEST_ASSERT(Test_Exception,t.sec()==0);
 	TEST_ASSERT(Test_Exception,t.usec()==0);
 #endif
-	TEST_ASSERT(Test_Exception,t.records().size()==(13*4)*2+2);
+	TEST_ASSERT(Test_Exception,t.records().size()==(logging ? (32+2) : ((13*4)*2+2)));
     }
 };
 
@@ -408,7 +416,8 @@ struct Trace_With_Two_Test_Case_Enter_Msgs
 	return result;
     }
     
-    static void check(::diagnostics::unittest::Test_Run_Result const & t)
+    static void check(::diagnostics::unittest::Test_Run_Result const & t,
+		      bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -433,7 +442,8 @@ struct Trace_With_No_Test_Case_Enter
 	return result;
     }
     
-    static void check(::diagnostics::unittest::Test_Run_Result const & t)
+    static void check(::diagnostics::unittest::Test_Run_Result const & t,
+		      bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -461,7 +471,8 @@ struct Trace_With_Two_Test_Case_Exits
 	return result;
     }
     
-    static void check(::diagnostics::unittest::Test_Run_Result const & t)
+    static void check(::diagnostics::unittest::Test_Run_Result const & t,
+		      bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -473,7 +484,7 @@ struct Trace_With_Two_Test_Case_Exits
 	TEST_ASSERT(Test_Exception,t.sec()==0);
 	TEST_ASSERT(Test_Exception,t.usec()==0);
 #endif
-	TEST_ASSERT(Test_Exception,t.records().size()==13*4+2);
+	TEST_ASSERT(Test_Exception,t.records().size()==(logging ? 16 : (13*4+2)));
     }
 };
 
