@@ -4,8 +4,10 @@
 #include <diagnostics/logger.hpp>
 #include <diagnostics/record.hpp>
 
-#include <ace/OS.h>
-#include <ace/Synch.h>
+#if DIAGNOSTICS_USE_ACE == 1
+#  include <ace/OS.h>
+#  include <ace/Synch.h>
+#endif
 
 #include <vector>
 
@@ -24,12 +26,13 @@ private:
 public:
     inline void log(Level_t const level,
 		    Type_t const type,
-		    char const * const name,
-		    char const * const what,
+		    ::std::string const & name,
+		    ::std::string const & what,
 		    char const * const base_File_Name,
 		    char const * const file_Name,
 		    int const line)
 	throw();
+
     inline void register_Logger(Logger * const logger) 
 	throw();
     inline void unregister_Logger(Logger * const logger) 
@@ -83,8 +86,8 @@ Logging_Facility_Internal::Logging_Facility_Internal()
 
 void Logging_Facility_Internal::log(Level_t const level,
 				    Type_t const type,
-				    char const * const name,
-				    char const * const what,
+				    ::std::string const & name,
+				    ::std::string const & what,
 				    char const * const base_File_Name,
 				    char const * const file_Name,
 				    int const line)
@@ -176,8 +179,8 @@ INTERNAL_NAMESPACE_END;
 
 void Logging_Facility::log(Level_t const level,
 			   Type_t const type,
-			   char const * const name,
-			   char const * const what,
+			   ::std::string const & name,
+			   ::std::string const & what,
 			   char const * const base_File_Name,
 			   char const * const file_Name,
 			   int const line) 

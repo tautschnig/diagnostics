@@ -6,8 +6,8 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 
 Record::Record(Level_t const level,
 	       Type_t const type,
-	       char const * const name,
-	       char const * const what,
+	       ::std::string const & name,
+	       ::std::string const & what,
 	       char const * const base_File_Name,
 	       char const * const file_Name,
 	       int const line
