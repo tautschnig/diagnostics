@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] The @ref Logger Interface
  *
- * $Id: logger.hpp,v 1.6 2003/04/23 23:19:20 christian Exp $
+ * $Id: logger.hpp,v 1.7 2003/05/20 22:56:21 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -80,7 +80,8 @@ public:
      *
      * Once this method is called, no other method on the Logger will
      * be invoked again (not even the destructor). This happens
-     * immediately before the process exits.
+     * immediately before the process exits. Therefore, this method
+     * might be used to call the destructor internally.
      *
      * @throw never
      */
