@@ -20,9 +20,9 @@ using namespace unittest;
 
 
 class Test_Case1 :
-    public Test_Case
+    public Std_Test_Case
 {
-    typedef Test_Case Super;
+    typedef Std_Test_Case Super;
 public:
     Test_Case1() :
 	Super("Test_Case1",
@@ -44,9 +44,9 @@ public:
 };
 
 class Test_Case0 :
-    public Test_Case
+    public Std_Test_Case
 {
-    typedef Test_Case Super;
+    typedef Std_Test_Case Super;
 public:
     Test_Case0() :
 	Super("Test_Case0",
@@ -75,9 +75,9 @@ public:
 
 
 class Test_Case2 :
-    public Test_Case
+    public Std_Test_Case
 {
-    typedef Test_Case Super;
+    typedef Std_Test_Case Super;
 public:
     Test_Case2() :
 	Super("Test_Case2",
@@ -112,9 +112,9 @@ public:
 };
 
 class Test_Case_Strange :
-    public Test_Case
+    public Std_Test_Case
 {
-    typedef Test_Case Super;
+    typedef Std_Test_Case Super;
 public:
     Test_Case_Strange() :
 	Super("test_suite",

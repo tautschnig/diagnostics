@@ -6,12 +6,11 @@
 
 
 TESTING_NAMESPACE_BEGIN;
-INTERNAL_NAMESPACE_BEGIN;
 
 class Test_Test_Case :
-    public ::diagnostics::unittest::Test_Case
+    public ::diagnostics::unittest::Std_Test_Case
 {
-    typedef ::diagnostics::unittest::Test_Case Super;
+    typedef ::diagnostics::unittest::Std_Test_Case Super;
 public:
     Test_Test_Case(::std::string const & name,
 		   int const timeout,
@@ -34,7 +33,6 @@ public:
     }
 };
 
-INTERNAL_NAMESPACE_END;
 TESTING_NAMESPACE_END;
 
 

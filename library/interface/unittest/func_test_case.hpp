@@ -1,6 +1,6 @@
 /**
  * @file 
- * $Id: func_test_case.hpp,v 1.1 2003/04/20 10:11:18 christian Exp $
+ * $Id: func_test_case.hpp,v 1.2 2003/04/20 11:20:15 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -21,10 +21,7 @@ UNITTEST_NAMESPACE_BEGIN;
 
 /**
  * @brief The Func_Test_Case class is used to specify Test_Cases with
- * help of functional object.
- *
- * Finally, the Test_Case comes with a pure virtual method, the @ref run method. 
- * This method is called to run the Test_Case at hand.
+ * help of a functional object.
  *
  * @param FUNC must be copyable and must implement void
  * operator()(Test_Data & test_data) const
@@ -66,11 +63,14 @@ private:
      */
 public:
     /**
-     * @brief the only way to construct a Func_Test_Case. To be used by a derived class.
+     * @brief the only way to construct a Func_Test_Case. 
      *
      * @param func is the functional object used by @ref run. 
+     *
+     * All other parameters as well as the error conditions are the
+     * same as in @ref Std_Test_Case::Std_Test_Case.
      */
-    inline Func_Test_Case(FUNC const & func,
+    inline Func_Test_Case(FUNC const func,
 			  ::std::string const & name,
 			  int const timeout,
 			  bool const is_rerunable,
@@ -95,7 +95,7 @@ private:
 };
 
 template<typename FUNC>
-Func_Test_Case<FUNC>::Func_Test_Case(FUNC const & func,
+Func_Test_Case<FUNC>::Func_Test_Case(FUNC const func,
 				     ::std::string const & name,
 				     int const timeout,
 				     bool const is_rerunable,
@@ -116,6 +116,28 @@ template<typename FUNC>
 void Func_Test_Case<FUNC>::run(Test_Data & test_data) const
 {
     m_func(test_data);
+}
+
+/**
+ * @brief wrapper for the cstr to get rid of explicit template
+ * parameter specification.
+ */
+template<typename FUNC>
+Test_Case * create_func_test_case(FUNC const & func,
+				  ::std::string const & name,
+				  int const timeout,
+				  bool const is_rerunable,
+				  bool const testable_at_prod,
+				  bool const testable_at_debug,
+				  bool const testable_at_audit)
+{
+    return new Func_Test_Case<FUNC>(func,
+				    name,
+				    timeout,
+				    is_rerunable,
+				    testable_at_prod,
+				    testable_at_debug,
+				    testable_at_audit);
 }
 
 
