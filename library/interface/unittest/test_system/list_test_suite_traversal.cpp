@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/list_test_suite_traversal.cpp
  * @brief [LEVEL: alpha] Implementation of @ref List_Test_Suite_Traversal class
  *
- * $Id: list_test_suite_traversal.cpp,v 1.2 2003/04/27 13:23:23 christian Exp $
+ * $Id: list_test_suite_traversal.cpp,v 1.3 2003/04/27 23:51:08 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -22,18 +22,6 @@ List_Test_Suite_Traversal::~List_Test_Suite_Traversal()
 
 List_Test_Suite_Traversal::List_Test_Suite_Traversal(Test_List_Results_t & results)
     : m_results(results)
-{
-}
-
-void List_Test_Suite_Traversal::visit_hook(Test_Suite const & test_suite,
-					  Path_t const & path,
-					  Level_t const level)
-{
-}
-
-void List_Test_Suite_Traversal::leave_hook(Test_Suite const & test_suite,
-					   Path_t const & path,
-					   Level_t const level)
 {
 }
 

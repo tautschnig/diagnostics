@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_suite_traversal.cpp
  * @brief [LEVEL: alpha] Implementation of @ref Test_Suite_Traversal middle-class
  *
- * $Id: test_suite_traversal.cpp,v 1.2 2003/04/27 13:23:23 christian Exp $
+ * $Id: test_suite_traversal.cpp,v 1.3 2003/04/27 23:51:08 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -24,7 +24,6 @@ Test_Suite_Traversal::Test_Suite_Traversal()
 Test_Suite_Traversal::~Test_Suite_Traversal()
 {
 }
-
 
 void Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
 				    ::std::string mask,
@@ -49,7 +48,9 @@ void Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
 					DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
 					"' direclty followed by another one");
     Path_t path;
+    enter_hook(test_suite,mask,level);
     traverse(test_suite,mask,path,level);
+    exit_hook(test_suite,mask,level);
 }
 
 
@@ -109,6 +110,38 @@ void Test_Suite_Traversal::traverse(Test_Case const & test_case,
     if(mask==DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "*" || 
        mask==DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR+test_case.name())
 	visit_hook(test_case,path,level);
+}
+
+
+
+void Test_Suite_Traversal::enter_hook(Test_Suite const & test_suite,
+				      ::std::string const & mask,
+				      Level_t const level)
+{
+}
+
+void Test_Suite_Traversal::exit_hook(Test_Suite const & test_suite,
+				     ::std::string const & mask,
+				     Level_t const level)
+{
+}
+
+void Test_Suite_Traversal::visit_hook(Test_Suite const & test_suite,
+				      Path_t const & path,
+				      Level_t const level)
+{
+}
+
+void Test_Suite_Traversal::leave_hook(Test_Suite const & test_suite,
+				      Path_t const & path,
+				      Level_t const level)
+{
+}
+
+void Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
+				      Path_t const & path,
+				      Level_t const level)
+{
 }
 
 

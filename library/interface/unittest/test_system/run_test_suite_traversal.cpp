@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/run_test_suite_traversal.cpp
  * @brief [LEVEL: pre-alpha] Implementation @ref Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.cpp,v 1.1 2003/04/27 13:23:23 christian Exp $
+ * $Id: run_test_suite_traversal.cpp,v 1.2 2003/04/27 23:51:08 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -36,30 +36,22 @@ Run_Test_Suite_Traversal::Run_Test_Suite_Traversal(Level_t const build_level,
 {
 }
 
-void Run_Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
-					::std::string mask,
-					Level_t const level)
+void Run_Test_Suite_Traversal::enter_hook(Test_Suite const & test_suite,
+					  ::std::string const & mask,
+					  Level_t const level)
 {
-    Test_Logger test_logger(m_build_level,m_results);
+    m_logger=new Test_Logger(m_build_level,m_results);
     // registering the logger
-    Logging_Config::register_logger(&test_logger);
+    Logging_Config::register_logger(m_logger);
+}
 
-    Super::traverse(test_suite,mask,level);
-
+void Run_Test_Suite_Traversal::exit_hook(Test_Suite const & test_suite,
+					 ::std::string const & mask,
+					 Level_t const level)
+{
     // unregister the logger -- testing is done
-    Logging_Config::unregister_logger(&test_logger);
-}
-
-void Run_Test_Suite_Traversal::visit_hook(Test_Suite const & test_suite,
-					  Path_t const & path,
-					  Level_t const level)
-{
-}
-
-void Run_Test_Suite_Traversal::leave_hook(Test_Suite const & test_suite,
-					  Path_t const & path,
-					  Level_t const level)
-{
+    Logging_Config::unregister_logger(m_logger);
+    delete m_logger;
 }
 
 

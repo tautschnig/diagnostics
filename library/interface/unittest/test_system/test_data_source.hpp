@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_data_source.hpp
  * @brief [LEVEL: alpha] @ref Test_Data_Source interface
  *
- * $Id: test_data_source.hpp,v 1.6 2003/04/27 13:23:23 christian Exp $
+ * $Id: test_data_source.hpp,v 1.7 2003/04/27 23:51:08 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -53,7 +53,7 @@ public:
      * @brief true iff an entry with @a id exists.
      *
      * @throw Test_System_Exception if the underlying implementation
-     * is unable to server the request, e.g., it is not initialized
+     * is unable to serve the request, e.g., it is not initialized
      * properly.
      */
     virtual bool exists_entry(::std::string const & id) const 
@@ -65,8 +65,7 @@ public:
      * @throw Test_System_Exception if the underlying implementation
      * is unable to server the request, e.g., it is not initialized
      * properly.
-     *
-     * @throw Test_Exception if no entry with @a id exists.
+     * @throw Test_System_Exception if no entry with @a id exists.
      */
     virtual ::std::string const & get_entry(::std::string const & id) const 
 	=0;

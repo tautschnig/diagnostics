@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/list_test_suite_traversal.hpp
  * @brief [LEVEL: alpha] @ref List_Test_Suite_Traversal class
  *
- * $Id: list_test_suite_traversal.hpp,v 1.7 2003/04/27 13:23:23 christian Exp $
+ * $Id: list_test_suite_traversal.hpp,v 1.8 2003/04/27 23:51:08 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -83,24 +83,6 @@ public:
      * @{
      */
 protected:
-    /**
-     * @brief do nothing
-     *
-     * @throw never
-     */
-    virtual void visit_hook(Test_Suite const & test_suite,
-			    Path_t const & path,
-			    Level_t const level);
-
-    /**
-     * @brief do nothing
-     *
-     * @throw never
-     */
-    virtual void leave_hook(Test_Suite const & test_suite,
-			    Path_t const & path,
-			    Level_t const level);
-
     /**
      * @brief add to @ref m_results a new @ref Test_List_Result
      * corresponding to the visited @ref Test_Case

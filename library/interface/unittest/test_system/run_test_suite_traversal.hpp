@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/run_test_suite_traversal.hpp
  * @brief [LEVEL: pre-alpha] @ref Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.hpp,v 1.3 2003/04/27 13:23:23 christian Exp $
+ * $Id: run_test_suite_traversal.hpp,v 1.4 2003/04/27 23:51:08 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -24,6 +24,10 @@ class Test_Data;
 // used in the interface by reference
 class Test_Run_Result;
 
+// used in the interface by reference
+// diagnostics/unittest/test_system/test_logger.hpp
+class Test_Logger;
+
 
 class Run_Test_Suite_Traversal :
     public Test_Suite_Traversal
@@ -36,18 +40,13 @@ public:
     Run_Test_Suite_Traversal(Level_t const build_level,
 			     Test_Data & test_data,
 			     Test_Run_Results_t & results);
-    /**
-     * @throw anything
-     */
-    virtual void traverse(Test_Suite const & test_suite,
-			  ::std::string mask,
-			  Level_t const level);
+
 protected:
-    virtual void visit_hook(Test_Suite const & test_suite,
-			    Path_t const & path,
+    virtual void enter_hook(Test_Suite const & test_suite,
+			    ::std::string const & mask,
 			    Level_t const level);
-    virtual void leave_hook(Test_Suite const & test_suite,
-			    Path_t const & path,
+    virtual void exit_hook(Test_Suite const & test_suite,
+			   ::std::string const & mask,
 			    Level_t const level);
     virtual void visit_hook(Test_Case const & test_case,
 			    Path_t const & path,
@@ -56,6 +55,7 @@ private:
     Level_t const m_build_level;
     Test_Data & m_test_data;
     Test_Run_Results_t & m_results;
+    Test_Logger * m_logger;
 };
 
 

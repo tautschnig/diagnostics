@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_suite_traversal.hpp
  * @brief [LEVEL: alpha] @ref Test_Suite_Traversal middle-class
  *
- * $Id: test_suite_traversal.hpp,v 1.10 2003/04/27 13:23:23 christian Exp $
+ * $Id: test_suite_traversal.hpp,v 1.11 2003/04/27 23:51:08 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -127,12 +127,12 @@ public:
      * @pre @a mask does not contain two @ref DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR
      * without any other character inbetween
      *
-     * @throw anything (since it is potentially overridden...)
+     * @throw anything (because of the called hooks)
      * @throw Test_System_Exception if the precondition is not met.
      */
-    virtual void traverse(Test_Suite const & test_suite,
-			  ::std::string mask,
-			  Level_t const level);
+    void traverse(Test_Suite const & test_suite,
+		  ::std::string mask,
+		  Level_t const level);
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////
@@ -142,7 +142,34 @@ public:
      */
 protected:
     /**
-     * @brief Called when a @ref Test_Suite is entered for the first time
+     * @brief Called direclty after entering @ref traverse [default:
+     * noop]
+     *
+     * The parameters are excatly the same as in for traverse -- they
+     * are handed through.
+     *
+     * @throw anything
+     */
+    virtual void enter_hook(Test_Suite const & test_suite,
+			    ::std::string const & mask,
+			    Level_t const level);
+
+    /**
+     * @brief Called as last hook of a @ref traverse invocation
+     * [default: noop]
+     *
+     * The parameters are excatly the same as in for traverse -- they
+     * are handed through.
+     *
+     * @throw anything
+     */
+    virtual void exit_hook(Test_Suite const & test_suite,
+			   ::std::string const & mask,
+			    Level_t const level);
+
+    /**
+     * @brief Called when a @ref Test_Suite is entered for the first
+     * time [default: noop]
      * 
      * No hook for any @ref Test_Suite or @ref Test_Case which is
      * contained in the currently visited Test_Suite has been called
@@ -161,10 +188,11 @@ protected:
      */
     virtual void visit_hook(Test_Suite const & test_suite,
 			    Path_t const & path,
-			    Level_t const level)=0;
+			    Level_t const level);
 
     /**
-     * @brief Called when a @ref Test_Suite is completely processed.
+     * @brief Called when a @ref Test_Suite is completely processed
+     * [default: noop]
      * 
      * The hooks for every @ref Test_Suite or @ref Test_Case which are
      * contained in the currently visited Test_Suite have been called
@@ -177,10 +205,10 @@ protected:
      */
     virtual void leave_hook(Test_Suite const & test_suite,
 			    Path_t const & path,
-			    Level_t const level)=0;
+			    Level_t const level);
 
     /**
-     * @brief Called when a @ref Test_Case is visited.
+     * @brief Called when a @ref Test_Case is visited [default: noop]
      *
      * A @ref Test_Case is only visited iff
      * @arg @a level == @ref LEVEL_TEST or if
@@ -197,7 +225,7 @@ protected:
      */
     virtual void visit_hook(Test_Case const & test_case,
 			    Path_t const & path,
-			    Level_t const level)=0;
+			    Level_t const level);
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////
