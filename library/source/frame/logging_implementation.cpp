@@ -1,7 +1,7 @@
 /**
  * @file "library/source/frame/logging_implementation.cpp"
  *
- * $Id: logging_implementation.cpp,v 1.5 2003/06/09 23:21:39 christian Exp $
+ * $Id: logging_implementation.cpp,v 1.6 2003/06/15 01:33:55 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -36,8 +36,8 @@ Logging_Implementation::Logging_Implementation()
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
     Platform::get_time(m_startup_sec,m_startup_usec);
 
-    if(Platform::get_hostname(m_hostname,m_hostname_max_len)) {
-	DIAGNOSTICS_PANIC_LOG_INTERNAL("Error getting hostname -- aborting","");
+    if(Platform::get_hostname(m_hostname,m_HOSTNAME_MAX_LEN)) {
+	DIAGNOSTICS_PANIC_LOG_INTERNAL("Error getting hostname -- aborting");
 	abort();
     }
 #endif
@@ -47,7 +47,7 @@ Logging_Implementation::Logging_Implementation()
 	set_initial_loggers(m_loggers);
     }
     catch(...){
-	DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while calling set_initial_loggers -- aborting","");
+	DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while calling set_initial_loggers -- aborting");
 	::std::abort();
     }
 
@@ -57,10 +57,10 @@ Logging_Implementation::Logging_Implementation()
     what << "diagnostics startup time " << m_startup_sec << "-" << m_startup_usec;
 #endif
     try {
-	log(LEVEL_SYSTEM,TYPE_LOG_OPEN,0,"Starting Logging Framework",what.str(),"","",1);
+	log(LEVEL_SYSTEM,TYPE_LOG_OPEN,0,"Starting Logging Framework: "+what.str(),"","",1);
     }
     catch(...){
-	DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while sending log_open -- aborting","");
+	DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while sending log_open -- aborting");
 	::std::abort();
     }
 }
@@ -69,10 +69,10 @@ Logging_Implementation::~Logging_Implementation()
 {
     // sending final message
     try {
-	log(LEVEL_SYSTEM,TYPE_LOG_CLOSE,0,"Stopping Logging Framework","","","",1);
+	log(LEVEL_SYSTEM,TYPE_LOG_CLOSE,0,"Stopping Logging Framework","","",1);
     }
     catch(...){
-	DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while sending log_close","");
+	DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while sending log_close");
     }
 
     // closing loggers
@@ -83,7 +83,7 @@ Logging_Implementation::~Logging_Implementation()
 	    (*current)->close();
 	}
 	catch(...){
-	    DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while closing logger","");
+	    DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while closing logger");
 	}
     }
 
@@ -125,7 +125,7 @@ void Logging_Implementation::register_logger(Logger * const logger)
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
     what << "diagnostics startup time " << m_startup_sec << "-" << m_startup_usec;
 #endif
-    DIAGNOSTICS_RECORD(LEVEL_SYSTEM,TYPE_LOG_OPEN,0,"Starting Logger",what.str(),"","",0);
+    DIAGNOSTICS_RECORD(LEVEL_SYSTEM,TYPE_LOG_OPEN,0,"Starting Logger "+what.str(),"","",0);
 
     // if the logger throws for whatever reason, it is not registered.
     logger->log(record);
@@ -145,7 +145,7 @@ void Logging_Implementation::unregister_logger(Logger * const logger)
 	if(*current==logger) {
 	    m_loggers.erase(current);
 	    // logger is unregistered -- afterwards it might throw...
-	    DIAGNOSTICS_RECORD(LEVEL_SYSTEM,TYPE_LOG_CLOSE,0,"Stopping Logger","","","",0);
+	    DIAGNOSTICS_RECORD(LEVEL_SYSTEM,TYPE_LOG_CLOSE,0,"Stopping Logger","","",0);
 	    logger->log(record);
 	    return;
 	}
@@ -153,15 +153,13 @@ void Logging_Implementation::unregister_logger(Logger * const logger)
     throw Logging_Config_Exception("logger not registered");
 }
 
-void Logging_Implementation::panic_log(::std::string const & name,
-				       ::std::string const & what,
+void Logging_Implementation::panic_log(::std::string const & what,
 				       char const * const base_file_name,
 				       char const * const file_name,
 				       int const line) 
 {
     // if this does not work -- we're done.
     ::std::cerr << "PANIC LOG: " 
-		<< name << " " 
 		<< what << " [ " 
 		<< base_file_name << " "
 		<< file_name << " "

@@ -4,7 +4,7 @@
  * DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER and @ref
  * DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT
  *
- * $Id: invariance_annotation.t.cpp,v 1.5 2003/06/09 23:21:31 christian Exp $
+ * $Id: invariance_annotation.t.cpp,v 1.6 2003/06/15 01:33:44 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -35,11 +35,9 @@ TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 using namespace unittest;
 using ::diagnostics::unittest::internal::Current_Test_Logger;
 
-#define NAME(e) (e.name()) 
-#define WHAT(e) (e.what())
+#define STR_WHAT(e) ("name=\""+e.name()+"\" what=\"" + e.what() + "\"")
 
-#define NAME_INT(e) ("int") 
-#define WHAT_INT(e) (::diagnostics::internal::to_string(e))
+#define STR_WHAT_INT(e) ("name=\"int\" what=\"" + ::diagnostics::internal::to_string(e) +"\"")
 
 class Dummy_Class_With_Invariance
 {
@@ -68,7 +66,7 @@ public:
 	m_throw=t1;
 	DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER;
 	m_throw=t2;
-	DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL_AUDIT,10,0,::diagnostics::Exception,NAME,WHAT);
+	DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL_AUDIT,10,0,::diagnostics::Exception,STR_WHAT);
 
     }
 
@@ -80,7 +78,7 @@ public:
 	DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER;
 	m_throw=t2;
 	return;
-	DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL_AUDIT,20,0,::diagnostics::Exception,NAME,WHAT);
+	DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL_AUDIT,20,0,::diagnostics::Exception,STR_WHAT);
     }
 
 
@@ -92,7 +90,7 @@ public:
 	DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER;
 	m_throw=t2;
 	throw Test_Exception("Method throwing");
-	DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL_AUDIT,30,0,::diagnostics::Exception,NAME,WHAT);
+	DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL_AUDIT,30,0,::diagnostics::Exception,STR_WHAT);
     }
 
     void method_with_throw_explicit_te(bool const t1,
@@ -103,7 +101,7 @@ public:
 	DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER;
 	m_throw=t2;
 	throw Test_Exception("Method throwing");
-	DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL_AUDIT,40,1,int,NAME_INT,WHAT_INT);
+	DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL_AUDIT,40,1,int,STR_WHAT_INT);
     }
 
     void method_with_throw_implicit_te_int_as_base(bool const t1,
@@ -114,7 +112,7 @@ public:
 	DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER;
 	m_throw=t2;
 	throw Test_Exception("Method throwing");
-	DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL_AUDIT,50,0,int,NAME_INT,WHAT_INT);
+	DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL_AUDIT,50,0,int,STR_WHAT_INT);
     }
 
 

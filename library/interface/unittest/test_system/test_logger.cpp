@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_logger.cpp
  * @brief [LEVEL: alpha] Implementation of @ref Test_Logger Class 
  *
- * $Id: test_logger.cpp,v 1.8 2003/05/26 14:03:20 christian Exp $
+ * $Id: test_logger.cpp,v 1.9 2003/06/15 01:33:52 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -57,7 +57,7 @@ void Test_Logger::log(Record const & record)
 	    m_test_run_results.back()->add_record(record);
 	}
 	else if(record.type()==TYPE_TESTCASE_EXIT)
-	    DIAGNOSTICS_PANIC_LOG("TYPE_TESTCASE_EXIT without TYPE_TESTCASE_ENTER",internal::to_string(record));
+	    DIAGNOSTICS_PANIC_LOG("TYPE_TESTCASE_EXIT without TYPE_TESTCASE_ENTER: " + internal::to_string(record));
 	return;
     }
 
@@ -68,7 +68,7 @@ void Test_Logger::log(Record const & record)
 		m_test_run_results.back()->add_record(record);
 	    }
 	    else if(record.type()==TYPE_TESTCASE_EXIT)
-		DIAGNOSTICS_PANIC_LOG("TYPE_TESTCASE_EXIT without TYPE_TESTCASE_ENTER",internal::to_string(record));
+		DIAGNOSTICS_PANIC_LOG("TYPE_TESTCASE_EXIT without TYPE_TESTCASE_ENTER: " + internal::to_string(record));
 	    break;
 	case Test_Run_Result::STATE_INCOMPLETE:
 	    if(record.level()==LEVEL_TEST 
@@ -79,15 +79,15 @@ void Test_Logger::log(Record const & record)
 		    m_test_run_results.back()->add_record(record);
 		}
 		catch(Test_System_Exception & e){
-		    DIAGNOSTICS_PANIC_LOG(e.name(),e.what());
+		    DIAGNOSTICS_PANIC_LOG(::std::string("excep.name=\"") + e.name()+"\" execp.what=\""+e.what()+"\"");
 		}
 		catch(...){
-		    DIAGNOSTICS_PANIC_LOG("Unknown Exception","");
+		    DIAGNOSTICS_PANIC_LOG("Unknown Exception");
 		}
 	    }
 	    break;
 	case Test_Run_Result::STATE_EMPTY:
-	    DIAGNOSTICS_PANIC_LOG("empty TEST_RUN_RESULT -- should never happen",internal::to_string(record));
+	    DIAGNOSTICS_PANIC_LOG("empty TEST_RUN_RESULT -- should never happen: " + internal::to_string(record));
 	    break;
     }
 }

@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/throwing_block_annotation.hpp
  *
- * $Id: throwing_block_annotation.hpp,v 1.5 2003/06/09 23:21:34 christian Exp $
+ * $Id: throwing_block_annotation.hpp,v 1.6 2003/06/15 01:33:46 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -25,17 +25,24 @@
        try { 
 
 
-#define DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE0(LEVEL,CUSTOM,RETHROW,EXCEP) 
+#define DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER(EXCEP,PRED,TAIL)
+                           ("expected.name=\"" #EXCEP "\" expected.predicate=\"" #PRED "\" " + TAIL)
 
-#define DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE1(LEVEL,CUSTOM,RETHROW,EXCEP) \
+#define DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER1(EXCEP,PRED)
+                           ("expected.name=\"" #EXCEP "\" expected.predicate=\"" #PRED "\"")
+
+
+#define DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE0(LEVEL,NR_WHAT,RETHROW,EXCEP,PRED) 
+
+#define DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE1(LEVEL,NR_WHAT,RETHROW,EXCEP,PRED) \
     catch(::diagnostics::unittest::Test_Exception & e) { \
       DIAGNOSTICS_BASE_LOG(LEVEL, \
                            ::diagnostics::TYPE_WRONG_EXCEPTION, \
-                           CUSTOM, \
-                           e.name() + ::std::string(" [expected " #EXCEP "]"),\
-                           e.what()); \
+                           NR_WHAT, \
+                           DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER(EXCEP,PRED,\
+                           (e.name() + "\" excep.what=\"" + e.what() + "\""))); \
       if(RETHROW) throw; else internal__caught_exception=true;  \
-    } \
+    } 
 
 
 /**
@@ -72,37 +79,80 @@
  *
  * @test library/internal/macros/throwing_block_annotation.t.cpp
  */
-#define DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL,CUSTOM,EXCEP,PRED,PRED_NAME,PRED_WHAT,RETHROW,HANDLE_TE_EXLPLICITLY,BASE,NAME,WHAT) \
+
+#if 0
+
+#define DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL,NR_WHAT,EXCEP,PRED,PRED_STR_WHAT,RETHROW,HANDLE_TE_EXLPLICITLY,BASE,STR_WHAT) \
+} catch(...) {throw;}
+
+#define DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL,NR_WHAT,EXCEP,PRED,PRED_STR_WHAT,RETHROW,HANDLE_TE_EXLPLICITLY,BASE,STR_WHAT) \
     } \
     catch(EXCEP & e) { \
       if(!(PRED)) { \
         DIAGNOSTICS_BASE_LOG((LEVEL), \
                              ::diagnostics::TYPE_WRONG_EXCEPTION, \
-                             (CUSTOM), \
-                             PRED_NAME(e), \
-                             PRED_WHAT(e) + ::std::string(" [does not satisfy " DIAGNOSTICS_BASE_STRINGIZE(PRED) " ]")); \
+                             (NR_WHAT), \
+                             DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER(EXCEP,PRED,PRED_STR_WHAT(e))); \
         if(RETHROW) throw; else internal__caught_exception=true; \
       } \
       else { \
        if(RETHROW) throw; else internal__caught_exception=true;  \
       } \
     } \
-    DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE,HANDLE_TE_EXLPLICITLY)((LEVEL),(CUSTOM),(RETHROW),EXCEP) \
+    DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE,HANDLE_TE_EXLPLICITLY)((LEVEL),(NR_WHAT),(RETHROW),EXCEP,PRED) \
     catch(BASE & e) { \
       DIAGNOSTICS_BASE_LOG((LEVEL), \
                            ::diagnostics::TYPE_WRONG_EXCEPTION, \
-                           (CUSTOM), \
-                           NAME(e) + ::std::string(" [expected " #EXCEP "]"),\
-                           WHAT(e)); \
+                           (NR_WHAT), \
+                           DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER(EXCEP,PRED,STR_WHAT(e))); \
       if(RETHROW) throw; else internal__caught_exception=true; \
     } \
      catch(...) { \
-      DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_WRONG_EXCEPTION,(CUSTOM),"Unknown Exception [expected " #EXCEP "]",""); \
+      DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_WRONG_EXCEPTION,(NR_WHAT),
+                           DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER1(EXCEP,PRED)); \
       if(RETHROW) throw; else internal__caught_exception=true;  \
     } \
     if(!internal__caught_exception) { \
-      DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_MISSING_EXCEPTION,(CUSTOM),#EXCEP,""); \
+      DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_MISSING_EXCEPTION,(NR_WHAT),
+                           DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER1(EXCEP,PRED)); \
     } } while(false)
 
+
+
+#else
+
+#define DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL,NR_WHAT,EXCEP,PRED,PRED_STR_WHAT,RETHROW,HANDLE_TE_EXLPLICITLY,BASE,STR_WHAT) \
+    } \
+    catch(EXCEP & e) { \
+      if(!(PRED)) { \
+        DIAGNOSTICS_BASE_LOG((LEVEL), \
+                             ::diagnostics::TYPE_WRONG_EXCEPTION, \
+                             (NR_WHAT), \
+                             DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER(EXCEP,PRED,PRED_STR_WHAT(e))); \
+        if(RETHROW) throw; else internal__caught_exception=true; \
+      } \
+      else { \
+       if(RETHROW) throw; else internal__caught_exception=true;  \
+      } \
+    } \
+    DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE,HANDLE_TE_EXLPLICITLY)((LEVEL),(NR_WHAT),(RETHROW),EXCEP,PRED) \
+    catch(BASE & e) { \
+      DIAGNOSTICS_BASE_LOG((LEVEL), \
+                           ::diagnostics::TYPE_WRONG_EXCEPTION, \
+                           (NR_WHAT), \
+                           DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER(EXCEP,PRED,STR_WHAT(e))); \
+      if(RETHROW) throw; else internal__caught_exception=true; \
+    } \
+     catch(...) { \
+      DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_WRONG_EXCEPTION,(NR_WHAT), \
+                           DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER1(EXCEP,PRED)); \
+      if(RETHROW) throw; else internal__caught_exception=true;  \
+    } \
+    if(!internal__caught_exception) { \
+      DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_MISSING_EXCEPTION,(NR_WHAT), \
+                           DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER1(EXCEP,PRED)); \
+    } } while(false)
+
+#endif
 
 #endif

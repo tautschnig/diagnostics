@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_logger_wrapper.cpp
  * @brief [LEVEL: alpha] Implementation of @ref Test_Logger_Wrapper Class 
  *
- * $Id: test_logger_wrapper.cpp,v 1.1 2003/05/21 11:21:25 christian Exp $
+ * $Id: test_logger_wrapper.cpp,v 1.2 2003/06/15 01:33:53 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -40,7 +40,7 @@ void Test_Logger_Wrapper::log(Record const & record)
     if(m_backend!=NULL)
 	m_backend->log(record);
     else 
-	DIAGNOSTICS_PANIC_LOG("backend==NULL in Test_Logger_Wrapper::log","");
+	DIAGNOSTICS_PANIC_LOG("backend==NULL in Test_Logger_Wrapper::log");
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
 }
 
@@ -50,7 +50,7 @@ void Test_Logger_Wrapper::close()
     if(m_backend!=NULL)
 	m_backend->close();
     else 
-	DIAGNOSTICS_PANIC_LOG("backend==NULL in Test_Logger_Wrapper::close()","");
+	DIAGNOSTICS_PANIC_LOG("backend==NULL in Test_Logger_Wrapper::close()");
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
 }
 

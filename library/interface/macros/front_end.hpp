@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/front_end.hpp
  *
- * $Id: front_end.hpp,v 1.9 2003/06/09 23:21:29 christian Exp $
+ * $Id: front_end.hpp,v 1.10 2003/06/15 01:33:42 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -35,8 +35,7 @@
 #ifndef DIAGNOSTICS_BASE_EXCEPTION_TYPE
 #  define DIAGNOSTICS_BASE_EXCEPTION_TYPE ::diagnostics::Exception
 #  include <diagnostics/exception.hpp>
-#  define DIAGNOSTICS_BASE_EXCEPTION_NAME(EX) (EX.name())
-#  define DIAGNOSTICS_BASE_EXCEPTION_WHAT(EX) (EX.what())
+#  define DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT(EX) (::std::string("excep.name=\"") + (EX).name() + "\" excep.what=\"" + (EX).what() + "\"")
 #endif
 
 #ifndef DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY
@@ -44,15 +43,15 @@
 #endif
 
 #ifndef DIAGNOSTICS_FAILED_ASSERT_ACTION
-#  define DIAGNOSTICS_FAILED_ASSERT_ACTION(LEVEL,NAME,WHAT) throw NAME(WHAT)
+#  define DIAGNOSTICS_FAILED_ASSERT_ACTION(LEVEL,NAME,NR_WHAT,STR_WHAT) throw NAME(STR_WHAT)
 #endif
 
 #ifndef DIAGNOSTICS_FAILED_CHECK_ACTION
-#  define DIAGNOSTICS_FAILED_CHECK_ACTION(LEVEL,NAME,WHAT) throw NAME(WHAT)
+#  define DIAGNOSTICS_FAILED_CHECK_ACTION(LEVEL,NAME,NR_WHAT,STR_WHAT) throw NAME(STR_WHAT)
 #endif
 
-#ifndef DIAGNOSTICS_CUSTOM_FIELD
-#  define DIAGNOSTICS_CUSTOM_FIELD 0
+#ifndef DIAGNOSTICS_NR_WHAT_DEFAULT
+#  define DIAGNOSTICS_NR_WHAT_DEFAULT 0
 #endif 
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -64,12 +63,8 @@
 #  include <diagnostics/unittest/test_exception.hpp>
 #endif
 
-#ifndef DIAGNOSTICS_BASE_EXCEPTION_NAME
-#  warning DIAGNOSTICS_BASE_EXCEPTION_NAME not defined
-#endif
-
-#ifndef DIAGNOSTICS_BASE_EXCEPTION_WHAT
-#  warning DIAGNOSTICS_BASE_EXCEPTION_WHAT not defined
+#ifndef DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT
+#  warning DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT not defined
 #endif
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -78,94 +73,108 @@
 
 #if DIAGNOSTICS_DEBUG__LEVEL__ > 1
 
-#  define DIAGNOSTICS_AUDIT_TRACE(NAME,WHAT) \
-    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_AUDIT,::diagnostics::TYPE_TRACE,DIAGNOSTICS_CUSTOM_FIELD,NAME,WHAT)
-#  define DIAGNOSTICS_AUDIT_BINARY_TRACE(NAME,WHAT) \
-    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_AUDIT,::diagnostics::TYPE_TRACE_BINARY,DIAGNOSTICS_CUSTOM_FIELD,NAME,WHAT)
+#  define DIAGNOSTICS_AUDIT_TRACE(STR_WHAT) \
+    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_AUDIT,::diagnostics::TYPE_TRACE,DIAGNOSTICS_NR_WHAT_DEFAULT,(STR_WHAT))
+#  define DIAGNOSTICS_AUDIT_BINARY_TRACE(STR_WHAT) \
+    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_AUDIT,::diagnostics::TYPE_TRACE_BINARY,DIAGNOSTICS_NR_WHAT_DEFAULT,(STR_WHAT))
 
-#  define DIAGNOSTICS_AUDIT_BLOCK_ENTER(NAME,WHAT)  \
+#  define DIAGNOSTICS_AUDIT_BLOCK_ENTER(STR_WHAT)  \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_AUDIT, \
                                  ::diagnostics::TYPE_BLOCK_ENTER, \
-                                 ::diagnostics::TYPE_BLOCK_EXIT,DIAGNOSTICS_CUSTOM_FIELD,NAME,WHAT)
+                                 ::diagnostics::TYPE_BLOCK_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT,(STR_WHAT))
 #  define DIAGNOSTICS_AUDIT_BLOCK_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
-#  define DIAGNOSTICS_AUDIT_BLOCK_GUARD(NAME,WHAT)  \
+#  define DIAGNOSTICS_AUDIT_BLOCK_GUARD(STR_WHAT)  \
     DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_AUDIT, \
                                  ::diagnostics::TYPE_BLOCK_ENTER, \
-                                 ::diagnostics::TYPE_BLOCK_EXIT,DIAGNOSTICS_CUSTOM_FIELD,NAME,WHAT)
+                                 ::diagnostics::TYPE_BLOCK_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT,(STR_WHAT))
 
-#  define DIAGNOSTICS_AUDIT_PROCEDURE_ENTER(WHAT) \
+#  define DIAGNOSTICS_AUDIT_PROCEDURE_ENTER(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_AUDIT, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
-                                 ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_CUSTOM_FIELD, \
-                                 DIAGNOSTICS_FUNC_NAME,WHAT)
+                                 ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
+                                 ::std::string("procedure=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 #  define DIAGNOSTICS_AUDIT_PROCEDURE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
-#  define DIAGNOSTICS_AUDIT_PROCEDURE_GUARD(WHAT) \
+#  define DIAGNOSTICS_AUDIT_PROCEDURE_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_AUDIT, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
-                                 ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_CUSTOM_FIELD, \
-                                 DIAGNOSTICS_FUNC_NAME,WHAT)
+                                 ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
+                                 ::std::string("procedure=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 
-#  define DIAGNOSTICS_AUDIT_METHOD_ENTER(WHAT) \
+#  define DIAGNOSTICS_AUDIT_METHOD_ENTER(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_AUDIT, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
-                                 ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_CUSTOM_FIELD, \
-                                 DIAGNOSTICS_FUNC_NAME,WHAT)
+                                 ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
+                                 ::std::string("mehtod=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 #  define DIAGNOSTICS_AUDIT_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
-#  define DIAGNOSTICS_AUDIT_METHOD_GUARD(WHAT) \
+#  define DIAGNOSTICS_AUDIT_METHOD_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_AUDIT, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
-                                 ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_CUSTOM_FIELD, \
-                                 DIAGNOSTICS_FUNC_NAME,WHAT)
+                                 ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
+                                 ::std::string("method=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 
 #  define DIAGNOSTICS_AUDIT_ASSERT(NAME,COND) \
-    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_AUDIT,DIAGNOSTICS_CUSTOM_FIELD,NAME,COND,#COND,DIAGNOSTICS_FAILED_ASSERT_ACTION)
-#  define DIAGNOSTICS_AUDIT_ASSERT1(NAME,COND,WHAT) \
-    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_AUDIT,DIAGNOSTICS_CUSTOM_FIELD,NAME,COND,WHAT,DIAGNOSTICS_FAILED_ASSERT_ACTION)
+    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_AUDIT,NAME,\
+                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
+                            "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
+                            (COND),\
+                            DIAGNOSTICS_FAILED_ASSERT_ACTION)
+#  define DIAGNOSTICS_AUDIT_ASSERT1(NAME,COND,STR_WHAT) \
+    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_AUDIT,NAME,\
+                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
+                            ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
+                            (COND),\
+                            DIAGNOSTICS_FAILED_ASSERT_ACTION)
 #  define DIAGNOSTICS_AUDIT_CHECK(NAME,COND) \
-    DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_AUDIT,DIAGNOSTICS_CUSTOM_FIELD,NAME,COND,#COND,DIAGNOSTICS_FAILED_CHECK_ACTION)
-#  define DIAGNOSTICS_AUDIT_CHECK1(NAME,COND,WHAT) \
-    DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_AUDIT,DIAGNOSTICS_CUSTOM_FIELD,NAME,COND,WHAT,DIAGNOSTICS_FAILED_CHECK_ACTION)
+    DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_AUDIT,NAME,\
+                           DIAGNOSTICS_NR_WHAT_DEFAULT,\
+                           "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
+                           (COND),\
+                           DIAGNOSTICS_FAILED_CHECK_ACTION)
+#  define DIAGNOSTICS_AUDIT_CHECK1(NAME,COND,STR_WHAT) \
+    DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_AUDIT,NAME,\
+                           DIAGNOSTICS_NR_WHAT_DEFAULT,\
+                           ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
+                           (COND),\
+                           DIAGNOSTICS_FAILED_CHECK_ACTION)
 
 #  define DIAGNOSTICS_AUDIT_CLASS_INVARINACE_ENTER DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
 #  define DIAGNOSTICS_AUDIT_CLASS_INVARINACE_EXIT  \
     DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(::diagnostics::LEVEL_AUDIT,\
-                                           DIAGNOSTICS_CUSTOM_FIELD, \
+                                           DIAGNOSTICS_NR_WHAT_DEFAULT, \
                                            DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
                                            DIAGNOSTICS_BASE_EXCEPTION_TYPE,\
-                                           DIAGNOSTICS_BASE_EXCEPTION_NAME,\
-                                           DIAGNOSTICS_BASE_EXCEPTION_WHAT)
+                                           DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT)
 
 #  define DIAGNOSTICS_AUDIT_EXCEPTIONLESS_BLOCK_ENTER  DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER
 #  define DIAGNOSTICS_AUDIT_EXCEPTIONLESS_BLOCK_EXIT  \
     DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(::diagnostics::LEVEL_AUDIT,\
-                                              DIAGNOSTICS_CUSTOM_FIELD, \
+                                              DIAGNOSTICS_NR_WHAT_DEFAULT, \
                                               true,\
                                               DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
                                               DIAGNOSTICS_BASE_EXCEPTION_TYPE,\
-                                              DIAGNOSTICS_BASE_EXCEPTION_NAME,\
-                                              DIAGNOSTICS_BASE_EXCEPTION_WHAT)
+                                              DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT)
 
 #else
 
-#  define DIAGNOSTICS_AUDIT_TRACE(NAME,WHAT)        ((void)0)
-#  define DIAGNOSTICS_AUDIT_BINARY_TRACE(NAME,WHAT) ((void)0)
+#  define DIAGNOSTICS_AUDIT_TRACE(STR_WHAT)        ((void)0)
+#  define DIAGNOSTICS_AUDIT_BINARY_TRACE(STR_WHAT) ((void)0)
 
-#  define DIAGNOSTICS_AUDIT_BLOCK_ENTER(NAME,WHAT) do {
-#  define DIAGNOSTICS_AUDIT_BLOCK_EXIT             } while(false)
-#  define DIAGNOSTICS_AUDIT_BLOCK_GUARD(NAME,WHAT) ((void)0)
+#  define DIAGNOSTICS_AUDIT_BLOCK_ENTER(STR_WHAT) do {
+#  define DIAGNOSTICS_AUDIT_BLOCK_EXIT            } while(false)
+#  define DIAGNOSTICS_AUDIT_BLOCK_GUARD(STR_WHAT) ((void)0)
 
-#  define DIAGNOSTICS_AUDIT_PROCEDURE_ENTER(WHAT) do {
-#  define DIAGNOSTICS_AUDIT_PROCEDURE_EXIT        } while(false)
-#  define DIAGNOSTICS_AUDIT_PROCEDURE_GUARD(WHAT) ((void)0)
+#  define DIAGNOSTICS_AUDIT_PROCEDURE_ENTER(STR_WHAT) do {
+#  define DIAGNOSTICS_AUDIT_PROCEDURE_EXIT            } while(false)
+#  define DIAGNOSTICS_AUDIT_PROCEDURE_GUARD(STR_WHAT) ((void)0)
 
-#  define DIAGNOSTICS_AUDIT_METHOD_ENTER(WHAT) do {
-#  define DIAGNOSTICS_AUDIT_METHOD_EXIT        } while(false)
-#  define DIAGNOSTICS_AUDIT_METHOD_GUARD(WHAT) ((void)0)
+#  define DIAGNOSTICS_AUDIT_METHOD_ENTER(STR_WHAT) do {
+#  define DIAGNOSTICS_AUDIT_METHOD_EXIT            } while(false)
+#  define DIAGNOSTICS_AUDIT_METHOD_GUARD(STR_WHAT) ((void)0)
 
-#  define DIAGNOSTICS_AUDIT_ASSERT(NAME,COND)       ((void)0)
-#  define DIAGNOSTICS_AUDIT_ASSERT1(NAME,COND,WHAT) ((void)0)
-#  define DIAGNOSTICS_AUDIT_CHECK(NAME,COND)        ((void)0)
-#  define DIAGNOSTICS_AUDIT_CHECK1(NAME,COND,WHAT)  ((void)0)
+#  define DIAGNOSTICS_AUDIT_ASSERT(NAME,COND)           ((void)0)
+#  define DIAGNOSTICS_AUDIT_ASSERT1(NAME,COND,STR_WHAT) ((void)0)
+#  define DIAGNOSTICS_AUDIT_CHECK(NAME,COND)            ((void)0)
+#  define DIAGNOSTICS_AUDIT_CHECK1(NAME,COND,STR_WHAT)  ((void)0)
 
 #  define DIAGNOSTICS_AUDIT_CLASS_INVARINACE_ENTER do {
 #  define DIAGNOSTICS_AUDIT_CLASS_INVARINACE_EXIT  } while(false)
@@ -180,94 +189,108 @@
 
 #if DIAGNOSTICS_DEBUG__LEVEL__ > 0
 
-#  define DIAGNOSTICS_DEBUG_TRACE(NAME,WHAT) \
-    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_DEBUG,DIAGNOSTICS_CUSTOM_FIELD,::diagnostics::TYPE_TRACE,NAME,WHAT)
-#  define DIAGNOSTICS_DEBUG_BINARY_TRACE(NAME,WHAT) \
-    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_DEBUG,DIAGNOSTICS_CUSTOM_FIELD,::diagnostics::TYPE_TRACE_BINARY,NAME,WHAT)
+#  define DIAGNOSTICS_DEBUG_TRACE(STR_WHAT) \
+    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_DEBUG,::diagnostics::TYPE_TRACE,DIAGNOSTICS_NR_WHAT_DEFAULT,(STR_WHAT))
+#  define DIAGNOSTICS_DEBUG_BINARY_TRACE(STR_WHAT) \
+    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_DEBUG,::diagnostics::TYPE_TRACE_BINARY,DIAGNOSTICS_NR_WHAT_DEFAULT,(STR_WHAT))
 
-#  define DIAGNOSTICS_DEBUG_BLOCK_ENTER(NAME,WHAT)  \
+#  define DIAGNOSTICS_DEBUG_BLOCK_ENTER(STR_WHAT)  \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_BLOCK_ENTER, \
-                                 ::diagnostics::TYPE_BLOCK_EXIT,DIAGNOSTICS_CUSTOM_FIELD,NAME,WHAT)
+                                 ::diagnostics::TYPE_BLOCK_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT,(STR_WHAT))
 #  define DIAGNOSTICS_DEBUG_BLOCK_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
-#  define DIAGNOSTICS_DEBUG_BLOCK_GUARD(NAME,WHAT)  \
+#  define DIAGNOSTICS_DEBUG_BLOCK_GUARD(STR_WHAT)  \
     DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_BLOCK_ENTER, \
-                                 ::diagnostics::TYPE_BLOCK_EXIT,DIAGNOSTICS_CUSTOM_FIELD,NAME,WHAT)
+                                 ::diagnostics::TYPE_BLOCK_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT,(STR_WHAT))
 
-#  define DIAGNOSTICS_DEBUG_PROCEDURE_ENTER(WHAT) \
+#  define DIAGNOSTICS_DEBUG_PROCEDURE_ENTER(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
-                                 ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_CUSTOM_FIELD, \
-                                 DIAGNOSTICS_FUNC_NAME,WHAT)
+                                 ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
+                                 ::std::string("procedure=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 #  define DIAGNOSTICS_DEBUG_PROCEDURE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
-#  define DIAGNOSTICS_DEBUG_PROCEDURE_GUARD(WHAT) \
+#  define DIAGNOSTICS_DEBUG_PROCEDURE_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
-                                 ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_CUSTOM_FIELD, \
-                                 DIAGNOSTICS_FUNC_NAME,WHAT)
+                                 ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
+                                 ::std::string("procedure=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 
-#  define DIAGNOSTICS_DEBUG_METHOD_ENTER(WHAT) \
+#  define DIAGNOSTICS_DEBUG_METHOD_ENTER(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
-                                 ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_CUSTOM_FIELD, \
-                                 DIAGNOSTICS_FUNC_NAME,WHAT)
+                                 ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
+                                 ::std::string("mehtod=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 #  define DIAGNOSTICS_DEBUG_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
-#  define DIAGNOSTICS_DEBUG_METHOD_GUARD(WHAT) \
-    DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_DEBUG, \
+#  define DIAGNOSTICS_DEBUG_METHOD_GUARD(STR_WHAT) \
+    DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
-                                 ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_CUSTOM_FIELD, \
-                                 DIAGNOSTICS_FUNC_NAME,WHAT)
+                                 ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
+                                 ::std::string("method=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 
 #  define DIAGNOSTICS_DEBUG_ASSERT(NAME,COND) \
-    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_DEBUG,DIAGNOSTICS_CUSTOM_FIELD,NAME,COND,#COND,DIAGNOSTICS_FAILED_ASSERT_ACTION)
-#  define DIAGNOSTICS_DEBUG_ASSERT1(NAME,COND,WHAT) \
-    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_DEBUG,DIAGNOSTICS_CUSTOM_FIELD,NAME,COND,WHAT,DIAGNOSTICS_FAILED_ASSERT_ACTION)
+    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_DEBUG,NAME,\
+                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
+                            "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
+                            (COND),\
+                            DIAGNOSTICS_FAILED_ASSERT_ACTION)
+#  define DIAGNOSTICS_DEBUG_ASSERT1(NAME,COND,STR_WHAT) \
+    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_DEBUG,NAME,\
+                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
+                            ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
+                            (COND),\
+                            DIAGNOSTICS_FAILED_ASSERT_ACTION)
 #  define DIAGNOSTICS_DEBUG_CHECK(NAME,COND) \
-    DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_DEBUG,DIAGNOSTICS_CUSTOM_FIELD,NAME,COND,#COND,DIAGNOSTICS_FAILED_CHECK_ACTION)
-#  define DIAGNOSTICS_DEBUG_CHECK1(NAME,COND,WHAT) \
-    DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_DEBUG,DIAGNOSTICS_CUSTOM_FIELD,NAME,COND,WHAT,DIAGNOSTICS_FAILED_CHECK_ACTION)
+    DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_DEBUG,NAME,\
+                           DIAGNOSTICS_NR_WHAT_DEFAULT,\
+                           "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
+                           (COND),\
+                           DIAGNOSTICS_FAILED_CHECK_ACTION)
+#  define DIAGNOSTICS_DEBUG_CHECK1(NAME,COND,STR_WHAT) \
+    DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_DEBUG,NAME,\
+                           DIAGNOSTICS_NR_WHAT_DEFAULT,\
+                           ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
+                           (COND),\
+                           DIAGNOSTICS_FAILED_CHECK_ACTION)
 
 #  define DIAGNOSTICS_DEBUG_CLASS_INVARINACE_ENTER DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
 #  define DIAGNOSTICS_DEBUG_CLASS_INVARINACE_EXIT  \
     DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(::diagnostics::LEVEL_DEBUG,\
-                                           DIAGNOSTICS_CUSTOM_FIELD, \
+                                           DIAGNOSTICS_NR_WHAT_DEFAULT, \
                                            DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
                                            DIAGNOSTICS_BASE_EXCEPTION_TYPE,\
-                                           DIAGNOSTICS_BASE_EXCEPTION_NAME,\
-                                           DIAGNOSTICS_BASE_EXCEPTION_WHAT)
+                                           DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT)
 
 #  define DIAGNOSTICS_DEBUG_EXCEPTIONLESS_BLOCK_ENTER  DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER
-#  define DIAGNOSTICS_DEBUG_EXCEPTIONLESS_BLOCK_EXIT \
+#  define DIAGNOSTICS_DEBUG_EXCEPTIONLESS_BLOCK_EXIT  \
     DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(::diagnostics::LEVEL_DEBUG,\
-                                              DIAGNOSTICS_CUSTOM_FIELD, \
+                                              DIAGNOSTICS_NR_WHAT_DEFAULT, \
                                               true,\
                                               DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
                                               DIAGNOSTICS_BASE_EXCEPTION_TYPE,\
-                                              DIAGNOSTICS_BASE_EXCEPTION_NAME,\
-                                              DIAGNOSTICS_BASE_EXCEPTION_WHAT)
+                                              DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT)
 
 #else
 
-#  define DIAGNOSTICS_DEBUG_TRACE(NAME,WHAT)        ((void)0)
-#  define DIAGNOSTICS_DEBUG_BINARY_TRACE(NAME,WHAT) ((void)0)
+#  define DIAGNOSTICS_DEBUG_TRACE(STR_WHAT)        ((void)0)
+#  define DIAGNOSTICS_DEBUG_BINARY_TRACE(STR_WHAT) ((void)0)
 
-#  define DIAGNOSTICS_DEBUG_BLOCK_ENTER(NAME,WHAT) do {
-#  define DIAGNOSTICS_DEBUG_BLOCK_EXIT             } while(false)
-#  define DIAGNOSTICS_DEBUG_BLOCK_GUARD(NAME,WHAT) ((void)0)
+#  define DIAGNOSTICS_DEBUG_BLOCK_ENTER(STR_WHAT) do {
+#  define DIAGNOSTICS_DEBUG_BLOCK_EXIT            } while(false)
+#  define DIAGNOSTICS_DEBUG_BLOCK_GUARD(STR_WHAT) ((void)0)
 
-#  define DIAGNOSTICS_DEBUG_PROCEDURE_ENTER(WHAT) do {
-#  define DIAGNOSTICS_DEBUG_PROCEDURE_EXIT        } while(false)
-#  define DIAGNOSTICS_DEBUG_PROCEDURE_GUARD(WHAT) ((void)0)
+#  define DIAGNOSTICS_DEBUG_PROCEDURE_ENTER(STR_WHAT) do {
+#  define DIAGNOSTICS_DEBUG_PROCEDURE_EXIT            } while(false)
+#  define DIAGNOSTICS_DEBUG_PROCEDURE_GUARD(STR_WHAT) ((void)0)
 
-#  define DIAGNOSTICS_DEBUG_METHOD_ENTER(WHAT) do {
-#  define DIAGNOSTICS_DEBUG_METHOD_EXIT        } while(false)
-#  define DIAGNOSTICS_DEBUG_METHOD_GUARD(WHAT) ((void)0)
+#  define DIAGNOSTICS_DEBUG_METHOD_ENTER(STR_WHAT) do {
+#  define DIAGNOSTICS_DEBUG_METHOD_EXIT            } while(false)
+#  define DIAGNOSTICS_DEBUG_METHOD_GUARD(STR_WHAT) ((void)0)
 
-#  define DIAGNOSTICS_DEBUG_ASSERT(NAME,COND)       ((void)0)
-#  define DIAGNOSTICS_DEBUG_ASSERT1(NAME,COND,WHAT) ((void)0)
-#  define DIAGNOSTICS_DEBUG_CHECK(NAME,COND)        ((void)0)
-#  define DIAGNOSTICS_DEBUG_CHECK1(NAME,COND,WHAT)  ((void)0)
+#  define DIAGNOSTICS_DEBUG_ASSERT(NAME,COND)           ((void)0)
+#  define DIAGNOSTICS_DEBUG_ASSERT1(NAME,COND,STR_WHAT) ((void)0)
+#  define DIAGNOSTICS_DEBUG_CHECK(NAME,COND)            ((void)0)
+#  define DIAGNOSTICS_DEBUG_CHECK1(NAME,COND,STR_WHAT)  ((void)0)
 
 #  define DIAGNOSTICS_DEBUG_CLASS_INVARINACE_ENTER do {
 #  define DIAGNOSTICS_DEBUG_CLASS_INVARINACE_EXIT  } while(false)
@@ -281,80 +304,102 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 
-#  define DIAGNOSTICS_PROD_TRACE(NAME,WHAT) \
-    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_TRACE,DIAGNOSTICS_CUSTOM_FIELD,NAME,WHAT)
-#  define DIAGNOSTICS_PROD_BINARY_TRACE(NAME,WHAT) \
-    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_TRACE_BINARY,DIAGNOSTICS_CUSTOM_FIELD,NAME,WHAT)
 
-#  define DIAGNOSTICS_PROD_BLOCK_ENTER(NAME,WHAT)  \
+#if DIAGNOSTICS_DEBUG__LEVEL__ > 0
+
+#  define DIAGNOSTICS_PROD_TRACE(STR_WHAT) \
+    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_TRACE,DIAGNOSTICS_NR_WHAT_DEFAULT,(STR_WHAT))
+#  define DIAGNOSTICS_PROD_BINARY_TRACE(STR_WHAT) \
+    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_TRACE_BINARY,DIAGNOSTICS_NR_WHAT_DEFAULT,(STR_WHAT))
+
+#  define DIAGNOSTICS_PROD_BLOCK_ENTER(STR_WHAT)  \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_BLOCK_ENTER, \
-                                 ::diagnostics::TYPE_BLOCK_EXIT,DIAGNOSTICS_CUSTOM_FIELD,NAME,WHAT)
+                                 ::diagnostics::TYPE_BLOCK_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT,(STR_WHAT))
 #  define DIAGNOSTICS_PROD_BLOCK_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
-#  define DIAGNOSTICS_PROD_BLOCK_GUARD(NAME,WHAT)  \
+#  define DIAGNOSTICS_PROD_BLOCK_GUARD(STR_WHAT)  \
     DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_BLOCK_ENTER, \
-                                 ::diagnostics::TYPE_BLOCK_EXIT,DIAGNOSTICS_CUSTOM_FIELD,NAME,WHAT)
+                                 ::diagnostics::TYPE_BLOCK_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT,(STR_WHAT))
 
-#  define DIAGNOSTICS_PROD_PROCEDURE_ENTER(WHAT) \
+#  define DIAGNOSTICS_PROD_PROCEDURE_ENTER(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
-                                 ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_CUSTOM_FIELD, \
-                                 DIAGNOSTICS_FUNC_NAME,WHAT)
+                                 ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
+                                 ::std::string("procedure=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 #  define DIAGNOSTICS_PROD_PROCEDURE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
-#  define DIAGNOSTICS_PROD_PROCEDURE_GUARD(WHAT) \
+#  define DIAGNOSTICS_PROD_PROCEDURE_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
-                                 ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_CUSTOM_FIELD, \
-                                 DIAGNOSTICS_FUNC_NAME,WHAT)
+                                 ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
+                                 ::std::string("procedure=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 
-#  define DIAGNOSTICS_PROD_METHOD_ENTER(WHAT) \
+#  define DIAGNOSTICS_PROD_METHOD_ENTER(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
-                                 ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_CUSTOM_FIELD, \
-                                 DIAGNOSTICS_FUNC_NAME,WHAT)
+                                 ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
+                                 ::std::string("mehtod=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 #  define DIAGNOSTICS_PROD_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
-#  define DIAGNOSTICS_PROD_METHOD_GUARD(WHAT) \
-    DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_PROD, \
+#  define DIAGNOSTICS_PROD_METHOD_GUARD(STR_WHAT) \
+    DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
-                                 ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_CUSTOM_FIELD, \
-                                 DIAGNOSTICS_FUNC_NAME,WHAT)
+                                 ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
+                                 ::std::string("method=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 
 #  define DIAGNOSTICS_PROD_ASSERT(NAME,COND) \
-    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_PROD,DIAGNOSTICS_CUSTOM_FIELD,NAME,COND,#COND,DIAGNOSTICS_FAILED_ASSERT_ACTION)
-#  define DIAGNOSTICS_PROD_ASSERT1(NAME,COND,WHAT) \
-    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_PROD,DIAGNOSTICS_CUSTOM_FIELD,NAME,COND,WHAT,DIAGNOSTICS_FAILED_ASSERT_ACTION)
+    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_PROD,NAME,\
+                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
+                            "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
+                            (COND),\
+                            DIAGNOSTICS_FAILED_ASSERT_ACTION)
+#  define DIAGNOSTICS_PROD_ASSERT1(NAME,COND,STR_WHAT) \
+    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_PROD,NAME,\
+                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
+                            ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
+                            (COND),\
+                            DIAGNOSTICS_FAILED_ASSERT_ACTION)
 
 #  define DIAGNOSTICS_PROD_CLASS_INVARINACE_ENTER DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
-#  define DIAGNOSTICS_PROD_CLASS_INVARINACE_EXIT \
+#  define DIAGNOSTICS_PROD_CLASS_INVARINACE_EXIT  \
     DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(::diagnostics::LEVEL_PROD,\
-                                           DIAGNOSTICS_CUSTOM_FIELD, \
+                                           DIAGNOSTICS_NR_WHAT_DEFAULT, \
                                            DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
                                            DIAGNOSTICS_BASE_EXCEPTION_TYPE,\
-                                           DIAGNOSTICS_BASE_EXCEPTION_NAME,\
-                                           DIAGNOSTICS_BASE_EXCEPTION_WHAT)
+                                           DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT)
 
 #  define DIAGNOSTICS_PROD_EXCEPTIONLESS_BLOCK_ENTER  DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER
-#  define DIAGNOSTICS_PROD_EXCEPTIONLESS_BLOCK_EXIT \
+#  define DIAGNOSTICS_PROD_EXCEPTIONLESS_BLOCK_EXIT  \
     DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(::diagnostics::LEVEL_PROD,\
-                                              DIAGNOSTICS_CUSTOM_FIELD, \
+                                              DIAGNOSTICS_NR_WHAT_DEFAULT, \
                                               true,\
                                               DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
                                               DIAGNOSTICS_BASE_EXCEPTION_TYPE,\
-                                              DIAGNOSTICS_BASE_EXCEPTION_NAME,\
-                                              DIAGNOSTICS_BASE_EXCEPTION_WHAT)
+                                              DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT)
 
-#if DIAGNOSTICS_PROD__LEVEL__ > 0
+#endif
+
+
+#if DIAGNOSTICS_DEBUG__LEVEL__ > 0
 
 #  define DIAGNOSTICS_PROD_CHECK(NAME,COND) \
-    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_PROD,DIAGNOSTICS_CUSTOM_FIELD,NAME,COND,#COND,DIAGNOSTICS_FAILED_ASSERT_ACTION)
-#  define DIAGNOSTICS_PROD_CHECK1(NAME,COND,WHAT) \
-    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_PROD,DIAGNOSTICS_CUSTOM_FIELD,NAME,COND,WHAT,DIAGNOSTICS_FAILED_ASSERT_ACTION)
+    DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_PROD,NAME,\
+                           DIAGNOSTICS_NR_WHAT_DEFAULT,\
+                           "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
+                           (COND),\
+                           DIAGNOSTICS_FAILED_CHECK_ACTION)
+#  define DIAGNOSTICS_PROD_CHECK1(NAME,COND,STR_WHAT) \
+    DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_PROD,NAME,\
+                           DIAGNOSTICS_NR_WHAT_DEFAULT,\
+                           ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
+                           (COND),\
+                           DIAGNOSTICS_FAILED_CHECK_ACTION)
 
 #else
 
-#  define DIAGNOSTICS_PROD_CHECK(NAME,COND)       do { if(!(COND)) DIAGNOSTICS_FAILED_CHECK_ACTION(LEVEL,DIAGNOSTICS_CUSTOM_FIELD,NAME,#COND); } while(false)
-#  define DIAGNOSTICS_PROD_CHECK1(NAME,COND,WHAT) do { if(!(COND)) DIAGNOSTICS_FAILED_CHECK_ACTION(LEVEL,DIAGNOSTICS_CUSTOM_FIELD,NAME,WHAT); } while(false)
+#  define DIAGNOSTICS_PROD_CHECK(NAME,COND) \
+    do { if(!(COND)) DIAGNOSTICS_FAILED_CHECK_ACTION(LEVEL,NAME,DIAGNOSTICS_NR_WHAT_DEFAULT,#COND); } while(false)
+#  define DIAGNOSTICS_PROD_CHECK1(NAME,COND,STR_WHAT) \
+    do { if(!(COND)) DIAGNOSTICS_FAILED_CHECK_ACTION(LEVEL,NAME,DIAGNOSTICS_NR_WHAT_DEFAULT,(STR_WHAT)); } while(false)
 
 #endif
 

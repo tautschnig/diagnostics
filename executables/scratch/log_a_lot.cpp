@@ -23,7 +23,7 @@ int main()
     Logging_Config::init();
 
     for(int i=0;i<1024*1024;++i)
-	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_TRACE,0,"xxx","YY");
+	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_TRACE,0,"xxx");
     return 0;
 }
 catch(::diagnostics::Exception & e){

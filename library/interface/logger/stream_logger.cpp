@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] Implementation of the @ref Stream_Logger class
  *
- * $Id: stream_logger.cpp,v 1.5 2003/05/17 23:36:44 christian Exp $
+ * $Id: stream_logger.cpp,v 1.6 2003/06/15 01:33:35 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -35,7 +35,7 @@ void Stream_Logger::log(Record const & record)
     using ::diagnostics::internal::to_string;
     m_stream << record << ::std::endl;
     if(!m_stream.good()) 
-	DIAGNOSTICS_PANIC_LOG("Stream Logger is unable to write record",to_string(record));
+	DIAGNOSTICS_PANIC_LOG("Stream Logger is unable to write record: " + to_string(record));
 }
 
 void Stream_Logger::close()

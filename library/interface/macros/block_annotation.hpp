@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/block_annotation.hpp
  *
- * $Id: block_annotation.hpp,v 1.5 2003/06/09 23:21:23 christian Exp $
+ * $Id: block_annotation.hpp,v 1.6 2003/06/15 01:33:37 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -24,25 +24,22 @@ INTERNAL_NAMESPACE_BEGIN;
  * @brief helper for enter/exit log-messages. Constructor sends the enter,
  * destructor sends the exit record.
  */
-template<Type_t TYPE_ENTER,Type_t TYPE_EXIT,Level_t LEVEL,int CUSTOM,int LINE>
+template<Type_t TYPE_ENTER,Type_t TYPE_EXIT,Level_t LEVEL,int NR_WHAT,int LINE>
 class Block_Guard
 {
 public:
-    inline Block_Guard(::std::string const & name,
-		       ::std::string const & what,
+    inline Block_Guard(::std::string const & str_what,
 		       char const * const base_file_name,
 		       char const * const file_name) :
-	m_name(name),
-	m_what(what),
+	m_str_what(str_what),
 	m_base_file_name(base_file_name),
 	m_file_name(file_name)
     {
 	::DIAGNOSTICS_NAMESPACE::Logging_Facility::log
 	      (LEVEL, 
 	       TYPE_ENTER,
-	       CUSTOM,
-	       m_name,
-	       m_what,
+	       NR_WHAT,
+	       m_str_what,
 	       m_base_file_name,
 	       m_file_name,
 	       LINE);
@@ -52,16 +49,14 @@ public:
 	::DIAGNOSTICS_NAMESPACE::Logging_Facility::log
 	      (LEVEL, 
 	       TYPE_EXIT,
-	       CUSTOM,
-	       m_name,
-	       m_what,
+	       NR_WHAT,
+	       m_str_what,
 	       m_base_file_name,
 	       m_file_name,
 	       LINE);
     }
 private:
-    ::std::string const m_name;
-    ::std::string const m_what;
+    ::std::string const m_str_what;
     char const * const m_base_file_name;
     char const * const m_file_name;
 };
@@ -82,14 +77,14 @@ DIAGNOSTICS_NAMESPACE_END;
  *
  * @test library/interface/macros/block_annotation.t.cpp
  */
-#define DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL,TYPE_ENTER,TYPE_EXIT,CUSTOM,NAME,WHAT) \
+#define DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL,TYPE_ENTER,TYPE_EXIT,NR_WHAT,STR_WHAT) \
           ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Block_Guard< \
-                          TYPE_ENTER, \
-                          TYPE_EXIT, \
-                          LEVEL, \
-                          CUSTOM, \
+                          (TYPE_ENTER), \
+                          (TYPE_EXIT), \
+                          (LEVEL), \
+                          (NR_WHAT), \
                           __LINE__ > \
-				diagnostics__internal__block_guard(NAME,WHAT, DIAGNOSTICS_BASE_FILE, __FILE__)
+				diagnostics__internal__block_guard((STR_WHAT), DIAGNOSTICS_BASE_FILE, __FILE__)
 
 
 /**
@@ -99,8 +94,8 @@ DIAGNOSTICS_NAMESPACE_END;
  *
  * @test library/interface/macros/block_annotation.t.cpp
  */
-#define DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL,TYPE_ENTER,TYPE_EXIT,CUSTOM,NAME,WHAT) \
-          do { DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL,TYPE_ENTER,TYPE_EXIT,CUSTOM,NAME,WHAT); { 
+#define DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL,TYPE_ENTER,TYPE_EXIT,NR_WHAT,STR_WHAT) \
+          do { DIAGNOSTICS_BASE_BLOCK_GUARD((LEVEL),(TYPE_ENTER),(TYPE_EXIT),(NR_WHAT),(STR_WHAT)); { 
 /**
  * @brief closes a @ref DIAGNOSTICS_BASE_BLOCK_ENTER.
  */

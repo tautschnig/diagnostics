@@ -2,7 +2,7 @@
  * @file "library/interface/frame/logging_facility.t.cpp"
  * @brief [LEVEL: alpha] testing @ref Logging_Facility
  *
- * $Id: logging_facility.t.cpp,v 1.9 2003/06/09 23:21:15 christian Exp $
+ * $Id: logging_facility.t.cpp,v 1.10 2003/06/15 01:33:32 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -90,7 +90,7 @@ void register_send_unregister(Test_Data & test_data)
 void log_1024_1024(Test_Data & data)
 {
     for(int i=0;i<1024*1024;++i)
-	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_TRACE,0,"xxx","YY");
+	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_TRACE,0,"xxxYY");
 }
 
 

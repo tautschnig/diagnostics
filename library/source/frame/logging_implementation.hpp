@@ -1,7 +1,7 @@
 /**
  * @file "library/source/frame/logging_implementation.hpp"
  *
- * $Id: logging_implementation.hpp,v 1.6 2003/06/09 23:21:40 christian Exp $
+ * $Id: logging_implementation.hpp,v 1.7 2003/06/15 01:33:56 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -123,8 +123,7 @@ public:
      *
      * @throw never -- and if it throws, everything is lost. 
      */
-    static void panic_log(::std::string const & name,
-			  ::std::string const & what,
+    static void panic_log(::std::string const & what,
 			  char const * const base_file_name,
 			  char const * const file_name,
 			  int const line);
@@ -142,9 +141,8 @@ public:
      */
     inline void log(Level_t const level,
 		    Type_t const type,
-		    int const custom,
-		    ::std::string const & name,
-		    ::std::string const & what,
+		    int const nr_what,
+		    ::std::string const & str_what,
 		    char const * const base_file_name,
 		    char const * const file_name,
 		    int const line);
@@ -175,11 +173,11 @@ private:
      * @brief process id of the process
      */
     Pid_t m_pid;
-    static int const m_hostname_max_len=512;
+    static int const m_HOSTNAME_MAX_LEN=512;
     /*
      * @brief hostname where the process is running
      */
-    char m_hostname[m_hostname_max_len];
+    char m_hostname[m_HOSTNAME_MAX_LEN];
     /*
      * @brief time when the singleton is constructed
      */
@@ -201,28 +199,27 @@ Logging_Implementation* Logging_Implementation::instance()
 ////////////////////////////////////////////////////////////////////////////////
 
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-#  define DIAGNOSTICS_RECORD(level,type,custom,name,what,base_file_name,file_name,line) \
+#  define DIAGNOSTICS_RECORD(level,type,nr_what,str_what,base_file_name,file_name,line) \
     Sec_t sec; \
     Usec_t usec; \
     Platform::get_time(sec,usec); \
-    Record record(level,type,custom,name,what,base_file_name,file_name,line, \
+    Record record(level,type,nr_what,str_what,base_file_name,file_name,line, \
 		  m_pid,Platform::get_tid(),sec,usec,m_hostname)
 #else 
-#  define DIAGNOSTICS_RECORD(level,type,custom,name,what,base_file_name,file_name,line) \
-    Record record(level,type,custom,name,what,base_file_name,file_name,line)
+#  define DIAGNOSTICS_RECORD(level,type,nr_what,str_what,base_file_name,file_name,line) \
+    Record record(level,type,nr_what,str_what,base_file_name,file_name,line)
 #endif
 
 
 void Logging_Implementation::log(Level_t const level,
 				 Type_t const type,
-				 int const custom,
-				 ::std::string const & name,
-				 ::std::string const & what,
+				 int const nr_what,
+				 ::std::string const & str_what,
 				 char const * const base_file_name,
 				 char const * const file_name,
 				 int const line)
 {
-    DIAGNOSTICS_RECORD(level,type,custom,name,what,base_file_name,file_name,line);
+    DIAGNOSTICS_RECORD(level,type,nr_what,str_what,base_file_name,file_name,line);
 
     Loggers_t::iterator current(m_loggers.begin());
     Loggers_t::iterator const end(m_loggers.end());
@@ -232,14 +229,12 @@ void Logging_Implementation::log(Level_t const level,
 }
 
 
-
 INTERNAL_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 
-#define DIAGNOSTICS_PANIC_LOG_INTERNAL(NAME,WHAT)\
+#define DIAGNOSTICS_PANIC_LOG_INTERNAL(WHAT)\
   ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Logging_Implementation::panic_log( \
-   NAME, \
    WHAT, \
    DIAGNOSTICS_BASE_FILE, \
   __FILE__, \

@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref Local_Test_System_Backend
  *
- * $Id: local_test_system_backend.cpp,v 1.6 2003/06/09 23:21:36 christian Exp $
+ * $Id: local_test_system_backend.cpp,v 1.7 2003/06/15 01:33:48 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -43,15 +43,17 @@ int Local_Test_System_Backend::main(int const argc,char const * const * const ar
 					  argc,argv,"test/test.dat","test/result.log"); 
 	    test_system.add(suite); 
 	    test_system.run(); 
+
 	} 
     catch(::diagnostics::Exception & e) { 
-	DIAGNOSTICS_PANIC_LOG(e.name(),e.what());
-	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,0,e.name(),e.what());
+	DIAGNOSTICS_PANIC_LOG(::std::string("excep.name=\"")+e.name()+"\" execp.what=\""+e.what()+"\"");
+	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,0,
+			     ::std::string("excep.name=\"")+e.name()+"\" execp.what=\""+e.what()+"\"");
 	result=-1;
     }
     catch(...) { 
-	DIAGNOSTICS_PANIC_LOG("Unknown Exception","");
-	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,0,"Unknown Exception","");
+	DIAGNOSTICS_PANIC_LOG("Unknown Exception");
+	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,0,"");
 	result=-1;
     }
     return result; 

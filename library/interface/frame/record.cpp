@@ -1,7 +1,7 @@
 /**
  * @file "library/interface/frame/record.cpp"
  *
- * $Id: record.cpp,v 1.2 2003/06/09 23:21:16 christian Exp $
+ * $Id: record.cpp,v 1.3 2003/06/15 01:33:33 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -14,9 +14,8 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 
 Record::Record(Level_t const level,
 	       Type_t const type,
-	       int const custom,
-	       ::std::string const & name,
-	       ::std::string const & what,
+	       int const nr_what,
+	       ::std::string const & str_what,
 	       char const * const base_file_name,
 	       char const * const file_name,
 	       int const line
@@ -31,9 +30,8 @@ Record::Record(Level_t const level,
 	       ) 
     : m_level(level),
       m_type(type),
-      m_custom(custom),
-      m_name(name),
-      m_what(what),
+      m_nr_what(nr_what),
+      m_str_what(str_what),
       m_base_file_name(base_file_name),
       m_file_name(file_name),
       m_line(line)
@@ -51,9 +49,8 @@ Record::Record(Level_t const level,
 Record::Record(Self const & other) 
     : m_level(other.m_level),
       m_type(other.m_type),
-      m_custom(other.m_custom),
-      m_name(other.m_name),
-      m_what(other.m_what),
+      m_nr_what(other.m_nr_what),
+      m_str_what(other.m_str_what),
       m_base_file_name(other.m_base_file_name),
       m_file_name(other.m_file_name),
       m_line(other.m_line)
@@ -72,9 +69,8 @@ Record & Record::operator=(Self const & other)
 {
     m_level=other.m_level;
     m_type=other.m_type;
-    m_custom=other.m_custom;
-    m_name=other.m_name;
-    m_what=other.m_what;
+    m_nr_what=other.m_nr_what;
+    m_str_what=other.m_str_what;
     m_base_file_name=other.m_base_file_name;
     m_file_name=other.m_file_name;
     m_line=other.m_line;
@@ -92,9 +88,8 @@ bool Record::operator==(Self const & other) const
 {
     return m_level==other.m_level
 	&& m_type==other.m_type
-	&& m_custom==other.m_custom
-	&& m_name==other.m_name
-	&& m_what==other.m_what
+	&& m_nr_what==other.m_nr_what
+	&& m_str_what==other.m_str_what
 	&& m_base_file_name==other.m_base_file_name
 	&& m_file_name==other.m_file_name
 	&& m_line==other.m_line
@@ -117,9 +112,8 @@ DIAGNOSTICS_NAMESPACE_END;
     
     stream << level_to_string(record.level()) << " "
 	   << type_to_string(record.type()) << " "
-	   << record.custom() << " " 
-	   << record.name() << " " 
-	   << record.what() << " ["
+	   << record.nr_what() << " " 
+	   << record.str_what() << " ["
 	   << record.base_file_name() << " "
 	   << record.file_name() << " "
 	   << record.line() << "] "

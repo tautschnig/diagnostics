@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] The @ref Record class
  *
- * $Id: record.hpp,v 1.12 2003/06/09 23:21:17 christian Exp $
+ * $Id: record.hpp,v 1.13 2003/06/15 01:33:34 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -78,9 +78,8 @@ public:
      */
     Record(Level_t const level,
 	   Type_t const type,
-	   int const custom,
-	   ::std::string const & name,
-	   ::std::string const & what,
+	   int const nr_what,
+	   ::std::string const & str_what,
 	   char const * const base_file_name,
 	   char const * const file_name,
 	   int const line
@@ -125,14 +124,13 @@ public:
      * @{
      */
 public:
-    inline Level_t               level()        const   { return m_level; }
-    inline Type_t                type()         const   { return m_type; }
-    inline ::std::string const & name()         const   { return m_name; }
-    inline ::std::string const & what()         const   { return m_what; }
-    inline ::std::string const & base_file_name() const { return m_base_file_name; }
-    inline ::std::string const & file_name()    const   { return m_file_name; }
-    inline int                   line()         const   { return m_line; }
-    inline int                   custom()       const   { return m_custom; }
+    inline Level_t               level()          const   { return m_level; }
+    inline Type_t                type()           const   { return m_type; }
+    inline int                   nr_what()        const   { return m_nr_what; }
+    inline ::std::string const & str_what()       const   { return m_str_what; }
+    inline ::std::string const & base_file_name() const   { return m_base_file_name; }
+    inline ::std::string const & file_name()      const   { return m_file_name; }
+    inline int                   line()           const   { return m_line; }
     
 						
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
@@ -152,9 +150,8 @@ public:
 private:
     Level_t m_level;
     Type_t m_type;
-    int m_custom;
-    ::std::string m_name;
-    ::std::string m_what;
+    int m_nr_what;
+    ::std::string m_str_what;
     ::std::string m_base_file_name;
     ::std::string m_file_name;
     int m_line;

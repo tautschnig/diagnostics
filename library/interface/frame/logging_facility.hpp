@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] The @ref Logging_Facility facade
  *
- * $Id: logging_facility.hpp,v 1.13 2003/06/09 23:21:14 christian Exp $
+ * $Id: logging_facility.hpp,v 1.14 2003/06/15 01:33:31 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -52,17 +52,24 @@ public:
     /**
      * @brief The main interface into the logging framework. 
      *
-     * @a name should contain the static information of the log
-     * message, such as the name of a trace point. @a what should
-     * contain the dynamic part of the log message, such as a value of
-     * some variable at a trace point. The distinction between @a name
-     * and @a what is somewhat fuzzy, however, for each @a type of
-     * message, we give a definition of the contents of both
-     * arguments.  @a base_file_name contains the name of the file
-     * which was the root of the include graph, i.e., if an error in
-     * an included pice of code occurs, @a base_file_name is the name
-     * of file which included the code. @a file_name is set to
-     * __FILE__ and @a line to __LINE__.
+     * @a nr_what is a numerical field which is for unconstrained use
+     * by the client. It is intended to allow the client quick
+     * classification of the log-messages. I use it in most cases for
+     * describing a further log-level of production level log-messages
+     * and for encoding the packge which is generating the log-message. 
+     * However, this is a personal convention.
+     *
+     * @a str_what is string field which is for unconstrained use by
+     * the client. All components of this library produce str_what
+     * fields with entries of the form "field=\"content\"".  Again,
+     * this is a convention -- which I personally adopted for other
+     * packages, too.
+     *
+     * @a base_file_name contains the name of the file which was the
+     * root of the include graph, i.e., if an error in an included
+     * pice of code occurs, @a base_file_name is the name of file
+     * which included the code. @a file_name is set to __FILE__ and @a
+     * line to __LINE__.
      *
      * These arguments are used to construct a @ref Record which is
      * then presented to each @ref Logger which is registered to the
@@ -77,9 +84,8 @@ public:
      */
     static void log(Level_t const level,
 		    Type_t const type,
-		    int const custom,
-		    ::std::string const & name,
-		    ::std::string const & what,
+		    int const nr_what,
+		    ::std::string const & str_what,
 		    char const * const base_file_name,
 		    char const * const file_name,
 		    int const line);
@@ -93,8 +99,7 @@ public:
      *
      * @throw never -- and if it throws, everything is lost. 
      */
-    static void panic_log(::std::string const & name,
-			  ::std::string const & what,
+    static void panic_log(::std::string const & what,
 			  char const * const base_file_name,
 			  char const * const file_name,
 			  int const line);
@@ -111,16 +116,15 @@ DIAGNOSTICS_NAMESPACE_END;
  *
  * @param LEVEL must be of type @ref Level_t
  * @param TYPE must of type @ref Type_t
- * @param NAME must be convertible to ::std::string (should represent static information)
- * @param WHAT must be convertible to ::std::string (should represent dynamic information)
+ * @param NR_WHAT must be convertible to int (numerical field which is uninterpreted by the frame)
+ * @param STR_WHAT must be convertible to ::std::string (string field which is uninterpreted by the frame)
  */
-#define DIAGNOSTICS_BASE_LOG(LEVEL,TYPE,CUSTOM,NAME,WHAT) \
+#define DIAGNOSTICS_BASE_LOG(LEVEL,TYPE,NR_WHAT,STR_WHAT) \
 ::DIAGNOSTICS_NAMESPACE::Logging_Facility::log( \
 (LEVEL), \
 (TYPE),  \
-(CUSTOM), \
-(NAME), \
-(WHAT), \
+(NR_WHAT), \
+(STR_WHAT), \
 DIAGNOSTICS_BASE_FILE, \
 __FILE__, \
 __LINE__)
@@ -130,12 +134,10 @@ __LINE__)
  * @brief basis for all panic logging -- adds the basefile, file and line
  * and sends calls @ref Logging_Facility::panic_log.
  *
- * @param NAME must be convertible to ::std::string (should represent static information)
- * @param WHAT must be convertible to ::std::string (should represent dynamic information)
+ * @param WHAT must be convertible to ::std::string
  */
-#define DIAGNOSTICS_PANIC_LOG(NAME,WHAT) \
+#define DIAGNOSTICS_PANIC_LOG(WHAT) \
 ::DIAGNOSTICS_NAMESPACE::Logging_Facility::panic_log( \
- NAME, \
  WHAT, \
 DIAGNOSTICS_BASE_FILE, \
 __FILE__, \

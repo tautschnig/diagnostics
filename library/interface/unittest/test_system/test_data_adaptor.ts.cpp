@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_data_adaptor.ts.cpp
  * @brief [LEVEL: alpha] Implementation of the compliance test for @ref Test_Data_Adaptor
  *
- * $Id: test_data_adaptor.ts.cpp,v 1.5 2003/05/21 11:37:41 christian Exp $
+ * $Id: test_data_adaptor.ts.cpp,v 1.6 2003/06/15 01:33:51 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -78,7 +78,7 @@ void Test_Data_Adaptor_Compliance::operator()(Test_Data & test_data) const
 	TEST_ASSERT1(Test_Exception,false,"caught Test_System_Exception '" + t.what() + "' where none should come");
     }
     catch(...){
-	TEST_TRACE("m_adaptor->get(\"1\") caused an exception (not an Test_System_Exception)","");
+	TEST_TRACE("m_adaptor->get(\"1\") caused an exception (not an Test_System_Exception)");
     }
 
     // compare data of Test_Data_Source

@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/invariance_annotation.hpp
  *
- * $Id: invariance_annotation.hpp,v 1.5 2003/06/09 23:21:30 christian Exp $
+ * $Id: invariance_annotation.hpp,v 1.6 2003/06/15 01:33:43 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -88,38 +88,39 @@ DIAGNOSTICS_NAMESPACE_END;
 	    internal__invariance_guard(this,&Self::m_class_invariance); try { 
 
 
-#define DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE1(LEVEL,CUSTOM) \
+#define DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE1(LEVEL,NR_WHAT) \
 	      catch(::diagnostics::unittest::Test_Exception & e) { \
 		  DIAGNOSTICS_BASE_LOG(LEVEL, \
 				       ::diagnostics::TYPE_TRACE, \
-                                       CUSTOM, \
-				       ::std::string("Exit by Exception -- Invariance check produced: ") + e.name(), \
-				       e.what()); \
+                                       NR_WHAT, \
+				       "type=\"dropping_exception\" reason=\"invariance_throws_during_destruction\" excep.name=\"" \
+				       + e.name() \
+				       + "\" execp.what=\"" \
+				       + e.what() \
+				       + "\""); \
 	      } 
-#define DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE0(LEVEL,CUSTOM) 
+#define DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE0(LEVEL,NR_WHAT) 
 
-#define DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL,CUSTOM,HANDLE_TE_EXLPLICITLY,BASE,NAME,WHAT) \
+#define DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL,NR_WHAT,HANDLE_TE_EXLPLICITLY,BASE,STR_WHAT) \
           } \
           catch(...) { \
               internal__invariance_guard.no_final_check(); \
 	      try { \
 		  this->m_class_invariance(); \
 	      } \
-              DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE,HANDLE_TE_EXLPLICITLY)((LEVEL),(CUSTOM)) \
+              DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE,HANDLE_TE_EXLPLICITLY)((LEVEL),(NR_WHAT)) \
 	      catch(BASE & e) { \
 		  DIAGNOSTICS_BASE_LOG((LEVEL), \
 				       ::diagnostics::TYPE_TRACE, \
-                                       (CUSTOM), \
-				       ::std::string("Exit by Exception -- Invariance check produced: ") \
-                                       + NAME(e), \
-				       WHAT(e)); \
+                                       (NR_WHAT), \
+				       "type=\"dropping_exception\" reason=\"invariance_throws_during_destruction\" ") \
+                                       + STR_WHAT(e)); \
 	      } \
 	      catch(...){ \
 		  DIAGNOSTICS_BASE_LOG((LEVEL), \
 				       ::diagnostics::TYPE_TRACE, \
-                                       (CUSTOM), \
-				       "Exit by Exception -- Invariance check produced: Unknown Exception", \
-				       ""); \
+                                       (NR_WHAT), \
+				       "type=\"dropping_exception\" reason=\"invariance_throws_during_destruction\""); \
 	      } \
 	      throw; \
 	  } \

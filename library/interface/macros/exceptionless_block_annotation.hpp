@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/exceptionless_block_annotation.hpp
  *
- * $Id: exceptionless_block_annotation.hpp,v 1.4 2003/06/09 23:21:27 christian Exp $
+ * $Id: exceptionless_block_annotation.hpp,v 1.5 2003/06/15 01:33:40 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -26,11 +26,16 @@
        try { 
 
 
-#define DIAGNOSTICS_INTERNAL_EXCEPTIONLESS_HANDLE_TE0(LEVEL,RETHROW) 
+#define DIAGNOSTICS_INTERNAL_EXCEPTIONLESS_HANDLE_TE0(LEVEL,RETHROW,NR_WHAT) 
 
-#define DIAGNOSTICS_INTERNAL_EXCEPTIONLESS_HANDLE_TE1(LEVEL,RETHROW) \
+#define DIAGNOSTICS_INTERNAL_EXCEPTIONLESS_HANDLE_TE1(LEVEL,RETHROW,NR_WHAT) \
     catch(::diagnostics::unittest::Test_Exception & e) { \
-      DIAGNOSTICS_BASE_LOG(LEVEL,::diagnostics::TYPE_UNEXPECTED_EXCEPTION,0,e.name(),e.what()); \
+      DIAGNOSTICS_BASE_LOG(LEVEL,::diagnostics::TYPE_UNEXPECTED_EXCEPTION,(NR_WHAT), \
+			   ("execp.name=\"" \
+			   + e.name() \
+			   + "\" execp.what=\"" \
+			   + e.what() \
+			   + "\"")); \
       if(RETHROW) throw; \
     } 
 
@@ -59,15 +64,15 @@
  *
  * @test library/interface/macros/exceptionless_block_annotation.t.cpp
  */
-#define DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL,CUSTOM,RETHROW,HANDLE_TE_EXLPLICITLY,BASE,NAME,WHAT) \
+#define DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL,NR_WHAT,RETHROW,HANDLE_TE_EXLPLICITLY,BASE,STR_WHAT) \
     } \
-    DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_EXCEPTIONLESS_HANDLE_TE,HANDLE_TE_EXLPLICITLY)(LEVEL,RETHROW) \
+    DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_EXCEPTIONLESS_HANDLE_TE,HANDLE_TE_EXLPLICITLY)(LEVEL,RETHROW,NR_WHAT) \
     catch(BASE & e) { \
-      DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_UNEXPECTED_EXCEPTION,(CUSTOM),NAME(e),WHAT(e)); \
+      DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_UNEXPECTED_EXCEPTION,(NR_WHAT),STR_WHAT(e)); \
       if(RETHROW) throw; \
     } \
     catch(...) { \
-      DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_UNEXPECTED_EXCEPTION,(CUSTOM),"Unknown Exception",""); \
+      DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_UNEXPECTED_EXCEPTION,(NR_WHAT),""); \
       if(RETHROW) throw; \
     } } while(false)
 
