@@ -13,9 +13,24 @@ TEST_NAMESPACE_BEGIN;
 
 struct Record_Vector
 {
+    /**
+     * @brief returns a vector of Records. These Records are used by
+     * other tests as sample sequences of logged records.
+     */
     virtual ::std::vector< ::diagnostics::Record> records()=0;
+
+    /**
+     * @brief checks whether a @ref Test_Run_Result @a t contains the
+     * correct results under the assumption that it has been fed with
+     * the records from @ref records(). @a logging has to be set to
+     * true, iff the record sequence was filtered by a @ref
+     * Test_Logger. @a target_level must be set to the used
+     * target_level, i.e., it has to be equal @a t.target_level. This
+     * is legacy, the redudency might be removed in the future.
+     */
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false)=0;
+		       bool const logging,
+		       Level_t const target_level)=0;
     virtual ~Record_Vector() {}
 
     virtual Record_Vector* clone() const=0;
@@ -43,7 +58,8 @@ struct Empty_Trace_0sec_0usec
     virtual Record_Vector* clone() const;
     virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false);
+		       bool const logging,
+		       Level_t const target_level);
 };
 
 
@@ -55,7 +71,8 @@ struct Empty_Trace_1sec_1usec_No_Carry
     virtual Record_Vector* clone() const;
     virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false);
+		       bool const logging,
+		       Level_t const target_level);
 };
 
 
@@ -68,7 +85,8 @@ struct Empty_Trace_1sec_1usec_With_Carry
     virtual Record_Vector* clone() const;
     virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false);
+		       bool const logging,
+		       Level_t const target_level);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -79,7 +97,8 @@ struct Trace_With_One_Failure
     virtual Record_Vector* clone() const;
     virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false);
+		       bool const logging,
+		       Level_t const target_level);
 };
 
 
@@ -91,7 +110,8 @@ struct Trace_With_One_Invalidation
     virtual Record_Vector* clone() const;
     virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false);
+		       bool const logging,
+		       Level_t const target_level);
 };
 
 
@@ -103,7 +123,8 @@ struct Trace_With_One_Failed_Check
     virtual Record_Vector* clone() const;
     virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false);
+		       bool const logging,
+		       Level_t const target_level);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -114,7 +135,8 @@ struct Trace_With_All_Level_Type_Combinations
     virtual Record_Vector* clone() const;
     virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false);
+		       bool const logging,
+		       Level_t const target_level);
     
     static void inner_records(::std::vector< ::diagnostics::Record> & result);
 };
@@ -127,7 +149,8 @@ struct Trace_With_All_Level_Type_Combinations_Times_2
     virtual Record_Vector* clone() const;
     virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false);
+		       bool const logging,
+		       Level_t const target_level);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -138,7 +161,8 @@ struct Trace_With_Two_Test_Case_Enter_Msgs
     virtual Record_Vector* clone() const;
     virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false);
+		       bool const logging,
+		       Level_t const target_level);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -149,7 +173,8 @@ struct Trace_With_No_Test_Case_Enter
     virtual Record_Vector* clone() const;
     virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false);
+		       bool const logging,
+		       Level_t const target_level);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -160,7 +185,8 @@ struct Trace_With_Two_Test_Case_Exits
     virtual Record_Vector* clone() const;
     virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false);
+		       bool const logging,
+		       Level_t const target_level);
 };
 
 #undef PUSH_RECORD
