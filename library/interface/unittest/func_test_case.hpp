@@ -4,7 +4,7 @@
  * @brief [LEVEL: alpha] Func_Test_Case class and @ref
  * create_func_test_case builder.
  *
- * $Id: func_test_case.hpp,v 1.8 2003/04/27 13:23:20 christian Exp $
+ * $Id: func_test_case.hpp,v 1.9 2003/05/08 14:56:19 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -89,13 +89,13 @@ public:
      * parameters as well as the error conditions are the same as in
      * @ref Std_Test_Case::Std_Test_Case.
      */
-    inline Func_Test_Case(Function_t const & func,
-			  ::std::string const & name,
-			  int const timeout,
-			  bool const is_rerunable,
-			  bool const testable_at_prod,
-			  bool const testable_at_debug,
-			  bool const testable_at_audit);
+    Func_Test_Case(Function_t const & func,
+		   ::std::string const & name,
+		   int const timeout,
+		   bool const is_rerunable,
+		   bool const testable_at_prod,
+		   bool const testable_at_debug,
+		   bool const testable_at_audit);
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////
