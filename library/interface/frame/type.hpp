@@ -22,10 +22,42 @@ typedef enum {
 
     type_unexpected_exception=9,
     type_wrong_exception=10,
+    type_missing_exception=11,
 
-    type_testcase_enter=11,
-    type_testcase_exit=12
+    type_testcase_enter=12,
+    type_testcase_exit=13
 } Type_t;
+
+
+inline char const * type_to_string(Type_t const type) 
+{
+    char const * const type_map[]= 
+	{ "block_enter",
+	  "block_exit",
+	  
+	  "procedure_enter",
+	  "procedure_exit",
+				
+	  "method_enter",
+	  "method_exit",
+				
+	  "trace",
+	  "trace_binary",
+				
+	  "failed_assertion",
+				
+	  "unexpected_exception",
+	  "wrong_exception",
+	  "missing_exception",
+
+	  "testcase_enter",
+	  "testcase_exit",
+ 
+          "unknown"};
+
+    return (type>type_testcase_exit ? type_map[type_testcase_exit+1] : type_map[type]);
+}
+
 
 DIAGNOSTICS_NAMESPACE_END;
 

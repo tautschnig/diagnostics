@@ -13,6 +13,13 @@ typedef enum {
     level_test=3
 } Level_t;
 
+inline char const * level_to_string(Level_t const level) 
+{
+    char const * const level_map[]= {"PRO","DEB","AUD","TES","UNK"};
+    return (level>level_test ? level_map[level_test+1] : level_map[level]);
+}
+
+
 DIAGNOSTICS_NAMESPACE_END;
 
 #endif
