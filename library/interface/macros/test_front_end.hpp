@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/test_front_end.hpp
  *
- * $Id: test_front_end.hpp,v 1.13 2003/06/15 01:33:45 christian Exp $
+ * $Id: test_front_end.hpp,v 1.14 2003/06/15 02:12:06 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -40,7 +40,6 @@
 #ifndef TEST_FAILED_CHECK_ACTION
 #  define TEST_FAILED_CHECK_ACTION(LEVEL,NAME,NR_WHAT,STR_WHAT) throw NAME(STR_WHAT)
 #endif
-
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -84,14 +83,14 @@
                                ::diagnostics::TYPE_PROCEDURE_ENTER,\
                                ::diagnostics::TYPE_PROCEDURE_EXIT,\
                                0, \
-                               ::std::string("procedure=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                               ::std::string("procedure=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 #define TEST_PROCEDURE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #define TEST_PROCEDURE_GUARD(STR_WHAT) \
   DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_TEST,\
                                ::diagnostics::TYPE_PROCEDURE_ENTER,\
                                ::diagnostics::TYPE_PROCEDURE_EXIT,\
                                0, \
-                               ::std::string("procedure=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                               ::std::string("procedure=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 
 
 #define TEST_METHOD_ENTER(STR_WHAT) \
@@ -99,14 +98,14 @@
                                ::diagnostics::TYPE_METHOD_ENTER,\
                                ::diagnostics::TYPE_METHOD_EXIT,\
                                0, \
-                               ::std::string("method=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                               ::std::string("method=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 #define TEST_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #define TEST_METHOD_GUARD(STR_WHAT) \
   DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_TEST,\
                                ::diagnostics::TYPE_METHOD_ENTER,\
                                ::diagnostics::TYPE_METHOD_EXIT,\
                                0, \
-                               ::std::string("method=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                               ::std::string("method=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 
 
 ////////////////////////////////////////////////////////////////////////////////

@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/throwing_block_annotation.hpp
  *
- * $Id: throwing_block_annotation.hpp,v 1.6 2003/06/15 01:33:46 christian Exp $
+ * $Id: throwing_block_annotation.hpp,v 1.7 2003/06/15 02:12:07 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -25,10 +25,10 @@
        try { 
 
 
-#define DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER(EXCEP,PRED,TAIL)
-                           ("expected.name=\"" #EXCEP "\" expected.predicate=\"" #PRED "\" " + TAIL)
+#define DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER(EXCEP,PRED,TAIL) \
+                           (::std::string("expected.name=\"" #EXCEP "\" expected.predicate=\"" #PRED "\" ") + TAIL)
 
-#define DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER1(EXCEP,PRED)
+#define DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER1(EXCEP,PRED) \
                            ("expected.name=\"" #EXCEP "\" expected.predicate=\"" #PRED "\"")
 
 
@@ -40,7 +40,7 @@
                            ::diagnostics::TYPE_WRONG_EXCEPTION, \
                            NR_WHAT, \
                            DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER(EXCEP,PRED,\
-                           (e.name() + "\" excep.what=\"" + e.what() + "\""))); \
+                           (::std::string(e.name()) + "\" excep.what=\"" + e.what() + "\""))); \
       if(RETHROW) throw; else internal__caught_exception=true;  \
     } 
 
@@ -80,46 +80,6 @@
  * @test library/internal/macros/throwing_block_annotation.t.cpp
  */
 
-#if 0
-
-#define DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL,NR_WHAT,EXCEP,PRED,PRED_STR_WHAT,RETHROW,HANDLE_TE_EXLPLICITLY,BASE,STR_WHAT) \
-} catch(...) {throw;}
-
-#define DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL,NR_WHAT,EXCEP,PRED,PRED_STR_WHAT,RETHROW,HANDLE_TE_EXLPLICITLY,BASE,STR_WHAT) \
-    } \
-    catch(EXCEP & e) { \
-      if(!(PRED)) { \
-        DIAGNOSTICS_BASE_LOG((LEVEL), \
-                             ::diagnostics::TYPE_WRONG_EXCEPTION, \
-                             (NR_WHAT), \
-                             DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER(EXCEP,PRED,PRED_STR_WHAT(e))); \
-        if(RETHROW) throw; else internal__caught_exception=true; \
-      } \
-      else { \
-       if(RETHROW) throw; else internal__caught_exception=true;  \
-      } \
-    } \
-    DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE,HANDLE_TE_EXLPLICITLY)((LEVEL),(NR_WHAT),(RETHROW),EXCEP,PRED) \
-    catch(BASE & e) { \
-      DIAGNOSTICS_BASE_LOG((LEVEL), \
-                           ::diagnostics::TYPE_WRONG_EXCEPTION, \
-                           (NR_WHAT), \
-                           DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER(EXCEP,PRED,STR_WHAT(e))); \
-      if(RETHROW) throw; else internal__caught_exception=true; \
-    } \
-     catch(...) { \
-      DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_WRONG_EXCEPTION,(NR_WHAT),
-                           DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER1(EXCEP,PRED)); \
-      if(RETHROW) throw; else internal__caught_exception=true;  \
-    } \
-    if(!internal__caught_exception) { \
-      DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_MISSING_EXCEPTION,(NR_WHAT),
-                           DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER1(EXCEP,PRED)); \
-    } } while(false)
-
-
-
-#else
 
 #define DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL,NR_WHAT,EXCEP,PRED,PRED_STR_WHAT,RETHROW,HANDLE_TE_EXLPLICITLY,BASE,STR_WHAT) \
     } \
@@ -152,7 +112,5 @@
       DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_MISSING_EXCEPTION,(NR_WHAT), \
                            DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER1(EXCEP,PRED)); \
     } } while(false)
-
-#endif
 
 #endif

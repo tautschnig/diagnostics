@@ -2,7 +2,7 @@
  * @file "library/interface/logger/stream_logger.t.cpp"
  * @brief [LEVEL: alpha] testing @ref Stream_Logger
  *
- * $Id: stream_logger.t.cpp,v 1.4 2003/06/09 23:21:20 christian Exp $
+ * $Id: stream_logger.t.cpp,v 1.5 2003/06/15 02:12:04 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -28,14 +28,14 @@
  */
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 #  define RECORD_1 \
-    Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"name","what","base","file",1,2,3,4,5,"host")
+    Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"what","base","file",1,2,3,4,5,"host")
 #  define RECORD_2 \
-    Record r2(LEVEL_AUDIT,TYPE_TESTCASE_EXIT,1,"name1","what1","base1","file1",2,3,4,5,6,"host1")
+    Record r2(LEVEL_AUDIT,TYPE_TESTCASE_EXIT,1,"what1","base1","file1",2,3,4,5,6,"host1")
 #else 
 #  define RECORD_1 \
-    Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"name","what","base","file",1)
+    Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"what","base","file",1)
 #  define RECORD_2 \
-    Record r2(LEVEL_AUDIT,TYPE_TESTCASE_EXIT,1,"name1","what1","base1","file1",2)
+    Record r2(LEVEL_AUDIT,TYPE_TESTCASE_EXIT,1,"what1","base1","file1",2)
 #endif
 
 

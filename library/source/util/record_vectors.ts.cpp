@@ -3,7 +3,7 @@
 
 #include <diagnostics/unittest/test_exception.hpp>
 
-#define PUSH_RECORD(NAME,LEVEL,TYPE) result.push_back(CSTR_RECORD(NAME,LEVEL,TYPE))
+#define PUSH_RECORD(STR_WHAT,LEVEL,TYPE) result.push_back(CSTR_RECORD(STR_WHAT,LEVEL,TYPE))
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
@@ -12,25 +12,25 @@ TEST_NAMESPACE_BEGIN;
 #if 0
 
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-#  define CSTR_RECORD(NAME,LEVEL,TYPE) \
+#  define CSTR_RECORD(STR_WHAT,LEVEL,TYPE) \
 	  Record(LEVEL, \
 		 TYPE, \
                  0, \
-		 NAME,"","base","file",1, \
+		 STR_WHAT,"base","file",1, \
 		 10,100,1000,10000,"host" \
 		 )
 #else
-#  define CSTR_RECORD(NAME,LEVEL,TYPE) \
+#  define CSTR_RECORD(STR_WHAT,LEVEL,TYPE) \
 	  Record(LEVEL, \
 		 TYPE, \
                  0, \
-		 NAME,"","base","file",1 \
+		 STR_WHAT,"base","file",1 \
 		 )
 #endif
 
 #endif
 
-#define PUSH_RECORD(NAME,LEVEL,TYPE) result.push_back(CSTR_RECORD(NAME,LEVEL,TYPE))
+#define PUSH_RECORD(STR_WHAT,LEVEL,TYPE) result.push_back(CSTR_RECORD(STR_WHAT,LEVEL,TYPE))
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -84,7 +84,7 @@ Record_Vector* Empty_Trace_1sec_1usec_No_Carry::clone() const
     result.push_back(Record(LEVEL_TEST,
 			    TYPE_TESTCASE_ENTER,
 			    0,
-			    "empty_test_case_1sec_1usec_no_carry","","base","file",1
+			    "empty_test_case_1sec_1usec_no_carry","base","file",1
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 			    ,10,100,1000,10000,"host"
 #endif
@@ -93,7 +93,7 @@ Record_Vector* Empty_Trace_1sec_1usec_No_Carry::clone() const
     result.push_back(Record(LEVEL_TEST,
 			    TYPE_TESTCASE_EXIT,
 			    0,
-			    "empty_test_case_1sec_1usec_no_carry","","base","file",1
+			    "empty_test_case_1sec_1usec_no_carry","base","file",1
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 			    ,10,100,1001,10001,
 			    "host"
@@ -137,7 +137,7 @@ Record_Vector* Empty_Trace_1sec_1usec_With_Carry::clone() const
     result.push_back(Record(LEVEL_TEST,
 			    TYPE_TESTCASE_ENTER,
 			    0,
-			    "empty_test_case_1sec_1usec_with_carry","","base","file",1
+			    "empty_test_case_1sec_1usec_with_carry","base","file",1
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 			    ,10,100,1001,1000*1000-1,"host"
 #endif
@@ -146,7 +146,7 @@ Record_Vector* Empty_Trace_1sec_1usec_With_Carry::clone() const
     result.push_back(Record(LEVEL_TEST,
 			    TYPE_TESTCASE_EXIT,
 			    0,
-			    "empty_test_case_1sec_1usec_with_carry","","base","file",1
+			    "empty_test_case_1sec_1usec_with_carry","base","file",1
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 			    ,10,100,1003,0,"host"
 #endif

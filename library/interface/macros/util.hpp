@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/util.hpp
  *
- * $Id: util.hpp,v 1.2 2003/05/18 15:23:04 christian Exp $
+ * $Id: util.hpp,v 1.3 2003/06/15 02:12:08 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -16,6 +16,8 @@
 #define DIAGNOSTICS_BASE_STRINGIZE1(A) #A
 #define DIAGNOSTICS_BASE_STRINGIZE(A) DIAGNOSTICS_BASE_STRINGIZE1(A)
 
+//#define DIAGNOSTICS_BASE_STRING_CONCAT1(A,B,C) A B C
+//#define DIAGNOSTICS_BASE_STRING_CONCAT(A,B,C) DIAGNOSTICS_BASE_STRING_CONCAT1(A,B,C)
 
 #endif
 
