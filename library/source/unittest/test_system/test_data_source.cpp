@@ -1,11 +1,12 @@
 
-#include "library/source/unittest/test_data_handling/test_data_source.hpp"
+#include <diagnostics/unittest/test_system/test_data_source.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
 
 Test_Data_Source::~Test_Data_Source()
+    throw()
 {
 }
 

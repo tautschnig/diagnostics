@@ -15,7 +15,8 @@ public:
 	throw();
     Filter_Test_Data();
     
-    void attatch(::std::string const & prefix, Test_Data * const test_data);
+    void attatch(::std::string const & prefix, Test_Data * const test_data)
+	throw(Test_System_Exception);
 
     virtual ::std::string const & get(::std::string const & id) const
 	throw(Test_Exception,

@@ -5,7 +5,7 @@
 #include "library/source/unittest/test_data_handling/stdio_interactive_test_data_adaptor.hpp"
 #include "library/source/unittest/test_logging/simple_test_logger.hpp"
 
-#include "library/source/unittest/test_system_core/test_system_core.hpp"
+#include <diagnostics/unittest/test_system/test_system_core.hpp>
 
 #include <fstream>
 

@@ -3,7 +3,7 @@
 
 #include <diagnostics/unittest/test_data.hpp>
 
-#include "library/source/unittest/test_data_handling/test_data_source.hpp"
+#include <diagnostics/unittest/test_system/test_data_source.hpp>
 
 #include <map>
 #include <fstream>
@@ -15,7 +15,8 @@ class File_Test_Data_Source :
     public Test_Data_Source
 {
 public:
-    virtual ~File_Test_Data_Source();
+    virtual ~File_Test_Data_Source()
+	throw();
     File_Test_Data_Source()
 	throw();
 
@@ -26,9 +27,7 @@ public:
     void save(::std::string const & file_name) 
 	throw(Test_System_Exception);
 
-    bool is_initialized() const throw() {
-	return m_initialized;
-    }
+    bool is_initialized() const { return m_initialized; }
 
     virtual bool exists_entry(::std::string const & id) const 
 	throw(Test_System_Exception);

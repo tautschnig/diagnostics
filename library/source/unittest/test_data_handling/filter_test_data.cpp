@@ -19,7 +19,9 @@ Filter_Test_Data::~Filter_Test_Data()
 
     
 void Filter_Test_Data::attatch(::std::string const & prefix, Test_Data * const test_data) 
+    throw(Test_System_Exception)
 {
+    if(test_data==NULL) throw Test_System_Exception("test_data_source==NULL");
     m_prefix=prefix;
     m_test_data=test_data;
 }

@@ -2,7 +2,7 @@
 #define DIAGNOSTICS__UNITTEST__TEST_DATA_HANDLING__READ_ONLY_TEST_DATA_ADAPTOR_HPP__INCLUDE_GUARD
 
 #include <diagnostics/unittest/test_data.hpp>
-#include "library/source/unittest/test_data_handling/test_data_adaptor.hpp"
+#include <diagnostics/unittest/test_system/test_data_adaptor.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;

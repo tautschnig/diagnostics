@@ -1,10 +1,10 @@
 
-#include "library/source/unittest/test_logging/test_logger.hpp"
+#include <diagnostics/unittest/test_data.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
-Test_Logger::~Test_Logger()
+Test_Data::~Test_Data()
     throw()
 {
 }

@@ -92,6 +92,7 @@ File_Test_Data_Source::File_Test_Data_Source()
 
 
 File_Test_Data_Source::~File_Test_Data_Source() 
+    throw()
 {
 }
 
