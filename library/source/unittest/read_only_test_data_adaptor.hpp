@@ -2,19 +2,19 @@
 #define DIAGNOSTICS__UNITTEST__READ_ONLY_TEST_DATA_ADAPTOR_HPP__INCLUDE_GUARD
 
 #include <diagnostics/unittest/test_data.hpp>
-#include "library/source/unittest/test_data_source.hpp"
+#include "library/source/unittest/test_data_adaptor.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
 class Read_Only_Test_Data_Adaptor :
-    public Test_Data
+    public Test_Data_Adaptor
 {
 public:
     Read_Only_Test_Data_Adaptor();
     virtual ~Read_Only_Test_Data_Adaptor();
 
-    void attatch(Test_Data_Source * const test_data_source)
+    virtual void attatch(Test_Data_Source * const test_data_source)
 	throw(Test_System_Exception);
     
     virtual ::std::string const & get(::std::string const & id) const 

@@ -10,6 +10,7 @@
 #include "library/source/unittest/name_separators.hpp"
 #include "library/source/unittest/file_test_data_source.hpp"
 #include "library/source/unittest/read_only_test_data_adaptor.hpp"
+#include "library/source/unittest/stdio_interactive_test_data_adaptor.hpp"
 #include "library/source/unittest/filter_test_data.hpp"
 
 #include <fstream>
@@ -50,6 +51,7 @@ private:
     ::std::string m_test_data_file_name;
     ::std::string m_result_log_file_name;
     File_Test_Data_Source m_test_data_source;
+    Test_Data_Adaptor * m_test_data_adaptor;
     ::std::ofstream m_result_log_stream;
 };
 
@@ -64,12 +66,28 @@ Local_Test_System_Implementation(int const argc,
       m_result_log_file_name(default_result_log_file_name)    
 {
     m_result_log_stream.open(m_result_log_file_name.c_str());
-    if(!m_result_log_file_name.good()) throw Test_System_Exception("Could not open " + m_result_log_file_name);
-    m_test_data_source.load(m_test_data_file_name);
+    if(!m_result_log_stream.good()) throw Test_System_Exception("Could not open " + m_result_log_file_name);
+    
+    try {
+	m_test_data_source.load(m_test_data_file_name);
+    }
+    catch(Test_System_Exception & e){
+	::std::ifstream s(m_test_data_file_name.c_str());
+	if(s.good()) throw;
+	m_test_data_source.init(m_test_data_file_name);
+    }
+    
+
+
+    //m_test_data_adaptor=new Read_Only_Test_Data_Adaptor;
+    m_test_data_adaptor=new Stdio_Interactive_Test_Data_Adaptor;
+    m_test_data_adaptor->attatch(&m_test_data_source);
 }
 
 Local_Test_System_Implementation::~Local_Test_System_Implementation()
 {
+    m_test_data_source.save(m_test_data_file_name);
+    delete m_test_data_adaptor;
 }
 
 void Local_Test_System_Implementation::add(Test_Suite * const test_suite)
@@ -115,11 +133,10 @@ void Local_Test_System_Implementation::run(Test_Case const * const test_case,
     ::std::vector< ::std::string>::const_iterator const end(path.end());
     for(;current!=end;++current) test_case_path+= (*current) + DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR;
     test_case_path+=test_case->name();
+    ::std::string const test_data_filter(test_case_path+DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR);
 
-    Read_Only_Test_Data_Adaptor read_only_test_data_adaptor;
-    read_only_test_data_adaptor.attatch(&m_test_data_source);
     Filter_Test_Data test_data;
-    test_data.attatch(test_case_path,&read_only_test_data_adaptor);
+    test_data.attatch(test_data_filter,m_test_data_adaptor);
 
     TESTCASE_ENTER(test_case_path,"");
     TEST_EXCEPTIONLESS_BLOCK_ENTER;

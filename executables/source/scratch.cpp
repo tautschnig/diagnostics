@@ -69,14 +69,17 @@ public:
     Test_Case2() :
 	Super("Test_Case2",
 	      0,
-	      level_production,
+	      level_audit,
 	      true)
     {
     }
 
     virtual void run(Test_Data & test_data) const
     {
-	throw 6;
+	cout << test_data.get("1") << endl;
+
+	AUDIT_ASSERT(Test_Exception,test_data.compare("2","hihi"));
+	
     }
     
 };
@@ -84,32 +87,38 @@ public:
 
 int main()
 {
-    Logging_Config::init();
-    Logging_Config::register_Logger(new Stream_Logger(cout));
-
-    Test_Suite* test_suite=new Test_Suite("test_suite");
-    Test_Suite* test_suite2= new Test_Suite("test_suite2");
-    test_suite->add(test_suite2);
-    test_suite2->add(new Test_Case1);
-    test_suite2->add(new Test_Case2);
-    test_suite->add(new Test_Case0);
-
-    Local_Test_System test_system(0,NULL,"test_data","result_log");
-    test_system.add(test_suite);
-    test_system.run();
-
-    ////////////////////////////////////////////////////////////////////////////////
-
-
-    File_Test_Data_Source file_test_data_source;
-    file_test_data_source.load("test_data");
+    try {
+	Logging_Config::init();
+	Logging_Config::register_Logger(new Stream_Logger(cout));
+	
+	Test_Suite* test_suite=new Test_Suite("test_suite");
+	Test_Suite* test_suite2= new Test_Suite("test_suite2");
+	test_suite->add(test_suite2);
+	test_suite2->add(new Test_Case1);
+	test_suite2->add(new Test_Case2);
+	test_suite->add(new Test_Case0);
+	
+	Local_Test_System test_system(0,NULL,"test_data","result_log");
+	test_system.add(test_suite);
+	test_system.run();
+    }
+    catch(::diagnostics::Exception & e){
+	cout << e.name() << endl
+	     << e.what() << endl;
+    }
     
-    cout << file_test_data_source.exists_entry("xyz") << endl;
-    file_test_data_source.set_entry("xyz","plok");
-    cout << file_test_data_source.exists_entry("xyz") << endl;
-    cout << file_test_data_source.get_entry("xyz") << endl;
-
-    file_test_data_source.save("test_data1");
+	////////////////////////////////////////////////////////////////////////////////
+	
+	
+	//File_Test_Data_Source file_test_data_source;
+	//file_test_data_source.load("test_data");
+	//
+	//cout << file_test_data_source.exists_entry("xyz") << endl;
+	//file_test_data_source.set_entry("xyz","plok");
+	//cout << file_test_data_source.exists_entry("xyz") << endl;
+	//cout << file_test_data_source.get_entry("xyz") << endl;
+	//
+	//file_test_data_source.save("test_data1");
     
     return 0;
 }

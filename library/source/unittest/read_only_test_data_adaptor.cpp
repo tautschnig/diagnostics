@@ -5,8 +5,8 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
 
-Read_Only_Test_Data_Adaptor::Read_Only_Test_Data_Adaptor() :
-    m_test_data_source(NULL)
+Read_Only_Test_Data_Adaptor::Read_Only_Test_Data_Adaptor() 
+    : m_test_data_source(NULL)
 {
 }
 
@@ -34,7 +34,7 @@ bool Read_Only_Test_Data_Adaptor::compare(::std::string const & id,::std::string
     throw(Test_Exception,
 	  Test_System_Exception)
 {
-    ::std::string const & original(m_test_data_source->get(id));
+    ::std::string const & original(m_test_data_source->get_entry(id));
     return original==data;
 }
 
