@@ -212,9 +212,6 @@ int main()
     XYZ xyz;
     xyz.method();
 
-    TESTCASE_ENTER("1");
-    TESTCASE_EXIT;
-
     AUDIT_ASSERT(x,false);
     DEBUG_ASSERT(x,false);
     PROD_ASSERT(x,false);
