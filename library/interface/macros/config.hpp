@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/config.hpp
  *
- * $Id: config.hpp,v 1.8 2003/05/10 18:28:15 christian Exp $
+ * $Id: config.hpp,v 1.9 2003/05/11 15:54:41 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -53,7 +53,7 @@
  * DIAGNOSTICS_EXCEPTION_TYPE.
  */
 #ifndef DIAGNOSTICS_EXCEPTION_NAME
-#  define DIAGNOSTICS_EXCEPTION_NAME(e) e.name() 
+#  define DIAGNOSTICS_EXCEPTION_NAME(e) (e.name()) 
 #endif
 
 /**
@@ -61,7 +61,7 @@
  * @ref DIAGNOSTICS_EXCEPTION_TYPE.
  */
 #ifndef DIAGNOSTICS_EXCEPTION_WHAT
-#  define DIAGNOSTICS_EXCEPTION_WHAT(e) e.what() 
+#  define DIAGNOSTICS_EXCEPTION_WHAT(e) (e.what())
 #endif
 
 

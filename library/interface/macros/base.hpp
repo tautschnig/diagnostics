@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/base.hpp
  *
- * $Id: base.hpp,v 1.12 2003/05/11 12:43:44 christian Exp $
+ * $Id: base.hpp,v 1.13 2003/05/11 15:54:41 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -12,7 +12,7 @@
 #ifndef DIAGNOSTICS__MACROS__BASE_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__MACROS__BASE_HPP__INCLUDE_GUARD
 
-// base macros such as DIAGNOSTICS_BASE_FILE.
+// fundamental macros such as DIAGNOSTICS_BASE_FILE.
 #include <diagnostics/macros/config.hpp>
 
 // ::diagnostics::logging_facility::log
@@ -365,7 +365,9 @@ DIAGNOSTICS_NAMESPACE_END;
 #define DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER \
           { ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Class_Invariance_Guard<Self> \
 	    internal__invariance_guard(this,&Self::m_class_invariance); try { 
-#define DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT \
+
+#if DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY == 0
+#  define DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT \
           } \
           catch(...) { \
               internal__invariance_guard.no_final_check(); \
@@ -387,8 +389,36 @@ DIAGNOSTICS_NAMESPACE_END;
 	      throw; \
 	  } \
 	  } 
-
-
+#else 
+#  define DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT \
+          } \
+          catch(...) { \
+              internal__invariance_guard.no_final_check(); \
+	      try { \
+		  this->m_class_invariance(); \
+	      } \
+	      catch(::diagnostics::unittest::Test_Exception & e) { \
+		  DIAGNOSTICS_BASE_LOG(LEVEL_TEST, \
+				       TYPE_TRACE, \
+				       ::std::string("Exit by Exception -- Invariance violated: ") + e.name(), \
+				       e.what()); \
+	      } \
+	      catch(DIAGNOSTICS_EXCEPTION_TYPE & e) { \
+		  DIAGNOSTICS_BASE_LOG(LEVEL_TEST, \
+				       TYPE_TRACE, \
+				       ::std::string("Exit by Exception -- Invariance violated: ") + DIAGNOSTICS_EXCEPTION_NAME(e), \
+				       DIAGNOSTICS_EXCEPTION_WHAT(e)); \
+	      } \
+	      catch(...){ \
+		  DIAGNOSTICS_BASE_LOG(LEVEL_TEST, \
+				       TYPE_TRACE, \
+				       "Exit by Exception -- Invariance violated: Unknown Exception", \
+				       ""); \
+	      } \
+	      throw; \
+	  } \
+	  } 
+#endif
 
 #endif
 

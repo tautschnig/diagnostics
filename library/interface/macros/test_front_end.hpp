@@ -1,3 +1,12 @@
+/**
+ * @file diagnostics/marcos/test_front_end.hpp
+ *
+ * $Id: test_front_end.hpp,v 1.6 2003/05/11 15:54:41 christian Exp $
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: alpha] Macros for testing
+ */
 #ifndef DIAGNOSTICS__MACROS__TEST_FRONT_END_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__MACROS__TEST_FRONT_END_HPP__INCLUDE_GUARD
 
@@ -38,15 +47,6 @@
 
 #define TEST_CLASS_INVARINACE_ENTER DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
 #define TEST_CLASS_INVARINACE_EXIT  DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT
-
-#define TESTCASE_ENTER(NAME) \
-  DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_TEST,\
-                               TYPE_TESTCASE_ENTER,\
-                               TYPE_TESTCASE_EXIT,\
-                               NAME,\
-                               "")
-#define TESTCASE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
-
 
 #define TEST_EXCEPTIONLESS_BLOCK_ENTER  DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER
 #define TEST_EXCEPTIONLESS_BLOCK_EXIT   DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL_TEST,false)

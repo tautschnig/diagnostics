@@ -2,12 +2,9 @@
  * @file library/interface/macros/base.1.t.cpp
  * @brief [LEVEL: alpha] testing base.hpp
  *
- * $Id: base.1.t.cpp,v 1.2 2003/05/11 12:43:24 christian Exp $
+ * $Id: base.1.t.cpp,v 1.3 2003/05/11 15:54:41 christian Exp $
  *
  * @author Christian Schallhart
- *
- * @todo add cases
- *
  */
 
 #include <diagnostics/unittest.hpp>
