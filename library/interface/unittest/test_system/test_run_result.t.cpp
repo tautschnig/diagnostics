@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_run_result.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Run_Result
  *
- * $Id: test_run_result.t.cpp,v 1.4 2003/05/08 15:33:38 christian Exp $
+ * $Id: test_run_result.t.cpp,v 1.5 2003/05/10 20:34:23 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -14,6 +14,7 @@
 
 // test support
 #include "library/source/util/record_vectors.ts.hpp"
+#include "library/source/util/system_calls_enabled_str.ts.hpp"
 
 
 #define TEST_COMPONENT_NAME Test_Run_Result
@@ -40,7 +41,8 @@ void cstr_copy_assign_compare_recordless(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r1.failure_count()==0);
     TEST_ASSERT(Test_Exception,r1.invalidation_count()==0);
     TEST_ASSERT(Test_Exception,r1.records().size()==0);
-    TEST_ASSERT(Test_Exception,test_data.compare("r1",to_string(r1)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
     // self cmp and assign
     TEST_ASSERT(Test_Exception,r1==r1);
     r1=r1;
@@ -49,7 +51,8 @@ void cstr_copy_assign_compare_recordless(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r1.failure_count()==0);
     TEST_ASSERT(Test_Exception,r1.invalidation_count()==0);
     TEST_ASSERT(Test_Exception,r1.records().size()==0);
-    TEST_ASSERT(Test_Exception,test_data.compare("r1",to_string(r1)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
 
     // Test_Run_Result(Level_t)
     Test_Run_Result r2(LEVEL_PROD);
@@ -58,7 +61,8 @@ void cstr_copy_assign_compare_recordless(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r2.failure_count()==0);
     TEST_ASSERT(Test_Exception,r2.invalidation_count()==0);
     TEST_ASSERT(Test_Exception,r2.records().size()==0);
-    TEST_ASSERT(Test_Exception,test_data.compare("r2",to_string(r2)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR  "r2",to_string(r2)));
     // self cmp and assign
     TEST_ASSERT(Test_Exception,r2==r2);
     r2=r2;
@@ -67,7 +71,8 @@ void cstr_copy_assign_compare_recordless(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r2.failure_count()==0);
     TEST_ASSERT(Test_Exception,r2.invalidation_count()==0);
     TEST_ASSERT(Test_Exception,r2.records().size()==0);
-    TEST_ASSERT(Test_Exception,test_data.compare("r2",to_string(r2)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r2)));
 
 
     TEST_ASSERT(Test_Exception,r1!=r2);
@@ -79,7 +84,8 @@ void cstr_copy_assign_compare_recordless(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r3.failure_count()==0);
     TEST_ASSERT(Test_Exception,r3.invalidation_count()==0);
     TEST_ASSERT(Test_Exception,r3.records().size()==0);
-    TEST_ASSERT(Test_Exception,test_data.compare("r3",to_string(r3)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r3",to_string(r3)));
     // self cmp and assign
     TEST_ASSERT(Test_Exception,r3==r3);
     r3=r3;
@@ -88,7 +94,8 @@ void cstr_copy_assign_compare_recordless(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r3.failure_count()==0);
     TEST_ASSERT(Test_Exception,r3.invalidation_count()==0);
     TEST_ASSERT(Test_Exception,r3.records().size()==0);
-    TEST_ASSERT(Test_Exception,test_data.compare("r3",to_string(r3)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r3",to_string(r3)));
 
 
     TEST_ASSERT(Test_Exception,r1!=r3);
@@ -102,13 +109,15 @@ void cstr_copy_assign_compare_recordless(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r4.invalidation_count()==0);
     TEST_ASSERT(Test_Exception,r4.records().size()==0);
     TEST_ASSERT(Test_Exception,r4==r3);
-    TEST_ASSERT(Test_Exception,test_data.compare("r3",to_string(r4)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r3",to_string(r4)));
 
     // assign
     TEST_ASSERT(Test_Exception,r1!=r3);
     r1=r3;
     TEST_ASSERT(Test_Exception,r1==r3);
-    TEST_ASSERT(Test_Exception,test_data.compare("r3",to_string(r1)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r3",to_string(r1)));
 }
 
 /**
@@ -123,33 +132,38 @@ void cstr_copy_assign_compare_with_records(Test_Data & test_data)
     Test_Run_Result r0(LEVEL_PROD,Empty_Trace_1sec_1usec_No_Carry().records());
     TEST_ASSERT(Test_Exception,r0.level()==LEVEL_PROD);
     Empty_Trace_1sec_1usec_No_Carry().check(r0);
-    TEST_ASSERT(Test_Exception,test_data.compare("r0",to_string(r0)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r0",to_string(r0)));
     // self cmp and assign
     TEST_ASSERT(Test_Exception,r0==r0);
     r0=r0;
     TEST_ASSERT(Test_Exception,r0.level()==LEVEL_PROD);
     Empty_Trace_1sec_1usec_No_Carry().check(r0);
-    TEST_ASSERT(Test_Exception,test_data.compare("r0",to_string(r0)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r0",to_string(r0)));
 
     
     // Test_Run_Result(level,records)
     Test_Run_Result r1(LEVEL_DEBUG,Empty_Trace_0sec_0usec().records());
     TEST_ASSERT(Test_Exception,r1.level()==LEVEL_DEBUG);
     Empty_Trace_0sec_0usec().check(r1);
-    TEST_ASSERT(Test_Exception,test_data.compare("r1",to_string(r1)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
     // self cmp and assign
     TEST_ASSERT(Test_Exception,r1==r1);
     r1=r1;
     TEST_ASSERT(Test_Exception,r1.level()==LEVEL_DEBUG);
     Empty_Trace_0sec_0usec().check(r1);
-    TEST_ASSERT(Test_Exception,test_data.compare("r1",to_string(r1)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
 
 
     // copy constr
     Test_Run_Result r2(r1);
     TEST_ASSERT(Test_Exception,r2.level()==LEVEL_DEBUG);
     Empty_Trace_0sec_0usec().check(r2);
-    TEST_ASSERT(Test_Exception,test_data.compare("r1",to_string(r2)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r2)));
     TEST_ASSERT(Test_Exception,r2==r2);
 
 
@@ -158,7 +172,8 @@ void cstr_copy_assign_compare_with_records(Test_Data & test_data)
     r3=r2;
     TEST_ASSERT(Test_Exception,r2==r3);
     Empty_Trace_0sec_0usec().check(r3);
-    TEST_ASSERT(Test_Exception,test_data.compare("r1",to_string(r3)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r3)));
     r3.level(LEVEL_AUDIT);
 
 
@@ -184,7 +199,8 @@ void cstr_copy_assign_compare_with_records(Test_Data & test_data)
 
     // equal...
     TEST_ASSERT(Test_Exception,r0==r3);
-    TEST_ASSERT(Test_Exception,test_data.compare("r0",to_string(r3)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r0",to_string(r3)));
     Empty_Trace_1sec_1usec_No_Carry().check(r3);
 }
 
@@ -252,8 +268,9 @@ void Correct_Trace_Processing::copy_as_whole(Records_t const & orig,Test_Data & 
     TEST_ASSERT(Test_Exception,result.level()==LEVEL_PROD);
     // check the operator<<
     TEST_ASSERT(Test_Exception,
-		test_data.compare("result",
-				  ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
+		test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "result",
+		 ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
 
     // check the records iteself
     cmp_records_and_completion(orig,result);
@@ -293,8 +310,9 @@ void Correct_Trace_Processing::manual_copy(Records_t const & orig,Test_Data & te
 
     // check operator<<
     TEST_ASSERT(Test_Exception,
-		test_data.compare("result",
-				  ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
+		test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "result",
+		 ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
 
     // check the records itself 
     cmp_records_and_completion(orig,result);
@@ -467,8 +485,9 @@ void Incorrect_Trace_Processing::manual_copy(Records_t const & orig,Test_Data & 
     
     // check operator<<
     TEST_ASSERT(Test_Exception,
-		test_data.compare("result",
-				  ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
+		test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "result",
+		 ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
     
     // check the records itself 
     check_result(orig,result);

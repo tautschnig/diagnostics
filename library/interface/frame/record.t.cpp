@@ -2,7 +2,7 @@
  * @file "library/interface/frame/record.t.cpp"
  * @brief [LEVEL: alpha] testing @ref Record
  *
- * $Id: record.t.cpp,v 1.3 2003/05/07 22:51:16 christian Exp $
+ * $Id: record.t.cpp,v 1.4 2003/05/10 20:36:43 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -12,6 +12,9 @@
 
 // used components
 #include "library/source/util/to_string.hpp"
+
+// test support
+#include "library/source/util/system_calls_enabled_str.ts.hpp"
 
 #define TEST_COMPONENT_NAME Record
 #define TEST_COMPONENT_NAMESPACE diagnostics
@@ -85,10 +88,12 @@ void stream_operator(Test_Data & test_data)
 {
     using ::diagnostics::internal::to_string;
     RECORD_1;
-    TEST_ASSERT(Test_Exception,test_data.compare("r1",to_string(r1)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
     
     RECORD_2;
-    TEST_ASSERT(Test_Exception,test_data.compare("r2",to_string(r2)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r2)));
 }
 
 
@@ -99,26 +104,32 @@ void copy_cstr_and_assignment(Test_Data & test_data)
 {
     using ::diagnostics::internal::to_string;
     RECORD_1;
-    TEST_ASSERT(Test_Exception,test_data.compare("r1",to_string(r1)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
     
     RECORD_2;
-    TEST_ASSERT(Test_Exception,test_data.compare("r2",to_string(r2)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r2)));
 
     // copy r1->r3
     Record r3(r1);
-    TEST_ASSERT(Test_Exception,test_data.compare("r1",to_string(r3)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r3)));
 
     // copy r2->r4
     Record r4(r2);
-    TEST_ASSERT(Test_Exception,test_data.compare("r2",to_string(r4)));    
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r4)));    
 
     // assign r2->r3
     r3=r2;
-    TEST_ASSERT(Test_Exception,test_data.compare("r2",to_string(r3)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r3)));
 
     // assign r1->r4
     r3=r2;
-    TEST_ASSERT(Test_Exception,test_data.compare("r1",to_string(r4)));
+    TEST_ASSERT(Test_Exception,test_data.compare
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r4)));
 }
 
 /**
