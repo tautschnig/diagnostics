@@ -1,0 +1,40 @@
+#ifndef DIAGNOSTICS__UNITTEST__SIMPLE_TEST_LOGGER_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UNITTEST__SIMPLE_TEST_LOGGER_HPP__INCLUDE_GUARD
+
+#include <diagnostics/frame/namespace.hpp>
+#include <diagnostics/unittest/namespace.hpp>
+#include <diagnostics/unittest/test_exception.hpp>
+
+#include "library/source/unittest/test_logger.hpp"
+
+#include <iostream>
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+
+class Simple_Test_Logger :
+    public Test_Logger
+{
+public:
+    Simple_Test_Logger(::std::ostream & stream) 
+	throw(Test_System_Exception);
+    
+    ~Simple_Test_Logger();
+    virtual void log(Record const & record) throw();
+
+    inline int test_case_count() const throw();
+    inline int failed_test_case_count() const throw();
+
+private:
+    int m_test_case_count;
+    int m_failed_test_case_count;
+    int m_failure;
+    ::std::ostream & m_stream;
+};
+
+
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+
+#endif
+

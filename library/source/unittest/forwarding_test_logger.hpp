@@ -6,29 +6,31 @@
 #include <diagnostics/unittest/namespace.hpp>
 #include <diagnostics/unittest/test_exception.hpp>
 
-#include <diagnostics/frame/logger.hpp>
+#include "library/source/unittest/test_logger.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
 class Forwarding_Test_Logger :
-    public Logger
+    public Test_Logger
 {
 public:
-    Forwarding_Test_Logger(Logger * const result_logger) 
+    Forwarding_Test_Logger(Logger * const result_logger,
+			   bool const take_ownership) 
 	throw(Test_System_Exception);
     
     ~Forwarding_Test_Logger();
     virtual void log(Record const & record) throw();
 
-    inline int test_case_count() const throw() { return m_test_case_count; }
-    inline int failed_test_case_count() const throw() { return m_failed_test_case_count; }
+    virtual int test_case_count() const throw();
+    virtual int failed_test_case_count() const throw();
 
 private:
     int m_test_case_count;
     int m_failed_test_case_count;
     int m_failure;
     Logger * const m_result_logger;
+    bool const m_take_ownership;
 };
 
 

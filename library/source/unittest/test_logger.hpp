@@ -15,20 +15,9 @@ class Test_Logger :
     public Logger
 {
 public:
-    Test_Logger(Logger * const result_logger) 
-	throw(Test_System_Exception);
-    
-    ~Test_Logger();
-    virtual void log(Record const & record) throw();
-
-    inline int test_case_count() const throw() { return m_test_case_count; }
-    inline int failed_test_case_count() const throw() { return m_failed_test_case_count; }
-
-private:
-    int m_test_case_count;
-    int m_failed_test_case_count;
-    int m_failure;
-    Logger * const m_result_logger;
+    virtual ~Test_Logger();
+    virtual int test_case_count() const throw()=0;
+    virtual int failed_test_case_count() const throw()=0;
 };
 
 

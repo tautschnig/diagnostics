@@ -4,17 +4,19 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
-Forwarding_Test_Logger::Forwarding_Test_Logger(Logger * const result_logger) 
+Forwarding_Test_Logger::Forwarding_Test_Logger(Logger * const result_logger,bool const take_ownership) 
     throw(Test_System_Exception)
     : m_test_case_count(0),
       m_failed_test_case_count(0),
-      m_result_logger(result_logger)
+      m_result_logger(result_logger),
+      m_take_ownership(take_ownership)
 {
-    if(result_logger==NULL) throw Test_System_Exception("result_logger==NULL");
+    if(m_result_logger==NULL) throw Test_System_Exception("result_logger==NULL");
 }
 
 Forwarding_Test_Logger::~Forwarding_Test_Logger()
 {
+    if(m_take_ownership) delete m_result_logger;
 }
 
 void Forwarding_Test_Logger::log(Record const & record) throw()
@@ -45,6 +47,18 @@ void Forwarding_Test_Logger::log(Record const & record) throw()
 	}
 	m_result_logger->log(record);
     }
+}
+
+int Forwarding_Test_Logger::test_case_count() const 
+    throw() 
+{ 
+    return m_test_case_count; 
+}
+
+int Forwarding_Test_Logger::failed_test_case_count() const 
+    throw() 
+{ 
+    return m_failed_test_case_count; 
 }
 
 

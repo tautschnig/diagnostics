@@ -1,12 +1,12 @@
 
 #include <diagnostics/unittest/local_test_system.hpp>
-
 #include <diagnostics/unittest/test_suite.hpp>
-#include <diagnostics/unittest/test_logger.hpp>
 
 #include <diagnostics/macros/test_front_end.hpp>
 #include <diagnostics/configuration.hpp>
 
+#include "library/source/unittest/forwarding_test_logger.hpp"
+#include "library/source/unittest/simple_test_logger.hpp"
 #include "library/source/unittest/name_separators.hpp"
 #include "library/source/unittest/file_test_data_source.hpp"
 #include "library/source/unittest/read_only_test_data_adaptor.hpp"
@@ -53,6 +53,7 @@ private:
     File_Test_Data_Source m_test_data_source;
     Test_Data_Adaptor * m_test_data_adaptor;
     ::std::ofstream m_result_log_stream;
+    Test_Logger * m_result_logger;
 };
 
 Local_Test_System_Implementation::
@@ -65,9 +66,12 @@ Local_Test_System_Implementation(int const argc,
       m_test_data_file_name(default_test_data_file_name),
       m_result_log_file_name(default_result_log_file_name)    
 {
+
+    // opening the result log
     m_result_log_stream.open(m_result_log_file_name.c_str());
     if(!m_result_log_stream.good()) throw Test_System_Exception("Could not open " + m_result_log_file_name);
     
+    // loading test_data
     try {
 	m_test_data_source.load(m_test_data_file_name);
     }
@@ -78,6 +82,9 @@ Local_Test_System_Implementation(int const argc,
     }
     
 
+    // preparing the logger
+    //m_result_logger=new Forwarding_Test_Logger(new Stream_Logger(m_result_log_stream),true);
+    m_result_logger=new Simple_Test_Logger(m_result_log_stream);
 
     //m_test_data_adaptor=new Read_Only_Test_Data_Adaptor;
     m_test_data_adaptor=new Stdio_Interactive_Test_Data_Adaptor;
@@ -151,11 +158,9 @@ void Local_Test_System_Implementation::run()
     throw(Test_System_Exception)
 {
     ::std::vector< ::std::string> path;
-
-    // preparing the logger
-    Stream_Logger stream_logger(m_result_log_stream);
-    Test_Logger test_logger(&stream_logger);
-    Logging_Config::register_Logger(&test_logger);
+    
+    // registering the logger
+    Logging_Config::register_Logger(m_result_logger);
 
     // run
     Test_Suite::Test_Suites_t::const_iterator current(m_suite.test_suites().begin());
@@ -163,13 +168,13 @@ void Local_Test_System_Implementation::run()
     for(;current!=end;++current) run(*current,path, static_cast<Level_t>(DEBUG__LEVEL__));
 
     // unregister the logger -- testing is done
-    Logging_Config::unregister_Logger(&test_logger);
+    Logging_Config::unregister_Logger(m_result_logger);
     
     
     // process the results
     m_result_log_stream << "------------------------------------------------------------------------------" << ::std::endl
-			<< "NUMBER OF TESTCASES: " << test_logger.test_case_count() << ::std::endl 
-			<< "NUMBER OF FAILURES:  " << test_logger.failed_test_case_count() << ::std::endl;
+			<< "NUMBER OF TESTCASES: " << m_result_logger->test_case_count() << ::std::endl 
+			<< "NUMBER OF FAILURES:  " << m_result_logger->failed_test_case_count() << ::std::endl;
 }
 
 
