@@ -1,0 +1,10 @@
+
+include Makefile
+
+CC_FLAGS=-DDIAGNOSTICS_USE_ACE=0
+CC_COMPILER=g++-3.2
+LINKER=g++-3.2
+
+# Local Variables:
+# mode:makefile
+# End:
