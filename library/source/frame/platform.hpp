@@ -1,0 +1,43 @@
+/**
+ * @file library/source/frame/platform.hpp
+ *
+ * $Id: platform.hpp,v 1.1 2003/05/10 16:08:06 christian Exp $
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: alpha] Contains the class @ref Platform which wraps
+ * all system calls (with the execption of mutexing, see logging_mutex.hpp. 
+ */
+
+#ifndef DIAGNOSTICS__FRAME__PLATFORM_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__FRAME__PLATFORM_HPP__INCLUDE_GUARD
+
+#include <diagnostics/frame/config.hpp>
+
+#if DIAGNOSTICS_USE_ACE == 1
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+
+struct Platform
+{
+    inline static Pid_t get_pid() { return ACE_OS::getpid(); }
+    inline static ACE_thread_t get_tid() { return ACE_OS::thr_self(); }
+    inline static int get_time(Sec_t & sec, Usec_t & usec)
+    {
+	ACE_Time_Value time(ACE_OS::gettimeofday());
+	sec=time.sec();
+	usec=time.usec();
+	return 0;
+    }
+    inline static int get_hostname(char * const buffer, int const buffer_len)
+    {
+	return ACE_OS::hostname(buffer,buffer_len);
+    }
+    
+};
+
+DIAGNOSTICS_NAMESPACE_END;
+
+#endif
+
+#endif
