@@ -7,9 +7,11 @@ OK:
   //-- clean up logging frame (hide ACE calls better)
 
 
-  -- first stable version reached
+  // -- first stable version reached
 
-  -- use it
+  // -- use it
+  //   --> usage taught me that it was a bad idea to supplement ::diagnostics for level and type parameters.
+
 
   -- complete walk through -- every file in library/interface
 
