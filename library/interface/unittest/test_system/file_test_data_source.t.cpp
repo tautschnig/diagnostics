@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/file_test_data_source.t.cpp
  * @brief [LEVEL: alpha] testing @ref File_Test_Data_Source
  *
- * $Id: file_test_data_source.t.cpp,v 1.3 2003/05/07 22:51:27 christian Exp $
+ * $Id: file_test_data_source.t.cpp,v 1.4 2003/05/08 14:26:36 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -15,7 +15,7 @@
 #include <diagnostics/unittest/test_system/test_data_source.ts.hpp>
 
 #define NONEXISTINGTESTFILENAME "test/file_test_data_source.nonexisting.testfile"
-#define TESTFILENAME "test/file_test_data_source.testfile"
+#define TESTFILENAME "test/scratch/file_test_data_source.testfile"
 
 #define TEST_COMPONENT_NAME File_Test_Data_Source
 #define TEST_COMPONENT_NAMESPACE diagnostics::unittest

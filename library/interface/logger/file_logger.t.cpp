@@ -2,7 +2,7 @@
  * @file "library/interface/logger/file_logger.t.cpp"
  * @brief [LEVEL: alpha] testing @ref File_Logger
  *
- * $Id: file_logger.t.cpp,v 1.2 2003/05/08 14:20:54 christian Exp $
+ * $Id: file_logger.t.cpp,v 1.3 2003/05/08 14:26:34 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -37,7 +37,7 @@
     Record r2(LEVEL_AUDIT,TYPE_TESTCASE_EXIT,"name1","what1","base1","file1",2)
 #endif
 
-#define TEST_FILENAME "test/file_logger.log"
+#define TEST_FILENAME "test/scratch/file_logger.log"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 TEST_NAMESPACE_BEGIN;
