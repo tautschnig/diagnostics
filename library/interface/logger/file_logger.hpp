@@ -3,11 +3,9 @@
  *
  * @brief [LEVEL: alpha] The @ref File_Logger class
  *
- * $Id: file_logger.hpp,v 1.8 2003/05/08 13:46:32 christian Exp $
+ * $Id: file_logger.hpp,v 1.9 2003/05/08 14:21:17 christian Exp $
  *
  * @author Christian Schallhart
- *
- * @todo document -- add test cases
  */
 #ifndef DIAGNOSTICS__FILE_LOGGER_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__FILE_LOGGER_HPP__INCLUDE_GUARD

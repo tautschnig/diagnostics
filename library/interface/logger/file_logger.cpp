@@ -1,4 +1,12 @@
-
+/**
+ * @file library/interface/logger/file_logger.hpp
+ *
+ * @brief [LEVEL: alpha] Implementation of the @ref File_Logger class
+ *
+ * $Id: file_logger.cpp,v 1.4 2003/05/08 14:21:17 christian Exp $
+ *
+ * @author Christian Schallhart
+ */
 #include <diagnostics/logger/file_logger.hpp>
 
 #include <diagnostics/frame/logging_config_exception.hpp>
