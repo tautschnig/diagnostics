@@ -56,8 +56,8 @@ struct No_Implicit_Test_Logging_Guard
  * removed from the @ref Logging_Config. Use with extreme care. Only
  * provided internally, to test some test facilities.
  */
-#define TEST_NO_EXPLICIT_LOGGING_ENTER { ::diagnostics::unittest::internal::No_Implicit_Test_Logging_Guard guard; {
-#define TEST_NO_EXPLICIT_LOGGING_EXIT  }}
+#define TEST_NO_IMPLICIT_LOGGING_ENTER { ::diagnostics::unittest::internal::No_Implicit_Test_Logging_Guard guard; {
+#define TEST_NO_IMPLICIT_LOGGING_EXIT  }}
 
 INTERNAL_NAMESPACE_END;
 UNITTEST_NAMESPACE_END;
