@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/run_test_suite_traversal.cpp
  * @brief [LEVEL: pre-alpha] Implementation @ref Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.cpp,v 1.6 2003/05/10 18:28:37 christian Exp $
+ * $Id: run_test_suite_traversal.cpp,v 1.7 2003/05/10 18:46:38 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -44,9 +44,8 @@ void Run_Test_Suite_Traversal::enter_hook(Test_Suite const & test_suite,
 					  Level_t const level)
 {
     // creating the logger, storing it and placing it in the Current_Test_Logger. 
-    internal::Current_Test_Logger::m_logger
-	=m_logger
-	=new Test_Logger(m_build_level,m_results);
+    internal::Current_Test_Logger::set_logger(m_logger=new Test_Logger(m_build_level,m_results));
+
     // registering the logger
     Logging_Config::register_logger(m_logger);
 }
@@ -59,7 +58,7 @@ void Run_Test_Suite_Traversal::exit_hook(Test_Suite const & test_suite,
     // unregister the logger -- testing is done
     Logging_Config::unregister_logger(m_logger);
     // also remove it from the Current_Test_Logger -- to prevent incorrect usage. 
-    internal::Current_Test_Logger::m_logger=NULL;
+    internal::Current_Test_Logger::set_logger(NULL);
 
     delete m_logger;
 }

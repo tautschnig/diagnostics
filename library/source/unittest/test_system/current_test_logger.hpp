@@ -1,7 +1,7 @@
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__CURRENT_TEST_LOGGER__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__CURRENT_TEST_LOGGER__INCLUDE_GUARD
 
-#include <diagnostics/frame/logging_config.hpp>
+#include <diagnostics/frame/namespace.hpp>
 #include <diagnostics/unittest/namespace.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -25,15 +25,8 @@ INTERNAL_NAMESPACE_BEGIN;
  */
 struct Current_Test_Logger
 {
-    static void unregister_logger()
-    {
-	Logging_Config::unregister_logger(m_logger);
-    }
-
-    static void register_logger()
-    {
-	Logging_Config::register_logger(m_logger);
-    }
+    static void unregister_logger();
+    static void register_logger();
 
 private:
     friend class ::diagnostics::unittest::Run_Test_Suite_Traversal;
@@ -41,7 +34,7 @@ private:
      * @brief Directly accessed by @ref Run_Test_Suite_Traversal --
      * it is the currently used @ref Test_Logger.
      */
-    static Logger * m_logger;
+    static void set_logger(Logger * const logger);
 };
 
 
