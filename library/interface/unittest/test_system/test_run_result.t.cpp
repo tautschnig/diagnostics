@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_run_result.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Run_Result
  *
- * $Id: test_run_result.t.cpp,v 1.3 2003/05/07 22:51:27 christian Exp $
+ * $Id: test_run_result.t.cpp,v 1.4 2003/05/08 15:33:38 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -228,6 +228,9 @@ public:
 private:
     void copy_as_whole(Records_t const & orig,Test_Data & test_data) const;
     void manual_copy(Records_t const & orig,Test_Data & test_data) const;
+    void check_impossible_adding(Type_t const type,
+				 Test_Run_Result & result) const;
+
     void cmp_records_and_completion(Records_t const & orig,
 				    Test_Run_Result & result) const;
     void cmp_records(Records_t const & orig,
@@ -297,6 +300,27 @@ void Correct_Trace_Processing::manual_copy(Records_t const & orig,Test_Data & te
     cmp_records_and_completion(orig,result);
 }
 
+void Correct_Trace_Processing::check_impossible_adding(Type_t const type,
+						       Test_Run_Result & result) const
+{
+    TEST_THROWING_BLOCK_ENTER; 
+    result.add_record(CSTR_RECORD("invalid add",LEVEL_PROD,type)); 
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception); 
+
+    TEST_THROWING_BLOCK_ENTER; 
+    result.add_record(CSTR_RECORD("invalid add",LEVEL_DEBUG,type)); 
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception); 
+
+    TEST_THROWING_BLOCK_ENTER; 
+    result.add_record(CSTR_RECORD("invalid add",LEVEL_AUDIT,type)); 
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception); 
+
+    TEST_THROWING_BLOCK_ENTER; 
+    result.add_record(CSTR_RECORD("invalid add",LEVEL_TEST,type)); 
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception); 
+}
+
+
 void Correct_Trace_Processing::cmp_records_and_completion(Records_t const & orig,
 							  Test_Run_Result & result) const
 {
@@ -315,36 +339,20 @@ void Correct_Trace_Processing::cmp_records_and_completion(Records_t const & orig
     result.add_record(CSTR_RECORD("ignored",LEVEL_TEST,TYPE_LOG_OPEN));
     result.add_record(CSTR_RECORD("ignored",LEVEL_TEST,TYPE_LOG_CLOSE));
 
-#define CHECK_IMPOSSIBLE_ADDING(TYPE) \
-	TEST_THROWING_BLOCK_ENTER; \
-	result.add_record(CSTR_RECORD("invalid add",LEVEL_PROD,TYPE)); \
-	TEST_THROWING_BLOCK_EXIT(Test_System_Exception); \
-	TEST_THROWING_BLOCK_ENTER; \
-	result.add_record(CSTR_RECORD("invalid add",LEVEL_DEBUG,TYPE)); \
-	TEST_THROWING_BLOCK_EXIT(Test_System_Exception); \
-	TEST_THROWING_BLOCK_ENTER; \
-	result.add_record(CSTR_RECORD("invalid add",LEVEL_AUDIT,TYPE)); \
-	TEST_THROWING_BLOCK_EXIT(Test_System_Exception); \
-	TEST_THROWING_BLOCK_ENTER; \
-	result.add_record(CSTR_RECORD("invalid add",LEVEL_TEST,TYPE)); \
-	TEST_THROWING_BLOCK_EXIT(Test_System_Exception); 
-
-    CHECK_IMPOSSIBLE_ADDING(TYPE_BLOCK_ENTER);
-    CHECK_IMPOSSIBLE_ADDING(TYPE_BLOCK_EXIT);
-    CHECK_IMPOSSIBLE_ADDING(TYPE_PROCEDURE_ENTER);
-    CHECK_IMPOSSIBLE_ADDING(TYPE_PROCEDURE_EXIT);
-    CHECK_IMPOSSIBLE_ADDING(TYPE_METHOD_ENTER);
-    CHECK_IMPOSSIBLE_ADDING(TYPE_METHOD_EXIT);
-    CHECK_IMPOSSIBLE_ADDING(TYPE_TRACE);
-    CHECK_IMPOSSIBLE_ADDING(TYPE_TRACE_BINARY);
-    CHECK_IMPOSSIBLE_ADDING(TYPE_FAILED_CHECK);
-    CHECK_IMPOSSIBLE_ADDING(TYPE_UNEXPECTED_EXCEPTION);
-    CHECK_IMPOSSIBLE_ADDING(TYPE_WRONG_EXCEPTION);
-    CHECK_IMPOSSIBLE_ADDING(TYPE_MISSING_EXCEPTION);
-    CHECK_IMPOSSIBLE_ADDING(TYPE_TESTCASE_ENTER);
-    CHECK_IMPOSSIBLE_ADDING(TYPE_TESTCASE_EXIT);
-
-#undef CHECK_IMPOSSIBLE_ADDING
+    check_impossible_adding(TYPE_BLOCK_ENTER,result);
+    check_impossible_adding(TYPE_BLOCK_EXIT,result);
+    check_impossible_adding(TYPE_PROCEDURE_ENTER,result);
+    check_impossible_adding(TYPE_PROCEDURE_EXIT,result);
+    check_impossible_adding(TYPE_METHOD_ENTER,result);
+    check_impossible_adding(TYPE_METHOD_EXIT,result);
+    check_impossible_adding(TYPE_TRACE,result);
+    check_impossible_adding(TYPE_TRACE_BINARY,result);
+    check_impossible_adding(TYPE_FAILED_CHECK,result);
+    check_impossible_adding(TYPE_UNEXPECTED_EXCEPTION,result);
+    check_impossible_adding(TYPE_WRONG_EXCEPTION,result);
+    check_impossible_adding(TYPE_MISSING_EXCEPTION,result);
+    check_impossible_adding(TYPE_TESTCASE_ENTER,result);
+    check_impossible_adding(TYPE_TESTCASE_EXIT,result);
 
     // check the records again
     cmp_records(orig,result.records());
