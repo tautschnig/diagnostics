@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_suite_traversal.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Suite_Traversal
  *
- * $Id: test_suite_traversal.t.cpp,v 1.5 2003/05/07 22:51:27 christian Exp $
+ * $Id: test_suite_traversal.t.cpp,v 1.6 2003/05/10 19:26:20 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -35,8 +35,8 @@ void check_visit(Test_Data & test_data,
     ::std::ostringstream stream;
     Test_Test_Suite_Traversal traversal(stream);    
     traversal.traverse(suite,mask,level);
-    ::string::size_type const npos(::string::npos);
-    ::string::size_type f;
+    ::std::string::size_type const npos(::std::string::npos);
+    ::std::string::size_type f;
     for(f=mask.find('/');f!=npos;f=mask.find('/')) mask[f]='-';
     for(f=mask.find('*');f!=npos;f=mask.find('*')) mask[f]='A';
     TEST_ASSERT(Test_Exception,test_data.compare(::std::string(level_to_string(level))
