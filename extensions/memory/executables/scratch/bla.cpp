@@ -52,7 +52,36 @@ int main()
     delete[] p;
     TEST_BLOCK_EXIT;
     TEST_MEMORY_LOG_EXIT;
+
+    TEST_TRACE("*******************************","");
+
+    TEST_MEMORY_LOG_ENTER;
+
+    int *p(new int);
     
+    TEST_MEMORY_BALANCE_ENTER;
+    TEST_MEMORY_LOG_BALANCE;
+    int *q(new int[20]);
+    TEST_MEMORY_LOG_BALANCE;
+    delete p;
+    TEST_MEMORY_BALANCE_EXIT;
+
+    TEST_MEMORY_LOG_EXIT;
+
+    TEST_TRACE("*******************************","");
+
+    TEST_MEMORY_BALANCE_ENTER;
+    int *p(new int);
+    TEST_MEMORY_BALANCE_ENTER;
+    TEST_MEMORY_LOG_BALANCE;
+    int *q(new int[20]);
+    TEST_MEMORY_LOG_BALANCE;
+    TEST_MEMORY_LOG_TOTAL_BALANCE;
+    delete p;
+    TEST_MEMORY_BALANCE_EXIT;
+    TEST_MEMORY_BALANCE_EXIT;
+
+
 
     return 0;
 }
