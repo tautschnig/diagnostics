@@ -1,7 +1,7 @@
 /**
  * @file "library/source/frame/logging_implementation.hpp"
  *
- * $Id: logging_implementation.hpp,v 1.4 2003/05/17 23:36:53 christian Exp $
+ * $Id: logging_implementation.hpp,v 1.5 2003/05/22 14:28:45 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -11,8 +11,10 @@
 #ifndef DIAGNOSTICS__SOURCE__FRAME__LOGGING_IMPLEMENTATION_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__SOURCE__FRAME__LOGGING_IMPLEMENTATION_HPP__INCLUDE_GUARD
 
-#include <diagnostics/frame/config.hpp>
 #include <diagnostics/frame/pp_config.hpp>
+
+// used in the implementation by inlining
+#include "library/source/frame/platform.hpp"
 
 // used in the implementation by value
 #include <diagnostics/frame/logger.hpp>
@@ -167,7 +169,7 @@ private:
      */
     Loggers_t m_loggers;
 
-#if DIAGNOSTICS_USE_ACE == 1
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
     /*
      * @brief process id of the process
      */
@@ -197,11 +199,13 @@ Logging_Implementation* Logging_Implementation::instance()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-#if DIAGNOSTICS_USE_ACE == 1
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 #  define DIAGNOSTICS_RECORD(level,type,name,what,base_file_name,file_name,line) \
-    ACE_Time_Value time(ACE_OS::gettimeofday()); \
+    Sec_t sec; \
+    Usec_t usec; \
+    Platform::get_time(sec,usec); \
     Record record(level,type,name,what,base_file_name,file_name,line, \
-		  m_pid,ACE_OS::thr_self(),time.sec(),time.usec(),m_hostname)
+		  m_pid,Platform::get_tid(),sec,usec,m_hostname)
 #else 
 #  define DIAGNOSTICS_RECORD(level,type,name,what,base_file_name,file_name,line) \
     Record record(level,type,name,what,base_file_name,file_name,line)
