@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/assert_annotations.hpp
  *
- * $Id: assert_annotation.hpp,v 1.1 2003/05/17 21:16:30 christian Exp $
+ * $Id: assert_annotation.hpp,v 1.2 2003/05/17 23:28:28 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -10,7 +10,7 @@
 #ifndef DIAGNOSTICS__MACROS__ASSERT_ANNOTATION_INCLUDE_GUARD
 #define DIAGNOSTICS__MACROS__ASSERT_ANNOTATION_INCLUDE_GUARD
 
-// ::diagnostics::logging_facility::log
+// DIAGNOSTICS_BASE_LOG
 #include <diagnostics/frame/logging_facility.hpp>
 
 /**
@@ -25,6 +25,8 @@
  * @param ACTION must be a macro which takes three parameters, namely
  * @a LEVEL, @a NAME and @a WHAT. It can do whatever the client likes
  * it to do -- most of the time I let it throw @a NAME(@a WHAT).
+ *
+ * @test library/interface/macros/assert_annotation.t.cpp
  *
  */
 #define DIAGNOSTICS_BASE_ASSERT(LEVEL,NAME,COND,WHAT,ACTION) \
