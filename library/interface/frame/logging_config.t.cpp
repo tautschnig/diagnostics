@@ -2,7 +2,7 @@
  * @file library/interface/frame/logging_config.t.cpp
  * @brief [LEVEL: alpha] testing @ref Logging_Config
  *
- * $Id: logging_config.t.cpp,v 1.6 2003/05/11 12:45:41 christian Exp $
+ * $Id: logging_config.t.cpp,v 1.7 2003/05/20 20:10:55 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -19,7 +19,7 @@
 #include <diagnostics/frame/record.hpp>
 // furthermore used components -- it is circular -- however, the system is testing itself
 #include <diagnostics/logger/file_logger.hpp>
-#include <diagnostics/unittest/local_test_system.hpp>
+#include <diagnostics/unittest/test_system/local_test_system.hpp>
 
 // test support
 #include "library/source/util/dummy_logger.ts.hpp"
