@@ -1,7 +1,7 @@
 /**
  * @file "library/source/frame/logging_implementation.cpp"
  *
- * $Id: logging_implementation.cpp,v 1.1 2003/04/23 20:58:25 christian Exp $
+ * $Id: logging_implementation.cpp,v 1.2 2003/04/24 01:18:11 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -10,18 +10,20 @@
 
 #include "library/source/frame/logging_implementation.hpp"
 
-#include <diagnostics/frame/logging_config.hpp>
+
+#include <diagnostics/frame/set_initial_loggers.hpp>
+#include <diagnostics/frame/logging_config_exception.hpp>
 
 #include <cstdlib> // for atexit
 
 #include <sstream>
+#include <vector>
+#include <iostream>
 
 #if DIAGNOSTICS_USE_ACE == 1
 #  include <ace/Synch.h>
 #endif
 
-#include <vector>
-#include <iostream>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;
@@ -35,17 +37,17 @@ Logging_Implementation::Logging_Implementation()
 {
 #if DIAGNOSTICS_USE_ACE == 1
     if(ACE_OS::hostname(m_hostname,m_hostname_max_len)) {
-	DIAGNOSTICS_PANIC_LOG("Error getting hostname -- aborting","");
+	DIAGNOSTICS_PANIC_LOG_INTERNAL("Error getting hostname -- aborting","");
 	abort();
     }
 #endif
 
     // setting the initial loggers
     try {
-	Logging_Config::set_initial_logger(m_loggers);
+	set_initial_loggers(m_loggers);
     }
     catch(...){
-	DIAGNOSTICS_PANIC_LOG("Unexpected Exception while calling set_initial_logger -- aborting","");
+	DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while calling set_initial_loggers -- aborting","");
 	::std::abort();
     }
 
@@ -58,7 +60,7 @@ Logging_Implementation::Logging_Implementation()
 	log(LEVEL_PROD,TYPE_LOG_OPEN,"Starting Logging Framework",what.str(),"","",1);
     }
     catch(...){
-	DIAGNOSTICS_PANIC_LOG("Unexpected Exception while sending log_open -- aborting","");
+	DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while sending log_open -- aborting","");
 	::std::abort();
     }
 }
@@ -70,7 +72,7 @@ Logging_Implementation::~Logging_Implementation()
 	log(LEVEL_PROD,TYPE_LOG_CLOSE,"Stopping Logging Framework","","","",1);
     }
     catch(...){
-	DIAGNOSTICS_PANIC_LOG("Unexpected Exception while sending log_close","");
+	DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while sending log_close","");
     }
 
     // closing loggers
@@ -81,7 +83,7 @@ Logging_Implementation::~Logging_Implementation()
 	    (*current)->close();
 	}
 	catch(...){
-	    DIAGNOSTICS_PANIC_LOG("Unexpected Exception while closing logger","");
+	    DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while closing logger","");
 	}
     }
 
@@ -150,6 +152,23 @@ void Logging_Implementation::unregister_logger(Logger * const logger)
     }
     throw Logging_Config_Exception("logger already not registered");
 }
+
+void Logging_Implementation::panic_log(::std::string const & name,
+				       ::std::string const & what,
+				       char const * const base_file_name,
+				       char const * const file_name,
+				       int const line) 
+{
+    // if this does not work -- we're done.
+    ::std::cerr << "PANIC LOG: " 
+		<< name << " " 
+		<< what << " [ " 
+		<< base_file_name << " "
+		<< file_name << " "
+		<< line << " ]" 
+		<< ::std::endl;
+}
+
 
 INTERNAL_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;

@@ -2,7 +2,7 @@
  * @file executables/unittest/frame/logging_config.t.cpp
  * @brief [LEVEL: alpha] testing @ref Logging_Config
  *
- * $Id: logging_config.t.cpp,v 1.4 2003/04/23 23:47:53 christian Exp $
+ * $Id: logging_config.t.cpp,v 1.5 2003/04/24 01:17:27 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -13,6 +13,7 @@
 #include <diagnostics/unittest.hpp>
 
 #include <diagnostics/frame/logging_config.hpp>
+#include <diagnostics/frame/logging_config_exception.hpp>
 
 #include "executables/util/test_logger.hpp"
 
@@ -129,7 +130,7 @@ TESTING_NAMESPACE_END;
 
 
 DIAGNOSTICS_NAMESPACE_BEGIN; 
-void Logging_Config::set_initial_logger(::std::vector<Logger *> & loggers) 
+void set_initial_loggers(::std::vector<Logger *> & loggers) 
 { 
   loggers.push_back(new File_Logger(".diagnostic.log")); 
   loggers.push_back(static_test_logger=new ::testing::Test_Logger); 

@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL:alpha] definition of the message and record types: @ref Type_t
  *
- * $Id: type.hpp,v 1.7 2003/04/23 20:58:21 christian Exp $
+ * $Id: type.hpp,v 1.8 2003/04/24 01:18:00 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -140,7 +140,7 @@ typedef enum {
      * exception of name, what and line.
      *
      * If it the logger is one of the initial ones (set by
-     * @Logging_Config::set_initial_logger), then name says so, what
+     * @set_initial_loggers), then name says so, what
      * contains a time stamp of the start up, and line is equal to 1.
      *
      * If the logger is not an initial one, then the name of message

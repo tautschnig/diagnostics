@@ -10,7 +10,7 @@
 #include <iostream>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
-void Logging_Config::set_initial_logger(::std::vector<Logger *> & loggers)
+void set_initial_loggers(::std::vector<Logger *> & loggers)
 {
 }
 DIAGNOSTICS_NAMESPACE_END;

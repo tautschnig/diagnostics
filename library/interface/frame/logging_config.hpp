@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] The @ref Logging_Config facade
  *
- * $Id: logging_config.hpp,v 1.7 2003/04/23 23:19:20 christian Exp $
+ * $Id: logging_config.hpp,v 1.8 2003/04/24 01:18:00 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -11,60 +11,13 @@
 #ifndef DIAGNOSTICS__FRAME__LOGGING_CONFIG_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__FRAME__LOGGING_CONFIG_HPP__INCLUDE_GUARD
 
-// used as base class
-#include <diagnostics/std_exception.hpp>
-
-#include <vector>
+#include <diagnostics/frame/namespace.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 // used in the interface by reference
 // <diagnostics/frame/logger.hpp>
 class Logger;
-
-/**
- * @brief The Logging_Config_Exception is thrown by @ref
- * Logging_Config if error conditions occur.
- */
-class Logging_Config_Exception :
-    public Std_Exception
-{
-    ////////////////////////////////////////////////////////////////////////////////
-    /**
-     * @name Types
-     * @{
-     */
-private:
-    typedef Std_Exception Super;
-    // @}
-
-    ////////////////////////////////////////////////////////////////////////////////
-    /**
-     * @name Creation
-     * @{
-     */
-public:
-    /**
-     * @throw never
-     */
-    inline Logging_Config_Exception(::std::string const & what) 
-	: Super(what)
-    {
-    }
-    // @}
-
-    ////////////////////////////////////////////////////////////////////////////////
-    /*
-     * @name Accessors
-     * @{
-     */
-public:
-    /**
-     * @throw never
-     */
-    virtual char const * name() const;
-    // @}
-};
 
 /**
  * @brief The Logging_Config facade is used to configure the logging
@@ -79,14 +32,6 @@ public:
  * DIAGNOSTICS_CHECK_FOR_NESTING is set to 1. Nesting could only
  * occur, if a @ref Logger would attempt to call methods of
  * Logging_Config.
- *
- * @attention The user of this library has to supply a @ref
- * set_initial_logger method. This method is called during the
- * initialization of the logging framework, which is either triggered
- * by a call to any other method of this facade or by a call to @ref
- * Logging_Facility::log. The rationale for this construction is that
- * static initialization might require logging, and thus the framework
- * must be fed with the correpsonding Loggers. 
  *
  * @attention The first call to one of the methods of Logging_Config
  * or to @ref Logging_Facility::log might cause a call to abort, if
@@ -153,24 +98,6 @@ public:
      * occurs, @arg or if the call is nested.
      */
     static void init();
-    // @}
-
-    ////////////////////////////////////////////////////////////////////////////////
-    /**
-     * @name Static Hooks
-     * @{
-     */
-public:
-    /**
-     * @brief Places in @a loggers the initial set of loggers
-     * This methods is to be supplied by the user of this library.
-     *
-     * If a problem occurs, this method can use the @ref
-     * DIAGNOSTICS_PANIC_LOG macro -- but is not allowed to throw. 
-     *
-     * @throw never
-     */
-    static void set_initial_logger(::std::vector<Logger *> & loggers);
     // @}
 };
 

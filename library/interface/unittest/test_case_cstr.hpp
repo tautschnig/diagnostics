@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: pre-alpha] Macros to construct Test_Suites. 
  *
- * $Id: test_case_cstr.hpp,v 1.10 2003/04/23 23:48:02 christian Exp $
+ * $Id: test_case_cstr.hpp,v 1.11 2003/04/24 01:18:08 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -89,7 +89,7 @@
 /**
  * @brief Opening a Test_Suite.
  *
- * Provides @ref Logging_Config::set_initial_logger and begins a main
+ * Provides @ref set_initial_loggers and begins a main
  * function which sets up the @ref Test_Suite @a /NAME/fct, @a
  * /NAME/fct/normal, @a /NAME/fct/abnormal and @a /NAME/nonfct and
  * submits it into a @ref Local_Test_System. The corresponding tail
@@ -100,7 +100,7 @@
  */
 #define TEST_SUITE_BEGIN(NAME)\
 DIAGNOSTICS_NAMESPACE_BEGIN; \
-void Logging_Config::set_initial_logger(::std::vector<Logger *> & loggers) \
+void set_initial_loggers(::std::vector<Logger *> & loggers) \
 { \
   loggers.push_back(new File_Logger(".diagnostic.log")); \
 } \

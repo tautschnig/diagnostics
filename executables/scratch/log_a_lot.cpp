@@ -7,7 +7,7 @@
 
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
-void Logging_Config::set_initial_logger(::std::vector<Logger *> & loggers)
+void set_initial_loggers(::std::vector<Logger *> & loggers)
 {
     loggers.push_back(new File_Logger("a.lot"));
 }

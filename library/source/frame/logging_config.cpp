@@ -1,25 +1,20 @@
 /**
- * @file "library/source/frame/logging_config.hpp"
- * $Id: logging_config.cpp,v 1.1 2003/04/23 20:58:25 christian Exp $
+ * @file "library/source/frame/logging_config.cpp"
+ * $Id: logging_config.cpp,v 1.2 2003/04/24 01:18:11 christian Exp $
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Implementation of @ref Logging_Config and
- * @ref Logging_Config_Exception
+ * @brief [LEVEL: alpha] Implementation of @ref Logging_Config
  */
 
 #include <diagnostics/frame/logging_config.hpp>
+
+#include <diagnostics/frame/logging_config_exception.hpp>
 
 #include "library/source/frame/logging_implementation.hpp"
 #include "library/source/frame/logging_mutex.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
-
-char const * Logging_Config_Exception::name() const 
-{
-    return "Logging_Config_Exception";
-}
-
 
 void Logging_Config::register_logger(Logger * const logger)
 {

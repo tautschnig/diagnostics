@@ -1,7 +1,7 @@
 /**
  * @file "library/source/frame/logging_implementation.hpp"
  *
- * $Id: logging_implementation.hpp,v 1.1 2003/04/23 20:58:25 christian Exp $
+ * $Id: logging_implementation.hpp,v 1.2 2003/04/24 01:18:11 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -12,10 +12,13 @@
 #define DIAGNOSTICS__SOURCE__FRAME__LOGGING_IMPLEMENTATION_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/config.hpp>
+#include <diagnostics/macros/config.hpp>
 
+// used in the implementation by value
 #include <diagnostics/frame/logger.hpp>
+
+// used in the implementation by value
 #include <diagnostics/frame/record.hpp>
-#include <diagnostics/macros/panic_log.hpp>
 
 #if DIAGNOSTICS_USE_ACE == 1
 #  include <ace/OS.h>
@@ -54,7 +57,7 @@ private:
      * @brief Initializes the logging framework
      *
      * Fetches pid, hostname and startup time from the system.  Calls
-     * @ref Logging_Config::set_initial_logger to obtain the initial set of loggers sends
+     * @ref set_initial_loggers to obtain the initial set of loggers sends
      * them a @ref TYPE_LOG_OPEN message. 
      *
      * @throw never -- it aborts on problems after using @ref
@@ -109,6 +112,21 @@ private:
      * @{
      */
 public:
+    /**
+     * @brief panic_log is used inside of the logging framework and by
+     * implementations @ref Logger to generate error messages.
+     * 
+     * For the arguments, see @ref log. The effect of calling @ref
+     * panic_log is simple: The arugments are printed via ::std::cerr. 
+     *
+     * @throw never -- and if it throws, everything is lost. 
+     */
+    static void panic_log(::std::string const & name,
+			  ::std::string const & what,
+			  char const * const base_file_name,
+			  char const * const file_name,
+			  int const line);
+    
     /**
      * @brief Construts a @ref Record and sends to each register @ref
      * Logger. This method is the inner implementation of @ref
@@ -206,7 +224,19 @@ void Logging_Implementation::log(Level_t const level,
     for(;current!=end;++current) (*current)->log(record);
 }
 
+
+
 INTERNAL_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+
+
+#define DIAGNOSTICS_PANIC_LOG_INTERNAL(NAME,WHAT)\
+  ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Logging_Implementation::panic_log( \
+   NAME, \
+   WHAT, \
+   DIAGNOSTICS_BASE_FILE, \
+  __FILE__, \
+  __LINE__)
+
 
 #endif

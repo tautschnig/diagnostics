@@ -1,7 +1,7 @@
 /**
  * @file "library/source/frame/logging_facility.cpp"
  *
- * $Id: logging_facility.cpp,v 1.10 2003/04/23 20:58:25 christian Exp $
+ * $Id: logging_facility.cpp,v 1.11 2003/04/24 01:18:11 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -26,13 +26,8 @@ void Logging_Facility::panic_log(::std::string const & name,
 				 int const line) 
 {
     // if this does not work -- we're done.
-    ::std::cerr << "PANIC LOG: " 
-		<< name << " " 
-		<< what << " [ " 
-		<< base_file_name << " "
-		<< file_name << " "
-		<< line << " ]" 
-		<< ::std::endl;
+    INTERNAL_NAMESPACE::Logging_Implementation::panic_log
+	(name,what,base_file_name,file_name,line);
 }
 
 void Logging_Facility::log(Level_t const level,
@@ -46,15 +41,15 @@ void Logging_Facility::log(Level_t const level,
 {
     DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD;
     if(DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED)
-	DIAGNOSTICS_PANIC_LOG("Recursive Lock: Logging_Facility::log(",
-			      ::std::string(level_to_string(level)) + ","
-			      + type_to_string(type) + ","
-			      + name + ","
-			      + what + ","
-			      + base_file_name + ","
-			      + file_name + ","
-			      + internal::to_string(line)
-			      + ")");
+	DIAGNOSTICS_PANIC_LOG_INTERNAL("Recursive Lock: Logging_Facility::log(",
+				       ::std::string(level_to_string(level)) + ","
+				       + type_to_string(type) + ","
+				       + name + ","
+				       + what + ","
+				       + base_file_name + ","
+				       + file_name + ","
+				       + internal::to_string(line)
+				       + ")");
 
     // aborts if instance fails (precisely, the internal cstr)
     // should not throw at all -- since the loggers should not throw. 
@@ -64,15 +59,15 @@ void Logging_Facility::log(Level_t const level,
 catch(...)
 {
     // if something goes wrong, i.e. a logger throwed, out of memory, we still try...
-    DIAGNOSTICS_PANIC_LOG("Unexpected exception in Logging_Facility::log(",
-			  (::std::string(level_to_string(level)) + ","
-			   + type_to_string(type) + ","
-			   + name + ","
-			   + what + ","
-			   + base_file_name + ","
-			   + file_name + ","
-			   + internal::to_string(line)
-			   + ")")); 
+    DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected exception in Logging_Facility::log(",
+				   (::std::string(level_to_string(level)) + ","
+				    + type_to_string(type) + ","
+				    + name + ","
+				    + what + ","
+				    + base_file_name + ","
+				    + file_name + ","
+				    + internal::to_string(line)
+				    + ")")); 
 }
 
 
