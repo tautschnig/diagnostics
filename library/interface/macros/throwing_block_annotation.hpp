@@ -1,0 +1,89 @@
+/**
+ * @file diagnostics/marcos/throwing_block_annotation.hpp
+ *
+ * $Id: throwing_block_annotation.hpp,v 1.1 2003/05/17 22:56:09 christian Exp $
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: alpha] @ref DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER
+ * and @ref DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT 
+ */
+#ifndef DIAGNOSTICS__MACROS__THROWING_BLOCK_ANNOTATION_INCLUDE_GUARD
+#define DIAGNOSTICS__MACROS__THROWING_BLOCK_ANNOTATION_INCLUDE_GUARD
+
+// ::diagnostics::logging_facility::log
+#include <diagnostics/frame/logging_facility.hpp>
+
+// DIAGNOSTICS_BASE_CONCAT
+#include <diagnostics/macros/util.hpp>
+
+/**
+ * @brief opens a @ref DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT
+ */
+#define DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER \
+     do { bool internal__caught_exception=false; \
+       try { 
+
+
+#define DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE0(LEVEL,RETHROW,EXCEP) 
+
+#define DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE1(LEVEL,RETHROW,EXCEP) \
+    catch(::diagnostics::unittest::Test_Exception & e) { \
+      DIAGNOSTICS_BASE_LOG(LEVEL, \
+                           TYPE_WRONG_EXCEPTION, \
+                           e.name() + ::std::string(" [expected " #EXCEP "]"),\
+                           e.what()); \
+      if(RETHROW) throw; else internal__caught_exception=true;  \
+    } \
+
+
+/**
+ * @brief Closes a block which is expected to throw an exception of
+ * type @a EXCEP.
+ * 
+ * If an exception of type @ref EXCEP occurs, no log message is
+ * generated. 
+ *
+ * If an exception of a type not being convertible to @a EXCEP but of
+ * type @ra BASE occurs, a (@a LEVEL, @ref TYPE_WRONG_EXCEPTION, @a
+ * NAME(e) + " [expected " # @a EXCEP "]", @a WHAT) message is logged.
+ *
+ * If an exception e of a type not being convertible to @ref EXCEP and
+ * not convertible to @a BASE occurs, a (@a LEVEL, @ref
+ * TYPE_WRONG_EXCEPTION, "Unknown Exception [expected " # @a EXCEP
+ * "]", "") message is logged.
+ *
+ * If an exception e of type @ref Test_Exception is raised and @a
+ * HANDLE_TE_EXLPLICITLY == 1) then a (@ a LEVEL, @ref
+ * TYPE_WRONG_EXCEPTION, e.name() + "[exception " # @a EXCEP
+ * "]",e.what()) message is logged.
+ *
+ * In all three of the above cases, if @a RETHROW is true, the
+ * exception is rethrown, elsewise it is dropped.
+ *
+ * If no exception is raised, then (@a LEVEL, @ref
+ * TYPE_MISSING_EXCEPTION, # @a EXCEP, "") message is logged.
+ *
+ * @test library/internal/macros/throwing_block_annotation.t.cpp
+ */
+#define DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL,EXCEP,RETHROW,HANDLE_TE_EXLPLICITLY,BASE,NAME,WHAT) \
+    } \
+    catch(EXCEP & e) { if(RETHROW) throw; else internal__caught_exception=true;  } \
+    DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE,HANDLE_TE_EXLPLICITLY)(LEVEL,RETHROW,EXCEP) \
+    catch(BASE & e) { \
+      DIAGNOSTICS_BASE_LOG(LEVEL, \
+                           TYPE_WRONG_EXCEPTION, \
+                           NAME(e) + ::std::string(" [expected " #EXCEP "]"),\
+                           WHAT(e)); \
+      if(RETHROW) throw; else internal__caught_exception=true; \
+    } \
+     catch(...) { \
+      DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_WRONG_EXCEPTION,"Unknown Exception [expected " #EXCEP "]",""); \
+      if(RETHROW) throw; else internal__caught_exception=true;  \
+    } \
+    if(!internal__caught_exception) { \
+      DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_MISSING_EXCEPTION,#EXCEP,""); \
+    } } while(false)
+
+
+#endif
