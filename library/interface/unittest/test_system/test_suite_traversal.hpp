@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_suite_traversal.hpp
  * @brief [LEVEL: alpha] Test_Suite_Traversal middle-class
  *
- * $Id: test_suite_traversal.hpp,v 1.6 2003/04/23 23:19:21 christian Exp $
+ * $Id: test_suite_traversal.hpp,v 1.7 2003/04/25 18:15:23 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -55,8 +55,7 @@ class Test_Case;
  * where S* are suites and C* are cases -- and the suites and cases have
  * been ADDED in this ORDER, i.e., S2 before S3, the C1s before C2s.
  * 
- * Suites are always visited -- whethere there is a (matching)
- * Test_Case or not. In general, the mask is of the form
+ * In general, the mask is of the form
  * /X_1/X_2/.../X_n. Each X_i is a string, if X_i=="*" then it matches
  * any string. If X_i!="*" then it has to match exactly the name of
  * the corresponding suite or case. If X_n=="*" then whole
@@ -64,8 +63,6 @@ class Test_Case;
  * A for * to avoid problems with the C++ preprocessor) matches
  * everything. The mask /A/S3/A would give the following trace:
  * @arg visit_hook /S1
- * @arg visit_hook /S1/S2
- * @arg leave_hook /S1/S2
  * @arg visit_hook /S1/S3
  * @arg visit_hook /S1/S3/C1
  * @arg visit_hook /S1/S3/C2

@@ -42,11 +42,13 @@ void Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
 	    }
 	}
 	else {
+	    // there is not asterisk for this level
 	    ::std::string const prefix(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR+test_suite.name());
 	    if(mask.find(prefix)==0) {
 		// the name of the suite is matched
-		mask.erase(0,prefix.size());     
+		mask.erase(0,prefix.size());
 	    }
+	    else return;
 	}
     }
     
