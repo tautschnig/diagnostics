@@ -1,0 +1,94 @@
+/**
+ * @file diagnostics/logger/intending_stream_logger.hpp
+ *
+ * @brief [LEVEL: pre-alpha] The @ref Intending_Stream_Logger class
+ *
+ * $Id: intending_stream_logger.hpp,v 1.1 2003/07/28 14:51:01 christian Exp $
+ *
+ * @author Christian Schallhart
+ */
+
+#ifndef DIAGNOSTICS__INTENDING_STREAM_LOGGER_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__INTENDING_STREAM_LOGGER_HPP__INCLUDE_GUARD
+
+// used as base class
+#include <diagnostics/frame/logger.hpp>
+
+// used in the interface by reference
+#include <iostream>
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+
+/**
+ * @class Intending_Stream_Logger diagnostics/logger/intending_stream_logger.hpp
+ *
+ * @brief logs each @ref Record into a ::std::ostream. Only the level,
+ * type, nr_what and str_what are logged. The records are intended
+ * accordingly under the assumption that only thread is logging.
+ *
+ * @test library/interface/logger/intending_stream_logger.t.cpp
+ *
+ * @nosubgrouping
+ */
+class Intending_Stream_Logger :
+    public Logger
+{
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Creation
+     * @{
+     */
+public:
+    /**
+     * @brief noop
+     *
+     * @throw never
+     */
+    virtual ~Intending_Stream_Logger();
+    
+
+    /**
+     * @brief constructs the logger to write onto @a stream
+     *
+     * @throw never
+     */
+    explicit Intending_Stream_Logger(::std::ostream & stream);
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Implementation of the @ref Logger Interface
+     * @{
+     */
+public:
+    /**
+     * @brief write @a record onto the internal stream.  In case of an
+     * error @ref DIAGNOSTICS_PANIC_LOG is invoked.
+     *
+     * @throw never
+     */
+    virtual void log(Record const & record);
+
+    /**
+     * @brief noop
+     *
+     * @throw never
+     */
+    virtual void close();
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Encapsulated State
+     * @{
+     */
+private:
+    ::std::ostream & m_stream;
+    int m_intend;
+    // @}
+};
+
+
+DIAGNOSTICS_NAMESPACE_END;
+
+#endif
