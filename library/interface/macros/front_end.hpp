@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/front_end.hpp
  *
- * $Id: front_end.hpp,v 1.12 2003/06/15 10:58:33 christian Exp $
+ * $Id: front_end.hpp,v 1.13 2003/07/13 23:42:18 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -314,79 +314,74 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 
-
-#if DIAGNOSTICS_DEBUG__LEVEL__ > 0
-
-#  define DIAGNOSTICS_PROD_TRACE(STR_WHAT) \
+#define DIAGNOSTICS_PROD_TRACE(STR_WHAT) \
     DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_TRACE,DIAGNOSTICS_NR_WHAT_DEFAULT,(STR_WHAT))
-#  define DIAGNOSTICS_PROD_BINARY_TRACE(STR_WHAT) \
+#define DIAGNOSTICS_PROD_BINARY_TRACE(STR_WHAT) \
     DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_TRACE_BINARY,DIAGNOSTICS_NR_WHAT_DEFAULT,(STR_WHAT))
 
-#  define DIAGNOSTICS_PROD_BLOCK_ENTER(STR_WHAT)  \
+#define DIAGNOSTICS_PROD_BLOCK_ENTER(STR_WHAT)  \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_BLOCK_ENTER, \
                                  ::diagnostics::TYPE_BLOCK_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT,(STR_WHAT))
-#  define DIAGNOSTICS_PROD_BLOCK_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
-#  define DIAGNOSTICS_PROD_BLOCK_GUARD(STR_WHAT)  \
+#define DIAGNOSTICS_PROD_BLOCK_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+#define DIAGNOSTICS_PROD_BLOCK_GUARD(STR_WHAT)  \
     DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_BLOCK_ENTER, \
                                  ::diagnostics::TYPE_BLOCK_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT,(STR_WHAT))
 
-#  define DIAGNOSTICS_PROD_PROCEDURE_ENTER(STR_WHAT) \
+#define DIAGNOSTICS_PROD_PROCEDURE_ENTER(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
                                  ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
                                  ::std::string("procedure=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
-#  define DIAGNOSTICS_PROD_PROCEDURE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
-#  define DIAGNOSTICS_PROD_PROCEDURE_GUARD(STR_WHAT) \
+#define DIAGNOSTICS_PROD_PROCEDURE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+#define DIAGNOSTICS_PROD_PROCEDURE_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
                                  ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
                                  ::std::string("procedure=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 
-#  define DIAGNOSTICS_PROD_METHOD_ENTER(STR_WHAT) \
+#define DIAGNOSTICS_PROD_METHOD_ENTER(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
                                  ::std::string("mehtod=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
-#  define DIAGNOSTICS_PROD_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
-#  define DIAGNOSTICS_PROD_METHOD_GUARD(STR_WHAT) \
+#define DIAGNOSTICS_PROD_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+#define DIAGNOSTICS_PROD_METHOD_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
                                  ::std::string("method=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 
-#  define DIAGNOSTICS_PROD_ASSERT(NAME,COND) \
+#define DIAGNOSTICS_PROD_ASSERT(NAME,COND) \
     DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_PROD,NAME,\
                             DIAGNOSTICS_NR_WHAT_DEFAULT,\
                             "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
                             (COND),\
                             DIAGNOSTICS_FAILED_ASSERT_ACTION(::diagnostics::LEVEL_PROD,NAME,COND))
-#  define DIAGNOSTICS_PROD_ASSERT1(NAME,COND,STR_WHAT) \
+#define DIAGNOSTICS_PROD_ASSERT1(NAME,COND,STR_WHAT) \
     DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_PROD,NAME,\
                             DIAGNOSTICS_NR_WHAT_DEFAULT,\
                             ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
                             (COND),\
                             DIAGNOSTICS_FAILED_ASSERT_ACTION1(::diagnostics::LEVEL_PROD,NAME,COND,STR_WHAT))
 
-#  define DIAGNOSTICS_PROD_CLASS_INVARINACE_ENTER DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
-#  define DIAGNOSTICS_PROD_CLASS_INVARINACE_EXIT  \
+#define DIAGNOSTICS_PROD_CLASS_INVARINACE_ENTER DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
+#define DIAGNOSTICS_PROD_CLASS_INVARINACE_EXIT  \
     DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(::diagnostics::LEVEL_PROD,\
                                            DIAGNOSTICS_NR_WHAT_DEFAULT, \
                                            DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
                                            DIAGNOSTICS_BASE_EXCEPTION_TYPE,\
                                            DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT)
 
-#  define DIAGNOSTICS_PROD_EXCEPTIONLESS_BLOCK_ENTER  DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER
-#  define DIAGNOSTICS_PROD_EXCEPTIONLESS_BLOCK_EXIT  \
+#define DIAGNOSTICS_PROD_EXCEPTIONLESS_BLOCK_ENTER  DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER
+#define DIAGNOSTICS_PROD_EXCEPTIONLESS_BLOCK_EXIT  \
     DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(::diagnostics::LEVEL_PROD,\
                                               DIAGNOSTICS_NR_WHAT_DEFAULT, \
                                               true,\
                                               DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
                                               DIAGNOSTICS_BASE_EXCEPTION_TYPE,\
                                               DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT)
-
-#endif
 
 
 #if DIAGNOSTICS_DEBUG__LEVEL__ > 0
