@@ -1,11 +1,7 @@
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__RUN_TEST_SUITE_TRAVERSAL_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__RUN_TEST_SUITE_TRAVERSAL_HPP__INCLUDE_GUARD
 
-#include <diagnostics/frame/namespace.hpp>
-#include <diagnostics/unittest/namespace.hpp>
-
 #include <diagnostics/unittest/test_system/test_suite_traversal.hpp>
-#include <diagnostics/unittest/test_system/test_run_result.hpp>
 
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -13,6 +9,11 @@ UNITTEST_NAMESPACE_BEGIN;
 
 // used in the interface by reference
 class Test_Data;
+
+// diagnostics/unittest/test_system/test_run_result.hpp
+// used in the interface by reference
+class Test_Run_Result;
+
 
 class Run_Test_Suite_Traversal :
     public Test_Suite_Traversal

@@ -5,13 +5,15 @@
 #include <diagnostics/unittest/test_system/list_test_suite_traversal.hpp>
 #include <diagnostics/unittest/test_system/test_list_result.hpp>
 
+#include "library/source/unittest/test_system/run_test_suite_traversal.hpp"
+#include <diagnostics/unittest/test_system/test_run_result.hpp>
+
 #include <diagnostics/unittest/test_suite.hpp>
 #include <diagnostics/unittest/test_exception.hpp>
 
 #include "library/source/unittest/test_data_handling/file_test_data_source.hpp"
 #include "library/source/unittest/test_data_handling/stdio_interactive_test_data_adaptor.hpp"
 
-#include "library/source/unittest/test_system/run_test_suite_traversal.hpp"
 
 
 #include <fstream>

@@ -1,7 +1,7 @@
 #ifndef DIAGNOSTICS__UNITTEST__TEST_DATA_HANDLING__STDIO_INTERACTIVE_TEST_DATA_ADAPTOR_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_DATA_HANDLING__STDIO_INTERACTIVE_TEST_DATA_ADAPTOR_HPP__INCLUDE_GUARD
 
-#include <diagnostics/unittest/test_data.hpp>
+// used as base class
 #include <diagnostics/unittest/test_system/test_data_adaptor.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
