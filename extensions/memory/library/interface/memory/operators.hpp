@@ -1,0 +1,52 @@
+
+#ifndef DIAGNOSTICS__EXTENSIONS__MEMORY__OPERATORS__INCLUDE_GUARD
+#define DIAGNOSTICS__EXTENSIONS__MEMORY__OPERATORS__INCLUDE_GUARD
+
+#include <diagnostics/extensions/memory/allocation_database.hpp>
+
+#include <cstdlib>
+ 
+void* operator new(::std::size_t const len) 
+    throw(::std::bad_alloc)
+{ 
+    void* const result(malloc(len));
+    ::diagnostics::memory::Allocation_Database::register_new_call(result,len);
+    return result; 
+}
+
+void operator delete(void * const p,::std::size_t const len) 
+{ 
+    if(p==NULL) return;
+    ::diagnostics::memory::Allocation_Database::register_delete_call(p);
+    free(p); 
+}
+void operator delete(void * const p) 
+    throw()
+{ 
+    if(p==NULL) return;
+    ::diagnostics::memory::Allocation_Database::register_delete_call(p);
+    free(p); 
+}
+
+void* operator new[](::std::size_t const len) 
+    throw(::std::bad_alloc)
+{ 
+    void* const result(malloc(len));
+    ::diagnostics::memory::Allocation_Database::register_new_call(result,len);
+    return result; 
+}
+void operator delete[](void * const p,::std::size_t const len) 
+{ 
+    if(p==NULL) return;
+    ::diagnostics::memory::Allocation_Database::register_delete_call(p);
+    free(p); 
+}
+void operator delete[](void * const p) 
+    throw()
+{ 
+    if(p==NULL) return;
+    ::diagnostics::memory::Allocation_Database::register_delete_call(p);
+    free(p); 
+}
+
+#endif

@@ -1,0 +1,58 @@
+#include <diagnostics/configuration.hpp>
+#include <diagnostics/extensions/memory.hpp>
+#include <diagnostics/unittest/local_test_system_backend.hpp>
+
+#include <diagnostics/macros/test_front_end.hpp>
+
+#include <iostream>
+
+#include "library/source/to_string.hpp"
+
+using namespace std;
+using namespace diagnostics;
+using namespace memory;
+using namespace memory::internal;
+
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+void set_initial_loggers(::std::vector<Logger *> & loggers)
+{
+    ::diagnostics::unittest::Local_Test_System_Backend::set_initial_loggers(loggers);
+}
+
+DIAGNOSTICS_NAMESPACE_END;
+
+int main()
+{
+    TEST_MEMORY_LOG_ENTER;
+    TEST_MEMORY_BALANCE_ENTER;
+    int * p(new int);
+    int * q(new int[40]);
+    p=new(int[2]);
+    delete[] p;
+    TEST_MEMORY_BALANCE_EXIT;
+    TEST_MEMORY_LOG_EXIT;
+
+    TEST_TRACE("*************","");
+
+    TEST_MEMORY_BALANCE_ENTER;
+    int * p(new int);
+    int * q(new int[40]);
+    p=new(int[2]);
+    delete[] p;
+    TEST_MEMORY_BALANCE_EXIT;
+
+    TEST_TRACE("*************","");
+
+    TEST_MEMORY_LOG_ENTER;
+    TEST_BLOCK_ENTER("xyz",to_string(5));
+    int * p(new int);
+    int * q(new int[40]);
+    p=new(int[2]);
+    delete[] p;
+    TEST_BLOCK_EXIT;
+    TEST_MEMORY_LOG_EXIT;
+    
+
+    return 0;
+}
