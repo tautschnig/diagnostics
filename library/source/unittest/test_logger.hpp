@@ -18,6 +18,9 @@ public:
     virtual ~Test_Logger();
     virtual int test_case_count() const throw()=0;
     virtual int failed_test_case_count() const throw()=0;
+    virtual int invalid_test_case_count() const throw()=0;
+    
+    virtual void reset() throw()=0;
 };
 
 

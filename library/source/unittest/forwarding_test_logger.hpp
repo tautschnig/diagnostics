@@ -24,11 +24,16 @@ public:
 
     virtual int test_case_count() const throw();
     virtual int failed_test_case_count() const throw();
+    virtual int invalid_test_case_count() const throw();
+
+    virtual void reset() throw();
 
 private:
     int m_test_case_count;
     int m_failed_test_case_count;
+    int m_invalid_test_case_count;
     int m_failure;
+    int m_invalidation;
     Logger * const m_result_logger;
     bool const m_take_ownership;
 };

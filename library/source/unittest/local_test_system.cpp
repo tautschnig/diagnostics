@@ -2,7 +2,6 @@
 #include <diagnostics/unittest/local_test_system.hpp>
 #include <diagnostics/unittest/test_suite.hpp>
 
-#include <diagnostics/macros/test_front_end.hpp>
 #include <diagnostics/configuration.hpp>
 
 #include "library/source/unittest/forwarding_test_logger.hpp"
@@ -11,7 +10,7 @@
 #include "library/source/unittest/file_test_data_source.hpp"
 #include "library/source/unittest/read_only_test_data_adaptor.hpp"
 #include "library/source/unittest/stdio_interactive_test_data_adaptor.hpp"
-#include "library/source/unittest/filter_test_data.hpp"
+#include "library/source/unittest/run_test_suite_traversal.hpp"
 
 #include <fstream>
 
@@ -31,21 +30,17 @@ public:
 
     void add(Test_Suite * const test_suite)
 	throw(Test_System_Exception);
+    void add(Test_Case * const test_case)
+	throw(Test_System_Exception);
     void run()
 	throw(Test_System_Exception);
     
 
 private:
-    void run(Test_Case const * const test_case,
-	     ::std::vector< ::std::string> const & path, 
-	     Level_t const level)
-	throw();
+    void run_all(::std::string const & mask,
+		 Level_t const level)
+	throw(Test_System_Exception);
     
-    void run(Test_Suite const * const test_suite,
-	     ::std::vector< ::std::string> & path, 
-	     Level_t const level) 
-	throw();
-
 
     Test_Suite m_suite;
     ::std::string m_test_data_file_name;
@@ -103,69 +98,31 @@ void Local_Test_System_Implementation::add(Test_Suite * const test_suite)
     m_suite.add(test_suite);
 }
 
-
-
-
-void Local_Test_System_Implementation::run(Test_Suite const * const test_suite,
-					   ::std::vector< ::std::string> & path, 
-					   Level_t const level) 
-    throw()
-{
-    path.push_back(test_suite->name());
-    {
-	Test_Suite::Test_Suites_t::const_iterator current(test_suite->test_suites().begin());
-	Test_Suite::Test_Suites_t::const_iterator const end(test_suite->test_suites().end());
-	for(;current!=end;++current) run(*current,path,level);
-    }
-
-    {
-	Test_Suite::Test_Cases_t::const_iterator current(test_suite->test_cases().begin());
-	Test_Suite::Test_Cases_t::const_iterator const end(test_suite->test_cases().end());
-	for(;current!=end;++current) run(*current,path,level);
-    }
-    path.erase(path.end()-1);
-}
-
-
-void Local_Test_System_Implementation::run(Test_Case const * const test_case,
-					   ::std::vector< ::std::string> const & path, 
-					   Level_t const level) 
-    throw()
-{
-    if(test_case->test_level()!=level && level!=level_test) return;
-
-
-    ::std::string test_case_path(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR);
-    ::std::vector< ::std::string>::const_iterator current(path.begin());
-    ::std::vector< ::std::string>::const_iterator const end(path.end());
-    for(;current!=end;++current) test_case_path+= (*current) + DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR;
-    test_case_path+=test_case->name();
-    ::std::string const test_data_filter(test_case_path+DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR);
-
-    Filter_Test_Data test_data;
-    test_data.attatch(test_data_filter,m_test_data_adaptor);
-
-    TESTCASE_ENTER(test_case_path,"");
-    TEST_EXCEPTIONLESS_BLOCK_ENTER;
-    test_case->run(test_data);
-    TEST_EXCEPTIONLESS_BLOCK_EXIT;
-    TESTCASE_EXIT;
-    
-}
-
-    
-void Local_Test_System_Implementation::run()
+void Local_Test_System_Implementation::add(Test_Case * const test_case)
     throw(Test_System_Exception)
 {
+    m_suite.add(test_case);
+}
+
+
+
+void Local_Test_System_Implementation::run_all(::std::string const & mask,Level_t const level)
+    throw(Test_System_Exception)
+{
+    m_result_log_stream << "------------------------------------------------------------------------------" << ::std::endl
+			<< "Starting run with mask " << mask << ::std::endl
+			<< "              at level " << level_to_string(level) << ::std::endl
+			<< "------------------------------------------------------------------------------" << ::std::endl;
+
     ::std::vector< ::std::string> path;
     
     // registering the logger
     Logging_Config::register_Logger(m_result_logger);
 
-    // run
-    Test_Suite::Test_Suites_t::const_iterator current(m_suite.test_suites().begin());
-    Test_Suite::Test_Suites_t::const_iterator const end(m_suite.test_suites().end());
-    for(;current!=end;++current) run(*current,path, static_cast<Level_t>(DEBUG__LEVEL__));
+    //run_all(&m_suite,path, static_cast<Level_t>(DEBUG__LEVEL__),mask);
+
+    Run_Test_Suite_Traversal traversal(m_test_data_adaptor);
+    traversal.traverse(&m_suite,mask,level);
 
     // unregister the logger -- testing is done
     Logging_Config::unregister_Logger(m_result_logger);
@@ -173,8 +130,25 @@ void Local_Test_System_Implementation::run()
     
     // process the results
     m_result_log_stream << "------------------------------------------------------------------------------" << ::std::endl
-			<< "NUMBER OF TESTCASES: " << m_result_logger->test_case_count() << ::std::endl 
-			<< "NUMBER OF FAILURES:  " << m_result_logger->failed_test_case_count() << ::std::endl;
+			<< "number of testcases:     " << m_result_logger->test_case_count() << ::std::endl 
+			<< "         (successful):   " << (m_result_logger->test_case_count()
+							   -m_result_logger->failed_test_case_count()
+							   -m_result_logger->invalid_test_case_count()) << ::std::endl
+			<< "         (failed):       " << m_result_logger->failed_test_case_count() << ::std::endl
+			<< "         (invalidated):  " << m_result_logger->invalid_test_case_count() << ::std::endl
+			<< "------------------------------------------------------------------------------" << ::std::endl;
+}
+
+
+void Local_Test_System_Implementation::run()
+    throw(Test_System_Exception)
+{
+    ::std::string mask;
+    int level;
+    cin >> mask;
+    cin >> level;
+    
+    run_all(mask,static_cast<Level_t>(level));
 }
 
 
@@ -204,6 +178,13 @@ void Local_Test_System::add(Test_Suite * const test_suite)
 {
     m_impl->add(test_suite);
 }
+
+void Local_Test_System::add(Test_Case * const test_case) 
+    throw(Test_System_Exception)
+{
+    m_impl->add(test_case);
+}
+
 
 void Local_Test_System::run() 
     throw(Test_System_Exception)

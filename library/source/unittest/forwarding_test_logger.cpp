@@ -8,6 +8,7 @@ Forwarding_Test_Logger::Forwarding_Test_Logger(Logger * const result_logger,bool
     throw(Test_System_Exception)
     : m_test_case_count(0),
       m_failed_test_case_count(0),
+      m_invalid_test_case_count(0),
       m_result_logger(result_logger),
       m_take_ownership(take_ownership)
 {
@@ -19,22 +20,35 @@ Forwarding_Test_Logger::~Forwarding_Test_Logger()
     if(m_take_ownership) delete m_result_logger;
 }
 
+void Forwarding_Test_Logger::reset() throw()
+{
+    m_test_case_count=0;
+    m_failed_test_case_count=0;
+    m_invalid_test_case_count=0;
+}
+
+
 void Forwarding_Test_Logger::log(Record const & record) throw()
 {
-    if(record.level()==level_test) {
+    if(record.level()==level_test || record.type()==type_failed_assertion) {
 	switch(record.type()){
 	    case type_testcase_enter:
 		++m_test_case_count;
 		m_failure=0;
+		m_invalidation=0;
 		break;
 	    case type_testcase_exit:
 		m_failed_test_case_count+=m_failure;
+		m_invalid_test_case_count+=m_invalidation;
 		break;
 	    case type_failed_assertion:
 	    case type_unexpected_exception:
 	    case type_wrong_exception:
 	    case type_missing_exception:
 		m_failure=1;
+		break;
+	    case type_failed_check:
+		m_invalidation=1;
 		break;
 	    case type_block_enter:
 	    case type_block_exit:
@@ -60,6 +74,12 @@ int Forwarding_Test_Logger::failed_test_case_count() const
     throw() 
 { 
     return m_failed_test_case_count; 
+}
+
+int Forwarding_Test_Logger::invalid_test_case_count() const 
+    throw() 
+{ 
+    return m_invalid_test_case_count; 
 }
 
 

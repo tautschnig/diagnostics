@@ -22,13 +22,19 @@ public:
     ~Simple_Test_Logger();
     virtual void log(Record const & record) throw();
 
-    inline int test_case_count() const throw();
-    inline int failed_test_case_count() const throw();
+    virtual int test_case_count() const throw();
+    virtual int failed_test_case_count() const throw();
+    virtual int invalid_test_case_count() const throw();
+
+    virtual void reset() throw();
 
 private:
     int m_test_case_count;
     int m_failed_test_case_count;
-    int m_failure;
+    int m_invalid_test_case_count;
+    int m_failures;
+    int m_invalidations;
+    int m_indentation;
     ::std::ostream & m_stream;
 };
 
