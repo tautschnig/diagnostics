@@ -2,11 +2,9 @@
  * @file executables/unittest/frame/level.t.cpp
  * @brief [LEVEL: pre-alpha] testing level.hpp
  *
- * $Id: level.t.cpp,v 1.2 2003/04/23 21:10:42 christian Exp $
+ * $Id: level.t.cpp,v 1.3 2003/04/23 21:11:11 christian Exp $
  *
  * @author Christian Schallhart
- *
- * @todo add cases
  */
 #include <diagnostics/unittest.hpp>
 
