@@ -21,8 +21,44 @@ OK:
 
         --> rethink the current concept of the record.
             users need user fields. All be to_string? Or is a 
-            single integral field just fine? 
-  
+            single integral field just fine?
+
+  OK, I learned this lesson:
+   --> I will provide a single data field. This fields combines custom, name and what.
+       and uses the following format (exception: TYPE_TRACE_BINARY), by example:
+       type="Invalid_Argument" condition="p.size()!=0" what="p must be nonempty"
+       
+   --> This change will start from record (merging custom, name, what),
+       go into the Logging_Facility, Logging_Implementation, and into all
+       the macros. Test_Support (record_vectors) and Tests (of the changed modules) 
+       will also be affected. 
+       Expected time: 6 hours (no documentation adaption)
+
+   --> Rationale: No configuration required to define new record types.
+       But still very flexible. It allows the clients to build their own system of messages
+       in a sane way. The type field itself is a compromise for unit-test -- it allows
+       to detect quickly whether a message is relevant for the unittesting point of view.
+       Also, the _enter/_exit messages allow to format the messages in useable way
+        (together with the tid and pid). Again, the type field says whether
+              it is a failure (assert or check, internally or externally caused respectively) [2]
+              it is a missing/unexpected/wrong exception                                      [3]
+              it is a trace (flat, or indentation (method, procedure, block))                 [2+8]
+              it is a startup or shutdown (open, close)                                       [2]
+
+       In client code, assertions and checks will arise, along with
+       traces. The indentation traces allow easy grouping. And it is
+       also possible to express, that an exception is unexpected (the
+       rest is really for testing). Thus the user will require more
+       fields in the case of traces. 
+
+       Also, we want to maintian human readable contents -- without any interpretation frame.
+ 
+       At the same time, it is planned to build a logsurfer, which is able to extract information
+       from the logs in a convienent way. It should be possible to get a process/thread
+       overview over all logged messages and to enter several traces in parallel in a tree-view.
+       Also, it must be possible to sync different views, i.e., a "cursor" is runing through
+       several filtered views in parallel. 
+
 
 
   -- complete walk through -- every file in library/interface
