@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_suite_traversal.hpp
  * @brief [LEVEL: alpha] @ref Test_Suite_Traversal middle-class
  *
- * $Id: test_suite_traversal.hpp,v 1.12 2003/04/30 13:45:07 christian Exp $
+ * $Id: test_suite_traversal.hpp,v 1.13 2003/05/06 12:02:49 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -122,16 +122,13 @@ public:
      * @brief Traverse the @a test_suite and visit all Test_Suites and Test_Cases which
      * have a path that matches the @a mask and which are testable at @a level.
      *
-     * @pre @a mask[0] == @ref DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR
-     * @pre @a mask does not contain a @ref DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR
-     * @pre @a mask does not contain two @ref DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR
-     * without any other character inbetween
+     * @pre @ref mask_adheres_convention(mask)==true
      *
      * @throw anything (because of the called hooks)
      * @throw Test_System_Exception if the precondition is not met.
      */
     void traverse(Test_Suite const & test_suite,
-		  ::std::string mask,
+		  ::std::string const & mask,
 		  Level_t const level);
     // @}
 

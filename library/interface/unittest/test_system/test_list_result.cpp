@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_list_result.cpp
  * @brief [LEVEL: alpha] Implementation of @ref Test_List_Result class
  *
- * $Id: test_list_result.cpp,v 1.2 2003/04/27 13:23:23 christian Exp $
+ * $Id: test_list_result.cpp,v 1.3 2003/05/06 12:02:48 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -30,7 +30,7 @@ Test_List_Result::Test_List_Result(::std::string const & path,
 	       |(is_testable_at_debug ? (1<<LEVEL_DEBUG) : 0)
 	       |(is_testable_at_audit ? (1<<LEVEL_AUDIT) : 0))
 {
-    if(!internal::path_adheres_convention(m_test_case_path))
+    if(!path_adheres_convention(m_test_case_path))
 	throw Test_System_Exception("path does not follow the conventions: '" + path + "'");
     if(m_timeout<0)
 	throw Test_System_Exception("timeout < 0");

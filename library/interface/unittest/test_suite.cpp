@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_suite.cpp
  * @brief [LEVEL: alpha] implementation of @ref Test_Suite class
  *
- * $Id: test_suite.cpp,v 1.2 2003/04/27 13:23:20 christian Exp $
+ * $Id: test_suite.cpp,v 1.3 2003/05/06 12:02:47 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -20,7 +20,7 @@ Test_Suite::Test_Suite(::std::string const & name)
     : m_name(name)
       
 {
-    if(!internal::name_adheres_convention(name))
+    if(!name_adheres_convention(name))
 	throw Test_System_Exception("The Test_Suite name does not comply to the conventions");
 }
 

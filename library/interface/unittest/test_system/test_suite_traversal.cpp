@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_suite_traversal.cpp
  * @brief [LEVEL: alpha] Implementation of @ref Test_Suite_Traversal middle-class
  *
- * $Id: test_suite_traversal.cpp,v 1.4 2003/04/30 13:45:07 christian Exp $
+ * $Id: test_suite_traversal.cpp,v 1.5 2003/05/06 12:02:48 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -26,27 +26,30 @@ Test_Suite_Traversal::~Test_Suite_Traversal()
 }
 
 void Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
-				    ::std::string mask,
+				    ::std::string const & mask,
 				    Level_t const level)
 {
-    // must begin with a '/' (DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR)
-    if(mask.find(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR)!=0) 
-	throw Test_System_Exception("The mask must start with a '" 
-				    DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "'");
-    // is not allowed to conatain '//' (DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR)
-    if(mask.find(DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR)!= ::std::string::npos)
-	throw Test_System_Exception("The mask is not allowed to contain a '" 
-				    DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR "'");
+    if(!mask_adheres_convention(mask))
+	throw Test_System_Exception("Invalid mask '" + mask + "'");
 
-    // is not allowed to contain a CASE_SEPERATOR directly followed by another one.
-    // at the moment, that's the same as the previous check -- but who knows.... the future.
-    if(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR !=
-       DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR)
-	if(mask.find(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
-		     DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR)!= ::std::string::npos)
-	    throw Test_System_Exception("The mask is not allowed to contain a '" 
-					DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
-					"' direclty followed by another one");
+    //// must begin with a '/' (DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR)
+    //if(mask.find(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR)!=0) 
+    //	throw Test_System_Exception("The mask must start with a '" 
+    //				    DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "'");
+    //// is not allowed to conatain '//' (DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR)
+    //if(mask.find(DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR)!= ::std::string::npos)
+    //	throw Test_System_Exception("The mask is not allowed to contain a '" 
+    //				    DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR "'");
+    //
+    //// is not allowed to contain a CASE_SEPERATOR directly followed by another one.
+    //// at the moment, that's the same as the previous check -- but who knows.... the future.
+    //if(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR !=
+    //   DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR)
+    //	if(mask.find(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
+    //		     DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR)!= ::std::string::npos)
+    //	    throw Test_System_Exception("The mask is not allowed to contain a '" 
+    //					DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
+    //					"' direclty followed by another one");
     Path_t path;
     enter_hook(test_suite,mask,level);
     try {
@@ -66,11 +69,14 @@ void Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
 {
     if(test_suite.name().size()!=0) {
 	// test_suite has a name
-	if(mask.find(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "*")==0) {
+	if(mask.find(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
+		     DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK)==0) {
 	    // there is an asterisk for this level
-	    if(mask.size()!=sizeof(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "*")-1) {
+	    if(mask.size()!=sizeof(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
+				   DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK)-1) {
 		// asterisk is only for this level -- mask has to change
-		mask.erase(0,sizeof(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "*")-1);
+		mask.erase(0,sizeof(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
+				    DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK)-1);
 	    }
 	}
 	else {
@@ -112,7 +118,8 @@ void Test_Suite_Traversal::traverse(Test_Case const & test_case,
     if(level!=LEVEL_TEST && !test_case.is_testable_at(level)) return;
 
     // asterisk or name matches
-    if(mask==DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "*" || 
+    if(mask==DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
+             DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK || 
        mask==DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR+test_case.name())
 	visit_hook(test_case,path,level);
 }
