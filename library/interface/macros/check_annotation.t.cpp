@@ -2,7 +2,7 @@
  * @file library/interface/macros/check_annotation.t.cpp
  * @brief [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_CHECK
  *
- * $Id: check_annotation.t.cpp,v 1.3 2003/05/18 14:22:42 christian Exp $
+ * $Id: check_annotation.t.cpp,v 1.4 2003/05/18 15:23:04 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -80,7 +80,7 @@ void use_check_throw(bool const succeed,
     
     // checking
     Iter_t current(records.begin()); 
-    TEST_CHECK(Test_Exception,current->type()==TYPE_LOG_OPEN);
+    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN);
     ++current;
     if(!succeed) {
 	TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_FAILED_CHECK,"Test_Exception",what);
@@ -92,8 +92,8 @@ void use_check_throw(bool const succeed,
 	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_FAILED_CHECK,"Test_Exception",what);
 	++current;
     }
-    TEST_CHECK(Test_Exception,current->type()==TYPE_LOG_CLOSE);
-    TEST_CHECK(Test_Exception,current+1==records.end()); 
+    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE);
+    TEST_ASSERT(Test_Exception,current+1==records.end()); 
     
     delete logger;
 }
@@ -119,7 +119,7 @@ void use_check_nothrow(bool const succeed,
     
     // checking
     Iter_t current(records.begin()); 
-    TEST_CHECK(Test_Exception,current->type()==TYPE_LOG_OPEN);
+    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN);
     ++current;
     if(!succeed) {
 	TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_FAILED_CHECK,"Test_Exception",what);
@@ -131,8 +131,8 @@ void use_check_nothrow(bool const succeed,
 	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_FAILED_CHECK,"Test_Exception",what);
 	++current;
     }
-    TEST_CHECK(Test_Exception,current->type()==TYPE_LOG_CLOSE);
-    TEST_CHECK(Test_Exception,current+1==records.end()); 
+    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE);
+    TEST_ASSERT(Test_Exception,current+1==records.end()); 
     
     delete logger;
 }

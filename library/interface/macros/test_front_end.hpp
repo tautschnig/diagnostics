@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/test_front_end.hpp
  *
- * $Id: test_front_end.hpp,v 1.7 2003/05/17 23:36:49 christian Exp $
+ * $Id: test_front_end.hpp,v 1.8 2003/05/18 15:23:04 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -113,14 +113,36 @@
                                                                                   TEST_BASE_EXCEPTION_NAME,\
                                                                                   TEST_BASE_EXCEPTION_WHAT)
 
+
 #define TEST_THROWING_BLOCK_ENTER       DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER
+
+#define TEST_INTERNAL_THROWING_BLOCK_EXIT_TRUE true
+#define TEST_INTERNAL_THROWING_BLOCK_EXIT_EMPTY(e) ""
+
 #define TEST_THROWING_BLOCK_EXIT(EXCEP) DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_TEST,\
                                                                              EXCEP,\
+                                                                             TEST_INTERNAL_THROWING_BLOCK_EXIT_TRUE, \
+                                                                             TEST_INTERNAL_THROWING_BLOCK_EXIT_EMPTY, \
+                                                                             TEST_INTERNAL_THROWING_BLOCK_EXIT_EMPTY, \
                                                                              false,\
                                                                              TEST_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
                                                                              TEST_BASE_EXCEPTION_TYPE,\
                                                                              TEST_BASE_EXCEPTION_NAME,\
                                                                              TEST_BASE_EXCEPTION_WHAT)
+
+#define TEST_INTERNAL_THROWING_BLOCK_EXIT_CHECK_WHAT(WHAT) (TEST_BASE_EXCEPTION_WHAT(e)==WHAT)
+
+#define TEST_THROWING_BLOCK_EXIT1(EXCEP,WHAT) \
+          DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_TEST,\
+                                               EXCEP,\
+                                               TEST_INTERNAL_THROWING_BLOCK_EXIT_CHECK_WHAT(WHAT), \
+                                               TEST_BASE_EXCEPTION_NAME, \
+                                               TEST_BASE_EXCEPTION_WHAT, \
+                                               false,\
+                                               TEST_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
+                                               TEST_BASE_EXCEPTION_TYPE,\
+                                               TEST_BASE_EXCEPTION_NAME,\
+                                               TEST_BASE_EXCEPTION_WHAT)
 
 
 #endif

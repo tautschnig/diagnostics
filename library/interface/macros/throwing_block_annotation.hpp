@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/throwing_block_annotation.hpp
  *
- * $Id: throwing_block_annotation.hpp,v 1.1 2003/05/17 22:56:09 christian Exp $
+ * $Id: throwing_block_annotation.hpp,v 1.2 2003/05/18 15:23:04 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -41,12 +41,18 @@
  * @brief Closes a block which is expected to throw an exception of
  * type @a EXCEP.
  * 
- * If an exception of type @ref EXCEP occurs, no log message is
- * generated. 
+ * If an exception of type @a EXCEP occurs which satisfies @a PRED,
+ * no log message is generated.
  *
- * If an exception of a type not being convertible to @a EXCEP but of
- * type @ra BASE occurs, a (@a LEVEL, @ref TYPE_WRONG_EXCEPTION, @a
- * NAME(e) + " [expected " # @a EXCEP "]", @a WHAT) message is logged.
+ * If an exception e of type @a EXCEP occurs which does not satisfy @a
+ * PRED, then a (@a LEVEL, @ref TYPE_WRONG_EXCEPTION, @a PRED_NAME(e)
+ * + " [expected " # @a EXCEP " satisfying " # @a PRED " ]", @a
+ * PRED_WHAT(e)) is logged.
+ *
+ * If an exception e of a type not being convertible to @a EXCEP but
+ * of type @ra BASE occurs, a (@a LEVEL, @ref TYPE_WRONG_EXCEPTION, @a
+ * NAME(e) + " [expected " # @a EXCEP "]", @a WHAT(e)) message is
+ * logged.
  *
  * If an exception e of a type not being convertible to @ref EXCEP and
  * not convertible to @a BASE occurs, a (@a LEVEL, @ref
@@ -66,9 +72,20 @@
  *
  * @test library/internal/macros/throwing_block_annotation.t.cpp
  */
-#define DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL,EXCEP,RETHROW,HANDLE_TE_EXLPLICITLY,BASE,NAME,WHAT) \
+#define DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL,EXCEP,PRED,PRED_NAME,PRED_WHAT,RETHROW,HANDLE_TE_EXLPLICITLY,BASE,NAME,WHAT) \
     } \
-    catch(EXCEP & e) { if(RETHROW) throw; else internal__caught_exception=true;  } \
+    catch(EXCEP & e) { \
+      if(!(PRED)) { \
+        DIAGNOSTICS_BASE_LOG(LEVEL, \
+                             TYPE_WRONG_EXCEPTION, \
+                             PRED_NAME(e), \
+                             PRED_WHAT(e) + ::std::string(" [does not satisfy " DIAGNOSTICS_BASE_STRINGIZE(PRED) " ]")); \
+        if(RETHROW) throw; else internal__caught_exception=true; \
+      } \
+      else { \
+       if(RETHROW) throw; else internal__caught_exception=true;  \
+      } \
+    } \
     DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE,HANDLE_TE_EXLPLICITLY)(LEVEL,RETHROW,EXCEP) \
     catch(BASE & e) { \
       DIAGNOSTICS_BASE_LOG(LEVEL, \
