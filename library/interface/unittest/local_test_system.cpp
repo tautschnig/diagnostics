@@ -1,6 +1,8 @@
 
 #include <diagnostics/unittest/local_test_system.hpp>
 
+#include <diagnostics/unittest/test_suite.hpp>
+#include <diagnostics/unittest/test_exception.hpp>
 
 #include <diagnostics/unittest/test_system/list_test_suite_traversal.hpp>
 #include <diagnostics/unittest/test_system/test_list_result.hpp>
@@ -8,15 +10,14 @@
 #include "library/source/unittest/test_system/run_test_suite_traversal.hpp"
 #include <diagnostics/unittest/test_system/test_run_result.hpp>
 
-#include <diagnostics/unittest/test_suite.hpp>
-#include <diagnostics/unittest/test_exception.hpp>
-
 #include "library/source/unittest/test_data_handling/file_test_data_source.hpp"
 #include "library/source/unittest/test_data_handling/stdio_interactive_test_data_adaptor.hpp"
 
+#include "library/source/util/from_string.hpp"
 
 
 #include <fstream>
+#include <cstdlib>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
@@ -41,6 +42,8 @@ public:
     
 
 private:    
+    void interactive_loop();
+
     void run(::std::string const & mask,
 	     Level_t const level);
     void list(::std::string const & mask,
@@ -57,6 +60,9 @@ private:
     Stdio_Interactive_Test_Data_Adaptor m_interactive_test_data;
 
     ::std::ofstream m_result_log_stream;
+
+    int const m_argc;
+    char const * const * m_argv;
 };
 
 Local_Test_System_Implementation::
@@ -68,11 +74,12 @@ Local_Test_System_Implementation(Level_t const build_level,
     : m_build_level(build_level),
       m_test_suite(""),
       m_test_data_file_name(default_test_data_file_name),
-      m_result_log_file_name(default_result_log_file_name)
+      m_result_log_file_name(default_result_log_file_name),
+      m_argc(argc),
+      m_argv(argv)
 {
-
     // opening the result log
-    m_result_log_stream.open(m_result_log_file_name.c_str());
+    m_result_log_stream.open(m_result_log_file_name.c_str(),::std::ios::app);
     if(!m_result_log_stream.good()) throw Test_System_Exception("Could not open " + m_result_log_file_name);
     
     // loading test_data
@@ -149,7 +156,7 @@ void Local_Test_System_Implementation::run(::std::string const & mask,
 			<< "\nFAILURES      " << failed_test_case_count 
 			<< "\nINVALIDATIONS " << invalid_test_case_count
 			<< "\nTOTAL         " << results.size() 
-			<< "\n********************************************************************************" << ::std::endl;
+			<< "\n********************************************************************************\n" << ::std::endl;
 }
 
 void Local_Test_System_Implementation::list(::std::string const & mask,
@@ -179,6 +186,30 @@ void Local_Test_System_Implementation::list(::std::string const & mask,
 
 
 void Local_Test_System_Implementation::loop()
+{
+    using ::diagnostics::internal::from_string;
+
+    if(m_argc==1) 
+	interactive_loop();
+    else {
+	// argc>1
+	if(!::std::strcmp(m_argv[1],"list")){
+	    if(m_argc==4) 
+		list(m_argv[2],static_cast<Level_t>(from_string<int>(m_argv[3])));
+	    else 
+		throw Test_System_Exception("list requires <mask> <level>");
+	}
+	else if(!::std::strcmp(m_argv[1],"run")){
+	    if(m_argc==3)
+		run(m_argv[2],m_build_level);
+	    else 
+		throw Test_System_Exception("run requires <mask> <level>");
+	}
+	else throw Test_System_Exception(::std::string("unkown command: ")+m_argv[1]);
+    }
+}
+
+void Local_Test_System_Implementation::interactive_loop()
 {
     for(;;) {
 	::std::string command;
