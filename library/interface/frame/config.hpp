@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/frame/config.hpp
  *
- * $Id: config.hpp,v 1.7 2003/05/10 18:18:02 christian Exp $
+ * $Id: config.hpp,v 1.8 2003/08/03 18:56:16 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -15,6 +15,14 @@
 #define DIAGNOSTICS__FRAME__CONFIG_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
+
+/**
+ * @brief set to throw() if you have ::std::exception::~exception()
+ * and ::std::exception::~what() declared with throw()
+ */
+#ifndef DIAGNOSTICS_EXCEPTIONS_THROW_DECL
+#  define DIAGNOSTICS_EXCEPTIONS_THROW_DECL 
+#endif
 
 /**
  * @brief set to 1 to use ACE

@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/std_exception.hpp
  *
- * $Id: std_exception.hpp,v 1.8 2003/08/03 18:25:42 christian Exp $
+ * $Id: std_exception.hpp,v 1.9 2003/08/03 18:56:15 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -50,7 +50,7 @@ protected:
       *
       * @throw never
       */
-    virtual ~Std_Exception();
+    virtual ~Std_Exception() DIAGNOSTICS_EXCEPTIONS_THROW_DECL;
     // @}
 
 
@@ -63,7 +63,7 @@ public:
     /**
      * @throw never
      */
-    virtual char const * what() const;
+    virtual char const * what() const DIAGNOSTICS_EXCEPTIONS_THROW_DECL;
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////

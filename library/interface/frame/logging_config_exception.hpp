@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] The @ref diagnostics::Logging_Config_Exception class
  *
- * $Id: logging_config_exception.hpp,v 1.3 2003/07/28 19:28:48 christian Exp $
+ * $Id: logging_config_exception.hpp,v 1.4 2003/08/03 18:56:18 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -49,7 +49,7 @@ public:
     /**
      * @throw never
      */
-    virtual ~Logging_Config_Exception();
+    virtual ~Logging_Config_Exception() DIAGNOSTICS_EXCEPTIONS_THROW_DECL;
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////

@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/exception.hpp
  *
- * $Id: exception.hpp,v 1.11 2003/08/03 18:25:42 christian Exp $
+ * $Id: exception.hpp,v 1.12 2003/08/03 18:56:13 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -11,7 +11,7 @@
 #ifndef DIAGNOSTICS__EXCEPTION_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__EXCEPTION_HPP__INCLUDE_GUARD
 
-#include <diagnostics/frame/namespace.hpp>
+#include <diagnostics/frame/config.hpp>
 
 // used in the interface by reference
 #include <string>
@@ -40,7 +40,7 @@ public:
      *
      * @throw never
      */
-    virtual ~Exception();
+    virtual ~Exception() DIAGNOSTICS_EXCEPTIONS_THROW_DECL;
     // @}
 
     
@@ -55,7 +55,7 @@ public:
      *
      * @throw never
      */
-    virtual char const * what() const =0;
+    virtual char const * what() const DIAGNOSTICS_EXCEPTIONS_THROW_DECL =0;
 
     /**
      * @brief returns the name of the exception

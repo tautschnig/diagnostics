@@ -4,7 +4,7 @@
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Exception
  * and @ref diagnostics::unittest::Test_System_Exception classes
  *
- * $Id: test_exception.hpp,v 1.8 2003/07/28 19:28:55 christian Exp $
+ * $Id: test_exception.hpp,v 1.9 2003/08/03 18:56:20 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -46,7 +46,7 @@ public:
     /**
      * @throw never
      */
-    virtual ~Test_Exception();
+    virtual ~Test_Exception() DIAGNOSTICS_EXCEPTIONS_THROW_DECL;
     
     /**
      * @throw never
@@ -81,7 +81,7 @@ public:
     /**
      * @throw never
      */
-    virtual ~Test_System_Exception();
+    virtual ~Test_System_Exception() DIAGNOSTICS_EXCEPTIONS_THROW_DECL;
 
     /**
      * @throw never

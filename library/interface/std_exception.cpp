@@ -1,7 +1,7 @@
 /**
  * @file "library/interface/std_exception.cpp"
  *
- * $Id: std_exception.cpp,v 1.3 2003/08/03 18:25:42 christian Exp $
+ * $Id: std_exception.cpp,v 1.4 2003/08/03 18:56:14 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -13,11 +13,11 @@
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
-Std_Exception::~Std_Exception()
+Std_Exception::~Std_Exception() DIAGNOSTICS_EXCEPTIONS_THROW_DECL
 {
 }
 
-char const * Std_Exception::what() const
+char const * Std_Exception::what() const DIAGNOSTICS_EXCEPTIONS_THROW_DECL
 {
     return m_what.c_str();
 }

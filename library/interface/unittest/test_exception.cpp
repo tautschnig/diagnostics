@@ -5,7 +5,7 @@
  * diagnostics::unittest::Test_Exception and @ref
  * diagnostics::unittest::Test_System_Exception classes
  *
- * $Id: test_exception.cpp,v 1.5 2003/07/28 19:28:55 christian Exp $
+ * $Id: test_exception.cpp,v 1.6 2003/08/03 18:56:19 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -15,11 +15,11 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
-Test_Exception::~Test_Exception()
+Test_Exception::~Test_Exception() DIAGNOSTICS_EXCEPTIONS_THROW_DECL
 {
 }
 
-Test_System_Exception::~Test_System_Exception()
+Test_System_Exception::~Test_System_Exception() DIAGNOSTICS_EXCEPTIONS_THROW_DECL
 {
 }
 
