@@ -19,7 +19,8 @@ public:
     Test_Run_Result(::std::string const & name,
 		    int const failures,
 		    int const invalidations,
-		    Level_t const level
+		    Level_t const level,
+		    ::std::string const & detail
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 		    ,
 		    Sec_t const sec,
@@ -35,6 +36,7 @@ public:
     int failures() const { return m_failures; }
     int invalidations() const { return m_invalidations; }
     Level_t level() const { return m_level; }
+    ::string const & detail() const { return m_detail; }
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
     Sec_t sec() const { return m_sec; }
     Usec_t usec() const { return m_usec; }
@@ -44,6 +46,7 @@ private:
     int m_failures;
     int m_invalidations;
     Level_t m_level;
+    ::std::string m_detail;
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
     Sec_t m_sec;
     Usec_t m_usec;
