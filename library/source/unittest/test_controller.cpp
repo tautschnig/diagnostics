@@ -44,17 +44,17 @@ void Test_Controller::run(int const argc,
     ::std::ofstream result_log_stream("result_log");
 
     Stream_Logger stream_logger(result_log_stream);
-    Test_Logger * const logger(new Test_Logger(&stream_logger));
-    Logging_Config::register_Logger(logger);
+    Test_Logger test_logger(&stream_logger);
+
+    Logging_Config::register_Logger(&test_logger);
 
     ::std::vector< ::std::string> path;
     run(&test_suite,path, static_cast<Level_t>(DEBUG__LEVEL__) );
 
-    result_log_stream << "COUNT " << logger->test_case_count() << endl 
-		      << "FAILURE "  << logger->failed_test_case_count() << endl;
+    result_log_stream << "COUNT " << test_logger.test_case_count() << endl 
+		      << "FAILURE "  << test_logger.failed_test_case_count() << endl;
     
-    Logging_Config::unregister_Logger(logger);
-    delete logger;
+    Logging_Config::unregister_Logger(&test_logger);
 }
 
 void Test_Controller::run(Test_Suite const * const test_suite,::std::vector< ::std::string> & path, Level_t const level) 
