@@ -2,7 +2,7 @@
  * @file "library/interface/frame/logging_facility.t.cpp"
  * @brief [LEVEL: alpha] testing @ref Logging_Facility
  *
- * $Id: logging_facility.t.cpp,v 1.5 2003/05/07 22:51:16 christian Exp $
+ * $Id: logging_facility.t.cpp,v 1.6 2003/05/08 13:12:45 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -85,7 +85,7 @@ void register_send_unregister(Test_Data & test_data)
 }
 
 
-void log_a_lot(Test_Data & data)
+void log_1024_1024(Test_Data & data)
 {
     for(int i=0;i<1024*1024;++i)
 	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_TRACE,"xxx","YY");
@@ -98,7 +98,7 @@ DIAGNOSTICS_NAMESPACE_END;
 
 TEST_SUITE_BEGIN;
 TEST_NORMAL_CASE(&register_send_unregister,LEVEL_PROD);
-TEST_NONFCT_CASE(&log_a_lot,30);
+TEST_NONFCT_CASE(&log_1024_1024,30);
 TEST_SUITE_END;
 
 TEST_SUITE_RUN;
