@@ -4,7 +4,7 @@
  * DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER and @ref
  * DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT
  *
- * $Id: invariance_annotation.t.cpp,v 1.1 2003/05/17 23:24:39 christian Exp $
+ * $Id: invariance_annotation.t.cpp,v 1.2 2003/05/18 00:29:36 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -77,10 +77,20 @@ public:
 
     void throwing_method()
     {
+	m_throw=false;
 	DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER;
 	m_throw=true;
 	throw Test_Exception("Method throwing");
 	DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL_AUDIT,0,::diagnostics::Exception,NAME,WHAT);
+    }
+
+    void throwing_method1()
+    {
+	m_throw=false;
+	DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER;
+	m_throw=true;
+	throw Test_Exception("Method throwing");
+	DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL_AUDIT,1,int,NAME_INT,WHAT_INT);
     }
 
     void throwing_invariance()
@@ -157,6 +167,35 @@ void class_invariance(Test_Data & data)
     records=Dummy_Logger::Records_t();
 
 
+    // method throws, invariance is violated, too [Test_Exception explicitly handled]
+    caught=false;
+    Logging_Config::register_logger(logger);
+    try {
+	TEST_NO_IMPLICIT_LOGGING_ENTER;
+	d.throwing_method1();
+	TEST_NO_IMPLICIT_LOGGING_EXIT;
+    }
+    catch(Test_Exception & e){
+	caught=true;
+	Logging_Config::unregister_logger(logger);
+	TEST_ASSERT(Test_Exception,e.what()=="Method throwing");
+    }
+    if(caught==false)
+	Logging_Config::unregister_logger(logger);
+
+    TEST_ASSERT(Test_Exception,caught==true);
+    TEST_ASSERT(Test_Exception,d.m_class_invariance_called==10);
+
+    // checking for the trace of the dropped exception
+    current=records.begin()+1; // skip LOG_OPEN
+    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_TRACE,
+			"Exit by Exception -- Invariance check produced: Test_Exception",
+			"Invariance throwing");
+    ++current;
+    TEST_ASSERT(Test_Exception,current+1==records.end()); // skip LOG_CLOSE
+    records=Dummy_Logger::Records_t();
+
+
     // catching a violation of the invariance
     caught=false;
     try {
@@ -167,7 +206,7 @@ void class_invariance(Test_Data & data)
 	TEST_ASSERT(Test_Exception,e.what()=="Invariance throwing");
     }
     TEST_ASSERT(Test_Exception,caught==true);
-    TEST_ASSERT(Test_Exception,d.m_class_invariance_called==10);
+    TEST_ASSERT(Test_Exception,d.m_class_invariance_called==12);
 
 }
 
