@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_run_result.cpp
  * @brief [LEVEL: alpha] Implementation of @ref Test_Run_Result class
  *
- * $Id: test_run_result.cpp,v 1.5 2003/05/16 00:19:14 christian Exp $
+ * $Id: test_run_result.cpp,v 1.6 2003/05/26 14:03:20 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -15,9 +15,34 @@
 
 #include <iomanip>
 
+UNNAMED_NAMESPACE_BEGIN;
+
+void check_levels(::diagnostics::Level_t const build_level,
+		  ::diagnostics::Level_t const target_level)
+{
+    using namespace diagnostics;
+    using namespace unittest;
+    
+    if(build_level==LEVEL_TEST) 
+	throw Test_System_Exception("LEVEL_TEST is not a valid build level");
+
+    if(target_level==LEVEL_TEST) 
+	throw Test_System_Exception("LEVEL_TEST is not a valid target level");
+
+    if(build_level==LEVEL_SYSTEM) 
+	throw Test_System_Exception("LEVEL_SYSTEM is not a valid build level");
+
+    if(target_level==LEVEL_SYSTEM) 
+	throw Test_System_Exception("LEVEL_SYSTEM is not a valid target level");
+
+    if(target_level>build_level)
+	throw Test_System_Exception("Build_Level must greater or equal than the target_level");
+}
+
+UNNAMED_NAMESPACE_END;
+
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
-
 
 
 Test_Run_Result::Test_Run_Result(Level_t const build_level,
@@ -35,14 +60,7 @@ Test_Run_Result::Test_Run_Result(Level_t const build_level,
       m_usec(0)
 #endif
 {
-    if(m_build_level==LEVEL_TEST) 
-	throw Test_System_Exception("LEVEL_TEST is not a valid build level");
-
-    if(m_target_level==LEVEL_TEST) 
-	throw Test_System_Exception("LEVEL_TEST is not a valid target level");
-
-    if(m_target_level>m_build_level)
-	throw Test_System_Exception("Build_Level must greater or equal than the target_level");
+    check_levels(m_build_level,m_target_level);
 
     Records_t::const_iterator cur(records.begin());
     Records_t::const_iterator const end(records.end());
@@ -65,14 +83,7 @@ Test_Run_Result::Test_Run_Result(Level_t const build_level,
       m_usec(0)
 #endif
 {
-    if(m_build_level==LEVEL_TEST) 
-	throw Test_System_Exception("LEVEL_TEST is not a valid build level");
-
-    if(m_target_level==LEVEL_TEST) 
-	throw Test_System_Exception("LEVEL_TEST is not a valid target level");
-
-    if(m_target_level>m_build_level)
-	throw Test_System_Exception("Build_Level must greater or equal than the target_level");
+    check_levels(m_build_level,m_target_level);
 }
 
 
@@ -118,6 +129,8 @@ bool Test_Run_Result::operator==(Self const & other) const
 void Test_Run_Result::add_record(Record const & record) 
 { 
     using ::diagnostics::internal::to_string;
+
+    if(record.level()==LEVEL_SYSTEM) return;
 
     switch(record.type()){
 	case TYPE_TESTCASE_ENTER:

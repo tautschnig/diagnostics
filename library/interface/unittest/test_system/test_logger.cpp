@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_logger.cpp
  * @brief [LEVEL: alpha] Implementation of @ref Test_Logger Class 
  *
- * $Id: test_logger.cpp,v 1.7 2003/05/21 11:37:41 christian Exp $
+ * $Id: test_logger.cpp,v 1.8 2003/05/26 14:03:20 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -31,6 +31,8 @@ Test_Logger::Test_Logger(Level_t const build_level,
 {
     if(build_level==LEVEL_TEST) throw Test_System_Exception("build_level!=LEVEL_TEST failed");
     if(target_level==LEVEL_TEST) throw Test_System_Exception("target_level!=LEVEL_TEST failed");
+    if(build_level==LEVEL_SYSTEM) throw Test_System_Exception("build_level!=LEVEL_SYSTEM failed");
+    if(target_level==LEVEL_SYSTEM) throw Test_System_Exception("target_level!=LEVEL_SYSTEM failed");
     if(build_level<target_level) throw Test_System_Exception("build_level>=target_level");
 }
 

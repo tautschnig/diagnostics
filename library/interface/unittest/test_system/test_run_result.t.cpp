@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_run_result.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Run_Result
  *
- * $Id: test_run_result.t.cpp,v 1.8 2003/05/20 20:40:21 christian Exp $
+ * $Id: test_run_result.t.cpp,v 1.9 2003/05/26 14:03:20 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -46,6 +46,19 @@ void invalid_cstr(Test_Data & test_data)
     TEST_THROWING_BLOCK_ENTER;
     Test_Run_Result r1(LEVEL_TEST,LEVEL_TEST);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+
+    // LEVEL_SYSTEM
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Run_Result r1(LEVEL_SYSTEM,LEVEL_DEBUG);
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Run_Result r1(LEVEL_DEBUG,LEVEL_SYSTEM);
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Run_Result r1(LEVEL_SYSTEM,LEVEL_SYSTEM);
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
     
     // lower build_level than target_level
     TEST_THROWING_BLOCK_ENTER;
@@ -71,6 +84,19 @@ void invalid_cstr(Test_Data & test_data)
 
     TEST_THROWING_BLOCK_ENTER;
     Test_Run_Result r1(LEVEL_TEST,LEVEL_TEST,Records_t());
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+
+    // LEVEL_TEST
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Run_Result r1(LEVEL_SYSTEM,LEVEL_DEBUG,Records_t());
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Run_Result r1(LEVEL_DEBUG,LEVEL_SYSTEM,Records_t());
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Run_Result r1(LEVEL_SYSTEM,LEVEL_SYSTEM,Records_t());
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
     // lower build_level than target_level
@@ -408,6 +434,8 @@ void Correct_Trace_Processing::check_impossible_adding(Type_t const type,
     TEST_THROWING_BLOCK_ENTER; 
     result.add_record(CSTR_RECORD("invalid add",LEVEL_TEST,type)); 
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception); 
+
+    result.add_record(CSTR_RECORD("ignored",LEVEL_SYSTEM,type)); 
 }
 
 

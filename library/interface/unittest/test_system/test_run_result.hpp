@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_run_result.hpp
  * @brief [LEVEL: alpha] @ref Test_Run_Result class
  *
- * $Id: test_run_result.hpp,v 1.14 2003/05/16 00:19:15 christian Exp $
+ * $Id: test_run_result.hpp,v 1.15 2003/05/26 14:03:20 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -97,6 +97,8 @@ public:
      *
      * @pre @a build_level != @ref LEVEL_TEST 
      * @pre @a target_level != @ref LEVEL_TEST 
+     * @pre @a build_level != @ref LEVEL_SYSTEM 
+     * @pre @a target_level != @ref LEVEL_SYSTEM
      * @pre @a target_level <= build_level
      *
      * @post build_level() == @a build_level
@@ -114,6 +116,8 @@ public:
      *
      * @pre @a build_level != @ref LEVEL_TEST 
      * @pre @a target_level != @ref LEVEL_TEST
+     * @pre @a build_level != @ref LEVEL_SYSTEM 
+     * @pre @a target_level != @ref LEVEL_SYSTEM
      * @pre @a target_level <= build_level
      * @pre @a records is valid the sense that copying record by
      * record from the beginning to end with add_record succeeds.
@@ -241,7 +245,8 @@ public:
      * continuation of the @ref records(), i.e., if one of the
      * preconditions is not met.
      *
-     * @attention records of TYPE_LOG_OPEN and TYPE_LOG_CLOSE are completely ignored!
+     * @attention records of @ref TYPE_LOG_OPEN, @ref TYPE_LOG_CLOSE
+     * and of @ref LEVEL_SYSTEM are completely ignored!
      *
      * For all OTHER types, the following rules apply:
      *

@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_logger.hpp
  * @brief [LEVEL: alpha] @ref Test_Logger Class 
  *
- * $Id: test_logger.hpp,v 1.6 2003/05/16 00:19:12 christian Exp $
+ * $Id: test_logger.hpp,v 1.7 2003/05/26 14:03:20 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -114,7 +114,9 @@ public:
      * LEVEL_PROD.
      * 
      * @pre @a build_level != @ref LEVEL_TEST
+     * @pre @a build_level != @ref LEVEL_SYSTEM
      * @pre @a target_level != @ref LEVEL_TEST
+     * @pre @a target_level != @ref LEVEL_SYSTEM
      * @pre @a build_level >= @a target_level
      *
      * @throw Test_System_Exception if the precondtion is not met
@@ -166,6 +168,11 @@ public:
      * transitions. If none of the above implicants is met, a message
      * is written to the @ref DIAGNOSTICS_PANIC_LOG -- and the record
      * is ignored.
+     *
+     * @note if @a record.level()== @ref LEVEL_SYSTEM then the
+     * internal @ref Test_Run_Result will ignore the record. However,
+     * we do not check, since @ref LEVEL_SYSTEM messages occur at a
+     * low rate.
      *
      * @post (PRE.abstract_state() == @ref STATE_PASSIVE 
      *       &&  @a record.type() == @ref TYPE_TESTCASE_ENTER) 

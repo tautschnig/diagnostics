@@ -2,7 +2,7 @@
  * @file library/interface/frame/logging_config.t.cpp
  * @brief [LEVEL: alpha] testing @ref Logging_Config
  *
- * $Id: logging_config.t.cpp,v 1.7 2003/05/20 20:10:55 christian Exp $
+ * $Id: logging_config.t.cpp,v 1.8 2003/05/26 14:03:17 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -49,6 +49,7 @@ void register_unregister(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
     TEST_ASSERT(Test_Exception,dummy_logger->records().size()==1);
     TEST_ASSERT(Test_Exception,dummy_logger->records()[0].type()==TYPE_LOG_OPEN);
+    TEST_ASSERT(Test_Exception,dummy_logger->records()[0].level()==LEVEL_SYSTEM);
     // line == 1 iff logger is an initial one 
     TEST_ASSERT(Test_Exception,dummy_logger->records()[0].line()!=1);
     
@@ -56,6 +57,7 @@ void register_unregister(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
     TEST_ASSERT(Test_Exception,dummy_logger->records().size()==2);
     TEST_ASSERT(Test_Exception,dummy_logger->records()[1].type()==TYPE_LOG_CLOSE);
+    TEST_ASSERT(Test_Exception,dummy_logger->records()[1].level()==LEVEL_SYSTEM);
     // line == 1 iff logger is an final one 
     TEST_ASSERT(Test_Exception,dummy_logger->records()[0].line()!=1);
 }
@@ -74,6 +76,7 @@ void invalid_register_unregister(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
     TEST_ASSERT(Test_Exception,dummy_logger->records().size()==1);
     TEST_ASSERT(Test_Exception,dummy_logger->records()[0].type()==TYPE_LOG_OPEN);
+    TEST_ASSERT(Test_Exception,dummy_logger->records()[0].level()==LEVEL_SYSTEM);
     // line == 1 iff logger is an initial one 
     TEST_ASSERT(Test_Exception,dummy_logger->records()[0].line()!=1);
 
@@ -90,6 +93,7 @@ void invalid_register_unregister(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
     TEST_ASSERT(Test_Exception,dummy_logger->records().size()==2);
     TEST_ASSERT(Test_Exception,dummy_logger->records()[1].type()==TYPE_LOG_CLOSE);
+    TEST_ASSERT(Test_Exception,dummy_logger->records()[1].level()==LEVEL_SYSTEM);
     // line == 1 iff logger is an final one 
     TEST_ASSERT(Test_Exception,dummy_logger->records()[0].line()!=1);
 
@@ -129,10 +133,12 @@ void static_init(Test_Data & test_data)
 
     // initial message
     TEST_ASSERT(Test_Exception,static_dummy_logger->records()[0].type()==TYPE_LOG_OPEN);
+    TEST_ASSERT(Test_Exception,static_dummy_logger->records()[0].level()==LEVEL_SYSTEM);
     // line == 1 iff logger is an initial one 
     TEST_ASSERT(Test_Exception,static_dummy_logger->records()[0].line()==1);
     // testcase opens...
     TEST_ASSERT(Test_Exception,static_dummy_logger->records()[1].type()==TYPE_TESTCASE_ENTER);
+    TEST_ASSERT(Test_Exception,static_dummy_logger->records()[1].level()==LEVEL_TEST);
 }
 
 

@@ -1,7 +1,7 @@
 /**
  * @file "library/source/frame/logging_implementation.cpp"
  *
- * $Id: logging_implementation.cpp,v 1.3 2003/05/10 18:28:47 christian Exp $
+ * $Id: logging_implementation.cpp,v 1.4 2003/05/26 14:03:23 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -57,7 +57,7 @@ Logging_Implementation::Logging_Implementation()
     what << "diagnostics startup time " << m_startup_sec << "-" << m_startup_usec;
 #endif
     try {
-	log(LEVEL_PROD,TYPE_LOG_OPEN,"Starting Logging Framework",what.str(),"","",1);
+	log(LEVEL_SYSTEM,TYPE_LOG_OPEN,"Starting Logging Framework",what.str(),"","",1);
     }
     catch(...){
 	DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while sending log_open -- aborting","");
@@ -69,7 +69,7 @@ Logging_Implementation::~Logging_Implementation()
 {
     // sending final message
     try {
-	log(LEVEL_PROD,TYPE_LOG_CLOSE,"Stopping Logging Framework","","","",1);
+	log(LEVEL_SYSTEM,TYPE_LOG_CLOSE,"Stopping Logging Framework","","","",1);
     }
     catch(...){
 	DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while sending log_close","");
@@ -125,7 +125,7 @@ void Logging_Implementation::register_logger(Logger * const logger)
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
     what << "diagnostics startup time " << m_startup_sec << "-" << m_startup_usec;
 #endif
-    DIAGNOSTICS_RECORD(LEVEL_PROD,TYPE_LOG_OPEN,"Starting Logger",what.str(),"","",0);
+    DIAGNOSTICS_RECORD(LEVEL_SYSTEM,TYPE_LOG_OPEN,"Starting Logger",what.str(),"","",0);
 
     // if the logger throws for whatever reason, it is not registered.
     logger->log(record);
@@ -145,7 +145,7 @@ void Logging_Implementation::unregister_logger(Logger * const logger)
 	if(*current==logger) {
 	    m_loggers.erase(current);
 	    // logger is unregistered -- afterwards it might throw...
-	    DIAGNOSTICS_RECORD(LEVEL_PROD,TYPE_LOG_CLOSE,"Stopping Logger","","","",0);
+	    DIAGNOSTICS_RECORD(LEVEL_SYSTEM,TYPE_LOG_CLOSE,"Stopping Logger","","","",0);
 	    logger->log(record);
 	    return;
 	}
