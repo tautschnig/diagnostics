@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/invariance_annotation.hpp
  *
- * $Id: invariance_annotation.hpp,v 1.2 2003/05/18 00:29:08 christian Exp $
+ * $Id: invariance_annotation.hpp,v 1.3 2003/05/18 00:38:19 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -26,18 +26,6 @@ INTERNAL_NAMESPACE_BEGIN;
  * @brief Helper for Class-Invariance Checking. On construction and
  * description, the invariance is checked. The check is performed by
  * calling an argumentless void method. 
- *
- * In the case of construction, all exceptions are uncaught, in the
- * case of destruction, all exceptions are caught and a log message is
- * generated. If the exception matches @ref
- * DIAGNOSTICS_EXCEPTION_TYPE, then (@ref LEVEL_PROD, @ref
- * TYPE_TRACE,"Class_Invariance_Guard Destructor caught: " + @ref
- * DIAGNOSTICS_EXCEPTION_NAME, @ref DIAGNOSTICS_EXCEPTION_WHAT) is
- * logged. Otherwise (@ref LEVEL_PROD, @ref
- * TYPE_TRACE,"Class_Invariance_Guard Destructor caught: Unknown
- * exception,"") is logged. The concrete error case should have been
- * logged anyhow.
- *
  */
 template<typename CLASS>
 class Class_Invariance_Guard
@@ -81,16 +69,19 @@ DIAGNOSTICS_NAMESPACE_END;
  * implement the invariance check. A new block is opened.
  *
  * @attention If the block is left by an exception AND the invariance
- * throws an exception, then the invariance's exception is logged with
- * (LEVEL_TEST,TYPE_TRACE,NAME,WHAT), and is discared afterwards. The
- * exception of the method is rethrown.  This might lead to
- * counter-intuitive behaviors: Depending on whether an excpetion is
- * thrown or not by the method, invariance violations lead to
- * different behaviors. However, since invariance checking is used for
- * mainly for debuging purposes, and any exception thrown by an
- * invariance check is accompanied by a corresponding log-message,
- * which indicates failure anyhow, this is acceptable.  BUT IT IS NOT
- * ACCEPTABLE TO EXPOSE SUCH A BEHAVIOR TO A CLIENT OF A MODULE.
+ * throws an exception, then the invariance's exception (if of type @a
+ * BASE) is logged with (@a LEVEL,@ref TYPE_TRACE,@a NAME,@a WHAT),
+ * and is discared afterwards. Execptions of type @ref Test_Exception
+ * can be handled explicitly -- all other exceptions are unkown and
+ * coresponding message is generated. The exception of the method is
+ * rethrown.  This might lead to counter-intuitive behaviors:
+ * Depending on whether an excpetion is thrown or not by the method,
+ * invariance violations lead to different behaviors. However, since
+ * invariance checking is used for mainly for debuging purposes, and
+ * any exception thrown by an invariance check is accompanied by a
+ * corresponding log-message, which indicates failure anyhow, this is
+ * acceptable.  BUT IT IS NOT ACCEPTABLE TO EXPOSE SUCH A BEHAVIOR TO
+ * A CLIENT OF A MODULE.
  */
 #define DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER \
           do { ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Class_Invariance_Guard<Self> \
