@@ -142,7 +142,10 @@ void Logging_Facility_Internal::unregister_Logger(Logger * const logger)
     return;
 }
 
+INTERNAL_NAMESPACE_END;
+
 #if DIAGNOSTICS_USE_ACE == 1
+INTERNAL_NAMESPACE_BEGIN;
 class Lock_Guard
 {
 private:
@@ -173,9 +176,17 @@ public:
 };
 
 Lock_Guard::Mutex_t* Lock_Guard::m_mutex=NULL;
+INTERNAL_NAMESPACE_END;
+
+#  define DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD \
+    { INTERNAL_NAMESPACE::Lock_Guard lock_guard; \
+    if(lock_guard.nesting()) { \
+	return; \
+    } }
+#else 
+#  define DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD ((void)0)
 #endif
 
-INTERNAL_NAMESPACE_END;
 
 void Logging_Facility::log(Level_t const level,
 			   Type_t const type,
@@ -186,13 +197,7 @@ void Logging_Facility::log(Level_t const level,
 			   int const line) 
     throw()
 {
-#if DIAGNOSTICS_USE_ACE == 1
-    INTERNAL_NAMESPACE::Lock_Guard lock_guard;
-    
-    if(lock_guard.nesting()) {
-	return;
-    }
-#endif
+    DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD;
     INTERNAL_NAMESPACE::Logging_Facility_Internal::instance()->log
 	(level,type,name,what,base_File_Name,file_Name,line);
 }
@@ -201,25 +206,14 @@ void Logging_Facility::log(Level_t const level,
 void Logging_Config::register_Logger(Logger * const logger)
     throw()
 {
-#if DIAGNOSTICS_USE_ACE == 1
-    INTERNAL_NAMESPACE::Lock_Guard lock_guard;
-    
-    if(lock_guard.nesting()) {
-	    return;
-    }
-#endif
+    DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD;
     INTERNAL_NAMESPACE::Logging_Facility_Internal::instance()->register_Logger(logger);
 }
 
 void Logging_Config::unregister_Logger(Logger * const logger)
     throw()
 {
-#if DIAGNOSTICS_USE_ACE == 1
-    INTERNAL_NAMESPACE::Lock_Guard lock_guard;
-    if(lock_guard.nesting()) {
-	return;
-	}
-#endif
+    DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD;
     INTERNAL_NAMESPACE::Logging_Facility_Internal::instance()->unregister_Logger(logger);
 }
 
@@ -227,12 +221,7 @@ void Logging_Config::unregister_Logger(Logger * const logger)
 void Logging_Config::init()
     throw()
 {
-#if DIAGNOSTICS_USE_ACE == 1
-    INTERNAL_NAMESPACE::Lock_Guard lock_guard;
-    if(lock_guard.nesting()) {
-	return;
-    }
-#endif
+    DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD;
     INTERNAL_NAMESPACE::Logging_Facility_Internal::instance();
 }
 

@@ -3,7 +3,7 @@
 
 #include <diagnostics/macros/test_front_end.hpp>
 #include <diagnostics/unittest/test_case.hpp>
-#include <diagnostics/unittest/test_controller.hpp>
+#include <diagnostics/unittest/local_test_system.hpp>
 #include <diagnostics/unittest/test_suite.hpp>
 
 #endif

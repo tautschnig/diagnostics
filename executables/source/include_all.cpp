@@ -227,19 +227,33 @@ int main()
 
     xyz.bla();
 
-    Test_Suite test_suite("test_suite");
+    Test_Suite* test_suite=new Test_Suite("test_suite");
     Test_Suite* test_suite2= new Test_Suite("test_suite2");
-    test_suite.add(test_suite2);
+    test_suite->add(test_suite2);
     test_suite2->add(new Test_Case1);
     test_suite2->add(new Test_Case2);
-    test_suite.add(new Test_Case0);
+    test_suite->add(new Test_Case0);
 
-    Test_Controller test_controller;
-    test_controller.run(0,
-			NULL,
-			test_suite,
-			"result_log",
-			"test_data");
+    ////////////////////////////////////////////////////////////////////////////////
+
+    //::std::ofstream result_log_stream("result_log");
+    //
+    //Stream_Logger stream_logger(result_log_stream);
+    //Test_Logger test_logger(&stream_logger);
+    //
+    //Logging_Config::register_Logger(&test_logger);
+
+
+    Local_Test_System test_system(0,NULL,"test_data");
+    test_system.add(test_suite);
+    test_system.run();
     
+    //Logging_Config::unregister_Logger(&test_logger);
+    //
+    //
+    //result_log_stream << "COUNT " << test_logger.test_case_count() << ::std::endl 
+    //		      << "FAILURE "  << test_logger.failed_test_case_count() << ::std::endl;
+
+
     return 0;
 }

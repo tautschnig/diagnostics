@@ -1,5 +1,5 @@
 
-#include "library/source/unittest/test_logger.hpp"
+#include <diagnostics/unittest/test_logger.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
