@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] The @ref Logging_Facility facade
  *
- * $Id: logging_facility.hpp,v 1.7 2003/04/23 20:58:21 christian Exp $
+ * $Id: logging_facility.hpp,v 1.8 2003/04/23 23:19:20 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -36,7 +36,7 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
  * and guards of the file annotations.hpp file are solely built atop
  * this class.
  *
- * @test no direct testing of this class
+ * @test executables/unittest/frame/logging_facility.t.cpp
  *
  * @nosubgrouping 
  */

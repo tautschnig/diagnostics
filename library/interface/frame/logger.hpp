@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] The @ref Logger Interface
  *
- * $Id: logger.hpp,v 1.5 2003/04/23 20:58:21 christian Exp $
+ * $Id: logger.hpp,v 1.6 2003/04/23 23:19:20 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -43,6 +43,11 @@ class Record;
  * attempts are checked for and in case, a message is written to the
  * panic log (see @ref DIAGNOSTICS_PANIC_LOG).
  *
+ * @note I think that no open method is necessary -- a logger should
+ * be open after construction, at least before submitting it to the
+ * framework -- the client should deal with possible problems during
+ * the initialization.
+ *
  * @test no testing -- no compliance test
  *
  * @nosubgrouping
@@ -75,7 +80,7 @@ public:
      *
      * Once this method is called, no other method on the Logger will
      * be invoked again (not even the destructor). This happens
-     * immediately before the process exits. 
+     * immediately before the process exits.
      *
      * @throw never
      */

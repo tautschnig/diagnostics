@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_suite_traversal.hpp
  * @brief [LEVEL: alpha] Test_Suite_Traversal middle-class
  *
- * $Id: test_suite_traversal.hpp,v 1.5 2003/04/23 20:58:24 christian Exp $
+ * $Id: test_suite_traversal.hpp,v 1.6 2003/04/23 23:19:21 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -52,7 +52,8 @@ class Test_Case;
  * @arg visit_hook /S1/S3/C2
  * @arg leave_hook /S1/S3
  * @arg leave_hook /S1
- * where S* are suites and C* are cases. 
+ * where S* are suites and C* are cases -- and the suites and cases have
+ * been ADDED in this ORDER, i.e., S2 before S3, the C1s before C2s.
  * 
  * Suites are always visited -- whethere there is a (matching)
  * Test_Case or not. In general, the mask is of the form

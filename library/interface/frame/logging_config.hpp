@@ -3,15 +3,13 @@
  *
  * @brief [LEVEL: alpha] The @ref Logging_Config facade
  *
- * $Id: logging_config.hpp,v 1.6 2003/04/23 20:58:21 christian Exp $
+ * $Id: logging_config.hpp,v 1.7 2003/04/23 23:19:20 christian Exp $
  *
  * @author Christian Schallhart
  */
 
 #ifndef DIAGNOSTICS__FRAME__LOGGING_CONFIG_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__FRAME__LOGGING_CONFIG_HPP__INCLUDE_GUARD
-
-#include <diagnostics/frame/namespace.hpp>
 
 // used as base class
 #include <diagnostics/std_exception.hpp>
@@ -31,7 +29,20 @@ class Logger;
 class Logging_Config_Exception :
     public Std_Exception
 {
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Types
+     * @{
+     */
+private:
     typedef Std_Exception Super;
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Creation
+     * @{
+     */
 public:
     /**
      * @throw never
@@ -40,10 +51,19 @@ public:
 	: Super(what)
     {
     }
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /*
+     * @name Accessors
+     * @{
+     */
+public:
     /**
      * @throw never
      */
     virtual char const * name() const;
+    // @}
 };
 
 /**
@@ -78,6 +98,7 @@ public:
  *
  * @test executables/unittest/frame/logging_config.t.cpp
  *
+ * @nosubgrouping
  */
 class Logging_Config
 {

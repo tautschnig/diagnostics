@@ -1,7 +1,7 @@
 /**
  * @file "library/source/frame/record.cpp"
  *
- * $Id: record.cpp,v 1.8 2003/04/23 20:58:25 christian Exp $
+ * $Id: record.cpp,v 1.9 2003/04/23 23:19:22 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -105,3 +105,25 @@ bool Record::operator==(Self const & other) const
 
 
 DIAGNOSTICS_NAMESPACE_END;
+
+::std::ostream & operator<<(::std::ostream & stream, ::diagnostics::Record const & record)
+{
+    using namespace ::diagnostics;
+    
+    stream << level_to_string(record.level()) << " "
+	   << type_to_string(record.type()) << " "
+	   << record.name() << " " 
+	   << record.what() << " ["
+	   << record.base_file_name() << " "
+	   << record.file_name() << " "
+	   << record.line() << "] "
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+	   << record.pid() << "/" 
+	   << record.tid() << "/"
+	   << record.sec() << "-"
+	   << record.usec() << " " 
+	   << record.hostname()
+#endif
+	;
+    return stream;
+}

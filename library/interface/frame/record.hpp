@@ -3,15 +3,13 @@
  *
  * @brief [LEVEL: alpha] The @ref Record class
  *
- * $Id: record.hpp,v 1.9 2003/04/23 20:58:21 christian Exp $
+ * $Id: record.hpp,v 1.10 2003/04/23 23:19:20 christian Exp $
  *
  * @author Christian Schallhart
  */
 
 #ifndef DIAGNOSTICS__FRAME__RECORD_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__FRAME__RECORD_HPP__INCLUDE_GUARD
-
-#include <diagnostics/frame/namespace.hpp>
 
 // used in the interface for compile time switching
 #include <diagnostics/frame/config.hpp>
@@ -25,6 +23,9 @@
 // used in the interface by reference
 // used in the implementation by value
 #include <string>
+
+// used in the interface by reference
+#include <iostream>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
@@ -53,6 +54,16 @@ class Record
      */
 private:
     typedef Record Self;
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Disallowed Creation
+     * @{
+     */
+private:
+    Record();
+    // @}
 
     ////////////////////////////////////////////////////////////////////////////////
     /**
@@ -112,6 +123,7 @@ public:
      * @name Accessors
      * @{
      */
+public:
     inline Level_t               level()        const   { return m_level; }
     inline Type_t                type()         const   { return m_type; }
     inline ::std::string const & name()         const   { return m_name; }
@@ -154,5 +166,8 @@ private:
 };
 
 DIAGNOSTICS_NAMESPACE_END;
+
+
+::std::ostream & operator<<(::std::ostream & stream, ::diagnostics::Record const & record);
 
 #endif

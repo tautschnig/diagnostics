@@ -1,8 +1,8 @@
 /**
  * @file executables/unittest/frame/level.t.cpp
- * @brief [LEVEL: pre-alpha] testing level.hpp
+ * @brief [LEVEL: alpha] testing level.hpp
  *
- * $Id: level.t.cpp,v 1.3 2003/04/23 21:11:11 christian Exp $
+ * $Id: level.t.cpp,v 1.4 2003/04/23 23:19:18 christian Exp $
  *
  * @author Christian Schallhart
  */

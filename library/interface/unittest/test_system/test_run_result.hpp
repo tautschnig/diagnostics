@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_run_result.hpp
  * @brief [LEVEL: alpha] Test_Run_Result class
  *
- * $Id: test_run_result.hpp,v 1.10 2003/04/23 20:58:24 christian Exp $
+ * $Id: test_run_result.hpp,v 1.11 2003/04/23 23:19:21 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -10,7 +10,6 @@
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_RUN_RESULT_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_RUN_RESULT_HPP__INCLUDE_GUARD
 
-#include <diagnostics/frame/namespace.hpp>
 #include <diagnostics/unittest/namespace.hpp>
 
 // used in the interface by reference
