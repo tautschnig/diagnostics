@@ -1,3 +1,11 @@
+/**
+ * @file library/interface/unittest/test_system/stdio_interactive_test_data_adaptor.cpp
+ * @brief [LEVEL: alpha] implementation of @ref Stdio_Interactive_Test_Data_Adaptor class
+ *
+ * $Id: stdio_interactive_test_data_adaptor.cpp,v 1.2 2003/04/30 12:56:33 christian Exp $
+ * 
+ * @author Christian Schallhart
+ */
 
 #include <diagnostics/unittest/test_system/stdio_interactive_test_data_adaptor.hpp>
 
