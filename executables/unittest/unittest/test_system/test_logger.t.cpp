@@ -2,11 +2,9 @@
  * @file executables/unittest/unittest/test_system/test_logger.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Logger
  *
- * $Id: test_logger.t.cpp,v 1.4 2003/04/24 16:57:07 christian Exp $
+ * $Id: test_logger.t.cpp,v 1.5 2003/04/25 17:46:42 christian Exp $
  *
  * @author Christian Schallhart
- *
- * @todo add cases
  */
 #include <diagnostics/unittest.hpp>
 
@@ -19,99 +17,132 @@ TESTING_NAMESPACE_BEGIN;
 using namespace diagnostics;
 using namespace unittest;
 
+////////////////////////////////////////////////////////////////////////////////
+
 /**
- * @brief [PRO] fct/normal: correct traces and their evaluation. Note
- * that this test is only checking with traces that contain a single
- * execution.
- *
- * Logs the Records of m_record_vector->records() pice by
- * pice. Checks, whether the final result is correct
- * (m_record_vector->check), and whether the recrods after
- * TYPE_TESTCASE_EXIT are ignored, whether STATE_ACTIVE and
- * STATE_PASSIVE are switched in the right way.
- *
+ * @brief [PRO] fct/abnormal: just a plain @ref TYPE_TESTCASE_EXIT --
+ * produces @ref DIAGNOSTICS_PANIC_LOG
  */
-class Correct_Trace_Processing
+void record_sequence_plain_exit(Test_Data & test_data)
 {
-    Record_Vector * const m_record_vector;
-public:
-    typedef Test_Run_Result::Records_t Records_t;
-    typedef Records_t::const_iterator Const_Iterator_t;
-
-    Correct_Trace_Processing(Record_Vector * const r)
-	: m_record_vector(r)
-    {
-    }
-
-    Correct_Trace_Processing(Correct_Trace_Processing const & other)
-	: m_record_vector(other.m_record_vector->clone())
-    {
-    }
+    Test_Logger::Test_Run_Results_t results;
+    Test_Logger logger(LEVEL_AUDIT,results);
     
-    ~Correct_Trace_Processing()
-    {
-	delete m_record_vector;
-    }
-
-    void operator()(Test_Data & test_data) const
-    {
-	Records_t const records(m_record_vector->records());
-	feed(records,test_data);
-    }
-
-private:
-    void feed(Records_t const & orig,Test_Data & test_data) const
-    {
-	Test_Logger::Test_Run_Results_t results;
-	Test_Logger logger(LEVEL_AUDIT,results);
-	
-	// passive?
-	check_passive(logger);
-	
-	// do a manual copy just leaving out the last record
-	Const_Iterator_t cur(orig.begin());
-	Const_Iterator_t const end(orig.end()-1);
-	for(;cur!=end;++cur) {
-	    logger.log(*cur);
-	    // check incomplete state
-	    TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_ACTIVE); 
-	}
-	// add last (check for completion (if complete) is in cmp_records_and_completion... by m_record_vector->check)
-	logger.log(*cur);
-
-	// check the records iteself, the derived variables and the build-level
-	cmp_records(orig,results[0].records());
-	m_record_vector->check(results[0],true);
-	TEST_ASSERT(Test_Exception,results[0].level()==LEVEL_AUDIT);
-
-	// passive again?
-	check_passive(logger);
-
-	// check the records iteself, the derived variables and the build-level again
-	cmp_records(orig,results[0].records());
-	m_record_vector->check(results[0],true); 
-	TEST_ASSERT(Test_Exception,results[0].level()==LEVEL_AUDIT);
-
-	// close and check whether the one result is there
-	logger.close();
-	TEST_ASSERT(Test_Exception,results.size()==1);
-
-	// check the records iteself, the derived variables and the build-level again
-	cmp_records(orig,results[0].records());
-	m_record_vector->check(results[0],true); 
-	TEST_ASSERT(Test_Exception,results[0].level()==LEVEL_AUDIT);
-    }
-
-    void cmp_records(Records_t const & orig,
-		     Records_t const & copy) const;
-
-    void check_passive(Test_Logger & logger) const;
+    // passive?
+    TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE); 
+    // no results?
+    TEST_ASSERT(Test_Exception,results.size()==0);
     
-};
+    // TYPE_TESTCASE_EXIT -- INVALID -- causes PANIC LOG
+    logger.log(CSTR_RECORD("panic 1",LEVEL_TEST,TYPE_TESTCASE_EXIT));
+    
+    // passive?
+    TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE);
+    // no results?
+    TEST_ASSERT(Test_Exception,results.size()==0);
+}
 
-void Correct_Trace_Processing::cmp_records(Records_t const & orig,
-					   Records_t const & copy) const
+////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * @brief [PRO] fct/abnormal: a @ref TYPE_TESTCASE_ENTER twice --
+ * produces @ref DIAGNOSTICS_PANIC_LOG
+ */
+void record_sequence_double_enter(Test_Data & test_data)
 {
+    Test_Logger::Test_Run_Results_t results;
+    Test_Logger logger(LEVEL_PROD,results);
+    
+    // passive?
+    TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE);
+    // no results?
+    TEST_ASSERT(Test_Exception,results.size()==0);
+    
+    // TYPE_TESTCASE_ENTER
+    logger.log(CSTR_RECORD("ok",LEVEL_TEST,TYPE_TESTCASE_ENTER));
+    
+    // active?
+    TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_ACTIVE);
+    // one result?
+    TEST_ASSERT(Test_Exception,results.size()==1);
+    // get if for later comparison
+    Test_Run_Result const result(results[0]);
+    // result incomplete?
+    TEST_ASSERT(Test_Exception,result.abstract_state()==Test_Run_Result::STATE_INCOMPLETE);
+    
+    // TYPE_TESTCASE_ENTER -- INVALID -- causes PANIC LOG
+    logger.log(CSTR_RECORD("panic 2",LEVEL_TEST,TYPE_TESTCASE_ENTER));
+    
+    // active?
+    TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_ACTIVE); 
+    // one result?
+    TEST_ASSERT(Test_Exception,results.size()==1);
+    // no change in the Test_Run_Result?
+    TEST_ASSERT(Test_Exception,results[0]==result);
+}
+
+////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * @brief [PRO] fct/normal: a @ref TYPE_TESTCASE_ENTER, a @ref
+ * TYPE_TESTCASE_EXIT and a @ref TYPE_TESTCASE_ENTER
+ */
+void record_sequence_enter_exit_enter(Test_Data & test_data)
+{
+    Test_Logger::Test_Run_Results_t results;
+    Test_Logger logger(LEVEL_AUDIT,results);
+    
+    // passive?
+    TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE);
+    // no results?
+    TEST_ASSERT(Test_Exception,results.size()==0);
+    
+    // TYPE_TESTCASE_ENTER
+    logger.log(CSTR_RECORD("ok",LEVEL_TEST,TYPE_TESTCASE_ENTER));
+    
+    // active?
+    TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_ACTIVE);
+    // one result?
+    TEST_ASSERT(Test_Exception,results.size()==1);
+    // result incomplete?
+    TEST_ASSERT(Test_Exception,results[0].abstract_state()==Test_Run_Result::STATE_INCOMPLETE);
+
+    // TYPE_TESTCASE_EXIT
+    logger.log(CSTR_RECORD("ok",LEVEL_TEST,TYPE_TESTCASE_EXIT));
+
+    // passive?
+    TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE);
+    // one result?
+    TEST_ASSERT(Test_Exception,results.size()==1);
+    // result complete?
+    TEST_ASSERT(Test_Exception,results[0].abstract_state()==Test_Run_Result::STATE_COMPLETE);
+
+    Test_Run_Result const result(results[0]);
+
+    // TYPE_TESTCASE_ENTER
+    logger.log(CSTR_RECORD("ok",LEVEL_TEST,TYPE_TESTCASE_ENTER));
+    
+    // active?
+    TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_ACTIVE);
+    // one result?
+    TEST_ASSERT(Test_Exception,results.size()==2);
+    // result incomplete?
+    TEST_ASSERT(Test_Exception,results[1].abstract_state()==Test_Run_Result::STATE_INCOMPLETE);
+    // first result unchanged?
+    TEST_ASSERT(Test_Exception,results[0]==result);
+}
+
+////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * @brief helper to compare record sequences fed into the logger and
+ * the corresponding result.
+ */
+void cmp_records(Test_Run_Result::Records_t const & orig,
+		 Test_Run_Result::Records_t const & copy) 
+{
+    typedef Test_Run_Result::Records_t::const_iterator Const_Iterator_t;
+    
     Const_Iterator_t cur(orig.begin());
     Const_Iterator_t const end(orig.end());
     Const_Iterator_t cur2(copy.begin());
@@ -125,7 +156,17 @@ void Correct_Trace_Processing::cmp_records(Records_t const & orig,
     TEST_ASSERT(Test_Exception,cur2==end2);
 }
 
-void Correct_Trace_Processing::check_passive(Test_Logger & logger) const
+////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * @brief helper to check the passive state of a Test_Logger
+ *
+ * @arg checks whether the logger is in STATE_PASSIVE  and the
+ * results vector has size 1
+ * @arg sends in all level/type combinations to be ignored in STATE_PASSIVE
+ * @arg checks whether the logger is in STATE_PASSIVE
+ */
+void check_passive(Test_Logger & logger)
 {
 #define CHECK_PASSIVE_LOGGING_I(TYPE) \
 	logger.log(CSTR_RECORD("ignored",LEVEL_PROD,TYPE)); \
@@ -151,8 +192,7 @@ void Correct_Trace_Processing::check_passive(Test_Logger & logger) const
         CHECK_PASSIVE_LOGGING_I(TYPE_WRONG_EXCEPTION); \
         CHECK_PASSIVE_LOGGING_I(TYPE_MISSING_EXCEPTION); \
         CHECK_PASSIVE_LOGGING_I(TYPE_LOG_OPEN); \
-	CHECK_PASSIVE_LOGGING_I(TYPE_LOG_CLOSE); \
-        CHECK_PASSIVE_LOGGING_I(TYPE_TESTCASE_EXIT);
+	CHECK_PASSIVE_LOGGING_I(TYPE_LOG_CLOSE);
 
     // passive?
     TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE); 
@@ -160,10 +200,240 @@ void Correct_Trace_Processing::check_passive(Test_Logger & logger) const
     CHECK_PASSIVE_LOGGING;
     // still passive?
     TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE);
-
+    
 #undef CHECK_PASSIVE_LOGGING
 #undef CHECK_PASSIVE_LOGGING_I
 }
+
+
+////////////////////////////////////////////////////////////////////////////////
+/**
+ * @brief [PRO] fct/normal: correct traces and their evaluation. Note
+ * that this test is only checking with traces that contain a single
+ * execution.
+ *
+ * The given Record_Vector class must produce a single Test_Case
+ * execution, starting with an @ref TYPE_TESTCASE_ENTER and ending
+ * with a @ref TYPE_TESTCASE_EXIT.
+ *
+ * @arg A constructs a logger with LEVEL_AUDIT and an empty results vector 
+ * (check whether the vector remains empty)
+ * @arg B check_passive
+ * @arg C logs the original records except the last one and checks after
+ * each logged record whether the logger is in STATE_ACTIVE
+ * @arg D logs the last record and check for STATE_PASSIVE and the results vector has size 1
+ * @arg E checks the records in the result -- whether the right subset
+ * has been logged or not.
+ * @arg F checks the derived state of the @ref Test_Run_Result and for
+ * LEVEL_AUDIT in the Test_Run_Result
+ * @arg B (since the execution is finished by copying the last record)
+ * @arg E-F (since B-D could have changed the state)
+ * @arg G check whether there is exactly one result
+ * @arg H close logger
+ * @arg G
+ * @arg E-F
+ */
+class Correct_Trace_Processing
+{
+    Record_Vector * const m_record_vector;
+public:
+    typedef Test_Run_Result::Records_t Records_t;
+    typedef Records_t::const_iterator Const_Iterator_t;
+
+    Correct_Trace_Processing(Record_Vector * const r)
+	: m_record_vector(r)
+    {
+    }
+
+    Correct_Trace_Processing(Correct_Trace_Processing const & other)
+	: m_record_vector(other.m_record_vector->clone())
+    {
+    }
+    
+    ~Correct_Trace_Processing()
+    {
+	delete m_record_vector;
+    }
+
+    void operator()(Test_Data & test_data) const;
+
+private:
+    void feed(Records_t const & orig,Test_Data & test_data) const;
+};
+
+void Correct_Trace_Processing::operator()(Test_Data & test_data) const
+{
+    Records_t const records(m_record_vector->records());
+    feed(records,test_data);
+}
+
+
+void Correct_Trace_Processing::feed(Records_t const & orig,Test_Data & test_data) const
+{
+    Test_Logger::Test_Run_Results_t results;
+
+    // A constructs a logger with LEVEL_AUDIT and an empty results vector
+    // (check whether the vector remains empty)
+    Test_Logger logger(LEVEL_AUDIT,results);
+    TEST_ASSERT(Test_Exception,results.size()==0);
+    
+    // B check_passive
+    check_passive(logger);
+
+    // C logs the original records except the last one and checks after
+    // each logged record whether the logger is in STATE_ACTIVE and the
+    // results vector has size 1
+    Const_Iterator_t cur(orig.begin());
+    Const_Iterator_t const end(orig.end()-1);
+    for(;cur!=end;++cur) {
+	logger.log(*cur);
+	// check incomplete state
+	TEST_ASSERT(Test_Exception,results.size()==1);
+	TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_ACTIVE); 
+    }
+    // D logs the last record and check for STATE_PASSIVE and the results vector has size 1
+    logger.log(*cur);
+    TEST_ASSERT(Test_Exception,results.size()==1);
+    TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE); 
+    
+    // E checks the records in the result -- whether the right subset
+    // has been logged or not.
+    cmp_records(orig,results[0].records());
+    // F checks the derived state of the @ref Test_Run_Result and for
+    // LEVEL_AUDIT in the Test_Run_Result
+    m_record_vector->check(results[0],true);
+    TEST_ASSERT(Test_Exception,results[0].level()==LEVEL_AUDIT);
+    
+    // B
+    check_passive(logger);
+    
+    // E
+    cmp_records(orig,results[0].records());
+    // F
+    m_record_vector->check(results[0],true); 
+    TEST_ASSERT(Test_Exception,results[0].level()==LEVEL_AUDIT);
+    
+    // G check whether there is exactly one result
+    TEST_ASSERT(Test_Exception,results.size()==1);
+    // H close logger 
+    logger.close();
+    // G
+    TEST_ASSERT(Test_Exception,results.size()==1);
+    
+    // E
+    cmp_records(orig,results[0].records());
+    // F
+    m_record_vector->check(results[0],true); 
+    TEST_ASSERT(Test_Exception,results[0].level()==LEVEL_AUDIT);
+}
+
+
+////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * @brief [PRO] fct/normal: multiple correct traces and their
+ * evaluation. 8 traces are fed into a single logger and their
+ * evaluation is checked.
+ *
+ * The following sequence is repeated for each tested Record_Vector:
+ *
+ * @arg A check whether logger is passive check_passive(logger);
+ * @arg B logs the original records except the last one and checks after
+ * each logged record whether the logger is in STATE_ACTIVE and the
+ * results vector has original size+1
+ * @arg C logs the last record and checks that the results vector has original size+1
+ * @arg A check_passive
+ * @arg D checks the records in the result -- whether the right subset
+ * has been logged or not.
+ * @arg E checks the derived state of the @ref Test_Run_Result and for
+ * LEVEL_DEBUG in the Test_Run_Result
+ *
+ * Finally, the number of results is checked for.
+ */
+class Multiple_Traces_Processing
+{
+public:
+    typedef Test_Logger::Test_Run_Results_t Test_Run_Results_t;
+    typedef Test_Run_Result::Records_t Records_t;
+    typedef Records_t::const_iterator Const_Iterator_t;
+    
+    Multiple_Traces_Processing()
+    {
+    }
+    
+    void operator()(Test_Data & test_data) const;
+    
+private:
+    void feed(Test_Run_Results_t & results,
+	      Test_Logger &logger,
+	      Record_Vector & orig_rv,
+	      Test_Data & test_data) const;
+};
+
+void Multiple_Traces_Processing::operator()(Test_Data & test_data) const
+{
+    Test_Logger::Test_Run_Results_t results;
+    Test_Logger logger(LEVEL_DEBUG,results);
+    TEST_ASSERT(Test_Exception,results.size()==0);
+
+    typedef ::std::vector<Record_Vector*> RV_t;
+    typedef RV_t::const_iterator RV_Iter_t;
+    RV_t rvs;
+    rvs.push_back(new Empty_Trace_0sec_0usec());
+    rvs.push_back(new Empty_Trace_1sec_1usec_No_Carry());
+    rvs.push_back(new Empty_Trace_1sec_1usec_With_Carry());
+    rvs.push_back(new Trace_With_One_Failure());
+    rvs.push_back(new Trace_With_One_Invalidation());
+    rvs.push_back(new Trace_With_One_Failed_Check());
+    rvs.push_back(new Trace_With_All_Level_Type_Combinations());
+    rvs.push_back(new Trace_With_All_Level_Type_Combinations_Times_2());
+    RV_Iter_t cur(rvs.begin());
+    RV_Iter_t const end(rvs.end());
+    for(;cur!=end;++cur)
+	feed(results,logger,**cur,test_data);
+    TEST_ASSERT(Test_Exception,results.size()==8);
+}
+
+
+void Multiple_Traces_Processing::feed(Test_Run_Results_t & results,
+				      Test_Logger &logger,
+				      Record_Vector & orig_rv,
+				      Test_Data & test_data) const
+{
+    Records_t orig(orig_rv.records());
+    
+    // store size
+    int const size(results.size());
+    
+    // A check whether logger is passive
+    check_passive(logger);
+ 
+    // B logs the original records except the last one and checks after
+    // each logged record whether the logger is in STATE_ACTIVE and the
+    // results vector has original size+1
+    Const_Iterator_t cur(orig.begin());
+    Const_Iterator_t const end(orig.end()-1);
+    for(;cur!=end;++cur) {
+	logger.log(*cur);
+	// check incomplete state
+	TEST_ASSERT(Test_Exception,results.size()==size+1);
+	TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_ACTIVE); 
+    }
+    // C logs the last record and checks that the results vector has original size+1
+    logger.log(*cur);
+    TEST_ASSERT(Test_Exception,results.size()==size+1);
+    // A check_passive
+    check_passive(logger);
+    
+    // D checks the records in the result -- whether the right subset
+    // has been logged or not.
+    cmp_records(orig,results[size].records());
+    // E checks the derived state of the @ref Test_Run_Result and for
+    // LEVEL_DEBUG in the Test_Run_Result
+    orig_rv.check(results[size],true);
+    TEST_ASSERT(Test_Exception,results[size].level()==LEVEL_DEBUG);
+}
+
 
 
 TESTING_NAMESPACE_END;
@@ -179,8 +449,9 @@ NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_One_Invalidation()),LEV
 NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_One_Failed_Check()),LEVEL_PROD);
 NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_All_Level_Type_Combinations()),LEVEL_PROD);
 NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_All_Level_Type_Combinations_Times_2()),LEVEL_PROD);
-
-//NORMAL_TEST_CASE(&dump_simple_test_suite,LEVEL_PROD);
-//ABNORMAL_TEST_CASE(Incorrect_Trace_Processing<Trace_With_Two_Test_Case_Enter_Msgs>(),LEVEL_PROD);
+NORMAL_TEST_CASE(Multiple_Traces_Processing(),LEVEL_PROD);
+NORMAL_TEST_CASE(&record_sequence_enter_exit_enter,LEVEL_PROD);
+ABNORMAL_TEST_CASE(&record_sequence_plain_exit,LEVEL_PROD);
+ABNORMAL_TEST_CASE(&record_sequence_double_enter,LEVEL_PROD);
 TEST_SUITE_END;
 
