@@ -16,7 +16,9 @@ OK:
 
   // --> provide _GUARD macros in addition to the _ENTER/_EXIT macors
 
-  --> add a user integral field to the record
+  // --> add a user integral field to the record
+  --> go through all the tests of the annotations....
+
         --> rethink the current concept of the record.
             users need user fields. All be to_string? Or is a 
             single integral field just fine? 
