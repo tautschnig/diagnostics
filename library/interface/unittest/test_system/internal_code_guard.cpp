@@ -1,3 +1,11 @@
+/**
+ * @file library/interface/unittest/test_system/internal_code_guard.cpp
+ * @brief [LEVEL: pre-alpha] implementation of class @ref Internal_Code_Guard
+ *
+ * $Id: internal_code_guard.cpp,v 1.2 2003/05/21 00:04:02 christian Exp $
+ * 
+ * @author Christian Schallhart
+ */
 
 #include <diagnostics/unittest/test_system/internal_code_guard.hpp>
 

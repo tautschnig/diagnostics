@@ -1,8 +1,8 @@
 /**
- * @file library/interface/unittest/test_system/internal_code_guard.cpp
+ * @file diagnostics/unittest/test_system/internal_code_guard.hpp
  * @brief [LEVEL: pre-alpha] class @ref Internal_Code_Guard
  *
- * $Id: internal_code_guard.hpp,v 1.1 2003/05/21 00:02:57 christian Exp $
+ * $Id: internal_code_guard.hpp,v 1.2 2003/05/21 00:03:55 christian Exp $
  * 
  * @author Christian Schallhart
  */
