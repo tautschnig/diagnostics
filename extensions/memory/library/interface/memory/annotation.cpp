@@ -84,13 +84,29 @@ void Allocation_Balance_Guard_Base::close(Level_t const level,
 void Allocation_Balance_Guard_Base::assert_balance(Level_t const level,int const line,int const base_line)
 {
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER;
+#ifdef __GNUC__ 
+#  if __GNUC__ > 2
+#    define DIAGNOSTICS_EXTENSIONS_MEM_INTERNAL_ALLOCATION_ASSERT_ACTIVE 1
+#  else
+#    define DIAGNOSTICS_EXTENSIONS_MEM_INTERNAL_ALLOCATION_ASSERT_ACTIVE 0
+#  endif
+#else
+#  define DIAGNOSTICS_EXTENSIONS_MEM_INTERNAL_ALLOCATION_ASSERT_ACTIVE 1
+#endif
+
+#if DIAGNOSTICS_EXTENSIONS_MEM_INTERNAL_ALLOCATION_ASSERT_ACTIVE == 1
+#  define DIAGNOSTICS_EXTENSIONS_MEM_INTERNAL_ALLOCATION_ERROR_LEVEL TYPE_FAILED_ASSERTION
+#else
+#  define DIAGNOSTICS_EXTENSIONS_MEM_INTERNAL_ALLOCATION_ERROR_LEVEL TYPE_TRACE
+#endif
+
     ::std::size_t size;
     Tick_t number;
     Allocation_Database::balance(m_creation_tick,size,number);
     if(number>0) {
 	Logging_Facility::log
 	    (level,
-	     TYPE_FAILED_ASSERTION,
+	     DIAGNOSTICS_EXTENSIONS_MEM_INTERNAL_ALLOCATION_ERROR_LEVEL,
 	     0,
 	     "error.name=\"Memory_Leak\" leaked.bytes="+
 	     to_string(size) + " leaked.blocks=" + to_string(number),
@@ -127,7 +143,7 @@ void Allocation_Balance_Guard_Base::assert_balance(Level_t const level,int const
     if(total_number!=m_entering_total_number) {
 	Logging_Facility::log
 	    (level,
-	     TYPE_FAILED_ASSERTION,
+	     DIAGNOSTICS_EXTENSIONS_MEM_INTERNAL_ALLOCATION_ERROR_LEVEL,
 	     0,
 	     "error.name=\"Memory_Antileak\" antileak.bytes="
 	     + to_string(m_entering_total_size-total_size) + " antileak.blocks=" 
