@@ -224,6 +224,9 @@ int main()
     TEST_THROWING_BLOCK_ENTER;
     throw excep1("bla");
     TEST_THROWING_BLOCK_EXIT(int);
+
+    TEST_THROWING_BLOCK_ENTER;
+    TEST_THROWING_BLOCK_EXIT(int);
     
 
     xyz.bla();
