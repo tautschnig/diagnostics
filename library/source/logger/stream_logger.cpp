@@ -5,7 +5,7 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 
 Stream_Logger::Stream_Logger(::std::ostream & stream) 
     throw() :
-    p_stream(stream)
+    m_stream(stream)
 {
 }
 
@@ -44,7 +44,7 @@ void Stream_Logger::log(Record const & record)
     char const * const type_str(type>type_testcase_exit ? level_map[type_testcase_exit+1] : type_map[type]);
     
     
-    p_stream << level_str  
+    m_stream << level_str  
 	     << type_str
 	     << record.name() << " " 
 	     << record.what() << " ["
