@@ -2,7 +2,7 @@
  * @file library/interface/frame/level.t.cpp
  * @brief [LEVEL: alpha] testing level.hpp
  *
- * $Id: level.t.cpp,v 1.4 2003/05/11 12:45:41 christian Exp $
+ * $Id: level.t.cpp,v 1.5 2003/05/20 20:39:12 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -38,4 +38,4 @@ TEST_SUITE_BEGIN;
 TEST_NORMAL_CASE(&test_level_to_string,LEVEL_PROD);
 TEST_SUITE_END;
 
-TEST_SUITE_RUN;
+LOCAL_TEST_SYSTEM_BACKEND;

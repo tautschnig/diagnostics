@@ -2,7 +2,7 @@
  * @file library/interface/macros/check_annotation.t.cpp
  * @brief [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_CHECK
  *
- * $Id: check_annotation.t.cpp,v 1.4 2003/05/18 15:23:04 christian Exp $
+ * $Id: check_annotation.t.cpp,v 1.5 2003/05/20 20:39:19 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -11,6 +11,9 @@
 
 // component
 #include <diagnostics/macros/check_annotation.hpp>
+
+// used component
+#include <diagnostics/frame/logging_config.hpp>
 
 // backdoor
 #include "library/source/unittest/test_system/current_test_logger.hpp"
@@ -173,5 +176,5 @@ TEST_NORMAL_CASE(&nothrow_succeed,LEVEL_PROD);
 TEST_NORMAL_CASE(&nothrow_fail,LEVEL_PROD);
 TEST_SUITE_END;
 
-TEST_SUITE_RUN;
+LOCAL_TEST_SYSTEM_BACKEND;
 

@@ -4,7 +4,7 @@
  * DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT
  *
- * $Id: throwing_block_annotation.t.cpp,v 1.3 2003/05/18 15:20:59 christian Exp $
+ * $Id: throwing_block_annotation.t.cpp,v 1.4 2003/05/20 20:39:19 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -18,6 +18,7 @@
 #include "library/source/unittest/test_system/current_test_logger.hpp"
 
 // used component
+#include <diagnostics/frame/logging_config.hpp>
 #include "library/source/util/to_string.hpp"
 
 // test support
@@ -231,5 +232,5 @@ TEST_NORMAL_CASE(&explicit_te_rethrow,LEVEL_PROD);
 TEST_NORMAL_CASE(&explicit_te_nothrow,LEVEL_PROD);
 TEST_SUITE_END;
 
-TEST_SUITE_RUN;
+LOCAL_TEST_SYSTEM_BACKEND;
 

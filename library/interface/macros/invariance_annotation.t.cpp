@@ -4,7 +4,7 @@
  * DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER and @ref
  * DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT
  *
- * $Id: invariance_annotation.t.cpp,v 1.3 2003/05/18 23:14:56 christian Exp $
+ * $Id: invariance_annotation.t.cpp,v 1.4 2003/05/20 20:39:19 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -18,6 +18,7 @@
 #include "library/source/unittest/test_system/current_test_logger.hpp"
 
 // used component
+#include <diagnostics/frame/logging_config.hpp>
 #include "library/source/util/to_string.hpp"
 
 // test support
@@ -413,5 +414,5 @@ TEST_NORMAL_CASE(&throw_with_explicit_te,LEVEL_PROD);
 TEST_NORMAL_CASE(&throw_with_implicit_te_int_as_base,LEVEL_PROD);
 TEST_SUITE_END;
 
-TEST_SUITE_RUN;
+LOCAL_TEST_SYSTEM_BACKEND;
 

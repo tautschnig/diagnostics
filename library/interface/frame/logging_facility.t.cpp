@@ -2,7 +2,7 @@
  * @file "library/interface/frame/logging_facility.t.cpp"
  * @brief [LEVEL: alpha] testing @ref Logging_Facility
  *
- * $Id: logging_facility.t.cpp,v 1.7 2003/05/11 12:45:41 christian Exp $
+ * $Id: logging_facility.t.cpp,v 1.8 2003/05/20 20:39:12 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -101,4 +101,4 @@ TEST_NORMAL_CASE(&register_send_unregister,LEVEL_PROD);
 TEST_NONFCT_CASE(&log_1024_1024,30);
 TEST_SUITE_END;
 
-TEST_SUITE_RUN;
+LOCAL_TEST_SYSTEM_BACKEND;

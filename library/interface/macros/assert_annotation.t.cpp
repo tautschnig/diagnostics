@@ -2,7 +2,7 @@
  * @file library/interface/macros/assert_annotation.t.cpp
  * @brief [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_ASSERT
  *
- * $Id: assert_annotation.t.cpp,v 1.2 2003/05/18 14:17:51 christian Exp $
+ * $Id: assert_annotation.t.cpp,v 1.3 2003/05/20 20:39:19 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -11,6 +11,9 @@
 
 // component
 #include <diagnostics/macros/assert_annotation.hpp>
+
+// used component
+#include <diagnostics/frame/logging_config.hpp>
 
 // backdoor
 #include "library/source/unittest/test_system/current_test_logger.hpp"
@@ -173,5 +176,5 @@ TEST_NORMAL_CASE(&nothrow_succeed,LEVEL_PROD);
 TEST_NORMAL_CASE(&nothrow_fail,LEVEL_PROD);
 TEST_SUITE_END;
 
-TEST_SUITE_RUN;
+LOCAL_TEST_SYSTEM_BACKEND;
 

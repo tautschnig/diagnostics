@@ -3,7 +3,7 @@
  * [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_BLOCK_EXIT
  *
- * $Id: block_annotation.t.cpp,v 1.3 2003/05/18 14:20:38 christian Exp $
+ * $Id: block_annotation.t.cpp,v 1.4 2003/05/20 20:39:19 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -12,6 +12,9 @@
 
 // component
 #include <diagnostics/macros/block_annotation.hpp>
+
+// used component
+#include <diagnostics/frame/logging_config.hpp>
 
 // backdoor
 #include "library/source/unittest/test_system/current_test_logger.hpp"
@@ -141,5 +144,5 @@ TEST_NORMAL_CASE(&block_guard,LEVEL_PROD);
 TEST_NORMAL_CASE(&block_enter_exit,LEVEL_PROD);
 TEST_SUITE_END;
 
-TEST_SUITE_RUN;
+LOCAL_TEST_SYSTEM_BACKEND;
 

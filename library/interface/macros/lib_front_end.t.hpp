@@ -2,7 +2,7 @@
  * @file library/interface/macros/lib_front_end.t.cpp
  * @brief [LEVEL: alpha] testing lib_front_end.hpp
  *
- * $Id: lib_front_end.t.hpp,v 1.1 2003/05/20 19:11:56 christian Exp $
+ * $Id: lib_front_end.t.hpp,v 1.2 2003/05/20 20:39:19 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -18,6 +18,7 @@
 #include "library/source/unittest/test_system/current_test_logger.hpp"
 
 // used component
+#include <diagnostics/frame/logging_config.hpp>
 #include "library/source/util/to_string.hpp"
 
 // test support

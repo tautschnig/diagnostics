@@ -2,7 +2,7 @@
  * @file "library/interface/logger/stream_logger.t.cpp"
  * @brief [LEVEL: alpha] testing @ref Stream_Logger
  *
- * $Id: stream_logger.t.cpp,v 1.2 2003/05/12 09:39:48 christian Exp $
+ * $Id: stream_logger.t.cpp,v 1.3 2003/05/20 20:39:14 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -100,4 +100,4 @@ TEST_NORMAL_CASE(&all_methods,LEVEL_PROD);
 TEST_NONFCT_CASE(&log_1024_1024,30);
 TEST_SUITE_END;
 
-TEST_SUITE_RUN;
+LOCAL_TEST_SYSTEM_BACKEND;

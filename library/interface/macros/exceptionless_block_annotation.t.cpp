@@ -4,7 +4,7 @@
  * DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT
  *
- * $Id: exceptionless_block_annotation.t.cpp,v 1.4 2003/05/18 23:16:22 christian Exp $
+ * $Id: exceptionless_block_annotation.t.cpp,v 1.5 2003/05/20 20:39:19 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -18,6 +18,7 @@
 #include "library/source/unittest/test_system/current_test_logger.hpp"
 
 // used component
+#include <diagnostics/frame/logging_config.hpp>
 #include "library/source/util/to_string.hpp"
 
 // test support
@@ -187,5 +188,5 @@ TEST_NORMAL_CASE(&explicit_te_rethrow,LEVEL_PROD);
 TEST_NORMAL_CASE(&explicit_te_norethrow,LEVEL_PROD);
 TEST_SUITE_END;
 
-TEST_SUITE_RUN;
+LOCAL_TEST_SYSTEM_BACKEND;
 
