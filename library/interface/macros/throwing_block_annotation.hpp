@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/throwing_block_annotation.hpp
  *
- * $Id: throwing_block_annotation.hpp,v 1.2 2003/05/18 15:23:04 christian Exp $
+ * $Id: throwing_block_annotation.hpp,v 1.3 2003/05/18 18:01:36 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -54,7 +54,7 @@
  * NAME(e) + " [expected " # @a EXCEP "]", @a WHAT(e)) message is
  * logged.
  *
- * If an exception e of a type not being convertible to @ref EXCEP and
+ * If an exception e of a type not being convertible to @a EXCEP and
  * not convertible to @a BASE occurs, a (@a LEVEL, @ref
  * TYPE_WRONG_EXCEPTION, "Unknown Exception [expected " # @a EXCEP
  * "]", "") message is logged.
