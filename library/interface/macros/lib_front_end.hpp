@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/lib_front_end.hpp
  *
- * $Id: lib_front_end.hpp,v 1.5 2003/05/20 19:07:42 christian Exp $
+ * $Id: lib_front_end.hpp,v 1.6 2003/06/09 15:44:14 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -83,18 +83,30 @@
                                  ::diagnostics::TYPE_BLOCK_ENTER, \
                                  ::diagnostics::TYPE_BLOCK_EXIT,NAME,WHAT)
 #  define XXX_AUDIT_BLOCK_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+#  define XXX_AUDIT_BLOCK_GUARD(NAME,WHAT)  \
+    DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_AUDIT, \
+                                 ::diagnostics::TYPE_BLOCK_ENTER, \
+                                 ::diagnostics::TYPE_BLOCK_EXIT,NAME,WHAT)
 
 #  define XXX_AUDIT_PROCEDURE_ENTER(WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_AUDIT, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
                                  ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_FUNC_NAME,WHAT)
 #  define XXX_AUDIT_PROCEDURE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+#  define XXX_AUDIT_PROCEDURE_GUARD(WHAT) \
+    DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_AUDIT, \
+                                 ::diagnostics::TYPE_PROCEDURE_ENTER, \
+                                 ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_FUNC_NAME,WHAT)
 
 #  define XXX_AUDIT_METHOD_ENTER(WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_AUDIT, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_FUNC_NAME,WHAT)
 #  define XXX_AUDIT_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+#  define XXX_AUDIT_METHOD_GUARD(WHAT) \
+    DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_AUDIT, \
+                                 ::diagnostics::TYPE_METHOD_ENTER, \
+                                 ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_FUNC_NAME,WHAT)
 
 #  define XXX_AUDIT_ASSERT(NAME,COND) \
     DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_AUDIT,NAME,COND,#COND,XXX_FAILED_ASSERT_ACTION)
@@ -116,7 +128,7 @@
 #  define XXX_AUDIT_EXCEPTIONLESS_BLOCK_ENTER  DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER
 #  define XXX_AUDIT_EXCEPTIONLESS_BLOCK_EXIT  \
     DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(::diagnostics::LEVEL_AUDIT,\
-                                              false,\
+                                              true,\
                                               XXX_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
                                               XXX_BASE_EXCEPTION_TYPE,\
                                               XXX_BASE_EXCEPTION_NAME,\
@@ -129,12 +141,15 @@
 
 #  define XXX_AUDIT_BLOCK_ENTER(NAME,WHAT) do {
 #  define XXX_AUDIT_BLOCK_EXIT             } while(false)
+#  define XXX_AUDIT_BLOCK_GUARD(NAME,WHAT) ((void)0)
 
 #  define XXX_AUDIT_PROCEDURE_ENTER(WHAT) do {
 #  define XXX_AUDIT_PROCEDURE_EXIT        } while(false)
+#  define XXX_AUDIT_PROCEDURE_GUARD(WHAT) ((void)0)
 
 #  define XXX_AUDIT_METHOD_ENTER(WHAT) do {
 #  define XXX_AUDIT_METHOD_EXIT        } while(false)
+#  define XXX_AUDIT_METHOD_GUARD(WHAT) ((void)0)
 
 #  define XXX_AUDIT_ASSERT(NAME,COND)       ((void)0)
 #  define XXX_AUDIT_ASSERT1(NAME,COND,WHAT) ((void)0)
@@ -164,18 +179,30 @@
                                  ::diagnostics::TYPE_BLOCK_ENTER, \
                                  ::diagnostics::TYPE_BLOCK_EXIT,NAME,WHAT)
 #  define XXX_DEBUG_BLOCK_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+#  define XXX_DEBUG_BLOCK_GUARD(NAME,WHAT)  \
+    DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_DEBUG, \
+                                 ::diagnostics::TYPE_BLOCK_ENTER, \
+                                 ::diagnostics::TYPE_BLOCK_EXIT,NAME,WHAT)
 
 #  define XXX_DEBUG_PROCEDURE_ENTER(WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
                                  ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_FUNC_NAME,WHAT)
 #  define XXX_DEBUG_PROCEDURE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+#  define XXX_DEBUG_PROCEDURE_GUARD(WHAT) \
+    DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_DEBUG, \
+                                 ::diagnostics::TYPE_PROCEDURE_ENTER, \
+                                 ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_FUNC_NAME,WHAT)
 
 #  define XXX_DEBUG_METHOD_ENTER(WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_FUNC_NAME,WHAT)
 #  define XXX_DEBUG_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+#  define XXX_DEBUG_METHOD_GUARD(WHAT) \
+    DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_DEBUG, \
+                                 ::diagnostics::TYPE_METHOD_ENTER, \
+                                 ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_FUNC_NAME,WHAT)
 
 #  define XXX_DEBUG_ASSERT(NAME,COND) \
     DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_DEBUG,NAME,COND,#COND,XXX_FAILED_ASSERT_ACTION)
@@ -197,7 +224,7 @@
 #  define XXX_DEBUG_EXCEPTIONLESS_BLOCK_ENTER  DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER
 #  define XXX_DEBUG_EXCEPTIONLESS_BLOCK_EXIT \
     DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(::diagnostics::LEVEL_DEBUG,\
-                                              false,\
+                                              true,\
                                               XXX_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
                                               XXX_BASE_EXCEPTION_TYPE,\
                                               XXX_BASE_EXCEPTION_NAME,\
@@ -210,12 +237,15 @@
 
 #  define XXX_DEBUG_BLOCK_ENTER(NAME,WHAT) do {
 #  define XXX_DEBUG_BLOCK_EXIT             } while(false)
+#  define XXX_DEBUG_BLOCK_GUARD(NAME,WHAT) ((void)0)
 
 #  define XXX_DEBUG_PROCEDURE_ENTER(WHAT) do {
 #  define XXX_DEBUG_PROCEDURE_EXIT        } while(false)
+#  define XXX_DEBUG_PROCEDURE_GUARD(WHAT) ((void)0)
 
 #  define XXX_DEBUG_METHOD_ENTER(WHAT) do {
 #  define XXX_DEBUG_METHOD_EXIT        } while(false)
+#  define XXX_DEBUG_METHOD_GUARD(WHAT) ((void)0)
 
 #  define XXX_DEBUG_ASSERT(NAME,COND)       ((void)0)
 #  define XXX_DEBUG_ASSERT1(NAME,COND,WHAT) ((void)0)
@@ -244,18 +274,30 @@
                                  ::diagnostics::TYPE_BLOCK_ENTER, \
                                  ::diagnostics::TYPE_BLOCK_EXIT,NAME,WHAT)
 #  define XXX_PROD_BLOCK_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+#  define XXX_PROD_BLOCK_GUARD(NAME,WHAT)  \
+    DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_PROD, \
+                                 ::diagnostics::TYPE_BLOCK_ENTER, \
+                                 ::diagnostics::TYPE_BLOCK_EXIT,NAME,WHAT)
 
 #  define XXX_PROD_PROCEDURE_ENTER(WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
                                  ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_FUNC_NAME,WHAT)
 #  define XXX_PROD_PROCEDURE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+#  define XXX_PROD_PROCEDURE_GUARD(WHAT) \
+    DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_PROD, \
+                                 ::diagnostics::TYPE_PROCEDURE_ENTER, \
+                                 ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_FUNC_NAME,WHAT)
 
 #  define XXX_PROD_METHOD_ENTER(WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_FUNC_NAME,WHAT)
 #  define XXX_PROD_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+#  define XXX_PROD_METHOD_GUARD(WHAT) \
+    DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_PROD, \
+                                 ::diagnostics::TYPE_METHOD_ENTER, \
+                                 ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_FUNC_NAME,WHAT)
 
 #  define XXX_PROD_ASSERT(NAME,COND) \
     DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_PROD,NAME,COND,#COND,XXX_FAILED_ASSERT_ACTION)
@@ -273,7 +315,7 @@
 #  define XXX_PROD_EXCEPTIONLESS_BLOCK_ENTER  DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER
 #  define XXX_PROD_EXCEPTIONLESS_BLOCK_EXIT \
     DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(::diagnostics::LEVEL_PROD,\
-                                              false,\
+                                              true,\
                                               XXX_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
                                               XXX_BASE_EXCEPTION_TYPE,\
                                               XXX_BASE_EXCEPTION_NAME,\

@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/block_annotation.hpp
  *
- * $Id: block_annotation.hpp,v 1.3 2003/05/20 19:07:38 christian Exp $
+ * $Id: block_annotation.hpp,v 1.4 2003/06/09 15:44:12 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -67,9 +67,8 @@ private:
 INTERNAL_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
-
 /**
- * @brief Sets up block enter/exit combination. 
+ * @brief Sets up block guard. 
  *
  * @note The line/file/basefile information is taken from the entering position
  *
@@ -81,13 +80,24 @@ DIAGNOSTICS_NAMESPACE_END;
  *
  * @test library/interface/macros/block_annotation.t.cpp
  */
-#define DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL,TYPE_ENTER,TYPE_EXIT,NAME,WHAT) \
-          do { ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Block_Guard< \
+#define DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL,TYPE_ENTER,TYPE_EXIT,NAME,WHAT) \
+          ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Block_Guard< \
                           TYPE_ENTER, \
                           TYPE_EXIT, \
                           LEVEL, \
                           __LINE__ > \
-				internal__block_guard(NAME,WHAT, DIAGNOSTICS_BASE_FILE, __FILE__); { 
+				diagnostics__internal__block_guard(NAME,WHAT, DIAGNOSTICS_BASE_FILE, __FILE__)
+
+
+/**
+ * @brief Sets up block enter/exit combination. 
+ *
+ * Equivalent to { @ref DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL,TYPE_ENTER,TYPE_EXIT,NAME,WHAT) { ... } }
+ *
+ * @test library/interface/macros/block_annotation.t.cpp
+ */
+#define DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL,TYPE_ENTER,TYPE_EXIT,NAME,WHAT) \
+          do { DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL,TYPE_ENTER,TYPE_EXIT,NAME,WHAT); { 
 /**
  * @brief closes a @ref DIAGNOSTICS_BASE_BLOCK_ENTER.
  */

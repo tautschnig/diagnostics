@@ -3,7 +3,7 @@
  * [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_BLOCK_EXIT
  *
- * $Id: block_annotation.t.cpp,v 1.4 2003/05/20 20:39:19 christian Exp $
+ * $Id: block_annotation.t.cpp,v 1.5 2003/06/09 15:44:13 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -95,6 +95,66 @@ void block_guard(Test_Data & data)
 }
 
 
+void block_guard_macro(Test_Data & data)
+{
+    // never mind the leak 
+    Dummy_Logger * logger=new Dummy_Logger;
+    Dummy_Logger::Records_t & records(logger->records());
+    typedef Dummy_Logger::Records_t::iterator Iter_t;
+
+    Logging_Config::register_logger(logger);
+
+
+    TEST_NO_IMPLICIT_LOGGING_ENTER;
+    using ::diagnostics::internal::Block_Guard;
+    {
+	DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_PROD,TYPE_TRACE,TYPE_TRACE_BINARY,"name","what");
+    }
+    {
+	DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_DEBUG,TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,"name1","what1");
+    }
+
+    {
+	DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_PROD,TYPE_TRACE,TYPE_TRACE_BINARY,"name","what"); 
+	{
+	    DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_DEBUG,TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,"name1","what1");
+	}
+    }
+    TEST_NO_IMPLICIT_LOGGING_EXIT;
+
+    Logging_Config::unregister_logger(logger);
+
+    // checking
+    Iter_t current(records.begin()); 
+    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN);
+    ++current;
+
+    TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_TRACE,"name","what");
+    ++current;
+    TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_TRACE_BINARY,"name","what");
+    ++current;
+
+    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_BLOCK_ENTER,"name1","what1");
+    ++current;
+    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_BLOCK_EXIT,"name1","what1");
+    ++current;
+
+    TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_TRACE,"name","what");
+    ++current;
+    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_BLOCK_ENTER,"name1","what1");
+    ++current;
+    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_BLOCK_EXIT,"name1","what1");
+    ++current;
+    TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_TRACE_BINARY,"name","what");
+    ++current;
+
+    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE);
+    TEST_ASSERT(Test_Exception,current+1==records.end()); 
+    delete logger;
+
+}
+
+
 void block_enter_exit(Test_Data & data)
 {
     // never mind the leak 
@@ -141,6 +201,7 @@ DIAGNOSTICS_NAMESPACE_END;
 
 TEST_SUITE_BEGIN;
 TEST_NORMAL_CASE(&block_guard,LEVEL_PROD);
+TEST_NORMAL_CASE(&block_guard_macro,LEVEL_PROD);
 TEST_NORMAL_CASE(&block_enter_exit,LEVEL_PROD);
 TEST_SUITE_END;
 
