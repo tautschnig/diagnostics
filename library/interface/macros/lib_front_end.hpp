@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/lib_front_end.hpp
  *
- * $Id: lib_front_end.hpp,v 1.12 2003/07/28 01:03:10 christian Exp $
+ * $Id: lib_front_end.hpp,v 1.13 2003/07/29 15:59:45 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -151,9 +151,9 @@
 #  define XXX_AUDIT_CLASS_THROWING_INVARIANCE_EXIT  \
     DIAGNOSTICS_BASE_CLASS_THROWING_INVARIANCE_EXIT(::diagnostics::LEVEL_AUDIT,\
                                            XXX_NR_WHAT_DEFAULT, \
-                                           DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
-                                           DIAGNOSTICS_BASE_EXCEPTION_TYPE,\
-                                           DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT)
+                                           XXX_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
+                                           XXX_BASE_EXCEPTION_TYPE,\
+                                           XXX_BASE_EXCEPTION_STR_WHAT)
 
 #  define XXX_AUDIT_CLASS_INVARIANCE_GUARD DIAGNOSTICS_BASE_CLASS_INVARIANCE_GUARD
 #  define XXX_AUDIT_CLASS_INVARIANCE_ENTER DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
@@ -166,9 +166,9 @@
     DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(::diagnostics::LEVEL_AUDIT,\
                                               XXX_NR_WHAT_DEFAULT, \
                                               true,\
-                                              DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
-                                              DIAGNOSTICS_BASE_EXCEPTION_TYPE,\
-                                              DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT)
+                                              XXX_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
+                                              XXX_BASE_EXCEPTION_TYPE,\
+                                              XXX_BASE_EXCEPTION_STR_WHAT)
 
 #else
 
@@ -279,9 +279,9 @@
 #  define XXX_DEBUG_CLASS_THROWING_INVARIANCE_EXIT  \
     DIAGNOSTICS_BASE_CLASS_THROWING_INVARIANCE_EXIT(::diagnostics::LEVEL_DEBUG,\
                                            XXX_NR_WHAT_DEFAULT, \
-                                           DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
-                                           DIAGNOSTICS_BASE_EXCEPTION_TYPE,\
-                                           DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT)
+                                           XXX_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
+                                           XXX_BASE_EXCEPTION_TYPE,\
+                                           XXX_BASE_EXCEPTION_STR_WHAT)
 
 #  define XXX_DEBUG_CLASS_INVARIANCE_GUARD DIAGNOSTICS_BASE_CLASS_INVARIANCE_GUARD
 #  define XXX_DEBUG_CLASS_INVARIANCE_ENTER DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
@@ -294,9 +294,9 @@
     DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(::diagnostics::LEVEL_DEBUG,\
                                               XXX_NR_WHAT_DEFAULT, \
                                               true,\
-                                              DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
-                                              DIAGNOSTICS_BASE_EXCEPTION_TYPE,\
-                                              DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT)
+                                              XXX_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
+                                              XXX_BASE_EXCEPTION_TYPE,\
+                                              XXX_BASE_EXCEPTION_STR_WHAT)
 
 #else
 
@@ -401,9 +401,9 @@
 #define XXX_PROD_CLASS_THROWING_INVARIANCE_EXIT  \
     DIAGNOSTICS_BASE_CLASS_THROWING_INVARIANCE_EXIT(::diagnostics::LEVEL_PROD,\
                                            XXX_NR_WHAT_DEFAULT, \
-                                           DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
-                                           DIAGNOSTICS_BASE_EXCEPTION_TYPE,\
-                                           DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT)
+                                           XXX_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
+                                           XXX_BASE_EXCEPTION_TYPE,\
+                                           XXX_BASE_EXCEPTION_STR_WHAT)
 
 #define XXX_PROD_CLASS_INVARIANCE_GUARD DIAGNOSTICS_BASE_CLASS_INVARIANCE_GUARD
 #define XXX_PROD_CLASS_INVARIANCE_ENTER DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
@@ -416,9 +416,9 @@
     DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(::diagnostics::LEVEL_PROD,\
                                               XXX_NR_WHAT_DEFAULT, \
                                               true,\
-                                              DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
-                                              DIAGNOSTICS_BASE_EXCEPTION_TYPE,\
-                                              DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT)
+                                              XXX_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
+                                              XXX_BASE_EXCEPTION_TYPE,\
+                                              XXX_BASE_EXCEPTION_STR_WHAT)
 
 
 #if XXX_DEBUG__LEVEL__ > 0
