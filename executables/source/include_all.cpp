@@ -6,9 +6,6 @@
 #include <diagnostics/configuration.hpp>
 #include <diagnostics/test_annotations.hpp>
 
-#include <diagnostics/logger/stream_logger.hpp>
-#include <diagnostics/logger/file_logger.hpp>
-
 #include <iostream>
 
 class excep
