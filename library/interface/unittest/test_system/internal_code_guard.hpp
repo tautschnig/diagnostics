@@ -36,7 +36,7 @@
  *   DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
  * }
  *
- * $Id: internal_code_guard.hpp,v 1.7 2003/05/22 14:21:08 christian Exp $
+ * $Id: internal_code_guard.hpp,v 1.8 2003/05/22 14:39:56 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -158,7 +158,7 @@ private:
 
 #define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_ENTER \
    do { \
-      if(!::diagnostics::unittest::Internal_Code_Guard::internal::is_in_internal_code()) {\
+      if(!::diagnostics::unittest::internal::Internal_Code_Guard::is_in_internal_code()) {\
         ::diagnostics::unittest::internal::Internal_Code_Guard internal_code_guard; { \
          ((void)0)
 #define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_EXIT } } } while(false)
