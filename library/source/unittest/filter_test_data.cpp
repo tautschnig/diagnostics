@@ -1,0 +1,43 @@
+
+#include "library/source/unittest/filter_test_data.hpp"
+
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+
+Filter_Test_Data::Filter_Test_Data() :
+    m_prefix(""),
+    m_test_data(NULL)
+{
+}
+
+
+Filter_Test_Data::~Filter_Test_Data() 
+{
+}
+
+    
+void Filter_Test_Data::attatch(::std::string const & prefix, Test_Data * const test_data) 
+{
+    m_prefix=prefix;
+    m_test_data=test_data;
+}
+
+
+::std::string const & Filter_Test_Data::get(::std::string const & id) const 
+    throw(Test_Exception)
+{
+    return m_test_data->get(m_prefix+id);
+}
+
+bool Filter_Test_Data::compare(::std::string const & id,::std::string const & data) 
+    throw(Test_Exception)
+{
+    return m_test_data->compare(m_prefix+id,data);
+}
+
+
+
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+

@@ -4,11 +4,13 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
-Test_Logger::Test_Logger(Logger * const result_logger) :
-    m_test_case_count(0),
-    m_failed_test_case_count(0),
-    m_result_logger(result_logger)
+Test_Logger::Test_Logger(Logger * const result_logger) 
+    throw(Test_System_Exception)
+    : m_test_case_count(0),
+      m_failed_test_case_count(0),
+      m_result_logger(result_logger)
 {
+    if(result_logger==NULL) throw Test_System_Exception("result_logger==NULL");
 }
 
 Test_Logger::~Test_Logger()

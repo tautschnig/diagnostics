@@ -1,10 +1,18 @@
 
 #include <diagnostics/unittest/local_test_system.hpp>
-#include <diagnostics/unittest/test_suite.hpp>
-#include <diagnostics/macros/test_front_end.hpp>
 
+#include <diagnostics/unittest/test_suite.hpp>
+#include <diagnostics/unittest/test_logger.hpp>
+
+#include <diagnostics/macros/test_front_end.hpp>
+#include <diagnostics/configuration.hpp>
 
 #include "library/source/unittest/name_separators.hpp"
+#include "library/source/unittest/file_test_data_source.hpp"
+#include "library/source/unittest/read_only_test_data_adaptor.hpp"
+#include "library/source/unittest/filter_test_data.hpp"
+
+#include <fstream>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
@@ -14,34 +22,50 @@ class Local_Test_System_Implementation
 public:
     Local_Test_System_Implementation(int const argc,
 				     char const * const * argv,
-				     ::std::string const & default_test_data_file_name);
+				     ::std::string const & default_test_data_file_name,
+				     ::std::string const & default_result_log_file_name)
+	throw(Test_System_Exception);
+    
     ~Local_Test_System_Implementation();
 
-    void add(Test_Suite * const test_suite);
-    void run();
+    void add(Test_Suite * const test_suite)
+	throw(Test_System_Exception);
+    void run()
+	throw(Test_System_Exception);
+    
+
 private:
     void run(Test_Case const * const test_case,
-	     Test_Data * const test_data,
 	     ::std::vector< ::std::string> const & path, 
 	     Level_t const level)
 	throw();
     
     void run(Test_Suite const * const test_suite,
-	     Test_Data * const test_data,
 	     ::std::vector< ::std::string> & path, 
 	     Level_t const level) 
 	throw();
 
 
     Test_Suite m_suite;
+    ::std::string m_test_data_file_name;
+    ::std::string m_result_log_file_name;
+    File_Test_Data_Source m_test_data_source;
+    ::std::ofstream m_result_log_stream;
 };
 
 Local_Test_System_Implementation::
 Local_Test_System_Implementation(int const argc,
 				 char const * const * argv,
-				 ::std::string const & default_test_data_file_name) :
-    m_suite("")
+				 ::std::string const & default_test_data_file_name,
+				 ::std::string const & default_result_log_file_name) 
+    throw(Test_System_Exception)
+    : m_suite(""),
+      m_test_data_file_name(default_test_data_file_name),
+      m_result_log_file_name(default_result_log_file_name)    
 {
+    m_result_log_stream.open(m_result_log_file_name.c_str());
+    if(!m_result_log_file_name.good()) throw Test_System_Exception("Could not open " + m_result_log_file_name);
+    m_test_data_source.load(m_test_data_file_name);
 }
 
 Local_Test_System_Implementation::~Local_Test_System_Implementation()
@@ -49,6 +73,7 @@ Local_Test_System_Implementation::~Local_Test_System_Implementation()
 }
 
 void Local_Test_System_Implementation::add(Test_Suite * const test_suite)
+    throw(Test_System_Exception)
 {
     m_suite.add(test_suite);
 }
@@ -57,7 +82,6 @@ void Local_Test_System_Implementation::add(Test_Suite * const test_suite)
 
 
 void Local_Test_System_Implementation::run(Test_Suite const * const test_suite,
-					   Test_Data * const test_data,
 					   ::std::vector< ::std::string> & path, 
 					   Level_t const level) 
     throw()
@@ -66,20 +90,19 @@ void Local_Test_System_Implementation::run(Test_Suite const * const test_suite,
     {
 	Test_Suite::Test_Suites_t::const_iterator current(test_suite->test_suites().begin());
 	Test_Suite::Test_Suites_t::const_iterator const end(test_suite->test_suites().end());
-	for(;current!=end;++current) run(*current,test_data,path,level);
+	for(;current!=end;++current) run(*current,path,level);
     }
 
     {
 	Test_Suite::Test_Cases_t::const_iterator current(test_suite->test_cases().begin());
 	Test_Suite::Test_Cases_t::const_iterator const end(test_suite->test_cases().end());
-	for(;current!=end;++current) run(*current,test_data,path,level);
+	for(;current!=end;++current) run(*current,path,level);
     }
     path.erase(path.end()-1);
 }
 
 
 void Local_Test_System_Implementation::run(Test_Case const * const test_case,
-					   Test_Data * const test_data,
 					   ::std::vector< ::std::string> const & path, 
 					   Level_t const level) 
     throw()
@@ -93,11 +116,14 @@ void Local_Test_System_Implementation::run(Test_Case const * const test_case,
     for(;current!=end;++current) test_case_path+= (*current) + DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR;
     test_case_path+=test_case->name();
 
-    Test_Data *t;
+    Read_Only_Test_Data_Adaptor read_only_test_data_adaptor;
+    read_only_test_data_adaptor.attatch(&m_test_data_source);
+    Filter_Test_Data test_data;
+    test_data.attatch(test_case_path,&read_only_test_data_adaptor);
 
     TESTCASE_ENTER(test_case_path,"");
     TEST_EXCEPTIONLESS_BLOCK_ENTER;
-    test_case->run(*t);
+    test_case->run(test_data);
     TEST_EXCEPTIONLESS_BLOCK_EXIT;
     TESTCASE_EXIT;
     
@@ -105,13 +131,28 @@ void Local_Test_System_Implementation::run(Test_Case const * const test_case,
 
     
 void Local_Test_System_Implementation::run()
+    throw(Test_System_Exception)
 {
     ::std::vector< ::std::string> path;
-    Test_Data *test_data;
 
+    // preparing the logger
+    Stream_Logger stream_logger(m_result_log_stream);
+    Test_Logger test_logger(&stream_logger);
+    Logging_Config::register_Logger(&test_logger);
+
+    // run
     Test_Suite::Test_Suites_t::const_iterator current(m_suite.test_suites().begin());
     Test_Suite::Test_Suites_t::const_iterator const end(m_suite.test_suites().end());
-    for(;current!=end;++current) run(*current,test_data,path, static_cast<Level_t>(DEBUG__LEVEL__));
+    for(;current!=end;++current) run(*current,path, static_cast<Level_t>(DEBUG__LEVEL__));
+
+    // unregister the logger -- testing is done
+    Logging_Config::unregister_Logger(&test_logger);
+    
+    
+    // process the results
+    m_result_log_stream << "------------------------------------------------------------------------------" << ::std::endl
+			<< "NUMBER OF TESTCASES: " << test_logger.test_case_count() << ::std::endl 
+			<< "NUMBER OF FAILURES:  " << test_logger.failed_test_case_count() << ::std::endl;
 }
 
 
@@ -119,8 +160,13 @@ void Local_Test_System_Implementation::run()
 
 Local_Test_System::Local_Test_System(int const argc,
 				     char const * const * argv,
-				     ::std::string const & default_test_data_file_name) :
-    m_impl(new Local_Test_System_Implementation(argc,argv,default_test_data_file_name))
+				     ::std::string const & default_test_data_file_name,
+				     ::std::string const & default_result_log_file_name) 
+    throw(Test_System_Exception)
+    : m_impl(new Local_Test_System_Implementation(argc,
+						  argv,
+						  default_test_data_file_name,
+						  default_result_log_file_name))
 {
 }
 
@@ -132,11 +178,13 @@ Local_Test_System::~Local_Test_System()
 
     
 void Local_Test_System::add(Test_Suite * const test_suite) 
+    throw(Test_System_Exception)
 {
     m_impl->add(test_suite);
 }
 
 void Local_Test_System::run() 
+    throw(Test_System_Exception)
 {
     m_impl->run();
 }
