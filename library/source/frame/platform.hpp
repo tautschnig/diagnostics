@@ -1,12 +1,12 @@
 /**
  * @file library/source/frame/platform.hpp
  *
- * $Id: platform.hpp,v 1.1 2003/05/10 16:08:06 christian Exp $
+ * $Id: platform.hpp,v 1.2 2003/05/10 16:08:19 christian Exp $
  *
  * @author Christian Schallhart
  *
  * @brief [LEVEL: alpha] Contains the class @ref Platform which wraps
- * all system calls (with the execption of mutexing, see logging_mutex.hpp. 
+ * all system calls (with the execption of mutexing, see logging_mutex.hpp). 
  */
 
 #ifndef DIAGNOSTICS__FRAME__PLATFORM_HPP__INCLUDE_GUARD
