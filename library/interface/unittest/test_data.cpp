@@ -2,9 +2,11 @@
  * @file library/interface/unittest/test_data.cpp
  * @brief [LEVEL: alpha] implementation @ref Test_Data interface 
  *
- * $Id: test_data.cpp,v 1.3 2003/04/27 23:50:43 christian Exp $
+ * $Id: test_data.cpp,v 1.4 2003/05/21 00:30:23 christian Exp $
  * 
  * @author Christian Schallhart
+ *
+ * @todo what about thread saveness?????
  */
 
 #include <diagnostics/unittest/test_data.hpp>
