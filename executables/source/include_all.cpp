@@ -1,4 +1,4 @@
-
+#define DIAGNOSTICS_EXCEPTION_TYPE excep
 #define DIAGNOSTICS_FAILED_ASSERT_ACTION(LEVEL,NAME,COND) ((void)0)
 #define DIAGNOSTICS_FAILED_ASSERT_ACTION1(LEVEL,NAME,COND,WHAT) ((void)0)
 
@@ -14,6 +14,54 @@
 #include <diagnostics/macros/test_front_end.hpp>
 
 #include <iostream>
+
+class excep
+{
+public:
+    virtual ~excep() 
+    {
+    }
+
+    excep(::std::string const & what) :
+	m_what(what)
+    {
+    }
+    ::std::string const & what() throw() 
+    {
+	return m_what;
+    }
+    
+    virtual ::std::string const & name() throw()
+    {
+	static ::std::string const n("exep");
+	return n;
+    }	
+private:
+    ::std::string const m_what;
+};
+
+class excep1 : 
+    public excep 
+{
+public:
+    virtual ~excep1() 
+    {
+    }
+    
+    excep1(::std::string const & what) :
+	excep(what)
+    {
+    }
+    
+    virtual ::std::string const & name() throw()
+    {
+	static ::std::string const n("exep1");
+	return n;
+    }	
+
+}
+;
+
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 void Logging_Config::set_Initial_Logger(::std::vector<Logger *> & loggers)
@@ -34,12 +82,27 @@ void function()
 
 class XYZ
 {
+    typedef XYZ Self;
 public:
     void method()
     {
 	AUDIT_METHOD_ENTER("bla1");
 	AUDIT_BLOCK_ENTER("bbbb","");
 	AUDIT_BLOCK_EXIT;
+	AUDIT_METHOD_EXIT;
+    }
+    void m_class_invariance() const
+    {
+	cout << "invar check" << endl;
+	return;
+    }
+
+    void bla() 
+    {
+	AUDIT_METHOD_ENTER("");
+	AUDIT_CLASS_INVARINACE_ENTER;
+	cout << "haha" << endl;
+	AUDIT_CLASS_INVARINACE_EXIT;
 	AUDIT_METHOD_EXIT;
     }
     
@@ -93,5 +156,17 @@ int main()
     PROD_ASSERT1(x,false,"bla");
     TEST_ASSERT1(x,false,"bla");
 
+
+    TEST_EXCEPTIONLESS_BLOCK_ENTER;
+    throw excep("bla");
+    TEST_EXCEPTIONLESS_BLOCK_EXIT;
+
+    
+    TEST_THROWING_BLOCK_ENTER;
+    throw excep1("bla");
+    TEST_THROWING_BLOCK_EXIT(int);
+    
+
+    xyz.bla();
     return 0;
 }

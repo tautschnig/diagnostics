@@ -78,7 +78,7 @@ DIAGNOSTICS_NAMESPACE_END;
                           ::DIAGNOSTICS_NAMESPACE::TYPE_EXIT, \
                           ::DIAGNOSTICS_NAMESPACE::LEVEL> \
 				internal__block_guard(NAME,WHAT); { 
-#define DIAGNOSTICS_BLOCK_EXIT }}
+#define DIAGNOSTICS_BLOCK_EXIT } }
 
 
 #if DEBUG__LEVEL__ > 1
@@ -114,6 +114,8 @@ DIAGNOSTICS_NAMESPACE_END;
 #define DIAGNOSTICS_TEST_BLOCK_EXIT } }
 
 
+////////////////////////////////////////////////////////////////////////////////
+
 
 #define DIAGNOSTICS_ASSERT(LEVEL,NAME,COND) \
     { if(!(COND)) { \
@@ -129,6 +131,75 @@ DIAGNOSTICS_NAMESPACE_END;
          DIAGNOSTICS_FAILED_ASSERT_ACTION1(LEVEL,NAME,COND,WHAT); \
       } \
     }
+
+
+////////////////////////////////////////////////////////////////////////////////
+
+#define DIAGNOSTICS_EXCEPTIONLESS_BLOCK_ENTER(LEVEL) \
+     {  \
+       try { 
+
+#define DIAGNOSTICS_EXCEPTIONLESS_BLOCK_EXIT(LEVEL,RETHROW) \
+    } \
+    catch(DIAGNOSTICS_EXCEPTION_TYPE & e) { \
+      DIAGNOSTICS_LOGGING_FACILITY_LOG(LEVEL,type_unexpected_exception,DIAGNOSTICS_EXCEPTION_NAME(e),DIAGNOSTICS_EXCEPTION_WHAT(e)); \
+      if(RETHROW) throw; \
+    } \
+     catch(...) { \
+      DIAGNOSTICS_LOGGING_FACILITY_LOG(LEVEL,type_unexpected_exception,"Unknown Exception",""); \
+      if(RETHROW) throw; \
+    } }
+
+
+
+#define DIAGNOSTICS_THROWING_BLOCK_ENTER(LEVEL) \
+     {  \
+       try { 
+
+#define DIAGNOSTICS_THROWING_BLOCK_EXIT(LEVEL,EXCEP,RETHROW) \
+    } \
+    catch(EXCEP & e) { if(RETHROW) throw; } \
+    catch(DIAGNOSTICS_EXCEPTION_TYPE & e) { \
+      DIAGNOSTICS_LOGGING_FACILITY_LOG(LEVEL,type_wrong_exception,DIAGNOSTICS_EXCEPTION_NAME(e),DIAGNOSTICS_EXCEPTION_WHAT(e)); \
+      if(RETHROW) throw; \
+    } \
+     catch(...) { \
+      DIAGNOSTICS_LOGGING_FACILITY_LOG(LEVEL,type_wrong_exception,"Unknown Exception",""); \
+      if(RETHROW) throw; \
+    } }
+
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+INTERNAL_NAMESPACE_BEGIN;
+
+template<typename CLASS>
+class Class_Invariance_Guard
+{
+   typedef void (CLASS::*Class_Invariance_t)() const;
+public:
+    Class_Invariance_Guard(CLASS const * const object,Class_Invariance_t const invariance) :
+	m_object(*object),
+	m_invariance(invariance)
+    {
+        (m_object.*m_invariance)();
+    }
+    ~Class_Invariance_Guard()
+    {
+        (m_object.*m_invariance)();
+    }
+private:
+    CLASS const & m_object;
+    Class_Invariance_t const m_invariance;
+};
+
+
+INTERNAL_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+
+#define DIAGNOSTICS_CLASS_INVARIANCE_ENTER \
+          { ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Class_Invariance_Guard<Self> \
+	    internal__invariance_guard(this,&Self::m_class_invariance); { 
+#define DIAGNOSTICS_CLASS_INVARIANCE_EXIT } }
 
 
 #endif
