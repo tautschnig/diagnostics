@@ -2,12 +2,14 @@
 #define DIAGNOSTICS__UNITTEST__TEST_SUITE_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
+#include <diagnostics/unittest/namespace.hpp>
 #include <diagnostics/unittest/test_case.hpp>
 
 #include <string>
 #include <vector>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
 
 class Test_Suite
 {
@@ -30,6 +32,7 @@ private:
     Test_Suites_t m_test_suites;
 };
 
+UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 

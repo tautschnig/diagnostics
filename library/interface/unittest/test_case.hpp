@@ -3,6 +3,7 @@
 #define DIAGNOSTICS__UNITTEST__TEST_CASE_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
+#include <diagnostics/unittest/namespace.hpp>
 #include <diagnostics/frame/level.hpp>
 #include <diagnostics/unittest/test_data.hpp>
 
@@ -11,6 +12,7 @@
 #include <string>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
 
 class Test_Case
 {
@@ -37,6 +39,8 @@ private:
     bool const m_is_rerunable;
 };
 
+
+UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 

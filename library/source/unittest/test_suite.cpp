@@ -2,6 +2,7 @@
 #include <diagnostics/unittest/test_suite.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
 
 Test_Suite::Test_Suite(::std::string const & name) :
     m_name(name)
@@ -34,5 +35,5 @@ void Test_Suite::add(Test_Suite* const test_suite)
 }
 
 
-
+UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
