@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] The @ref Logging_Facility facade
  *
- * $Id: logging_facility.hpp,v 1.10 2003/04/27 13:23:15 christian Exp $
+ * $Id: logging_facility.hpp,v 1.11 2003/05/16 12:10:35 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -17,6 +17,9 @@
 
 // used in the interface by value
 #include <diagnostics/frame/type.hpp>
+
+// used for the macro interface
+#include <diagnostics/frame/pp_config.hpp>
 
 // used in the interface by reference
 #include <string>
@@ -99,5 +102,49 @@ public:
 
 
 DIAGNOSTICS_NAMESPACE_END;
+
+
+/**
+ * @brief basis for all logging -- adds the basefile, file and line
+ * and sends calls @ref Logging_Facility::log.
+ *
+ * @param LEVEL must be of type @ref Level_t
+ * @param TYPE must of type @ref Type_t
+ * @param NAME must be convertible to ::std::string (should represent static information)
+ * @param WHAT must be convertible to ::std::string (should represent dynamic information)
+ */
+#define DIAGNOSTICS_BASE_LOG_(LEVEL,TYPE,NAME,WHAT) \
+::DIAGNOSTICS_NAMESPACE::Logging_Facility::log( \
+(LEVEL), \
+(TYPE),  \
+(NAME), \
+(WHAT), \
+DIAGNOSTICS_BASE_FILE, \
+__FILE__, \
+__LINE__)
+
+
+/**
+ * @brief differing from @ref DIAGNOSTICS_BASE_LOG_ only in that this
+ * marcor adds ::DIAGNOSTICS_NAMESPACE:: to @a LEVEL and @a TYPE.
+ */
+#define DIAGNOSTICS_BASE_LOG(LEVEL,TYPE,NAME,WHAT) \
+DIAGNOSTICS_BASE_LOG_(::DIAGNOSTICS_NAMESPACE::LEVEL, ::DIAGNOSTICS_NAMESPACE::TYPE,(NAME),(WHAT))
+
+/**
+ * @brief basis for all panic logging -- adds the basefile, file and line
+ * and sends calls @ref Logging_Facility::panic_log.
+ *
+ * @param NAME must be convertible to ::std::string (should represent static information)
+ * @param WHAT must be convertible to ::std::string (should represent dynamic information)
+ */
+#define DIAGNOSTICS_PANIC_LOG(NAME,WHAT) \
+::DIAGNOSTICS_NAMESPACE::Logging_Facility::panic_log( \
+ NAME, \
+ WHAT, \
+DIAGNOSTICS_BASE_FILE, \
+__FILE__, \
+__LINE__)
+
 
 #endif
