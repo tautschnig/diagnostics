@@ -19,7 +19,7 @@ public:
 	   Type_t const type,
 	   char const * const name,
 	   char const * const what,
-	   char const * const include_Root,
+	   char const * const base_File_Name,
 	   char const * const file_Name,
 	   int const line
 #if DIAGNOSTICS_USE_ACE == 1
@@ -40,7 +40,7 @@ public:
     inline Type_t                type()         const throw() { return m_type; }
     inline ::std::string const & name()         const throw() { return m_name; }
     inline ::std::string const & what()         const throw() { return m_what; }
-    inline ::std::string const & include_Root() const throw() { return m_include_Root; }
+    inline ::std::string const & base_File_Name() const throw() { return m_base_File_Name; }
     inline ::std::string const & file_Name()    const throw() { return m_file_Name; }
     inline int                   line()         const throw() { return m_line; }
 						
@@ -57,7 +57,7 @@ private:
     Type_t m_type;
     ::std::string m_name;
     ::std::string m_what;
-    ::std::string m_include_Root;
+    ::std::string m_base_File_Name;
     ::std::string m_file_Name;
     int m_line;
 

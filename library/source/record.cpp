@@ -8,7 +8,7 @@ Record::Record(Level_t const level,
 	       Type_t const type,
 	       char const * const name,
 	       char const * const what,
-	       char const * const include_Root,
+	       char const * const base_File_Name,
 	       char const * const file_Name,
 	       int const line
 #if DIAGNOSTICS_USE_ACE == 1
@@ -26,7 +26,7 @@ Record::Record(Level_t const level,
     m_type(type),
     m_name(name),
     m_what(what),
-    m_include_Root(include_Root),
+    m_base_File_Name(base_File_Name),
     m_file_Name(file_Name),
     m_line(line)
 #if DIAGNOSTICS_USE_ACE == 1
@@ -46,20 +46,20 @@ catch(...)
 Record::Record(Self const & other) 
     throw()
     try :
-    m_level(m_level),
-    m_type(m_type),
-    m_name(m_name),
-    m_what(m_what),
-    m_include_Root(m_include_Root),
-    m_file_Name(m_file_Name),
-    m_line(m_line)
+    m_level(other.m_level),
+    m_type(other.m_type),
+    m_name(other.m_name),
+    m_what(other.m_what),
+    m_base_File_Name(other.m_base_File_Name),
+    m_file_Name(other.m_file_Name),
+    m_line(other.m_line)
 #if DIAGNOSTICS_USE_ACE == 1
     ,
-    m_pid(m_pid),
-    m_tid(m_tid),
-    m_sec(m_sec),
-    m_usec(m_usec),
-    m_hostname(m_hostname)
+    m_pid(other.m_pid),
+    m_tid(other.m_tid),
+    m_sec(other.m_sec),
+    m_usec(other.m_usec),
+    m_hostname(other.m_hostname)
 #endif
 {
 }

@@ -15,7 +15,7 @@ public:
 		    Type_t const type,
 		    char const * const name,
 		    char const * const what,
-		    char const * const include_Root,
+		    char const * const base_File_Name,
 		    char const * const file_Name,
 		    int const line) 
 	throw();

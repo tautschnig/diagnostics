@@ -40,7 +40,7 @@ void Stream_Logger::log(Record const & record)
 	     << type_map[record.type()]
 	     << record.name() << " " 
 	     << record.what() << " ["
-	     << record.include_Root() << " "
+	     << record.base_File_Name() << " "
 	     << record.file_Name() << " "
 	     << record.line() << "] "
 #if DIAGNOSTICS_USE_ACE == 1

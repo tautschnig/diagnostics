@@ -26,7 +26,7 @@ public:
 		    Type_t const type,
 		    char const * const name,
 		    char const * const what,
-		    char const * const include_Root,
+		    char const * const base_File_Name,
 		    char const * const file_Name,
 		    int const line)
 	throw();
@@ -85,7 +85,7 @@ void Logging_Facility_Internal::log(Level_t const level,
 				    Type_t const type,
 				    char const * const name,
 				    char const * const what,
-				    char const * const include_Root,
+				    char const * const base_File_Name,
 				    char const * const file_Name,
 				    int const line)
     throw()
@@ -93,7 +93,7 @@ void Logging_Facility_Internal::log(Level_t const level,
 #if DIAGNOSTICS_USE_ACE == 1
     ACE_Time_Value time(ACE_OS::gettimeofday());
 #endif    
-    Record record(level,type,name,what,include_Root,file_Name,line
+    Record record(level,type,name,what,base_File_Name,file_Name,line
 #if DIAGNOSTICS_USE_ACE ==1
 		  ,
 		  m_pid,
@@ -178,7 +178,7 @@ void Logging_Facility::log(Level_t const level,
 			   Type_t const type,
 			   char const * const name,
 			   char const * const what,
-			   char const * const include_Root,
+			   char const * const base_File_Name,
 			   char const * const file_Name,
 			   int const line) 
     throw()
@@ -191,7 +191,7 @@ void Logging_Facility::log(Level_t const level,
     }
 #endif
     INTERNAL_NAMESPACE::Logging_Facility_Internal::instance()->log
-	(level,type,name,what,include_Root,file_Name,line);
+	(level,type,name,what,base_File_Name,file_Name,line);
 }
 
 
