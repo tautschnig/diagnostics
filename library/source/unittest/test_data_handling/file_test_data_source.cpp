@@ -180,6 +180,7 @@ void File_Test_Data_Source::set_entry(::std::string const & id, ::std::string co
 {
     if(!m_initialized) throw Test_System_Exception("Uninitialized File_Test_Data_Source");
     m_data[id]=value;
+    m_modified=true;
 }
 
 
