@@ -2,7 +2,7 @@
  * @file library/interface/macros/lib_front_end.t.cpp
  * @brief [LEVEL: alpha] testing lib_front_end.hpp
  *
- * $Id: lib_front_end.t.cpp,v 1.1 2003/07/28 17:01:12 christian Exp $
+ * $Id: lib_front_end.t.cpp,v 1.2 2003/07/28 19:49:30 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -48,5 +48,5 @@ TEST_SUITE_BEGIN;
 TEST_NORMAL_CASE(&bla,LEVEL_PROD);
 TEST_SUITE_END;
 
-TEST_SUITE_RUN;
+LOCAL_TEST_SYSTEM_BACKEND;
 
