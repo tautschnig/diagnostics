@@ -1,0 +1,66 @@
+
+#include "library/source/unittest/stdio_interactive_test_data_adaptor.hpp"
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+
+
+Stdio_Interactive_Test_Data_Adaptor::Stdio_Interactive_Test_Data_Adaptor() 
+    : m_test_data_source(NULL)
+{
+}
+
+Stdio_Interactive_Test_Data_Adaptor::~Stdio_Interactive_Test_Data_Adaptor()
+{
+}
+
+
+void Stdio_Interactive_Test_Data_Adaptor::attatch(Test_Data_Source * const test_data_source)
+    throw(Test_System_Exception)
+{
+    if(test_data_source==NULL) throw Test_System_Exception("test_data_source==NULL");
+    m_test_data_source=test_data_source;
+}
+
+    
+::std::string const & Stdio_Interactive_Test_Data_Adaptor::get(::std::string const & id) const 
+    throw(Test_Exception,
+	  Test_System_Exception)
+{
+    if(m_test_data_source->exists_entry(id)) return m_test_data_source->get_entry(id);
+
+    cout << "MISSING ENTRY: ID='" << id << "'" << "proceed ?" << endl;
+    char c;
+    cin >> c;
+    if(c=='Y' || c=='y') {
+	::std::string initial;
+	cin >> initial;
+	m_test_data_source->set_entry(id,initial);
+	return m_test_data_source->get_entry(id);
+    }
+    else 
+	throw Test_Exception("Entry with ID: "+id+" does not exist");
+}
+
+bool Stdio_Interactive_Test_Data_Adaptor::compare(::std::string const & id,::std::string const & data)
+    throw(Test_Exception,
+	  Test_System_Exception)
+{
+    ::std::string const & original(get(id));
+    if(original==data) return true;
+
+    cout << "MISSMATCHING ENTRY: ID='" << id << "'" << "proceed ?" << endl;
+    char c;
+    cin >> c;
+    if(c=='Y' || c=='y') {
+	m_test_data_source->set_entry(id,data);
+	return true;
+    }
+    return false;
+}
+
+
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+
+
