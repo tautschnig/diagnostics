@@ -115,10 +115,15 @@ public:
     Test_Case1() :
 	Super("Test_Case1",
 	      0,
-	      level_audit,
 	      true)
     {
     }
+
+    virtual bool is_testable_at(Level_t const level) const throw()
+    {
+	return level==level_audit;
+    }
+    
 
     virtual void run(Test_Data & test_data) const
     {
@@ -135,10 +140,15 @@ public:
     Test_Case0() :
 	Super("Test_Case0",
 	      0,
-	      level_audit,
 	      true)
     {
     }
+
+    virtual bool is_testable_at(Level_t const level) const throw()
+    {
+	return level==level_audit;
+    }
+    
 
     virtual void run(Test_Data & test_data) const
     {
@@ -156,10 +166,15 @@ public:
     Test_Case2() :
 	Super("Test_Case2",
 	      0,
-	      level_production,
 	      true)
     {
     }
+
+    virtual bool is_testable_at(Level_t const level) const throw()
+    {
+	return level==level_prod;
+    }
+    
 
     virtual void run(Test_Data & test_data) const
     {
@@ -175,18 +190,18 @@ int main()
     
     Logging_Config::register_Logger(new Stream_Logger(cout));
 
-    Logging_Facility::log(level_production,type_block_enter,"NAME","WHAT","INC","FILE",1);
+    Logging_Facility::log(level_prod,type_block_enter,"NAME","WHAT","INC","FILE",1);
 
-    DIAGNOSTICS_LOGGING_FACILITY_LOG(level_production,type_block_enter,"NAME","WHAT");
+    DIAGNOSTICS_BASE_LOG(level_prod,type_block_enter,"NAME","WHAT");
     
     Logging_Config::register_Logger(new File_Logger("bla"));
 
-    DIAGNOSTICS_LOGGING_FACILITY_LOG(level_production,type_block_enter,"NAME","WHAT");
+    DIAGNOSTICS_BASE_LOG(level_prod,type_block_enter,"NAME","WHAT");
 
-    DIAGNOSTICS_AUDIT_LOG(type_block_enter,"NAME","WHAT");
-    DIAGNOSTICS_DEBUG_LOG(type_block_enter,"NAME","WHAT");
-    DIAGNOSTICS_PROD_LOG(type_block_enter,"NAME","WHAT");
-    DIAGNOSTICS_TEST_LOG(type_block_enter,"NAME","WHAT");
+    //DIAGNOSTICS_AUDIT_LOG(type_block_enter,"NAME","WHAT");
+    //DIAGNOSTICS_DEBUG_LOG(type_block_enter,"NAME","WHAT");
+    //DIAGNOSTICS_PROD_LOG(type_block_enter,"NAME","WHAT");
+    //DIAGNOSTICS_TEST_LOG(type_block_enter,"NAME","WHAT");
 
     AUDIT_TRACE("tp1","a");
     DEBUG_TRACE("tp2","a");
@@ -202,7 +217,7 @@ int main()
     XYZ xyz;
     xyz.method();
 
-    TESTCASE_ENTER("1","2");
+    TESTCASE_ENTER("1");
     TESTCASE_EXIT;
 
     AUDIT_ASSERT(x,false);
