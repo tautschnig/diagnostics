@@ -2,22 +2,27 @@
 #define DIAGNOSTICS__UNITTEST__TEST_CONTROLLER_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
-#include <diagnostics/unittest/test_case.hpp>
+#include <diagnostics/unittest/test_suite.hpp>
 
 #include <string>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
-class Test_Contoller
+class Test_Controller
 {
 public:
-    Test_Contoller(::std::string const & result_log_file_name,
-		   ::std::string const & test_data_file_name);
-    ~Test_Contoller();
+    Test_Controller();
+    ~Test_Controller();
     
-    void add_test_case(Test_Case* const test_case);
-    
-    void run(int const argc, char const * const * argv);
+    void run(int const argc,
+	     char const * const * argv,
+	     Test_Suite const & test_suite,
+	     ::std::string const & default_result_log_file_name,
+	     ::std::string const & default_test_data_file_name);
+
+protected:
+    void run(Test_Suite const * const test_suite, ::std::vector< ::std::string> & path) throw();
+    void run(Test_Case const * const test_case, ::std::vector< ::std::string> const & path) throw();
 };
 
 DIAGNOSTICS_NAMESPACE_END;
