@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/run_test_suite_traversal.hpp
  * @brief [LEVEL: pre-alpha] @ref Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.hpp,v 1.4 2003/04/27 23:51:08 christian Exp $
+ * $Id: run_test_suite_traversal.hpp,v 1.5 2003/04/30 13:45:07 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -47,7 +47,8 @@ protected:
 			    Level_t const level);
     virtual void exit_hook(Test_Suite const & test_suite,
 			   ::std::string const & mask,
-			    Level_t const level);
+			    Level_t const level,
+			   bool const exception_going_through);
     virtual void visit_hook(Test_Case const & test_case,
 			    Path_t const & path,
 			    Level_t const level);

@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref Local_Test_System Class
  *
- * $Id: local_test_system.cpp,v 1.5 2003/04/30 12:58:46 christian Exp $
+ * $Id: local_test_system.cpp,v 1.6 2003/04/30 13:45:03 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -156,16 +156,26 @@ void Local_Test_System_Implementation::run(::std::string const & mask,
 
     } 
 
+    
+
+    int const total(results.size());
+    int const success (total-failed_test_case_count-invalid_test_case_count);
+
+#   define PRINT_FRACTION(F) ::std::setw(3) << (F) << " (" << ::std::setw(3) \
+                             << static_cast<int>((total!=0 ? ((100*(F))/total) : 0)) << "%)" 
+
     m_result_log_stream << "--------------------------------------------------------------------------------\n" 
 			<< "Finished run with mask " 
 			<< mask 
 			<< " and level "
 			<< level_to_string(level) 
-			<< "\nSUCCESS       " << results.size()-failed_test_case_count-invalid_test_case_count 
-			<< "\nFAILURES      " << failed_test_case_count 
-			<< "\nINVALIDATIONS " << invalid_test_case_count
-			<< "\nTOTAL         " << results.size() 
+			<< "\nSUCCESS       " << PRINT_FRACTION(success)
+			<< "\nFAILURES      " << PRINT_FRACTION(failed_test_case_count)
+			<< "\nINVALIDATIONS " << PRINT_FRACTION(invalid_test_case_count)
+			<< "\nTOTAL         " << ::std::setw(3) << total
 			<< "\n********************************************************************************\n" << ::std::endl;
+
+#   undef PRINT_FRACTION
 }
 
 void Local_Test_System_Implementation::list(::std::string const & mask,

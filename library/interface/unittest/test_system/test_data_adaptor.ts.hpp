@@ -2,11 +2,9 @@
  * @file diagnostics/unittest/test_system/test_data_adaptor.ts.hpp
  * @brief [LEVEL: alpha] compliance test for @ref Test_Data_Adaptor
  *
- * $Id: test_data_adaptor.ts.hpp,v 1.2 2003/04/30 12:58:47 christian Exp $
+ * $Id: test_data_adaptor.ts.hpp,v 1.3 2003/04/30 13:45:07 christian Exp $
  * 
  * @author Christian Schallhart
- * 
- * @todo add cases
  */
 
 #include <diagnostics/frame/namespace.hpp>

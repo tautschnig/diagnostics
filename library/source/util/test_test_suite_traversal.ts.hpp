@@ -33,7 +33,8 @@ protected:
 
     virtual void exit_hook(Test_Suite const & test_suite,
 			   ::std::string const & mask,
-			    Level_t const level);
+			    Level_t const level,
+			   bool const exception_going_through);
 
     virtual void visit_hook(Test_Suite const & test_suite,
 			    Path_t const & path,

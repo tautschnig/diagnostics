@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_suite_traversal.hpp
  * @brief [LEVEL: alpha] @ref Test_Suite_Traversal middle-class
  *
- * $Id: test_suite_traversal.hpp,v 1.11 2003/04/27 23:51:08 christian Exp $
+ * $Id: test_suite_traversal.hpp,v 1.12 2003/04/30 13:45:07 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -159,13 +159,15 @@ protected:
      * [default: noop]
      *
      * The parameters are excatly the same as in for traverse -- they
-     * are handed through.
+     * are handed through. @a exception_going_through==true if
+     * exit_hook is called from an exception handler.
      *
      * @throw anything
      */
     virtual void exit_hook(Test_Suite const & test_suite,
 			   ::std::string const & mask,
-			    Level_t const level);
+			    Level_t const level,
+			   bool const exception_going_through);
 
     /**
      * @brief Called when a @ref Test_Suite is entered for the first

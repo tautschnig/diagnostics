@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/run_test_suite_traversal.cpp
  * @brief [LEVEL: pre-alpha] Implementation @ref Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.cpp,v 1.3 2003/04/28 18:27:12 christian Exp $
+ * $Id: run_test_suite_traversal.cpp,v 1.4 2003/04/30 13:45:07 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -47,7 +47,8 @@ void Run_Test_Suite_Traversal::enter_hook(Test_Suite const & test_suite,
 
 void Run_Test_Suite_Traversal::exit_hook(Test_Suite const & test_suite,
 					 ::std::string const & mask,
-					 Level_t const level)
+					 Level_t const level,
+					 bool const exception_going_through)
 {
     // unregister the logger -- testing is done
     Logging_Config::unregister_logger(m_logger);

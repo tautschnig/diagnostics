@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_suite_traversal.cpp
  * @brief [LEVEL: alpha] Implementation of @ref Test_Suite_Traversal middle-class
  *
- * $Id: test_suite_traversal.cpp,v 1.3 2003/04/27 23:51:08 christian Exp $
+ * $Id: test_suite_traversal.cpp,v 1.4 2003/04/30 13:45:07 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -49,8 +49,13 @@ void Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
 					"' direclty followed by another one");
     Path_t path;
     enter_hook(test_suite,mask,level);
-    traverse(test_suite,mask,path,level);
-    exit_hook(test_suite,mask,level);
+    try {
+	traverse(test_suite,mask,path,level);
+    } catch(...) {
+	exit_hook(test_suite,mask,level,true);
+	throw;
+    }
+    exit_hook(test_suite,mask,level,false);
 }
 
 
@@ -122,7 +127,8 @@ void Test_Suite_Traversal::enter_hook(Test_Suite const & test_suite,
 
 void Test_Suite_Traversal::exit_hook(Test_Suite const & test_suite,
 				     ::std::string const & mask,
-				     Level_t const level)
+				     Level_t const level,
+				     bool const exception_going_through)
 {
 }
 

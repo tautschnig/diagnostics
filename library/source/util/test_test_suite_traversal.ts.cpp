@@ -30,10 +30,12 @@ void Test_Test_Suite_Traversal::enter_hook(Test_Suite const & test_suite,
 
 void Test_Test_Suite_Traversal::exit_hook(Test_Suite const & test_suite,
 					  ::std::string const & mask,
-					  Level_t const level)
+					  Level_t const level,
+					  bool const exception_going_through)
 {
     m_stream << "EXIT: " << mask << " " 
-	     << level_to_string(level)
+	     << level_to_string(level) 
+	     << (exception_going_through ? " EXCEP" : " no EXCEP")
 	     << ::std::endl;
 }
 
