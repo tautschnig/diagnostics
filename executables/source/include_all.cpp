@@ -1,4 +1,7 @@
 
+#define DIAGNOSTICS_FAILED_ASSERT_ACTION(LEVEL,NAME,COND) ((void)0)
+#define DIAGNOSTICS_FAILED_ASSERT_ACTION1(LEVEL,NAME,COND,WHAT) ((void)0)
+
 #include <diagnostics/namespace.hpp>
 #include <diagnostics/logger.hpp>
 #include <diagnostics/record.hpp>
@@ -6,6 +9,9 @@
 #include <diagnostics/logging_config.hpp>
 #include <diagnostics/stream_logger.hpp>
 #include <diagnostics/file_logger.hpp>
+
+#include <diagnostics/macros/front_end.hpp>
+#include <diagnostics/macros/test_front_end.hpp>
 
 #include <iostream>
 
@@ -19,6 +25,28 @@ DIAGNOSTICS_NAMESPACE_END;
 
 using namespace DIAGNOSTICS_NAMESPACE;
 
+void function()
+{
+    AUDIT_PROCEDURE_ENTER("bla");
+    AUDIT_PROCEDURE_EXIT;
+}
+
+
+class XYZ
+{
+public:
+    void method()
+    {
+	AUDIT_METHOD_ENTER("bla1");
+	AUDIT_BLOCK_ENTER("bbbb","");
+	AUDIT_BLOCK_EXIT;
+	AUDIT_METHOD_EXIT;
+    }
+    
+};
+
+
+
 int main()
 {
     Logging_Config::init();
@@ -29,9 +57,41 @@ int main()
 
     DIAGNOSTICS_LOGGING_FACILITY_LOG(level_production,type_block_enter,"NAME","WHAT");
     
-    //Logging_Config::register_Logger(new File_Logger("bla"));
+    Logging_Config::register_Logger(new File_Logger("bla"));
 
     DIAGNOSTICS_LOGGING_FACILITY_LOG(level_production,type_block_enter,"NAME","WHAT");
+
+    DIAGNOSTICS_AUDIT_LOG(type_block_enter,"NAME","WHAT");
+    DIAGNOSTICS_DEBUG_LOG(type_block_enter,"NAME","WHAT");
+    DIAGNOSTICS_PROD_LOG(type_block_enter,"NAME","WHAT");
+    DIAGNOSTICS_TEST_LOG(type_block_enter,"NAME","WHAT");
+
+    AUDIT_TRACE("tp1","a");
+    DEBUG_TRACE("tp2","a");
+    PROD_TRACE("tp3","a");
+    TEST_TRACE("tp4","a");
+
+    AUDIT_BLOCK_ENTER("block1","what? so what!");
+    AUDIT_TRACE("tp5","xx");
+    AUDIT_BLOCK_EXIT;
+    
+    function();
+
+    XYZ xyz;
+    xyz.method();
+
+    TESTCASE_ENTER("1","2");
+    TESTCASE_EXIT;
+
+    AUDIT_ASSERT(x,false);
+    DEBUG_ASSERT(x,false);
+    PROD_ASSERT(x,false);
+    TEST_ASSERT(x,false);
+
+    AUDIT_ASSERT1(x,false,"bla");
+    DEBUG_ASSERT1(x,false,"bla");
+    PROD_ASSERT1(x,false,"bla");
+    TEST_ASSERT1(x,false,"bla");
 
     return 0;
 }
