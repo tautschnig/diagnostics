@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: pre-alpha] Macros to construct Test_Suites. 
  *
- * $Id: test_case_cstr.hpp,v 1.14 2003/04/30 12:58:46 christian Exp $
+ * $Id: test_case_cstr.hpp,v 1.15 2003/05/06 11:28:24 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -53,6 +53,8 @@
  * executable.
  *
  * @test library/interface/unittest/test_case_cstr.t.cpp
+ *
+ * @todo comment and test impl testsuite
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__TEST_CASE_CSTR_HPP__INCLUDE_GUARD
@@ -80,11 +82,13 @@
    ::diagnostics::unittest::Test_Suite* normal_test_suite=  new ::diagnostics::unittest::Test_Suite("normal"); \
    ::diagnostics::unittest::Test_Suite* abnormal_test_suite=new ::diagnostics::unittest::Test_Suite("abnormal"); \
    ::diagnostics::unittest::Test_Suite* nonfct_test_suite=  new ::diagnostics::unittest::Test_Suite("nonfct"); \
+   ::diagnostics::unittest::Test_Suite* impl_test_suite=    new ::diagnostics::unittest::Test_Suite("impl"); \
    ::diagnostics::unittest::Test_Suite* test_suite=         new ::diagnostics::unittest::Test_Suite(NAME); \
    fct_test_suite->add(normal_test_suite); \
    fct_test_suite->add(abnormal_test_suite); \
    test_suite->add(fct_test_suite); \
-   test_suite->add(nonfct_test_suite)
+   test_suite->add(nonfct_test_suite); \
+   test_suite->add(impl_test_suite) 
 
 #define TEST_INTERNAL_TO_STRING(A) TEST_INTERNAL_TO_STRING_1(A)
 #define TEST_INTERNAL_TO_STRING_1(A) #A
@@ -203,6 +207,19 @@ DIAGNOSTICS_NAMESPACE_END;
  */
 #define TEST_NONFCT_CASE(FUNC,TIMEOUT) \
   ::diagnostics::unittest::internal::nonfct_test_case_add((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),(TIMEOUT),true,nonfct_test_suite)
+
+/**
+ * @brief Adds a @ref Test_Case which test implementation details. 
+ *
+ * The name of Test_Case is set to #FUNC (a leading '&' is removed),
+ * and it is only placed into @ref LEVEL_PROD.  It is added to the
+ * @ref Test_Suite NAME/impl. The timeout is set to 3sec.
+ *
+ * @param FUNC a procedure or object with the signature void operator()(@ref Test_Data & test_data) const
+ */
+#define TEST_IMPL_CASE(FUNC) \
+  ::diagnostics::unittest::internal::fct_test_case_add((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,::diagnostics::LEVEL_PROD,impl_test_suite)
+
 
 /**
  * @brief Tail for @ref TEST_SUITE_BEGIN.
