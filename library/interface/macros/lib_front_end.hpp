@@ -1,0 +1,179 @@
+/**
+ * @file diagnostics/marcos/lib_front_end.hpp
+ *
+ * $Id: lib_front_end.hpp,v 1.1 2003/05/11 15:43:29 christian Exp $
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: alpha] Conditional Macros for logging and debuging
+ * specific for a library. This file is meant as a template -- copy it,
+ * and replace LIB_ by XXX_ if your lib is named XXX. 
+ */
+#ifndef DIAGNOSTICS__MACROS__LIB_FRONT_END_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__MACROS__LIB_FRONT_END_HPP__INCLUDE_GUARD
+
+#include <diagnostics/macros/base.hpp>
+
+#if LIB_DEBUG__LEVEL__ > 1
+#  define LIB_AUDIT_TRACE(NAME,WHAT)        DIAGNOSTICS_BASE_LOG(LEVEL_AUDIT,TYPE_TRACE,NAME,WHAT)
+#  define LIB_AUDIT_BINARY_TRACE(NAME,WHAT) DIAGNOSTICS_BASE_LOG(LEVEL_AUDIT,TYPE_TRACE_BINARY,NAME,WHAT)
+
+#  define LIB_AUDIT_BLOCK_ENTER(NAME,WHAT)  \
+    DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_AUDIT,\
+                                 TYPE_BLOCK_ENTER,\
+                                 TYPE_BLOCK_EXIT,\
+                                 NAME,\
+                                 WHAT)
+#  define LIB_AUDIT_BLOCK_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+
+#  define LIB_AUDIT_PROCEDURE_ENTER(WHAT) \
+    DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_AUDIT,\
+                                 TYPE_PROCEDURE_ENTER,\
+                                 TYPE_PROCEDURE_EXIT,\
+                                 DIAGNOSTICS_FUNC_NAME,\
+                                 WHAT)
+#  define LIB_AUDIT_PROCEDURE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+
+#  define LIB_AUDIT_METHOD_ENTER(WHAT) \
+    DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_AUDIT,\
+                                 TYPE_METHOD_ENTER,\
+                                 TYPE_METHOD_EXIT,\
+                                 DIAGNOSTICS_FUNC_NAME,\
+                                 WHAT)
+#  define LIB_AUDIT_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+
+#  define LIB_AUDIT_ASSERT(NAME,COND)       DIAGNOSTICS_BASE_ASSERT(LEVEL_AUDIT,NAME,COND)
+#  define LIB_AUDIT_ASSERT1(NAME,COND,WHAT) DIAGNOSTICS_BASE_ASSERT1(LEVEL_AUDIT,NAME,COND,WHAT)
+
+#  define LIB_AUDIT_CHECK(NAME,COND)       DIAGNOSTICS_BASE_CHECK(LEVEL_AUDIT,NAME,COND)
+#  define LIB_AUDIT_CHECK1(NAME,COND,WHAT) DIAGNOSTICS_BASE_CHECK1(LEVEL_AUDIT,NAME,COND,WHAT)
+
+#  define LIB_AUDIT_CLASS_INVARINACE_ENTER DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
+#  define LIB_AUDIT_CLASS_INVARINACE_EXIT  DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT
+
+#else
+#  define LIB_AUDIT_TRACE(NAME,WHAT)        ((void)0)
+#  define LIB_AUDIT_BINARY_TRACE(NAME,WHAT) ((void)0)
+
+#  define LIB_AUDIT_BLOCK_ENTER(NAME,WHAT) {
+#  define LIB_AUDIT_BLOCK_EXIT             }
+
+#  define LIB_AUDIT_PROCEDURE_ENTER(WHAT) {
+#  define LIB_AUDIT_PROCEDURE_EXIT        }
+
+#  define LIB_AUDIT_METHOD_ENTER(WHAT) {
+#  define LIB_AUDIT_METHOD_EXIT        }
+
+#  define LIB_AUDIT_ASSERT(NAME,COND)       ((void)0)
+#  define LIB_AUDIT_ASSERT1(NAME,COND,WHAT) ((void)0)
+
+#  define LIB_AUDIT_CHECK(NAME,COND)       ((void)0)
+#  define LIB_AUDIT_CHECK1(NAME,COND,WHAT) ((void)0)
+
+#  define LIB_AUDIT_CLASS_INVARINACE_ENTER {
+#  define LIB_AUDIT_CLASS_INVARINACE_EXIT  }
+#endif
+
+
+////////////////////////////////////////////////////////////////////////////////
+
+#if LIB_DEBUG__LEVEL__ > 0
+#  define LIB_DEBUG_TRACE(NAME,WHAT)        DIAGNOSTICS_BASE_LOG(LEVEL_DEBUG,TYPE_TRACE,NAME,WHAT)
+#  define LIB_DEBUG_BINARY_TRACE(NAME,WHAT) DIAGNOSTICS_BASE_LOG(LEVEL_DEBUG,TYPE_TRACE_BINARY,NAME,WHAT)
+
+#  define LIB_DEBUG_BLOCK_ENTER(NAME,WHAT)  \
+    DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_DEBUG,\
+                                 TYPE_BLOCK_ENTER,\
+                                 TYPE_BLOCK_EXIT,\
+                                 NAME,\
+                                 WHAT)
+#  define LIB_DEBUG_BLOCK_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+
+#  define LIB_DEBUG_PROCEDURE_ENTER(WHAT) \
+    DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_DEBUG,\
+                                 TYPE_PROCEDURE_ENTER,\
+                                 TYPE_PROCEDURE_EXIT,\
+                                 DIAGNOSTICS_FUNC_NAME,\
+                                 WHAT)
+#  define LIB_DEBUG_PROCEDURE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+
+#  define LIB_DEBUG_METHOD_ENTER(WHAT) \
+    DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_DEBUG,\
+                                 TYPE_METHOD_ENTER,\
+                                 TYPE_METHOD_EXIT,\
+                                 DIAGNOSTICS_FUNC_NAME,\
+                                 WHAT)
+#  define LIB_DEBUG_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+
+#  define LIB_DEBUG_ASSERT(NAME,COND)       DIAGNOSTICS_BASE_ASSERT(LEVEL_DEBUG,NAME,COND)
+#  define LIB_DEBUG_ASSERT1(NAME,COND,WHAT) DIAGNOSTICS_BASE_ASSERT1(LEVEL_DEBUG,NAME,COND,WHAT)
+
+#  define LIB_DEBUG_CHECK(NAME,COND)       DIAGNOSTICS_BASE_CHECK(LEVEL_DEBUG,NAME,COND)
+#  define LIB_DEBUG_CHECK1(NAME,COND,WHAT) DIAGNOSTICS_BASE_CHECK1(LEVEL_DEBUG,NAME,COND,WHAT)
+
+#  define LIB_DEBUG_CLASS_INVARINACE_ENTER DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
+#  define LIB_DEBUG_CLASS_INVARINACE_EXIT  DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT
+
+#else
+#  define LIB_DEBUG_TRACE(NAME,WHAT)        ((void)0)
+#  define LIB_DEBUG_BINARY_TRACE(NAME,WHAT) ((void)0)
+
+#  define LIB_DEBUG_BLOCK_ENTER(NAME,WHAT) {
+#  define LIB_DEBUG_BLOCK_EXIT             }
+
+#  define LIB_DEBUG_PROCEDURE_ENTER(WHAT) {
+#  define LIB_DEBUG_PROCEDURE_EXIT        }
+
+#  define LIB_DEBUG_METHOD_ENTER(WHAT) {
+#  define LIB_DEBUG_METHOD_EXIT        }
+
+#  define LIB_DEBUG_ASSERT(NAME,COND)       ((void)0)
+#  define LIB_DEBUG_ASSERT1(NAME,COND,WHAT) ((void)0)
+
+#  define LIB_DEBUG_CHECK(NAME,COND)       ((void)0)
+#  define LIB_DEBUG_CHECK1(NAME,COND,WHAT) ((void)0)
+
+#  define LIB_DEBUG_CLASS_INVARINACE_ENTER {
+#  define LIB_DEBUG_CLASS_INVARINACE_EXIT  }
+#endif
+
+////////////////////////////////////////////////////////////////////////////////
+
+
+#define LIB_PROD_TRACE(NAME,WHAT)        DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_TRACE,NAME,WHAT)
+#define LIB_PROD_BINARY_TRACE(NAME,WHAT) DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_TRACE_BINARY,NAME,WHAT)
+
+#define LIB_PROD_BLOCK_ENTER(NAME,WHAT)  \
+  DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_PROD,\
+                               TYPE_BLOCK_ENTER,\
+                               TYPE_BLOCK_EXIT,\
+                               NAME,\
+                               WHAT)
+#define LIB_PROD_BLOCK_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+
+#define LIB_PROD_PROCEDURE_ENTER(WHAT) \
+  DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_PROD,\
+                               TYPE_PROCEDURE_ENTER,\
+                               TYPE_PROCEDURE_EXIT,\
+                               DIAGNOSTICS_FUNC_NAME,\
+                               WHAT)
+#define LIB_PROD_PROCEDURE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+
+#define LIB_PROD_METHOD_ENTER(WHAT) \
+  DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_PROD,\
+                               TYPE_METHOD_ENTER,\
+                               TYPE_METHOD_EXIT,\
+                               DIAGNOSTICS_FUNC_NAME,\
+                               WHAT)
+#define LIB_PROD_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
+
+#define LIB_PROD_ASSERT(NAME,COND)       DIAGNOSTICS_BASE_ASSERT(LEVEL_PROD,NAME,COND)
+#define LIB_PROD_ASSERT1(NAME,COND,WHAT) DIAGNOSTICS_BASE_ASSERT1(LEVEL_PROD,NAME,COND,WHAT)
+
+#define LIB_PROD_CHECK(NAME,COND)       DIAGNOSTICS_BASE_CHECK(LEVEL_PROD,NAME,COND)
+#define LIB_PROD_CHECK1(NAME,COND,WHAT) DIAGNOSTICS_BASE_CHECK1(LEVEL_PROD,NAME,COND,WHAT)
+
+#define LIB_PROD_CLASS_INVARINACE_ENTER DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
+#define LIB_PROD_CLASS_INVARINACE_EXIT  DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT
+
+#endif
