@@ -31,8 +31,8 @@ struct Current_Test_Logger
 private:
     friend class ::diagnostics::unittest::Run_Test_Suite_Traversal;
     /** 
-     * @brief Directly accessed by @ref Run_Test_Suite_Traversal --
-     * it is the currently used @ref Test_Logger.
+     * @brief only @ref Run_Test_Suite_Traversal is allowed to set the
+     * currently used @ref Test_Logger -- but NOT to READ it.
      */
     static void set_logger(Logger * const logger);
 };
