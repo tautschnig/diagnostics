@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: record.hpp,v 1.4 2003/03/16 02:43:01 christian Exp $
+ * $Id: record.hpp,v 1.5 2003/03/16 15:13:00 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -47,7 +47,7 @@ public:
 	   char const * const base_file_name,
 	   char const * const file_name,
 	   int const line
-#if DIAGNOSTICS_USE_ACE == 1
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 	   ,
 	   Pid_t const pid,
 	   Tid_t const tid,
@@ -75,7 +75,7 @@ public:
     inline ::std::string const & file_name()    const   { return m_file_name; }
     inline int                   line()         const   { return m_line; }
 						
-#if DIAGNOSTICS_USE_ACE == 1
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
     inline Pid_t                 pid()          const   { return m_pid; }
     inline Tid_t                 tid()          const   { return m_tid; }
     inline Sec_t                 sec()          const   { return m_sec; }
@@ -92,7 +92,7 @@ private:
     ::std::string m_file_name;
     int m_line;
 
-#if DIAGNOSTICS_USE_ACE == 1
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
     Pid_t m_pid;
     Tid_t m_tid;
     Sec_t m_sec;

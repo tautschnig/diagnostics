@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: logging_facility.hpp,v 1.3 2003/03/16 02:43:01 christian Exp $
+ * $Id: logging_facility.hpp,v 1.4 2003/03/16 15:13:00 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -37,15 +37,15 @@ public:
      *
      * @a name should contain the static information of the log
      * message, such as the name of a trace point. @a what should
-     * contain the dynamic part of the log message, such as a time
-     * stamp at a trace point. The distinction between @a name and @a
-     * what is somewhat fuzzy, however, for each @a type of message,
-     * we give a definition of the contents of both arguments.  @a
-     * base_File_Name contains the name of the file which was the root
-     * of the include graph, i.e., if an error in an included pice of
-     * code occurs, @a base_File_Name is the name of file which
-     * included the code. @a file_Name is set to __FILE__ and @a line
-     * to __LINE__.
+     * contain the dynamic part of the log message, such as a value of
+     * some variable at a trace point. The distinction between @a name
+     * and @a what is somewhat fuzzy, however, for each @a type of
+     * message, we give a definition of the contents of both
+     * arguments.  @a base_file_name contains the name of the file
+     * which was the root of the include graph, i.e., if an error in
+     * an included pice of code occurs, @a base_file_name is the name
+     * of file which included the code. @a file_name is set to
+     * __FILE__ and @a line to __LINE__.
      *
      * These arguments are used to construct a @ref Record which is
      * then presented to each @ref Logger which is registered to the

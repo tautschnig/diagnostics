@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: record.cpp,v 1.4 2003/03/16 02:43:07 christian Exp $
+ * $Id: record.cpp,v 1.5 2003/03/16 15:13:03 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -21,7 +21,7 @@ Record::Record(Level_t const level,
 	       char const * const base_file_name,
 	       char const * const file_name,
 	       int const line
-#if DIAGNOSTICS_USE_ACE == 1
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 	       ,
 	       Pid_t const pid,
 	       Tid_t const tid,
@@ -39,7 +39,7 @@ Record::Record(Level_t const level,
       m_base_file_name(base_file_name),
       m_file_name(file_name),
       m_line(line)
-#if DIAGNOSTICS_USE_ACE == 1
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
       ,
       m_pid(pid),
       m_tid(tid),
@@ -64,7 +64,7 @@ Record::Record(Self const & other)
       m_base_file_name(other.m_base_file_name),
       m_file_name(other.m_file_name),
       m_line(other.m_line)
-#if DIAGNOSTICS_USE_ACE == 1
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
       ,
       m_pid(other.m_pid),
       m_tid(other.m_tid),

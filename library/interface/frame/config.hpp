@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: config.hpp,v 1.4 2003/03/16 02:43:01 christian Exp $
+ * $Id: config.hpp,v 1.5 2003/03/16 15:13:00 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -29,10 +29,14 @@
 #  define DIAGNOSTICS_CHECK_FOR_NESTING 1
 #endif
 
-
 #if DIAGNOSTICS_USE_ACE == 1
 
 #  include <ace/OS.h> // for pid_t and ACE_thread_t
+
+/**
+ * @brief set to 1 if hostname, process id, thread id and timestamps are enabled
+ */
+#  define DIAGNOSTICS_SYSTEM_CALLS_ENABLED 1
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
@@ -44,6 +48,9 @@ typedef long Usec_t;
 
 DIAGNOSTICS_NAMESPACE_END;
 
+#else
+
+#  define DIAGNOSTICS_SYSTEM_CALLS_ENABLED 0
 
 #endif
 

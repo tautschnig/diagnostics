@@ -28,7 +28,7 @@ void Stream_Logger::log(Record const & record)
 	     << record.base_file_name() << " "
 	     << record.file_name() << " "
 	     << record.line() << "] "
-#if DIAGNOSTICS_USE_ACE == 1
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 	     << record.pid() << "/" 
 	     << record.tid() << "/"
 	     << record.sec() << "-"
