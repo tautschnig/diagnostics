@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] Implementation of the @ref Intending_Stream_Logger class
  *
- * $Id: intending_stream_logger.cpp,v 1.1 2003/07/28 14:50:55 christian Exp $
+ * $Id: intending_stream_logger.cpp,v 1.2 2003/07/28 15:29:45 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -34,17 +34,17 @@ Intending_Stream_Logger::Intending_Stream_Logger(::std::ostream & stream)
 void Intending_Stream_Logger::log(Record const & record)
 {
     using ::diagnostics::internal::to_string;
-    for(int i;i<m_intend;++i) m_stream << ' ';
-    m_stream << level_to_string(record.level()) << " "
-	     << type_to_string(record.type()) << " "
-	     << record.nr_what() << " " 
-	     << record.str_what() 
-	     << ::std::endl;
     switch(record.type()){
 	case TYPE_BLOCK_ENTER:
 	case TYPE_PROCEDURE_ENTER:
 	case TYPE_METHOD_ENTER:
 	case TYPE_TESTCASE_ENTER:
+	    for(int i=0;i<m_intend;++i) m_stream << ' ';
+	    m_stream << level_to_string(record.level()) << " "
+		     << type_to_string(record.type()) << " "
+		     << record.nr_what() << " " 
+		     << record.str_what() 
+		     << ::std::endl;
 	    m_intend+=2;
 	    break;
 
@@ -53,6 +53,12 @@ void Intending_Stream_Logger::log(Record const & record)
 	case TYPE_METHOD_EXIT:
 	case TYPE_TESTCASE_EXIT:
 	    m_intend-=2;
+	    for(int i=0;i<m_intend;++i) m_stream << ' ';
+	    m_stream << level_to_string(record.level()) << " "
+		     << type_to_string(record.type()) << " "
+		     << record.nr_what() << " " 
+		     << record.str_what() 
+		     << ::std::endl;
 	    break;
 	    
 	case TYPE_TRACE:
@@ -64,6 +70,12 @@ void Intending_Stream_Logger::log(Record const & record)
 	case TYPE_MISSING_EXCEPTION:
 	case TYPE_LOG_OPEN:
 	case TYPE_LOG_CLOSE:
+	    for(int i=0;i<m_intend;++i) m_stream << ' ';
+	    m_stream << level_to_string(record.level()) << " "
+		     << type_to_string(record.type()) << " "
+		     << record.nr_what() << " " 
+		     << record.str_what() 
+		     << ::std::endl;
 	    break;
     }
     
