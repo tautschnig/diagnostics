@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/run_test_suite_traversal.cpp
  * @brief [LEVEL: pre-alpha] Implementation @ref Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.cpp,v 1.4 2003/04/30 13:45:07 christian Exp $
+ * $Id: run_test_suite_traversal.cpp,v 1.5 2003/05/10 17:20:52 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -12,7 +12,7 @@
 #include <diagnostics/unittest/test_system/run_test_suite_traversal.hpp>
 
 #include <diagnostics/frame/logging_config.hpp>
-#include <diagnostics/macros/test_front_end.hpp>
+#include <diagnostics/frame/logging_facility.hpp>
 
 #include <diagnostics/unittest/test_case.hpp>
 #include <diagnostics/unittest/test_system/test_logger.hpp>
@@ -70,11 +70,15 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
     Filter_Test_Data test_data;
     test_data.attatch(test_data_filter,&m_test_data);
 
-    TESTCASE_ENTER(test_case_path);
-    TEST_EXCEPTIONLESS_BLOCK_ENTER;
-    test_case.run(test_data);
-    TEST_EXCEPTIONLESS_BLOCK_EXIT;
-    TESTCASE_EXIT;
+    Logging_Facility::log(LEVEL_TEST,TYPE_TESTCASE_ENTER,test_case_path,"","","",1);
+    try {
+	test_case.run(test_data);
+    }
+    catch(...){
+	// it's the job of the testcase to know which exceptions are
+	// cool and which are not.
+    }
+    Logging_Facility::log(LEVEL_TEST,TYPE_TESTCASE_EXIT,test_case_path,"","","",1);
 }
 
 
