@@ -17,10 +17,19 @@ class Allocation_Balance_Guard_Base
 public:
     Allocation_Balance_Guard_Base(char const * const base_file_name,
 				  char const * const file_name,
-				  bool const log);
-    void balance(Level_t const level,int const line,bool const check,bool const log);
-    void log_balance(Level_t const level,int const line,int const base_line);
+				  Level_t const level,
+				  int const line,
+				  bool const log,
+				  bool const check);
+
+    void close(Level_t const level, int const line,bool const log,bool const check);
+
+
+    void assert_balance   (Level_t const level,int const line,int const base_line);
+    void log_balance      (Level_t const level,int const line,int const base_line);
     void log_total_balance(Level_t const level,int const line,int const base_line);
+
+    
 private:
     char const * const m_base_file_name;
     char const * const m_file_name;
@@ -36,12 +45,12 @@ class Allocation_Balance_Guard
 public:
     inline Allocation_Balance_Guard(char const * const base_file_name,
 				     char const * const file_name) 
-	: Allocation_Balance_Guard_Base(base_file_name,file_name,LOG)
+	: Allocation_Balance_Guard_Base(base_file_name,file_name,LEVEL,LINE,LOG,CHECK)
     {
     }
     inline ~Allocation_Balance_Guard()
     {
-	balance(LEVEL,LINE,CHECK,LOG);
+	Allocation_Balance_Guard_Base::close(LEVEL,LINE,LOG,CHECK);
     }
 
     inline void log_balance(int const line)
@@ -53,6 +62,12 @@ public:
     {
 	Allocation_Balance_Guard_Base::log_total_balance(LEVEL,line,LINE);
     }    
+
+    inline void assert_balance(int const line)
+    {
+	Allocation_Balance_Guard_Base::assert_balance(LEVEL,line,LINE);
+    }
+    
 };
 
 INTERNAL_NAMESPACE_END;
@@ -69,7 +84,24 @@ DIAGNOSTICS_NAMESPACE_END;
 #define DIAGNOSTICS_MEMORY_BASE_BALANCE_EXIT } } while(false)
 
 #define DIAGNOSTICS_MEMORY_BASE_LOG_BALANCE diagnostics_internal_memory_guard.log_balance(__LINE__)
+#define DIAGNOSTICS_MEMORY_BASE_ASSERT_BALANCE diagnostics_internal_memory_guard.assert_balance(__LINE__)
 #define DIAGNOSTICS_MEMORY_BASE_LOG_TOTAL_BALANCE diagnostics_internal_memory_guard.log_total_balance(__LINE__)
+
+/**
+ * @brief This macro starts a block which turns on memory analysis --
+ * but without logging memory allocation/deallocation and without
+ * checking whether the allocations/deallocations are balanced, i.e.,
+ * all allocations/deallocations are registered in the internal
+ * allocation-database. Consequently, double-deallocations are
+ * detected (in terms of unknown block deallocation) and a complete
+ * allocation-database is maintained which avoids @ref
+ * TYPE_FAILED_ASSERTION for blocks which have been allocated before
+ * using @ref TEST_MEMORY_BALANCE_ENTER or a @ref
+ * TEST_MEMORY_LOG_ENTER macro.
+ */
+#define TEST_MEMORY_ANALYSIS_ENTER DIAGNOSTICS_MEMORY_BASE_BALANCE_ENTER(::diagnostics::LEVEL_TEST,false,false)
+#define TEST_MEMORY_ANALYSIS_EXIT  DIAGNOSTICS_MEMORY_BASE_BALANCE_EXIT
+
 
 /**
  * @brief This macro checks whether @arg all chunks of which are
@@ -91,16 +123,25 @@ DIAGNOSTICS_NAMESPACE_END;
 
 /**
  * @brief Logs the number of blocks and the summed size of the
- * currently allocated memory (LEVEL_TOTAL) with respect to next @ref
+ * currently allocated memory (LEVEL_TEST) with respect to next @ref
  * TEST_MEMORY_LOG_ENTER or @ref TEST_MEMORY_BALANCE_ENTER context.
  */
 #define TEST_MEMORY_LOG_BALANCE DIAGNOSTICS_MEMORY_BASE_LOG_BALANCE
 
 /**
+ * @brief Asserts (LEVEL_TEST) that the currently allocation status is
+ * balanced with respect to next @ref TEST_MEMORY_LOG_ENTER or @ref
+ * TEST_MEMORY_BALANCE_ENTER context. It is also asserted that no
+ * blocks which had not been allocated within this context have been
+ * deallocated.
+ */
+#define TEST_MEMORY_ASSERT_BALANCE DIAGNOSTICS_MEMORY_BASE_ASSERT_BALANCE
+
+/**
  * @brief Logs the number of blocks and the summed size of the
- * currently allocated memory (LEVEL_TOTAL) with respect to outer-most
- * @ref TEST_MEMORY_LOG_ENTER or @ref TEST_MEMORY_BALANCE_ENTER
- * context.
+ * currently allocated memory (LEVEL_TEST) with respect to outer-most
+ * @ref TEST_MEMORY_LOG_ENTER, @ref TEST_MEMORY_BALANCE_ENTER or @ref
+ * TEST_MEMORY_ANALYSIS_ENTER context.
  */
 #define TEST_MEMORY_LOG_TOTAL_BALANCE DIAGNOSTICS_MEMORY_BASE_LOG_TOTAL_BALANCE
 

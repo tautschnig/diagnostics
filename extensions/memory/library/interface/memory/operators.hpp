@@ -10,21 +10,21 @@ void* operator new(::std::size_t const len)
     throw(::std::bad_alloc)
 { 
     void* const result(malloc(len));
-    ::diagnostics::memory::Allocation_Database::register_new_call(result,len);
+    ::diagnostics::memory::Allocation_Database::register_allocation(result,len);
     return result; 
 }
 
 void operator delete(void * const p,::std::size_t const len) 
 { 
     if(p==NULL) return;
-    ::diagnostics::memory::Allocation_Database::register_delete_call(p);
+    ::diagnostics::memory::Allocation_Database::register_deallocation(p);
     free(p); 
 }
 void operator delete(void * const p) 
     throw()
 { 
     if(p==NULL) return;
-    ::diagnostics::memory::Allocation_Database::register_delete_call(p);
+    ::diagnostics::memory::Allocation_Database::register_deallocation(p);
     free(p); 
 }
 
@@ -32,20 +32,20 @@ void* operator new[](::std::size_t const len)
     throw(::std::bad_alloc)
 { 
     void* const result(malloc(len));
-    ::diagnostics::memory::Allocation_Database::register_new_call(result,len);
+    ::diagnostics::memory::Allocation_Database::register_allocation(result,len);
     return result; 
 }
 void operator delete[](void * const p,::std::size_t const len) 
 { 
     if(p==NULL) return;
-    ::diagnostics::memory::Allocation_Database::register_delete_call(p);
+    ::diagnostics::memory::Allocation_Database::register_deallocation(p);
     free(p); 
 }
 void operator delete[](void * const p) 
     throw()
 { 
     if(p==NULL) return;
-    ::diagnostics::memory::Allocation_Database::register_delete_call(p);
+    ::diagnostics::memory::Allocation_Database::register_deallocation(p);
     free(p); 
 }
 

@@ -10,20 +10,59 @@ MEMORY_NAMESAPCE_BEGIN;
 struct Allocation_Database
 {
 public:
-    static void register_new_call(void* const p, ::std::size_t const len);
-    static void register_delete_call(void* const p);
+    /**
+     * @brief register an allocation-call
+     */
+    static void register_allocation(void* const p, ::std::size_t const len);
 
+    /**
+     * @brief register a deallocation-call
+     */
+    static void register_deallocation(void* const p);
+
+    /**
+     * @brief reset the complete database
+     */
     static void reset();
 
-    static void check_on(bool const logging);
-    static void check_off(bool const logging);
+    /**
+     * @brief switch on analysis -- the register calls are ignored
+     * until the analysis is switched on. Afterwards, all calls are
+     * registered. @a logging indicates whether the
+     * allocations/deallocations should be reflected in the
+     * log. Multiple calls to analysis_on are allowed, a corresponding
+     * counter is increased.
+     */
+    static void analysis_on(bool const logging);
 
+    /**
+     * @brief switch off analysis -- the converse to analysis_on. The
+     * calls must be symetric to analysis_on.
+     */
+    static void analysis_off(bool const logging);
+
+    /**
+     * @brief each registered allocation is associated with a
+     * creation_tick. This methods return the current creation_tick
+     * which allows to filter the database on currently allocated
+     * blocks.
+     */
     static Tick_t creation_tick();
 
+    /**
+     * @brief sets @a size to the number of bytes allocated after the
+     * creation_tick @a start_from. @a number is corresponding number
+     * of blocks.
+     */
     static void balance(Tick_t const start_from,
 			::std::size_t & size,
 			Tick_t & number);
 
+    /**
+     * @brief sets @a size to the total number of bytes allocated
+     * (precisely: returns the sum over all registered blocks). @a
+     * number is corresponding number of blocks.
+     */
     static void balance(::std::size_t & size,
 			Tick_t & number);
 };

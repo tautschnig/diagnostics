@@ -14,4 +14,11 @@
 #  define INTERNAL_NAMESAPCE_END }
 #endif
 
+#ifndef UNNAMED_NAMESAPCE 
+#  define UNNAMED_NAMESAPCE 
+#  define UNNAMED_NAMESAPCE_BEGIN namespace UNNAMED_NAMESAPCE {
+#  define UNNAMED_NAMESAPCE_END }
+#endif
+
+
 #endif

@@ -18,6 +18,7 @@ MEMORY_NAMESAPCE_BEGIN;
 using ::diagnostics::memory::internal::to_string;
 
 #define MEMORY_LOG(TYPE,NAME,WHAT) Logging_Facility::log(LEVEL_AUDIT,TYPE,NAME,WHAT,"","",0)
+#define MEMORY_LOG_SYS(TYPE,NAME,WHAT) Logging_Facility::log(LEVEL_SYSTEM,TYPE,NAME,WHAT,"","",0)
 
 class Allocation_Database_Implementation
 {
@@ -49,7 +50,7 @@ public:
 	return m_instance;
     }
 
-    inline void register_new_call(void * const p, ::std::size_t const len) 
+    inline void register_allocation(void * const p, ::std::size_t const len) 
     {
 	m_allocations[p]=Allocation_Record(len,++m_creation_tick);
 	m_size+=len;
@@ -60,12 +61,12 @@ public:
 		       + " Size: " + to_string(len)
 		       + " Tick:" + to_string(m_creation_tick));
     }
-    inline void register_delete_call(void * const p) 
+    inline void register_deallocation(void * const p) 
     {
 	Allocations_t::iterator const pos(m_allocations.find(p));
 	if(pos==m_allocations.end()) 
 	    MEMORY_LOG(TYPE_FAILED_ASSERTION,
-		      "[MEMORY] Deallocation of unkown block",
+		      "[MEMORY] Unknown Block Deallocation",
 		      "Block:" + to_string(p));
 	else {
 	    m_size-=pos->second.m_len;
@@ -103,8 +104,7 @@ public:
 
     inline void reset()
     {
-	if(m_log_nesting!=0)
-	    MEMORY_LOG(TYPE_TRACE,
+	MEMORY_LOG_SYS(TYPE_TRACE,
 		       "[MEMORY] Reset",
 		       "old tick: "+to_string(m_creation_tick)
 		       +" number of blocks: "+to_string(m_allocations.size())
@@ -114,24 +114,14 @@ public:
 	m_size=0;
     }
 
-    inline void check_on(bool const logging)
+    inline void analysis_on(bool const logging)
     {
 	++m_check_nesting;
 	if(logging) ++m_log_nesting;
-
-	if(m_log_nesting!=0) 
-	    MEMORY_LOG(TYPE_TRACE,"[MEMORY] check_on",
-		       "check_nesting: " + to_string(m_check_nesting)
-		       +" log_nesting: " + to_string(m_log_nesting));
     }
     
-    inline void check_off(bool const logging)
+    inline void analysis_off(bool const logging)
     {
-	if(m_log_nesting!=0) 
-	    MEMORY_LOG(TYPE_TRACE,"[MEMORY] check_off",
-		       "check_nesting: " + to_string(m_check_nesting-1)
-		       +" log_nesting: " + to_string(logging ? (m_log_nesting-1) : m_log_nesting));
-
 	--m_check_nesting;
 	// we reset the database if no checking/logging is going on
 	if(m_check_nesting==0) reset();
@@ -149,19 +139,19 @@ int Allocation_Database_Implementation::m_check_nesting=0;
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Allocation_Database::register_new_call(void* const p,size_t const len) 
+void Allocation_Database::register_allocation(void* const p, ::std::size_t const len) 
 {
     if(Allocation_Database_Implementation::m_check_nesting==0) return;
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_ENTER;
-    Allocation_Database_Implementation::instance()->register_new_call(p,len);
+    Allocation_Database_Implementation::instance()->register_allocation(p,len);
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_EXIT;
 }
 
-void Allocation_Database::register_delete_call(void* const p) 
+void Allocation_Database::register_deallocation(void* const p) 
 {
     if(Allocation_Database_Implementation::m_check_nesting==0) return;
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_ENTER;
-    Allocation_Database_Implementation::instance()->register_delete_call(p);
+    Allocation_Database_Implementation::instance()->register_deallocation(p);
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_EXIT;
 }
 
@@ -190,17 +180,17 @@ void Allocation_Database::reset()
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
 }
 
-void Allocation_Database::check_on(bool const logging)
+void Allocation_Database::analysis_on(bool const logging)
 {
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER;
-    Allocation_Database_Implementation::instance()->check_on(logging);
+    Allocation_Database_Implementation::instance()->analysis_on(logging);
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
 }
 
-void Allocation_Database::check_off(bool const logging)
+void Allocation_Database::analysis_off(bool const logging)
 {
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER;
-    Allocation_Database_Implementation::instance()->check_off(logging);
+    Allocation_Database_Implementation::instance()->analysis_off(logging);
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
 }
 
