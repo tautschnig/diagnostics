@@ -3,7 +3,7 @@
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
-Excpetion::~Excpetion()
+Exception::~Exception()
 {
 }
 
