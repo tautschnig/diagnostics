@@ -1,4 +1,4 @@
-#define DIAGNOSTICS_EXCEPTION_TYPE excep
+//#define DIAGNOSTICS_EXCEPTION_TYPE excep
 #define DIAGNOSTICS_FAILED_ASSERT_ACTION(LEVEL,NAME,COND) ((void)0)
 #define DIAGNOSTICS_FAILED_ASSERT_ACTION1(LEVEL,NAME,COND,WHAT) ((void)0)
 
@@ -9,7 +9,12 @@
 
 #include <iostream>
 
-class excep
+using namespace diagnostics;
+using namespace unittest;
+
+
+class excep :
+    public Exception
 {
 public:
     virtual ~excep() 
@@ -20,15 +25,14 @@ public:
 	m_what(what)
     {
     }
-    ::std::string const & what() throw() 
+    ::std::string const & what() const throw() 
     {
 	return m_what;
     }
     
-    virtual ::std::string const & name() throw()
+    virtual char const * name() const throw()
     {
-	static ::std::string const n("exep");
-	return n;
+	return "exep";
     }	
 private:
     ::std::string const m_what;
@@ -47,10 +51,9 @@ public:
     {
     }
     
-    virtual ::std::string const & name() throw()
+    virtual char const * name() const throw()
     {
-	static ::std::string const n("exep1");
-	return n;
+	return "exep1";
     }	
 
 }
@@ -65,8 +68,6 @@ void Logging_Config::set_Initial_Logger(::std::vector<Logger *> & loggers)
 DIAGNOSTICS_NAMESPACE_END;
 
 
-using namespace diagnostics;
-using namespace unittest;
 
 void function()
 {
@@ -236,24 +237,11 @@ int main()
 
     ////////////////////////////////////////////////////////////////////////////////
 
-    //::std::ofstream result_log_stream("result_log");
-    //
-    //Stream_Logger stream_logger(result_log_stream);
-    //Test_Logger test_logger(&stream_logger);
-    //
-    //Logging_Config::register_Logger(&test_logger);
 
 
-    Local_Test_System test_system(0,NULL,"test_data");
+    Local_Test_System test_system(0,NULL,"test_data","result_log");
     test_system.add(test_suite);
     test_system.run();
-    
-    //Logging_Config::unregister_Logger(&test_logger);
-    //
-    //
-    //result_log_stream << "COUNT " << test_logger.test_case_count() << ::std::endl 
-    //		      << "FAILURE "  << test_logger.failed_test_case_count() << ::std::endl;
-
 
     return 0;
 }

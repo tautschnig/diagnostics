@@ -1,0 +1,115 @@
+#include <diagnostics/annotations.hpp>
+#include <diagnostics/configuration.hpp>
+
+#include <diagnostics/unittest.hpp>
+
+#include <iostream>
+
+#include "library/source/unittest/file_test_data_source.hpp"
+
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+void Logging_Config::set_Initial_Logger(::std::vector<Logger *> & loggers)
+    throw()
+{
+}
+DIAGNOSTICS_NAMESPACE_END;
+
+
+using namespace diagnostics;
+using namespace unittest;
+
+
+class Test_Case1 :
+    public Test_Case
+{
+    typedef Test_Case Super;
+public:
+    Test_Case1() :
+	Super("Test_Case1",
+	      0,
+	      level_audit,
+	      true)
+    {
+    }
+
+    virtual void run(Test_Data & test_data) const
+    {
+	throw 5;
+    }
+    
+};
+
+class Test_Case0 :
+    public Test_Case
+{
+    typedef Test_Case Super;
+public:
+    Test_Case0() :
+	Super("Test_Case0",
+	      0,
+	      level_audit,
+	      true)
+    {
+    }
+
+    virtual void run(Test_Data & test_data) const
+    {
+	TEST_TRACE("TRACING","FUN");
+    }
+    
+};
+
+
+class Test_Case2 :
+    public Test_Case
+{
+    typedef Test_Case Super;
+public:
+    Test_Case2() :
+	Super("Test_Case2",
+	      0,
+	      level_production,
+	      true)
+    {
+    }
+
+    virtual void run(Test_Data & test_data) const
+    {
+	throw 6;
+    }
+    
+};
+
+
+int main()
+{
+    Logging_Config::init();
+    Logging_Config::register_Logger(new Stream_Logger(cout));
+
+    Test_Suite* test_suite=new Test_Suite("test_suite");
+    Test_Suite* test_suite2= new Test_Suite("test_suite2");
+    test_suite->add(test_suite2);
+    test_suite2->add(new Test_Case1);
+    test_suite2->add(new Test_Case2);
+    test_suite->add(new Test_Case0);
+
+    Local_Test_System test_system(0,NULL,"test_data","result_log");
+    test_system.add(test_suite);
+    test_system.run();
+
+    ////////////////////////////////////////////////////////////////////////////////
+
+
+    File_Test_Data_Source file_test_data_source;
+    file_test_data_source.load("test_data");
+    
+    cout << file_test_data_source.exists_entry("xyz") << endl;
+    file_test_data_source.set_entry("xyz","plok");
+    cout << file_test_data_source.exists_entry("xyz") << endl;
+    cout << file_test_data_source.get_entry("xyz") << endl;
+
+    file_test_data_source.save("test_data1");
+    
+    return 0;
+}
