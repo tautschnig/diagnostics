@@ -2,7 +2,7 @@
  * @file library/interface/frame/logging_config.t.cpp
  * @brief [LEVEL: alpha] testing @ref Logging_Config
  *
- * $Id: logging_config.t.cpp,v 1.4 2003/05/07 22:41:59 christian Exp $
+ * $Id: logging_config.t.cpp,v 1.5 2003/05/08 14:08:42 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -17,6 +17,9 @@
 // used components
 #include <diagnostics/frame/logging_config_exception.hpp>
 #include <diagnostics/frame/record.hpp>
+// furthermore used components -- it is circular -- however, the system is testing itself
+#include <diagnostics/logger/file_logger.hpp>
+#include <diagnostics/unittest/local_test_system.hpp>
 
 // test support
 #include "library/source/util/test_logger.ts.hpp"
@@ -150,7 +153,7 @@ TEST_SUITE_END;
 DIAGNOSTICS_NAMESPACE_BEGIN; 
 void set_initial_loggers(::std::vector<Logger *> & loggers) 
 { 
-  loggers.push_back(new File_Logger(".diagnostic.log")); 
+  loggers.push_back(new File_Logger("test/diagnostic.log")); 
   loggers.push_back(static_test_logger=new ::diagnostics::testing::Test_Logger); 
 } 
 DIAGNOSTICS_NAMESPACE_END;
