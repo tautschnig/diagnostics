@@ -43,7 +43,7 @@ Record::Record(Level_t const level,
 }
 catch(...)
 {
-    DIAGNOSTICS_PANIC_LOG("unexcepted exception during record construction","");
+    DIAGNOSTICS_PANIC_LOG("unexcepted exception in Record::Record(...)","");
 }
 
 Record::Record(Self const & other) 
@@ -68,14 +68,8 @@ Record::Record(Self const & other)
 }
 catch(...)
 {
-    DIAGNOSTICS_PANIC_LOG("unexcepted exception during record construction","");
+    DIAGNOSTICS_PANIC_LOG("unexcepted exception in Record::Record(Self const & other)","");
 }
-
-
-void Record::print(::std::ostream & stream)
-{
-}
-
 
 
 DIAGNOSTICS_NAMESPACE_END;
