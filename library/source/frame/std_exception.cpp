@@ -4,6 +4,7 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 Std_Exception::~Std_Exception()
+    throw()
 {
 }
 

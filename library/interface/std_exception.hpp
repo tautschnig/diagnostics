@@ -15,7 +15,8 @@ protected:
     {
     }
 public:
-    virtual ~Std_Exception();
+    virtual ~Std_Exception() 
+	throw();
     virtual ::std::string const & what() const throw();
 
 protected:

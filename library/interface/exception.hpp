@@ -11,7 +11,8 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 class Exception
 {
 public:
-    virtual ~Exception();
+    virtual ~Exception()
+	throw();
 
     virtual ::std::string const & what() const throw() =0;
     virtual char const * name() const throw() =0;
