@@ -1,0 +1,642 @@
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /Stream_Logger/fct/normal/all_methods (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Stream_Logger/nonfct/log_1024_1024 (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         2 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           2
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /File_Logger/fct/normal/all_methods (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /File_Logger/fct/normal/file_does_not_exist (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /File_Logger/nonfct/log_1024_1024 (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         3 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           3
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /assert_annotation/fct/normal/throw_succeed (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /assert_annotation/fct/normal/throw_fail (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /assert_annotation/fct/normal/nothrow_succeed (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /assert_annotation/fct/normal/nothrow_fail (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         4 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           4
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /block_annotation/fct/normal/block_guard (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /block_annotation/fct/normal/block_enter_exit (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         2 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           2
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /exceptionless_block_annotation/fct/normal/no_explicit_te_rethrow (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /exceptionless_block_annotation/fct/normal/no_explicit_te_norethrow (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /exceptionless_block_annotation/fct/normal/explicit_te_rethrow (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /exceptionless_block_annotation/fct/normal/explicit_te_norethrow (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         4 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           4
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /check_annotation/fct/normal/throw_succeed (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /check_annotation/fct/normal/throw_fail (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /check_annotation/fct/normal/nothrow_succeed (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /check_annotation/fct/normal/nothrow_fail (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         4 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           4
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /throwing_block_annotation/fct/normal/no_explicit_te_rethrow (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /throwing_block_annotation/fct/normal/no_explicit_te_nothrow (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /throwing_block_annotation/fct/normal/explicit_te_rethrow (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /throwing_block_annotation/fct/normal/explicit_te_nothrow (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         4 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           4
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /invariance_annotation/fct/normal/guard (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /invariance_annotation/fct/normal/macros (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /invariance_annotation/fct/normal/returning (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /invariance_annotation/fct/normal/throw_with_implicit_te (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /invariance_annotation/fct/normal/throw_with_explicit_te (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /invariance_annotation/fct/normal/throw_with_implicit_te_int_as_base (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         6 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           6
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /List_Test_Suite_Traversal/fct/normal/dump_simple_test_suite (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /List_Test_Suite_Traversal/fct/normal/dump_simple_unnamed_test_suite (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /List_Test_Suite_Traversal/fct/normal/dump_test_suite_all_test_case_variations (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /List_Test_Suite_Traversal/fct/normal/dump_and_traverse_simple_test_suite_twice (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         4 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           4
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /Test_List_Result/fct/normal/cstr_copy_assign_compare (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_List_Result/fct/normal/all_combinations (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_List_Result/fct/abnormal/is_testable_at (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_List_Result/fct/abnormal/assembly_cstr (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         4 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           4
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /Test_Suite_Traversal/fct/normal/dump_simple_unnamed_test_suite (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Suite_Traversal/fct/normal/dump_simple_test_suite (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Suite_Traversal/fct/normal/dump_test_suite_all_test_case_variations (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Suite_Traversal/fct/normal/empty_suite (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Suite_Traversal/fct/normal/throwing_test_suite_traversal (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Suite_Traversal/fct/abnormal/incorrect_masks (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         6 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           6
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /Test_Run_Result/fct/normal/cstr_copy_assign_compare_recordless (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Run_Result/fct/normal/cstr_copy_assign_compare_with_records (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Run_Result/fct/normal/Correct_Trace_Processing(new Empty_Trace_0sec_0usec()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Run_Result/fct/normal/Correct_Trace_Processing(new Empty_Trace_1sec_1usec_No_Carry()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Run_Result/fct/normal/Correct_Trace_Processing(new Empty_Trace_1sec_1usec_With_Carry()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Run_Result/fct/normal/Correct_Trace_Processing(new Trace_With_One_Failure()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Run_Result/fct/normal/Correct_Trace_Processing(new Trace_With_One_Invalidation()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Run_Result/fct/normal/Correct_Trace_Processing(new Trace_With_One_Failed_Check()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Run_Result/fct/normal/Correct_Trace_Processing(new Trace_With_All_Level_Type_Combinations()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Run_Result/fct/normal/Correct_Trace_Processing(new Trace_With_All_Level_Type_Combinations_Times_2()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Run_Result/fct/abnormal/invalid_cstr (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Run_Result/fct/abnormal/Incorrect_Trace_Processing(new Trace_With_Two_Test_Case_Enter_Msgs()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Run_Result/fct/abnormal/Incorrect_Trace_Processing(new Trace_With_No_Test_Case_Enter()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Run_Result/fct/abnormal/Incorrect_Trace_Processing(new Trace_With_Two_Test_Case_Exits()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Run_Result/impl/level_odering (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS        15 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL          15
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /Test_Logger/fct/normal/Correct_Trace_Processing(new Empty_Trace_0sec_0usec()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Logger/fct/normal/Correct_Trace_Processing(new Empty_Trace_1sec_1usec_No_Carry()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Logger/fct/normal/Correct_Trace_Processing(new Empty_Trace_1sec_1usec_With_Carry()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Logger/fct/normal/Correct_Trace_Processing(new Trace_With_One_Failure()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Logger/fct/normal/Correct_Trace_Processing(new Trace_With_One_Invalidation()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Logger/fct/normal/Correct_Trace_Processing(new Trace_With_One_Failed_Check()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Logger/fct/normal/Correct_Trace_Processing(new Trace_With_All_Level_Type_Combinations()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Logger/fct/normal/Correct_Trace_Processing(new Trace_With_All_Level_Type_Combinations_Times_2()) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Logger/fct/normal/Multiple_Traces_Processing() (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Logger/fct/normal/record_sequence_enter_exit_enter (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Logger/fct/normal/correct_build_levels (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Logger/fct/abnormal/record_sequence_plain_exit (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Logger/fct/abnormal/record_sequence_double_enter (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Logger/fct/abnormal/wrong_build_level (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Logger/impl/level_odering (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS        15 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL          15
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /Filter_Test_Data/fct/normal/attaching (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Filter_Test_Data/fct/normal/zero_filtering (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Filter_Test_Data/fct/normal/filtering (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         3 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           3
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /Read_Only_Test_Data_Adaptor/fct/normal/Test_Data_Adaptor_Compliance(new Read_Only_Test_Data_Adaptor) (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Read_Only_Test_Data_Adaptor/fct/normal/get_compare (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         2 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           2
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /Stdio_Interactive_Test_Data_Adaptor/fct/normal/Test_Data_Adaptor_Compliance(new Stdio_Interactive_Test_Data_Adaptor) (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         1 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           1
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /File_Test_Data_Source/fct/normal/creation (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /File_Test_Data_Source/fct/normal/init (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /File_Test_Data_Source/fct/normal/exists_set_get_modified (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /File_Test_Data_Source/fct/normal/save_load (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /File_Test_Data_Source/fct/normal/Test_Data_Source_Compliance(source, new File_Test_Data_Source) (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         5 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           5
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /Func_Test_Case/fct/normal/composition_from_function (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Func_Test_Case/fct/normal/composition_from_object (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         2 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           2
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /Std_Test_Case/fct/normal/timeout_eq_0 (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Std_Test_Case/fct/normal/timeout_gt_0 (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Std_Test_Case/fct/normal/all_is_testable_at_combinations (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Std_Test_Case/fct/abnormal/case_seperator (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Std_Test_Case/fct/abnormal/empty_name (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Std_Test_Case/fct/abnormal/data_seperator (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Std_Test_Case/fct/abnormal/timeout_lt_0 (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Std_Test_Case/fct/abnormal/is_testable_at_LEVEL_TEST (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         8 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           8
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /Test_Case_Cstr/fct/normal/normal_composition (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Case_Cstr/fct/abnormal/erronous_composition_attempts (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         2 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           2
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /Test_Suite/fct/normal/std_usage (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Suite/fct/abnormal/invalid_case_adds (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Suite/fct/abnormal/invalid_suite_adds (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Suite/fct/abnormal/case_seperator (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Test_Suite/fct/abnormal/data_seperator (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         5 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           5
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /name_seperators/fct/normal/test_name_adheres_convention (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /name_seperators/fct/normal/test_path_adheres_convention (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /name_seperators/fct/normal/test_mask_adheres_convention (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /name_seperators/impl/case_seperator_twice_is_data_seperator (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         4 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           4
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /Level/fct/normal/test_level_to_string (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         1 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           1
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /Type/fct/normal/test_type_to_string (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         1 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           1
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /Record/fct/normal/assembly_cstr (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Record/fct/normal/stream_operator (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Record/fct/normal/comparison (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         3 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           3
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /Logging_Facility/fct/normal/register_send_unregister (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Logging_Facility/nonfct/log_1024_1024 (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         2 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           2
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level PRO
+--------------------------------------------------------------------------------
+Test_Run_Result: /Logging_Config/fct/normal/static_init (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Logging_Config/fct/normal/register_unregister (build: PRO target: PRO)
+SUCCEEDED
+
+Test_Run_Result: /Logging_Config/fct/abnormal/invalid_register_unregister (build: PRO target: PRO)
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level PRO
+SUCCESS         3 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           3
+********************************************************************************
+
