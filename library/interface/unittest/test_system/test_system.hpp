@@ -1,3 +1,11 @@
+/**
+ * @file diagnostics/unittest/test_system/test_system.hpp
+ * @brief [LEVEL: alpha] Test_System interface
+ *
+ * $Id: test_system.hpp,v 1.4 2003/04/23 20:58:24 christian Exp $
+ * 
+ * @author Christian Schallhart
+ */
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_SYSTEM_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_SYSTEM_HPP__INCLUDE_GUARD
 
@@ -15,31 +23,75 @@ class Test_Suite;
 // <diagnostics/unittest/test_case.hpp>
 class Test_Case;
 
+/**
+ * @class Test_System diagnostics/unittest/test_system/test_system.hpp
+ *
+ * @brief Provides the abstraction for the unittest enviroment -- with
+ * this interface at hand, Test_Cases and Test_Suites can be added and
+ * finally they all can be tested by calling @ref run.
+ *
+ * @test Interface Compliance Test-Suite: executables/unittest/unittest/test_system/test_system_compliance.t.hpp
+ *
+ * @nosubgrouping
+ */
 class Test_System
 {
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Creation
+     * @{
+     */
 public:
     /**
+     * @brief do nothing
+     *
      * @throw never
      */
     virtual ~Test_System();
+    // @}
 
+    ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @throw Test_System_Exception
+     * @name Modifiers
+     * @{
+     */
+public:
+    /**
+     * @brief adding a @ref Test_Suite 
+     *
+     * @pre @a test_suite != NULL
+     * @pre @a test_suite->name() != ""
+     * @pre there is no other already added Test_Suite with the same name
+     *
+     * @throw Test_System_Exception if a precondition is not met
      */
     virtual void add(Test_Suite * const test_suite)
 	=0;
 
     /**
-     * @throw Test_System_Exception
+     * @brief adding a @ref Test_Case
+     *
+     * @pre @a test_case != NULL
+     * @pre @a test_case->name() != ""
+     * @pre there is no other already added Test_Case with the same name
+     *
+     * @throw Test_System_Exception if a precondition is not met
      */
     virtual void add(Test_Case * const test_case)
 	=0;
 
     /**
-     * @throw Test_System_Exception
+     * @brief starting the Test_System -- depending on the concrete
+     * Test_System, the added Test_Cases and Test_Suites will be
+     * executed.
+     *
+     * @throw Test_System_Exception (implementation dependent -- any
+     * internal error)
      */
     virtual void run()
 	=0;
+
+    // @}
 };
 
 UNITTEST_NAMESPACE_END;

@@ -1,0 +1,212 @@
+/**
+ * @file "library/source/frame/logging_implementation.hpp"
+ *
+ * $Id: logging_implementation.hpp,v 1.1 2003/04/23 20:58:25 christian Exp $
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: alpha] Interface of @ref Logging_Implementation
+ */
+
+#ifndef DIAGNOSTICS__SOURCE__FRAME__LOGGING_IMPLEMENTATION_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__SOURCE__FRAME__LOGGING_IMPLEMENTATION_HPP__INCLUDE_GUARD
+
+#include <diagnostics/frame/config.hpp>
+
+#include <diagnostics/frame/logger.hpp>
+#include <diagnostics/frame/record.hpp>
+#include <diagnostics/macros/panic_log.hpp>
+
+#if DIAGNOSTICS_USE_ACE == 1
+#  include <ace/OS.h>
+#  include <ace/Synch.h>
+#endif
+
+#include <vector>
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+INTERNAL_NAMESPACE_BEGIN;
+
+class AVOID_WARNING_FRIEND;
+
+/**
+ * @brief The Implementation of @ref Logging_Config and @ref Logging_Facility
+ *
+ * This class implements both, the config and the facility. However,
+ * it leaves the mutexing open -- it handled by the the methods of
+ * these two classes directly with the help of the @ref
+ * DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD and
+ * @ref DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED.
+ *
+ * @nosubgrouping
+ */
+class Logging_Implementation
+{
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Singleton Implementation
+     * @{
+     */
+private:
+    typedef Logging_Implementation Self;
+
+    /**
+     * @brief Initializes the logging framework
+     *
+     * Fetches pid, hostname and startup time from the system.  Calls
+     * @ref Logging_Config::set_initial_logger to obtain the initial set of loggers sends
+     * them a @ref TYPE_LOG_OPEN message. 
+     *
+     * @throw never -- it aborts on problems after using @ref
+     * DIAGNOSTICS_PANIC_LOG.
+     */
+    Logging_Implementation();
+
+    /**
+     * @brief Shuts the logging framework down
+     *
+     * Sends a @ref TYPE_LOG_CLOSE to all loggers, calls their @ref
+     * Logger::close method and unregisters them.
+     *
+     * @throw never -- it tries to go on and calls @ref
+     * DIAGNOSTICS_PANIC_LOG
+     */
+    ~Logging_Implementation();
+    
+
+    /**
+     * @brief To avoid warning since cstr and dstr are both private.
+     */
+    friend class AVOID_WARNING_FRIEND;
+
+public:
+    /**
+     * @brief Singleton implementation
+     *
+     * It is registering @ref atexit_handler -- however,
+     * I have to check out the phoenix behavior.
+     */
+    inline static Self* instance();
+private:
+    static Self * m_instance;
+
+    /**
+     * @brief sets up the instance
+     */
+    static Self* setup_instance();
+
+    /**
+     * @brief delete @ref m_instance
+     *
+     * @todo make it clean -- phoenix pattern
+     */
+    static void atexit_handler();
+    /* @} */
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Logging_Facility and Logging_Config support
+     * @{
+     */
+public:
+    /**
+     * @brief Construts a @ref Record and sends to each register @ref
+     * Logger. This method is the inner implementation of @ref
+     * Logging_Facility::log.
+     *
+     * It has no try/catch -- that's at the level of @ref Logging_Facility::log,
+     * i.e., a panic_log is wrapped around. All other specs are identical.
+     *
+     * @throw this method lets the exceptions of the loggers (WHICH
+     * SHOULD NOT OCCUR) pass through
+     */
+    inline void log(Level_t const level,
+		    Type_t const type,
+		    ::std::string const & name,
+		    ::std::string const & what,
+		    char const * const base_file_name,
+		    char const * const file_name,
+		    int const line);
+    /**
+     * @brief Implementation of @ref Logging_Config::register_logger
+     *
+     * Specs are identical. -- mutexing is handled in the surrounding context
+     */
+    void register_logger(Logger * const logger);
+
+    /**
+     * @brief Implementation of @ref Logging_Config::register_logger
+     *
+     * Specs are identical. -- mutexing is handled in the surrounding context
+     */
+    void unregister_logger(Logger * const logger);
+
+    /* @} */
+private:
+    typedef ::std::vector<Logger *> Loggers_t;
+    /*
+     * @brief the registered loggers.
+     */
+    Loggers_t m_loggers;
+
+#if DIAGNOSTICS_USE_ACE == 1
+    /*
+     * @brief process id of the process
+     */
+    Pid_t m_pid;
+    static int const m_hostname_max_len=512;
+    /*
+     * @brief hostname where the process is running
+     */
+    char m_hostname[m_hostname_max_len];
+    /*
+     * @brief time when the singleton is constructed
+     */
+    ACE_Time_Value m_startup_time;
+#endif
+};
+
+////////////////////////////////////////////////////////////////////////////////
+
+
+Logging_Implementation* Logging_Implementation::instance()
+{
+    if(m_instance!=NULL) return m_instance;
+    return setup_instance();
+}
+
+
+////////////////////////////////////////////////////////////////////////////////
+
+#if DIAGNOSTICS_USE_ACE == 1
+#  define DIAGNOSTICS_RECORD(level,type,name,what,base_file_name,file_name,line) \
+    ACE_Time_Value time(ACE_OS::gettimeofday()); \
+    Record record(level,type,name,what,base_file_name,file_name,line, \
+		  m_pid,ACE_OS::thr_self(),time.sec(),time.usec(),m_hostname)
+#else 
+#  define DIAGNOSTICS_RECORD(level,type,name,what,base_file_name,file_name,line) \
+    Record record(level,type,name,what,base_file_name,file_name,line)
+#endif
+
+
+void Logging_Implementation::log(Level_t const level,
+				 Type_t const type,
+				 ::std::string const & name,
+				 ::std::string const & what,
+				 char const * const base_file_name,
+				 char const * const file_name,
+				 int const line)
+{
+    DIAGNOSTICS_RECORD(level,type,name,what,base_file_name,file_name,line);
+
+    Loggers_t::iterator current(m_loggers.begin());
+    Loggers_t::iterator const end(m_loggers.end());
+
+    // should not throw but might throw... handled in Logging_Facility::log
+    for(;current!=end;++current) (*current)->log(record);
+}
+
+INTERNAL_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+
+#endif

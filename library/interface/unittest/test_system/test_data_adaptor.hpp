@@ -2,10 +2,9 @@
  * @file diagnostics/unittest/test_system/test_data_adaptor.hpp
  * @brief [LEVEL: alpha] Test_Data_Adaptor interface
  *
- * $Id: test_data_adaptor.hpp,v 1.4 2003/04/22 19:57:25 christian Exp $
+ * $Id: test_data_adaptor.hpp,v 1.5 2003/04/23 20:58:24 christian Exp $
  * 
  * @author Christian Schallhart
- *
  */
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_DATA_ADAPTOR_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_DATA_ADAPTOR_HPP__INCLUDE_GUARD
@@ -32,6 +31,10 @@ class Test_Data_Source;
  * run, the user might wish a read-only Test_Data interface, but in an
  * interactive run, the user might want to have manual control in case
  * of conflicts (a missing entry, or a mismatching entry). 
+ *
+ * @test Interface Compliance Test-Suite: executables/unittest/unittest/test_system/test_data_adaptor_compliance.t.hpp
+ *
+ * @nosubgrouping
  */
 class Test_Data_Adaptor :
     public Test_Data

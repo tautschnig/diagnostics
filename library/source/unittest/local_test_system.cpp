@@ -1,10 +1,18 @@
 
 #include <diagnostics/unittest/local_test_system.hpp>
 
+
+#include <diagnostics/unittest/test_system/list_test_suite_traversal.hpp>
+#include <diagnostics/unittest/test_system/test_list_result.hpp>
+
+#include <diagnostics/unittest/test_suite.hpp>
+#include <diagnostics/unittest/test_exception.hpp>
+
 #include "library/source/unittest/test_data_handling/file_test_data_source.hpp"
 #include "library/source/unittest/test_data_handling/stdio_interactive_test_data_adaptor.hpp"
 
-#include <diagnostics/unittest/test_system/test_system_core.hpp>
+#include "library/source/unittest/test_system/run_test_suite_traversal.hpp"
+
 
 #include <fstream>
 
@@ -18,17 +26,17 @@ public:
 				     int const argc,
 				     char const * const * argv,
 				     ::std::string const & default_test_data_file_name,
-				     ::std::string const & default_result_log_file_name)
-	throw(Test_System_Exception);
+				     ::std::string const & default_result_log_file_name);
+    
     
     ~Local_Test_System_Implementation();
 
-    void add(Test_Suite * const test_suite)
-	throw(Test_System_Exception);
-    void add(Test_Case * const test_case)
-	throw(Test_System_Exception);
-    void loop()
-	throw(Test_System_Exception);
+    void add(Test_Suite * const test_suite);
+
+    void add(Test_Case * const test_case);
+    
+    void loop();
+    
 
 private:    
     void run(::std::string const & mask,
@@ -37,6 +45,7 @@ private:
 	      Level_t const level);
 
 private:
+    Level_t m_build_level;
     Test_Suite m_test_suite;
     File_Test_Data_Source m_test_data_source;
 
@@ -44,7 +53,6 @@ private:
     ::std::string m_result_log_file_name;
 
     Stdio_Interactive_Test_Data_Adaptor m_interactive_test_data;
-    Test_System_Core                    m_interactive_test_system_core;
 
     ::std::ofstream m_result_log_stream;
 };
@@ -54,14 +62,11 @@ Local_Test_System_Implementation(Level_t const build_level,
 				 int const argc,
 				 char const * const * argv,
 				 ::std::string const & default_test_data_file_name,
-				 ::std::string const & default_result_log_file_name) 
-    throw(Test_System_Exception)
-    : m_test_suite(""),
+				 ::std::string const & default_result_log_file_name)
+    : m_build_level(build_level),
+      m_test_suite(""),
       m_test_data_file_name(default_test_data_file_name),
-      m_result_log_file_name(default_result_log_file_name),
-      m_interactive_test_system_core(build_level,
-				     m_test_suite,
-				     m_interactive_test_data)
+      m_result_log_file_name(default_result_log_file_name)
 {
 
     // opening the result log
@@ -89,13 +94,11 @@ Local_Test_System_Implementation::~Local_Test_System_Implementation()
 }
 
 void Local_Test_System_Implementation::add(Test_Suite * const test_suite)
-    throw(Test_System_Exception)
 {
     m_test_suite.add(test_suite);
 }
 
 void Local_Test_System_Implementation::add(Test_Case * const test_case)
-    throw(Test_System_Exception)
 {
     m_test_suite.add(test_case);
 }
@@ -106,7 +109,7 @@ void Local_Test_System_Implementation::add(Test_Case * const test_case)
 void Local_Test_System_Implementation::run(::std::string const & mask,
 					   Level_t const level)
 {
-    typedef Test_System_Core::Test_Run_Results_t Results_t;
+    typedef Run_Test_Suite_Traversal::Test_Run_Results_t Results_t;
     typedef ::std::vector<Record> Records_t;
     Results_t results;
 
@@ -119,7 +122,9 @@ void Local_Test_System_Implementation::run(::std::string const & mask,
 			<< ::std::endl
 			<< "--------------------------------------------------------------------------------" << ::std::endl;
     
-    m_interactive_test_system_core.run(mask,level,results);
+
+    Run_Test_Suite_Traversal traversal(m_build_level,m_interactive_test_data,results);
+    traversal.traverse(m_test_suite,mask,level);
 
     int failed_test_case_count(0);
     int invalid_test_case_count(0);
@@ -148,7 +153,7 @@ void Local_Test_System_Implementation::run(::std::string const & mask,
 void Local_Test_System_Implementation::list(::std::string const & mask,
 					   Level_t const level)
 {
-    typedef Test_System_Core::Test_List_Results_t Results_t;
+    typedef List_Test_Suite_Traversal::Test_List_Results_t Results_t;
     Results_t results;
 
     m_result_log_stream << "\n********************************************************************************\n" 
@@ -157,8 +162,9 @@ void Local_Test_System_Implementation::list(::std::string const & mask,
 			<< " and level "
 			<< level_to_string(level) 
 			<< "\n--------------------------------------------------------------------------------\n";
-    
-    m_interactive_test_system_core.list(mask,level,results);
+
+    List_Test_Suite_Traversal traversal(results);
+    traversal.traverse(m_test_suite,mask,level);
 
     Results_t::const_iterator current(results.begin());
     Results_t::const_iterator const end(results.end());
@@ -171,7 +177,6 @@ void Local_Test_System_Implementation::list(::std::string const & mask,
 
 
 void Local_Test_System_Implementation::loop()
-    throw(Test_System_Exception)
 {
     for(;;) {
 	::std::string command;

@@ -1,8 +1,8 @@
 /**
- * @file executables/unittest/test_test_suite.cpp
+ * @file executables/unittest/unittest/test_suite.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Suite
  *
- * $Id: test_suite.t.cpp,v 1.1 2003/04/23 12:07:47 christian Exp $
+ * $Id: test_suite.t.cpp,v 1.2 2003/04/23 20:58:14 christian Exp $
  *
  * @author Christian Schallhart
  */

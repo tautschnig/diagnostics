@@ -33,13 +33,13 @@ public:
 			  Level_t const level);
 protected:
     virtual void visit_hook(Test_Suite const & test_suite,
-			    ::std::vector< ::std::string> const & path,
+			    Path_t const & path,
 			    Level_t const level);
     virtual void leave_hook(Test_Suite const & test_suite,
-			    ::std::vector< ::std::string> const & path,
+			    Path_t const & path,
 			    Level_t const level);
     virtual void visit_hook(Test_Case const & test_case,
-			    ::std::vector< ::std::string> const & path,
+			    Path_t const & path,
 			    Level_t const level);
 private:
     Level_t const m_build_level;

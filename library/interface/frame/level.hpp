@@ -1,10 +1,13 @@
 /**
- * @file
- * $Id: level.hpp,v 1.7 2003/04/22 19:57:19 christian Exp $
+ * @file diagnostics/frame/level.hpp
+ *
+ * @brief [LEVEL: alpha] definition of the diagnostic levels: @ref Level_t
+ *
+ * $Id: level.hpp,v 1.8 2003/04/23 20:58:21 christian Exp $
  *
  * @author Christian Schallhart
  *
- * @brief definition of the diagnostic levels
+ * @test executables/unittest/frame/level.t.cpp
  */
 
 #ifndef DIAGNOSTICS__FRAME__LEVEL_HPP__INCLUDE_GUARD

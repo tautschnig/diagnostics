@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_case.hpp>
  * @brief [LEVEL: alpha] Test_Case interface 
  *
- * $Id: test_case.hpp,v 1.14 2003/04/22 19:57:24 christian Exp $
+ * $Id: test_case.hpp,v 1.15 2003/04/23 20:58:23 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -39,6 +39,8 @@ class Test_Data;
  * @arg and the build levels which it is testable at
  * Finally, the Test_Case comes with the @ref run method which is
  * called to run the Test_Case at hand.
+ *
+ * @nosubgrouping
  */
 class Test_Case
 {

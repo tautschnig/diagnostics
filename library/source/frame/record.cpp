@@ -1,16 +1,14 @@
 /**
- * @file
- * $Id: record.cpp,v 1.7 2003/04/21 19:17:22 christian Exp $
+ * @file "library/source/frame/record.cpp"
+ *
+ * $Id: record.cpp,v 1.8 2003/04/23 20:58:25 christian Exp $
  *
  * @author Christian Schallhart
  *
- * @brief Implementation of Record
+ * @brief [LEVEL: alpha] Implementation of @ref Record
  */
 
 #include <diagnostics/frame/record.hpp>
-
-#include <diagnostics/macros/panic_log.hpp>
-
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 

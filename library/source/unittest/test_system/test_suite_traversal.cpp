@@ -22,14 +22,14 @@ void Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
 				    ::std::string mask,
 				    Level_t const level)
 {
-    ::std::vector< ::std::string> path;
+    Path_t path;
     traverse(test_suite,mask,path,level);
 }
 
 
 void Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
 				    ::std::string mask,
-				    ::std::vector< ::std::string> & path,
+				    Path_t & path,
 				    Level_t const level)
 {
     if(test_suite.name().size()!=0) {
@@ -64,14 +64,14 @@ void Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
 	Test_Suite::Test_Suites_t::const_iterator const end(test_suite.test_suites().end());
 	for(;current!=end;++current) traverse(**current,mask,path,level);
     }
-    path.erase(path.end()-1);
+    path.pop_back();
     leave_hook(test_suite,path,level);
 }
 
 
 void Test_Suite_Traversal::traverse(Test_Case const & test_case,
 				    ::std::string const & mask,
-				    ::std::vector< ::std::string> const & path,
+				    Path_t const & path,
 				    Level_t const level)
 {
     if(!test_case.is_testable_at(level) && level!=LEVEL_TEST) return;

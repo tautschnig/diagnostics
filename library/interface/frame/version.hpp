@@ -1,10 +1,11 @@
 /**
- * @file
- * $Id: version.hpp,v 1.2 2003/04/22 19:57:19 christian Exp $
+ * @file diagnostics/frame/version.hpp
+ *
+ * @brief [LEVEL: alpha] @ref diagnostics_library_version
+ *
+ * $Id: version.hpp,v 1.3 2003/04/23 20:58:21 christian Exp $
  *
  * @author Christian Schallhart
- *
- * @brief Base Exception
  */
 #ifndef DIAGNOSTICS__FRAME__VERSION_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__FRAME__VERSION_HPP__INCLUDE_GUARD

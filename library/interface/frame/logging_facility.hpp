@@ -1,10 +1,12 @@
 /**
- * @file
- * $Id: logging_facility.hpp,v 1.6 2003/04/22 19:57:19 christian Exp $
+ * @file diagnostics/frame/logging_facility.hpp
+ *
+ * @brief [LEVEL: alpha] The @ref Logging_Facility facade
+ *
+ * $Id: logging_facility.hpp,v 1.7 2003/04/23 20:58:21 christian Exp $
  *
  * @author Christian Schallhart
  *
- * @brief The Logging_Facility facade
  */
 
 #ifndef DIAGNOSTICS__FRAME__LOGGING_FACILITY_HPP__INCLUDE_GUARD
@@ -24,6 +26,8 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 /**
+ * @class Logging_Facility diagnostics/frame/logging_facility.hpp
+ *
  * @brief The Logging_Facility facade is used to send log messages
  * into the logging framework. 
  *
@@ -32,7 +36,9 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
  * and guards of the file annotations.hpp file are solely built atop
  * this class.
  *
+ * @test no direct testing of this class
  *
+ * @nosubgrouping 
  */
 class Logging_Facility
 {

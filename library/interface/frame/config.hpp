@@ -1,13 +1,14 @@
 /**
- * @file
- * $Id: config.hpp,v 1.5 2003/03/16 15:13:00 christian Exp $
+ * @file diagnostics/frame/config.hpp
+ *
+ * $Id: config.hpp,v 1.6 2003/04/23 20:58:21 christian Exp $
  *
  * @author Christian Schallhart
  *
- * @brief Configuration for the logging framework: there are two
- * options -- to use ACE or not, and if yes, to check against nested
- * logging.  If ACE is used, then the records contain the hostname,
- * the process id, the thread id and a time-stamp.
+ * @brief [LEVEL: alpha] Configuration for the logging framework:
+ * there are two options -- to use ACE or not, and if yes, to check
+ * against nested logging.  If ACE is used, then the records contain
+ * the hostname, the process id, the thread id and a time-stamp.
  */
 
 #ifndef DIAGNOSTICS__FRAME__CONFIG_HPP__INCLUDE_GUARD

@@ -1,10 +1,11 @@
 /**
- * @file
- * $Id: std_exception.cpp,v 1.4 2003/03/18 00:11:06 christian Exp $
+ * @file "library/source/frame/std_exception.cpp"
+ *
+ * $Id: std_exception.cpp,v 1.5 2003/04/23 20:58:25 christian Exp $
  *
  * @author Christian Schallhart
  *
- * @brief Implementation of Std_Exception
+ * @brief [LEVEL: alpha] Implementation of @ref Std_Exception
  */
 
 

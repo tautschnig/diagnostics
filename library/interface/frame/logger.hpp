@@ -1,10 +1,11 @@
 /**
-o * @file
- * $Id: logger.hpp,v 1.4 2003/04/22 19:57:19 christian Exp $
+ * @file diagnostics/frame/logger.hpp
+ *
+ * @brief [LEVEL: alpha] The @ref Logger Interface
+ *
+ * $Id: logger.hpp,v 1.5 2003/04/23 20:58:21 christian Exp $
  *
  * @author Christian Schallhart
- *
- * @brief The Logger Interface
  */
 
 #ifndef DIAGNOSTICS__FRAME__LOGGER_HPP__INCLUDE_GUARD
@@ -19,6 +20,8 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 class Record;
 
 /**
+ * @class Logger diagnostics/frame/logger.hpp
+ *
  * @brief A Logger can be registered in the logging framework (see
  * @ref Logging_Config). Each @ref Record being logged subsequently is
  * passed to the Logger (by invocations of @ref Logging_Facility::log).
@@ -39,6 +42,10 @@ class Record;
  * DIAGNOSTICS_CHECK_FOR_NESTING is set to 1, then such nested logging
  * attempts are checked for and in case, a message is written to the
  * panic log (see @ref DIAGNOSTICS_PANIC_LOG).
+ *
+ * @test no testing -- no compliance test
+ *
+ * @nosubgrouping
  */
 class Logger
 {

@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_exception.hpp
  * @brief [LEVEL: alpha] Test_Exception and Test_System_Exception classes 
  *
- * $Id: test_exception.hpp,v 1.4 2003/04/22 19:57:24 christian Exp $
+ * $Id: test_exception.hpp,v 1.5 2003/04/23 20:58:23 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -26,6 +26,8 @@ UNITTEST_NAMESPACE_BEGIN;
  *
  * For example, if a @ref Test_Case tries to get a string from @ref Test_Data
  * which does not exist, @ref Test_Data will throw a Test_Exception.
+ *
+ * @nosubgrouping 
  */
 class Test_Exception :
     public Std_Exception
@@ -54,6 +56,8 @@ public:
  *
  * For example, if a @ref Test_Case tries to get a string from @ref Test_Data
  * but the underlying @ref Test_Data is not initialized yet. 
+ *
+ * @nosubgrouping 
  */
 class Test_System_Exception :
     public Std_Exception

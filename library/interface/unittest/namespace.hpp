@@ -3,10 +3,9 @@
  *
  * @brief [LEVEL: alpha] unittest namespace
  *
- * $Id: namespace.hpp,v 1.2 2003/04/22 19:57:24 christian Exp $
+ * $Id: namespace.hpp,v 1.3 2003/04/23 20:58:23 christian Exp $
  * 
  * @author Christian Schallhart
-
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__NAMESPACE_HPP__INCLUDE_GUARD

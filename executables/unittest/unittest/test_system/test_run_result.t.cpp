@@ -1,8 +1,8 @@
 /**
- * @file executables/unittest/test_test_run_result.cpp
+ * @file executables/unittest/unittest/test_system/test_run_result.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Run_Result
  *
- * $Id: test_run_result.t.cpp,v 1.1 2003/04/23 12:07:50 christian Exp $
+ * $Id: test_run_result.t.cpp,v 1.2 2003/04/23 20:58:16 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -185,51 +185,232 @@ void cstr_copy_assign_compare_with_records(Test_Data & test_data)
 
 /**
  * @brief [PRO] fct/normal: correct traces and their evaluation 
+ *
+ * Copies the vector of Records S::records() as a whole and pice by
+ * pice.  Checks in both cases operator<<, whether the right set of
+ * Records has been copied, whether the final result is correct
+ * (S::check), and whether it is impossible to prolong the sequence
+ * after the closing of the Test_Case.
+ *
+ * Checks again the copy cstr and assignment. 
  */
 template<typename S>
 struct Correct_Trace_Processing
 {
     typedef Test_Run_Result::Records_t Records_t;
+    typedef Records_t::const_iterator Const_Iterator_t;
+
 
     void operator()(Test_Data & test_data) const
     {
 	Records_t const records(S::records());
-	{
-	    Test_Run_Result result(LEVEL_PROD,records); 
-	    TEST_ASSERT(Test_Exception,result.level()==LEVEL_PROD); 
-	    S::check(result); 
-	    TEST_ASSERT(Test_Exception,
-			test_data.compare("result",
-					  ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
+	copy_as_whole(records,test_data);
+	manual_copy(records,test_data);
+    }
+
+private:
+    void copy_as_whole(Records_t const & orig,Test_Data & test_data) const
+    {
+	// copy as whole here
+	Test_Run_Result result(LEVEL_PROD,orig); 
+	// check the level
+	TEST_ASSERT(Test_Exception,result.level()==LEVEL_PROD);
+	// check the operator<<
+	TEST_ASSERT(Test_Exception,
+		    test_data.compare("result",
+				      ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
+
+	// check the records iteself
+	cmp_records_and_completion(orig,result);
+
+	// copy cstr
+	Test_Run_Result result1(result);
+	TEST_ASSERT(Test_Exception,result==result1);
+	cmp_records_and_completion(orig,result1);
+	// assignment
+	Test_Run_Result result2;
+	TEST_ASSERT(Test_Exception,result!=result2);
+	result2=result;
+	TEST_ASSERT(Test_Exception,result==result2);
+	cmp_records_and_completion(orig,result2);	
+    }
+
+
+    void manual_copy(Records_t const & orig,Test_Data & test_data) const
+    {
+	// empty copy
+	Test_Run_Result result(LEVEL_PROD); 
+	// check the level
+	TEST_ASSERT(Test_Exception,result.level()==LEVEL_PROD); 
+	// really empty?
+	TEST_ASSERT(Test_Exception,result.abstract_state()==Test_Run_Result::STATE_EMPTY); 
+	
+	// do a manual copy just leaving out the last record
+	Const_Iterator_t cur(orig.begin());
+	Const_Iterator_t const end(orig.end()-1);
+	for(;cur!=end;++cur) {
+	    result.add_record(*cur);
+	    // check incomplete state
+	    TEST_ASSERT(Test_Exception,result.abstract_state()==Test_Run_Result::STATE_INCOMPLETE); 
 	}
-	{
-	    Test_Run_Result result(LEVEL_PROD); 
-	    TEST_ASSERT(Test_Exception,result.level()==LEVEL_PROD); 
-	    Records_t::const_iterator cur(records.begin());
-	    Records_t::const_iterator const end(records.end());
-	    for(;cur!=end;++cur) 
-		result.add_record(*cur);
-	    S::check(result); 
-	    TEST_ASSERT(Test_Exception,
-			test_data.compare("result",
-					  ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
+	// add last (check for completion (if complete) is in cmp_records_and_completion... by S::check)
+	result.add_record(*cur);
+
+	// check operator<<
+	TEST_ASSERT(Test_Exception,
+		    test_data.compare("result",
+				      ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
+
+	// check the records itself 
+	cmp_records_and_completion(orig,result);
+    }
+
+    void cmp_records_and_completion(Records_t const & orig,
+				    Test_Run_Result & result) const
+    {
+	// check the records iteself
+	cmp_records(orig,result.records());
+	// check the derived variables
+	S::check(result); 
+	
+	// check whether TYPE_LOG_OPEN and TYPE_LOG_CLOSE are really ignored 
+	result.add_record(CSTR_RECORD("ignored",LEVEL_PROD,TYPE_LOG_OPEN));
+	result.add_record(CSTR_RECORD("ignored",LEVEL_PROD,TYPE_LOG_CLOSE));
+
+#define CHECK_IMPOSSIBLE_ADDING(TYPE) \
+	TEST_THROWING_BLOCK_ENTER; \
+	result.add_record(CSTR_RECORD("invalid add",LEVEL_PROD,TYPE)); \
+	TEST_THROWING_BLOCK_EXIT(Test_System_Exception); \
+
+        CHECK_IMPOSSIBLE_ADDING(TYPE_BLOCK_ENTER);
+        CHECK_IMPOSSIBLE_ADDING(TYPE_BLOCK_EXIT);
+        CHECK_IMPOSSIBLE_ADDING(TYPE_PROCEDURE_ENTER);
+        CHECK_IMPOSSIBLE_ADDING(TYPE_PROCEDURE_EXIT);
+        CHECK_IMPOSSIBLE_ADDING(TYPE_METHOD_ENTER);
+        CHECK_IMPOSSIBLE_ADDING(TYPE_METHOD_EXIT);
+        CHECK_IMPOSSIBLE_ADDING(TYPE_TRACE);
+        CHECK_IMPOSSIBLE_ADDING(TYPE_TRACE_BINARY);
+        CHECK_IMPOSSIBLE_ADDING(TYPE_FAILED_CHECK);
+        CHECK_IMPOSSIBLE_ADDING(TYPE_UNEXPECTED_EXCEPTION);
+        CHECK_IMPOSSIBLE_ADDING(TYPE_WRONG_EXCEPTION);
+        CHECK_IMPOSSIBLE_ADDING(TYPE_MISSING_EXCEPTION);
+        CHECK_IMPOSSIBLE_ADDING(TYPE_TESTCASE_ENTER);
+        CHECK_IMPOSSIBLE_ADDING(TYPE_TESTCASE_EXIT);
+
+#undef CHECK_IMPOSSIBLE_ADDING
+
+	// check the records again
+	cmp_records(orig,result.records());
+	// check the derived variables
+	S::check(result); 
+    }
+
+
+    void cmp_records(Records_t const & orig,
+		     Records_t const & copy) const
+    {
+	Const_Iterator_t cur(orig.begin());
+	Const_Iterator_t const end(orig.end());
+	Const_Iterator_t cur2(copy.begin());
+	Const_Iterator_t const end2(copy.end());
+	for(;cur!=end;++cur) {
+	    if(cur->type()==TYPE_LOG_OPEN) continue;
+	    if(cur->type()==TYPE_LOG_CLOSE) continue;
+	    TEST_ASSERT(Test_Exception,*cur==*cur2++);
 	}
+	TEST_ASSERT(Test_Exception,cur2==end2);
     }
 };
 
 
+/**
+ * @brief [PRO] fct/abnormal: incorrect traces and their evaluation 
+ *
+ * Copies the vector of Records S::records() as a whole and pice by
+ * pice. When copied as whole, it is only checked that
+ * Test_System_Exception is thrown. 
+ *
+ * When copied pice by pice, all records but the last must be
+ * successfully copied. The last one must cause an error.  Then, it is
+ * checked that the final result is correct (S::check), and that the
+ * right set of records has been copied.
+ */
+template<typename S>
+struct Incorrect_Trace_Processing 
+{
+    typedef Test_Run_Result::Records_t Records_t;
+    typedef Records_t::const_iterator Const_Iterator_t;
 
-//#define TESTCASE_TRACE(NAME) void NAME ## _Case(Test_Data & test_data) { 
-//    using ::diagnostics::internal::to_string; 
-//    Test_Run_Result result(LEVEL_PROD,NAME::records()); 
-//    TEST_ASSERT(Test_Exception,result.level()==LEVEL_PROD); 
-//    NAME::check(result); 
-//    TEST_ASSERT(Test_Exception,test_data.compare(#NAME,to_string(result))); 
-//    }
-//    
-//TESTCASE_TRACE(Empty_Trace_0sec_0usec);
-//TESTCASE_TRACE(Empty_Trace_1sec_1usec_No_Carry);
-//TESTCASE_TRACE(Empty_Trace_1sec_1usec_With_Carry);
+
+    void operator()(Test_Data & test_data) const
+    {
+	Records_t const records(S::records());
+	copy_as_whole(records,test_data);
+	manual_copy(records,test_data);
+    }
+private:
+    void copy_as_whole(Records_t const & orig,Test_Data & test_data) const
+    {
+	// copy as whole here
+	TEST_THROWING_BLOCK_ENTER;
+	Test_Run_Result result(LEVEL_PROD,orig); 
+	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+    }
+
+
+    void manual_copy(Records_t const & orig,Test_Data & test_data) const
+    {
+	// empty copy
+	Test_Run_Result result(LEVEL_PROD); 
+	// check the level
+	TEST_ASSERT(Test_Exception,result.level()==LEVEL_PROD); 
+	// really empty?
+	TEST_ASSERT(Test_Exception,result.abstract_state()==Test_Run_Result::STATE_EMPTY); 
+	
+	
+	// do a manual copy just leaving out the last record
+	Const_Iterator_t cur(orig.begin());
+	Const_Iterator_t const end(orig.end()-1);
+	for(;cur!=end;++cur) {
+	    result.add_record(*cur);
+	    // check (in)complete state
+	    TEST_ASSERT(Test_Exception,result.abstract_state()==
+			(cur->type()==TYPE_TESTCASE_EXIT 
+			 ? Test_Run_Result::STATE_COMPLETE 
+			 : Test_Run_Result::STATE_INCOMPLETE)); 
+	}
+
+	// add last -- must fail
+	TEST_THROWING_BLOCK_ENTER;
+	result.add_record(*cur);
+	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+
+	// check operator<<
+	TEST_ASSERT(Test_Exception,
+		    test_data.compare("result",
+				      ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
+
+	// check the records itself 
+	check_result(orig,result);
+    }
+
+    void check_result(Records_t const & orig,
+		      Test_Run_Result const & result) const
+    {
+	Const_Iterator_t cur(orig.begin());
+	Const_Iterator_t const end(orig.end()-1); // NOT the last one
+	Const_Iterator_t cur2(result.records().begin());
+	Const_Iterator_t const end2(result.records().end());
+	for(;cur!=end;++cur) {
+	    if(cur->type()==TYPE_LOG_OPEN) continue;
+	    if(cur->type()==TYPE_LOG_CLOSE) continue;
+	    TEST_ASSERT(Test_Exception,*cur==*cur2++);
+	}
+	TEST_ASSERT(Test_Exception,cur2==end2);
+	S::check(result);
+    }
+
+};
 
 
 TESTING_NAMESPACE_END;
@@ -247,5 +428,8 @@ NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_One_Invalidation>(),LEVEL_P
 NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_One_Failed_Check>(),LEVEL_PROD);
 NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_All_Level_Type_Combinations>(),LEVEL_PROD);
 NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_All_Level_Type_Combinations_Times_2>(),LEVEL_PROD);
+ABNORMAL_TEST_CASE(Incorrect_Trace_Processing<Trace_With_Two_Test_Case_Enter_Msgs>(),LEVEL_PROD);
+ABNORMAL_TEST_CASE(Incorrect_Trace_Processing<Trace_With_No_Test_Case_Enter>(),LEVEL_PROD);
+ABNORMAL_TEST_CASE(Incorrect_Trace_Processing<Trace_With_Two_Test_Case_Exits>(),LEVEL_PROD);
 TEST_SUITE_END;
 

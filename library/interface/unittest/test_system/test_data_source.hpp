@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_data_source.hpp
  * @brief [LEVEL: alpha] Test_Data_Source interface
  *
- * $Id: test_data_source.hpp,v 1.4 2003/04/22 19:57:26 christian Exp $
+ * $Id: test_data_source.hpp,v 1.5 2003/04/23 20:58:24 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -30,6 +30,10 @@ UNITTEST_NAMESPACE_BEGIN;
  * There are only three access methods: @ref exists_entry checks
  * whether an entry exists, @ref get_entry returns an existing entry
  * and @ref set_entry sets a new entry or modifies an existing one.
+ *
+ * @test Interface Compliance Test-Suite: executables/unittest/unittest/test_system/test_data_source_compliance.t.hpp
+ * 
+ * @nosubgrouping
  */
 class Test_Data_Source 
 {

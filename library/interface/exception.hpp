@@ -1,10 +1,11 @@
 /**
- * @file
- * $Id: exception.hpp,v 1.7 2003/04/22 19:57:17 christian Exp $
+ * @file diagnostics/exception.hpp
+ *
+ * $Id: exception.hpp,v 1.8 2003/04/23 20:58:20 christian Exp $
  *
  * @author Christian Schallhart
  *
- * @brief Base Exception
+ * @brief [LEVEL: alpha] @ref Exception Interface
  */
 
 #ifndef DIAGNOSTICS__EXCEPTION_HPP__INCLUDE_GUARD

@@ -1,3 +1,11 @@
+/**
+ * @file diagnostics/unittest/test_system/test_suite_traversal.hpp
+ * @brief [LEVEL: alpha] Test_Suite_Traversal middle-class
+ *
+ * $Id: test_suite_traversal.hpp,v 1.5 2003/04/23 20:58:24 christian Exp $
+ * 
+ * @author Christian Schallhart
+ */
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_SUITE_TRAVERSAL_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_SUITE_TRAVERSAL_HPP__INCLUDE_GUARD
 
@@ -24,60 +32,191 @@ class Test_Suite;
 // <diagnostics/unittest/test_case.hpp>
 class Test_Case;
 
+/**
+ * @class Test_Suite_Traversal diagnostics/unittest/test_system/test_suite_traversal.hpp
+ *
+ * @brief Provides a Traversal through a @ref Test_Suite, whereby it
+ * is possible to select Test_Suites and Test_Cases which are going to
+ * be visited by a string mask and the build-level they are supposed
+ * to work at. Concrete Traversals must implement the hook methods.
+ *
+ * The traversal order is as follows:
+ * @arg visit_hook /S1
+ * @arg visit_hook /S1/C1
+ * @arg visit_hook /S1/S2
+ * @arg visit_hook /S1/S2/C1
+ * @arg visit_hook /S1/S2/C2
+ * @arg leave_hook /S1/S2
+ * @arg visit_hook /S1/S3
+ * @arg visit_hook /S1/S3/C1
+ * @arg visit_hook /S1/S3/C2
+ * @arg leave_hook /S1/S3
+ * @arg leave_hook /S1
+ * where S* are suites and C* are cases. 
+ * 
+ * Suites are always visited -- whethere there is a (matching)
+ * Test_Case or not. In general, the mask is of the form
+ * /X_1/X_2/.../X_n. Each X_i is a string, if X_i=="*" then it matches
+ * any string. If X_i!="*" then it has to match exactly the name of
+ * the corresponding suite or case. If X_n=="*" then whole
+ * corresponding subtree is matched. For example, the mask /A (we use
+ * A for * to avoid problems with the C++ preprocessor) matches
+ * everything. The mask /A/S3/A would give the following trace:
+ * @arg visit_hook /S1
+ * @arg visit_hook /S1/S2
+ * @arg leave_hook /S1/S2
+ * @arg visit_hook /S1/S3
+ * @arg visit_hook /S1/S3/C1
+ * @arg visit_hook /S1/S3/C2
+ * @arg leave_hook /S1/S3
+ * @arg leave_hook /S1
+ *
+ * @test executables/unittest/unittest/test_system/test_suite_traversal.t.cpp
+ *
+ * @nosubgrouping
+ */
 class Test_Suite_Traversal
 {
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Types
+     * @{
+     */
+private:
+    typedef Test_Suite_Traversal Self;
+public:
+    typedef ::std::vector< ::std::string> Path_t;
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Creation
+     * @{
+     */
 public:
     /**
+     * @brief do nothing
+     *
      * @throw never
      */
     virtual ~Test_Suite_Traversal();
 protected:
     /**
+     * @brief Only used as a base class.
+     *
      * @throw never
      */
     Test_Suite_Traversal();
+    // @}
 
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Modifiers
+     * @{
+     */
 public:
     /**
+     * @brief Traverse the @a test_suite and visit all Test_Suites and Test_Cases which
+     * have a path that matches the @a mask and which are testable at @a level.
+     *
      * @throw anything
      */
     virtual void traverse(Test_Suite const & test_suite,
 			  ::std::string mask,
 			  Level_t const level);
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Hooks
+     * @{
+     */
 protected:
     /**
+     * @brief Called when a @ref Test_Suite is entered for the first time
+     * 
+     * No hook for any @ref Test_Suite or @ref Test_Case which is
+     * contained in the currently visited Test_Suite has been called
+     * before.
+     * 
+     * A @ref Test_Suite is visited iff its path is matched by the
+     * mask.
+     * 
+     * @param test_suite the visited @ref Test_Suite 
+     * @param path the names of the Test_Suites along the path to the
+     * current one (does not include the name of the current
+     * Test_Suite).
+     * @param level the build-level we are searching for
+     *
      * @throw anything
      */
     virtual void visit_hook(Test_Suite const & test_suite,
-			    ::std::vector< ::std::string> const & path,
+			    Path_t const & path,
 			    Level_t const level)=0;
+
     /**
+     * @brief Called when a @ref Test_Suite is completely processed.
+     * 
+     * The hooks for every @ref Test_Suite or @ref Test_Case which are
+     * contained in the currently visited Test_Suite have been called
+     * before.
+     * 
+     * The meaning and values of the parameters match exactly the
+     * parameters of the corresponding @ref visit_hook invocation.
+     *
      * @throw anything
      */
     virtual void leave_hook(Test_Suite const & test_suite,
-			    ::std::vector< ::std::string> const & path,
+			    Path_t const & path,
 			    Level_t const level)=0;
+
     /**
+     * @brief Called when a @ref Test_Case is visited.
+     *
+     * A @ref Test_Case is only visited iff
+     * @arg @a level == @ref LEVEL_TEST or if
+     * test_case.is_testable_at(level) == true.
+     * @arg its path is matched by the mask
+     *
+     * @param test_case the visited @ref Test_Case 
+     * @param path the names of the Test_Suites along the path to the
+     * current one (does not include the name of the current
+     * Test_Case).
+     * @param level the build-level we are searching for
+     *
      * @throw anything
      */
     virtual void visit_hook(Test_Case const & test_case,
-			    ::std::vector< ::std::string> const & path,
+			    Path_t const & path,
 			    Level_t const level)=0;
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Encapsulated Modifiers 
+     * @{
+     */
 private:
     /**
+     * @brief traverese a @ref Test_Suite -- decide whether to go on
+     * recursively, and whether to visit
+     *
      * @throw anything
      */
     void traverse(Test_Suite const & test_suite,
 		  ::std::string mask,
-		  ::std::vector< ::std::string> & path,
+		  Path_t & path,
 		  Level_t const level);
     /**
+     * @brief traverse a @ref Test_Case -- decide whether to visit
+     *
      * @throw anything
      */
     void traverse(Test_Case const & test_case,
 		  ::std::string const & mask,
-		  ::std::vector< ::std::string> const & path,
+		  Path_t const & path,
 		  Level_t const level);
+    // @}
 };
 
 

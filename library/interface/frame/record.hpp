@@ -1,10 +1,11 @@
 /**
- * @file
- * $Id: record.hpp,v 1.8 2003/04/22 19:57:19 christian Exp $
+ * @file diagnostics/frame/record.hpp
+ *
+ * @brief [LEVEL: alpha] The @ref Record class
+ *
+ * $Id: record.hpp,v 1.9 2003/04/23 20:58:21 christian Exp $
  *
  * @author Christian Schallhart
- *
- * @brief The Record class
  */
 
 #ifndef DIAGNOSTICS__FRAME__RECORD_HPP__INCLUDE_GUARD
@@ -28,6 +29,8 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 /**
+ * @class Record diagnostics/frame/record.hpp
+ *
  * @brief A Record is constructed for each invocation of @ref
  * Logging_Facility::log. If @ref DIAGNOSTICS_USE_ACE == 1 then, in
  * addition to the arguments of the log-method, a Record has further
@@ -36,6 +39,10 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
  *
  * This class is intentionally kept flat, so for example no printing
  * capabilities are added to it. It is a pure data-carrier. 
+ *
+ * @test executables/unittest/frame/record.t.cpp
+ *
+ * @nosubgrouping
  */
 class Record
 {

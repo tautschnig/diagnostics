@@ -1,8 +1,8 @@
 /**
- * @file executables/unittest/test_test_list_result.cpp
+ * @file executables/unittest/unittest/test_system/test_list_result.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_List_Result
  *
- * $Id: test_list_result.t.cpp,v 1.1 2003/04/23 12:07:50 christian Exp $
+ * $Id: test_list_result.t.cpp,v 1.2 2003/04/23 20:58:16 christian Exp $
  *
  * @author Christian Schallhart
  */

@@ -1,10 +1,11 @@
 /**
- * @file
- * $Id: logging_config.hpp,v 1.5 2003/04/22 19:57:19 christian Exp $
+ * @file diagnostics/frame/logging_config.hpp
+ *
+ * @brief [LEVEL: alpha] The @ref Logging_Config facade
+ *
+ * $Id: logging_config.hpp,v 1.6 2003/04/23 20:58:21 christian Exp $
  *
  * @author Christian Schallhart
- *
- * @brief The Logging_Config facade
  */
 
 #ifndef DIAGNOSTICS__FRAME__LOGGING_CONFIG_HPP__INCLUDE_GUARD
@@ -74,6 +75,8 @@ public:
  * @note The user of this library should call @ref init() at the
  * beginning of the main function to ensure that all necessary
  * resources can be allocated (or use @ref register_logger).
+ *
+ * @test executables/unittest/frame/logging_config.t.cpp
  *
  */
 class Logging_Config

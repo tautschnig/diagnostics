@@ -19,25 +19,25 @@ List_Test_Suite_Traversal::List_Test_Suite_Traversal(Test_List_Results_t & resul
 }
 
 void List_Test_Suite_Traversal::visit_hook(Test_Suite const & test_suite,
-					  ::std::vector< ::std::string> const & path,
+					  Path_t const & path,
 					  Level_t const level)
 {
 }
 
 void List_Test_Suite_Traversal::leave_hook(Test_Suite const & test_suite,
-					   ::std::vector< ::std::string> const & path,
+					   Path_t const & path,
 					   Level_t const level)
 {
 }
 
 
 void List_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
-					  ::std::vector< ::std::string> const & path,
+					  Path_t const & path,
 					  Level_t const level)
 {
     ::std::string test_case_path;
-    ::std::vector< ::std::string>::const_iterator current(path.begin());
-    ::std::vector< ::std::string>::const_iterator const end(path.end());
+    Path_t::const_iterator current(path.begin());
+    Path_t::const_iterator const end(path.end());
     for(;current!=end;++current) test_case_path+= (*current) + DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR;
     test_case_path+=test_case.name();
 

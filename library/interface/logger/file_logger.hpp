@@ -1,4 +1,14 @@
-
+/**
+ * @file diagnostics/logger/file_logger.hpp
+ *
+ * @brief [LEVEL: pre-alpha] The @ref File_Logger class
+ *
+ * $Id: file_logger.hpp,v 1.7 2003/04/23 20:58:22 christian Exp $
+ *
+ * @author Christian Schallhart
+ *
+ * @todo document -- add test cases
+ */
 #ifndef DIAGNOSTICS__FILE_LOGGER_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__FILE_LOGGER_HPP__INCLUDE_GUARD
 

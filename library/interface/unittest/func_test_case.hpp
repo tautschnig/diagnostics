@@ -4,7 +4,7 @@
  * @brief [LEVEL: alpha] Func_Test_Case class and @ref
  * create_func_test_case builder.
  *
- * $Id: func_test_case.hpp,v 1.6 2003/04/22 19:57:24 christian Exp $
+ * $Id: func_test_case.hpp,v 1.7 2003/04/23 20:58:23 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -34,7 +34,9 @@ UNITTEST_NAMESPACE_BEGIN;
  * @param FUNC must be copyable and must implement void
  * operator()(Test_Data & test_data) const
  *
- * @test executables/unittest/test_func_test_case.cpp
+ * @test executables/unittest/unittest/func_test_case.t.cpp
+ *
+ * @nosubgrouping
  */
 template <typename FUNC>
 class Func_Test_Case :

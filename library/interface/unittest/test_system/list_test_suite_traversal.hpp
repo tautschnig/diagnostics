@@ -1,3 +1,11 @@
+/**
+ * @file diagnostics/unittest/test_system/list_test_suite_traversal.hpp
+ * @brief [LEVEL: alpha] List_Test_Suite_Traversal class
+ *
+ * $Id: list_test_suite_traversal.hpp,v 1.5 2003/04/23 20:58:24 christian Exp $
+ * 
+ * @author Christian Schallhart
+ */
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__LIST_TEST_SUITE_TRAVERSAL_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__LIST_TEST_SUITE_TRAVERSAL_HPP__INCLUDE_GUARD
 
@@ -17,28 +25,94 @@ UNITTEST_NAMESPACE_BEGIN;
 // <diagnostics/unittest/test_system/test_list_result.hpp>
 class Test_List_Result;
 
-
+/**
+ * @class List_Test_Suite_Traversal diagnostics/unittest/test_system/list_test_suite_traversal.hpp
+ *
+ * @brief Provides a Traversal through a @ref Test_Suite which adds
+ * Test_List_Result to a vector which describe the visited Test_Cases
+ * which match the mask and build-level.
+ *
+ * @test executables/unittest/unittest/test_system/list_test_suite_traversal.t.cpp
+ *
+ * @nosubgrouping
+ */
 class List_Test_Suite_Traversal :
     public Test_Suite_Traversal
 {
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Types
+     * @{
+     */
 public:
     typedef ::std::vector<Test_List_Result> Test_List_Results_t;
+    // @}
 
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Creation
+     * @{
+     */
+public:
+    /**
+     * @brief do nothing
+     *
+     * @throw never
+     */
     virtual ~List_Test_Suite_Traversal();
-    List_Test_Suite_Traversal(Test_List_Results_t & results);
 
+    /**
+     * @brief takes @a results -- this vector will be expanded each
+     * time a call to traverse finds a matching @ref Test_Case.
+     *
+     * @throw never
+     */
+    List_Test_Suite_Traversal(Test_List_Results_t & results);
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Hooks
+     * @{
+     */
 protected:
+    /**
+     * @brief do nothing
+     *
+     * @throw never
+     */
     virtual void visit_hook(Test_Suite const & test_suite,
-			    ::std::vector< ::std::string> const & path,
+			    Path_t const & path,
 			    Level_t const level);
+
+    /**
+     * @brief do nothing
+     *
+     * @throw never
+     */
     virtual void leave_hook(Test_Suite const & test_suite,
-			    ::std::vector< ::std::string> const & path,
+			    Path_t const & path,
 			    Level_t const level);
+
+    /**
+     * @brief add to @ref m_results a new @ref Test_List_Result
+     * corresponding to the visited @ref Test_Case
+     *
+     * @throw never
+     */
     virtual void visit_hook(Test_Case const & test_case,
-			    ::std::vector< ::std::string> const & path,
+			    Path_t const & path,
 			    Level_t const level);
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Encapsulated State
+     * @{
+     */
 private:
     Test_List_Results_t & m_results;
+    // @}
 };
 
 

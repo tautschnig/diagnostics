@@ -1,20 +1,19 @@
 /**
- * @file
- * $Id: namespace.hpp,v 1.3 2003/03/16 02:43:01 christian Exp $
+ * @file diagnostics/frame/namespace.hpp
+ *
+ * @brief [LEVEL: alpha] The used namespaces as macros: diagnostics, internal and unnamed
+ *
+ * $Id: namespace.hpp,v 1.4 2003/04/23 20:58:21 christian Exp $
  *
  * @author Christian Schallhart
- *
- * @brief The used namespaces as macros: diagnostics, internal and unnamed
  */
 
 #ifndef DIAGNOSTICS__FRAME__NAMESPACE_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__FRAME__NAMESPACE_HPP__INCLUDE_GUARD
 
-#ifndef DIAGNOSTICS_NAMESPACE
-#  define DIAGNOSTICS_NAMESPACE diagnostics
-#  define DIAGNOSTICS_NAMESPACE_BEGIN namespace DIAGNOSTICS_NAMESPACE {
-#  define DIAGNOSTICS_NAMESPACE_END }
-#endif
+#define DIAGNOSTICS_NAMESPACE diagnostics
+#define DIAGNOSTICS_NAMESPACE_BEGIN namespace DIAGNOSTICS_NAMESPACE {
+#define DIAGNOSTICS_NAMESPACE_END }
 
 #ifndef INTERNAL_NAMESPACE
 #  define INTERNAL_NAMESPACE internal

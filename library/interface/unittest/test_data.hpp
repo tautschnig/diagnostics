@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_data.hpp
  * @brief [LEVEL: alpha] Test_Data Interface
  *
- * $Id: test_data.hpp,v 1.7 2003/04/22 19:57:24 christian Exp $
+ * $Id: test_data.hpp,v 1.8 2003/04/23 20:58:23 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -35,6 +35,10 @@ UNITTEST_NAMESPACE_BEGIN;
  * @note A concrete implementation might interact with the user in the
  * case of an error and allow the user to modify the underlying
  * Test_Data. This is useful for building up Test_Data for Test_Cases.
+ *
+ * @test Interface Compliance Test-Suite: executables/unittest/unittest/test_data_compliance.t.hpp
+ *
+ * @nosubgrouping
  */
 class Test_Data
 {

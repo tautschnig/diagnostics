@@ -1,7 +1,12 @@
 
+#include "library/source/unittest/test_system/test_logger.hpp"
+
+#include <diagnostics/unittest/test_system/test_run_result.hpp>
+#include <diagnostics/unittest/test_exception.hpp>
+
 #include <diagnostics/macros/panic_log.hpp>
 
-#include "library/source/unittest/test_system/test_logger.hpp"
+
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;

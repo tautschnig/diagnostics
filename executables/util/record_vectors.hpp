@@ -10,20 +10,21 @@
 TESTING_NAMESPACE_BEGIN;
 
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-#  define PUSH_RECORD(NAME,LEVEL,TYPE) \
-	  result.push_back(Record(LEVEL, \
-				  TYPE, \
-				  NAME,"","base","file",1, \
-				  10,100,1000,10000,"host" \
-				  ))
+#  define CSTR_RECORD(NAME,LEVEL,TYPE) \
+	  Record(LEVEL, \
+		 TYPE, \
+		 NAME,"","base","file",1, \
+		 10,100,1000,10000,"host" \
+		 )
 #else
-#  define PUSH_RECORD(NAME,LEVEL,TYPE) \
-	  result.push_back(Record(LEVEL, \
-		  		  TYPE, \
-			 	  NAME,"","base","file",1, \
-				  10,100,1000,10000,"host" \
-				  ))
+#  define CSTR_RECORD(NAME,LEVEL,TYPE) \
+	  Record(LEVEL, \
+		 TYPE, \
+		 NAME,"","base","file",1 \
+		 )
 #endif
+
+#define PUSH_RECORD(NAME,LEVEL,TYPE) result.push_back(CSTR_RECORD(NAME,LEVEL,TYPE))
 
 struct Empty_Trace_0sec_0usec
 {
@@ -45,8 +46,10 @@ struct Empty_Trace_0sec_0usec
 	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
 	TEST_ASSERT(Test_Exception,t.failure_count()==0);
 	TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 	TEST_ASSERT(Test_Exception,t.sec()==0);
 	TEST_ASSERT(Test_Exception,t.usec()==0);
+#endif
 	TEST_ASSERT(Test_Exception,t.records().size()==2);
     }
 };
@@ -89,8 +92,10 @@ struct Empty_Trace_1sec_1usec_No_Carry
 	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
 	TEST_ASSERT(Test_Exception,t.failure_count()==0);
 	TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 	TEST_ASSERT(Test_Exception,t.sec()==1);
 	TEST_ASSERT(Test_Exception,t.usec()==1);
+#endif
 	TEST_ASSERT(Test_Exception,t.records().size()==2);
     }
 }
@@ -133,8 +138,10 @@ struct Empty_Trace_1sec_1usec_With_Carry
 	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
 	TEST_ASSERT(Test_Exception,t.failure_count()==0);
 	TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 	TEST_ASSERT(Test_Exception,t.sec()==1);
 	TEST_ASSERT(Test_Exception,t.usec()==1);
+#endif
 	TEST_ASSERT(Test_Exception,t.records().size()==2);
     }
 };
@@ -162,8 +169,10 @@ struct Trace_With_One_Failure
 	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
 	TEST_ASSERT(Test_Exception,t.failure_count()==1);
 	TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 	TEST_ASSERT(Test_Exception,t.sec()==0);
 	TEST_ASSERT(Test_Exception,t.usec()==0);
+#endif
 	TEST_ASSERT(Test_Exception,t.records().size()==3);
     }
 };
@@ -191,8 +200,10 @@ struct Trace_With_One_Invalidation
 	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
 	TEST_ASSERT(Test_Exception,t.failure_count()==0);
 	TEST_ASSERT(Test_Exception,t.invalidation_count()==1);
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 	TEST_ASSERT(Test_Exception,t.sec()==0);
 	TEST_ASSERT(Test_Exception,t.usec()==0);
+#endif
 	TEST_ASSERT(Test_Exception,t.records().size()==3);
     }
 };
@@ -221,8 +232,10 @@ struct Trace_With_One_Failed_Check
 	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
 	TEST_ASSERT(Test_Exception,t.failure_count()==0);
 	TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 	TEST_ASSERT(Test_Exception,t.sec()==0);
 	TEST_ASSERT(Test_Exception,t.usec()==0);
+#endif
 	TEST_ASSERT(Test_Exception,t.records().size()==3);
     }
 };
@@ -252,8 +265,10 @@ struct Trace_With_All_Level_Type_Combinations
 	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
 	TEST_ASSERT(Test_Exception,t.failure_count()==7);
 	TEST_ASSERT(Test_Exception,t.invalidation_count()==1);
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 	TEST_ASSERT(Test_Exception,t.sec()==0);
 	TEST_ASSERT(Test_Exception,t.usec()==0);
+#endif
 	TEST_ASSERT(Test_Exception,t.records().size()==13*4+2);
     }
 };
@@ -371,11 +386,98 @@ struct Trace_With_All_Level_Type_Combinations_Times_2
 	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
 	TEST_ASSERT(Test_Exception,t.failure_count()==7*2);
 	TEST_ASSERT(Test_Exception,t.invalidation_count()==1*2);
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 	TEST_ASSERT(Test_Exception,t.sec()==0);
 	TEST_ASSERT(Test_Exception,t.usec()==0);
+#endif
 	TEST_ASSERT(Test_Exception,t.records().size()==(13*4)*2+2);
     }
 };
+
+
+struct Trace_With_Two_Test_Case_Enter_Msgs
+{
+    static ::std::vector< ::diagnostics::Record> records()
+    {
+	using namespace diagnostics;
+
+	::std::vector<Record> result;
+	PUSH_RECORD("trace_with_two_test_case_enter_msgs",LEVEL_TEST,TYPE_TESTCASE_ENTER);
+	PUSH_RECORD("some trace",LEVEL_TEST,TYPE_TRACE);
+	PUSH_RECORD("trace_with_two_test_case_enter_msgs",LEVEL_TEST,TYPE_TESTCASE_ENTER);
+	return result;
+    }
+    
+    static void check(::diagnostics::unittest::Test_Run_Result const & t)
+    {
+	using namespace diagnostics;
+	using namespace unittest;
+
+	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_INCOMPLETE);
+	TEST_ASSERT(Test_Exception,t.failure_count()==0);
+	TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+	TEST_ASSERT(Test_Exception,t.records().size()==2);
+    }
+};
+
+////////////////////////////////////////////////////////////////////////////////
+
+struct Trace_With_No_Test_Case_Enter
+{
+    static ::std::vector< ::diagnostics::Record> records()
+    {
+	using namespace diagnostics;
+
+	::std::vector<Record> result;
+	PUSH_RECORD("some trace",LEVEL_TEST,TYPE_TRACE);
+	return result;
+    }
+    
+    static void check(::diagnostics::unittest::Test_Run_Result const & t)
+    {
+	using namespace diagnostics;
+	using namespace unittest;
+
+	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_EMPTY);
+	TEST_ASSERT(Test_Exception,t.failure_count()==0);
+	TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+	TEST_ASSERT(Test_Exception,t.records().size()==0);
+    }
+};
+
+////////////////////////////////////////////////////////////////////////////////
+
+struct Trace_With_Two_Test_Case_Exits
+{
+    static ::std::vector< ::diagnostics::Record> records()
+    {
+	using namespace diagnostics;
+
+	::std::vector<Record> result;
+	PUSH_RECORD("trace_with_all_level_type_combinations",LEVEL_TEST,TYPE_TESTCASE_ENTER);
+	Trace_With_All_Level_Type_Combinations::inner_records(result);
+	PUSH_RECORD("trace_with_all_level_type_combinations",LEVEL_TEST,TYPE_TESTCASE_EXIT);
+	PUSH_RECORD("trace_with_all_level_type_combinations",LEVEL_TEST,TYPE_TESTCASE_EXIT);
+	return result;
+    }
+    
+    static void check(::diagnostics::unittest::Test_Run_Result const & t)
+    {
+	using namespace diagnostics;
+	using namespace unittest;
+
+	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+	TEST_ASSERT(Test_Exception,t.failure_count()==7);
+	TEST_ASSERT(Test_Exception,t.invalidation_count()==1);
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+	TEST_ASSERT(Test_Exception,t.sec()==0);
+	TEST_ASSERT(Test_Exception,t.usec()==0);
+#endif
+	TEST_ASSERT(Test_Exception,t.records().size()==13*4+2);
+    }
+};
+
+
 
 
 #undef PUSH_RECORD

@@ -11,7 +11,7 @@ UNITTEST_NAMESPACE_BEGIN;
 
 
 Test_Run_Result::Test_Run_Result(Level_t const level,
-				 ::std::vector<Record> const & records)
+				 Records_t const & records)
     : m_abstract_state(STATE_EMPTY),
       m_failure_count(0),
       m_invalidation_count(0),
@@ -211,10 +211,13 @@ DIAGNOSTICS_NAMESPACE_END;
     Records_t::const_iterator cur_rec(records.begin());
     Records_t::const_iterator const end_rec(records.end());
 
-    stream << "Test_Run_Result: " 
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+    stream << "Test_Run_Result [" 
+	   << cur_rec->hostname() << " "
+	   << cur_rec->pid() << "/"
+	   << cur_rec->tid() << "]: "
 	   << cur_rec->name() 
 	   << " (" << level_to_string(r.level());
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
     if(r.abstract_state()==Test_Run_Result::STATE_COMPLETE) {
 	stream << ") in ";
 	/**
@@ -233,10 +236,12 @@ DIAGNOSTICS_NAMESPACE_END;
     else 
 	stream << ") STATE_INCOMPLETE\n";
 #else
-    if(r.abstract_state()==Test_Run_Result::STATE_COMPLETE) 
-	stream << ")\n";
-    else 
-	stream << ") STATE_INCOMPLETE\n";
+    stream << "Test_Run_Result: " 
+	   << cur_rec->name() 
+	   << " (" << level_to_string(r.level())
+	   << (r.abstract_state()==Test_Run_Result::STATE_COMPLETE 
+	       ? ")\n"
+	       : ") STATE_INCOMPLETE\n");
 #endif
     int indentation(2);
     for(++cur_rec;cur_rec!=end_rec;++cur_rec){

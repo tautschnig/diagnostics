@@ -50,6 +50,7 @@ bool Stdio_Interactive_Test_Data_Adaptor::compare(::std::string const & id,::std
     if(original==data) return true;
 
     ::std::cout << "MISSMATCHING ENTRY: ID='" << id << "'" << "proceed ?" << ::std::endl;
+    ::std::cout << data << ::std::endl;
     char c;
     ::std::cin >> c;
     if(c=='Y' || c=='y') {

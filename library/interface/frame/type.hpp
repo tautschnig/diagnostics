@@ -1,10 +1,13 @@
 /**
- * @file
- * $Id: type.hpp,v 1.6 2003/04/22 19:57:19 christian Exp $
+ * @file diagnostics/frame/type.hpp
+ *
+ * @brief [LEVEL:alpha] definition of the message and record types: @ref Type_t
+ *
+ * $Id: type.hpp,v 1.7 2003/04/23 20:58:21 christian Exp $
  *
  * @author Christian Schallhart
  *
- * @brief definition of the message and record types
+ * @test executables/unittest/frame/type.t.cpp
  */
 
 #ifndef DIAGNOSTICS__FRAME__TYPE_HPP__INCLUDE_GUARD
