@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_case_cstr.t.cpp
  * @brief [LEVEL: alpha] testing test_case_cstr.hpp
  *
- * $Id: test_case_cstr.t.cpp,v 1.5 2003/05/20 20:40:13 christian Exp $
+ * $Id: test_case_cstr.t.cpp,v 1.6 2003/08/23 14:44:25 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -47,7 +47,7 @@ void test_function(Test_Data & test_data)
 void normal_composition(Test_Data & test_data) 
 {
     // a test_suite with all variations which are offered by the macros of test_case_cstr.hpp
-    TEST_INTERNAL_BUILD_TEST_SYSTEM("test_suite");
+    TEST_BUILD_TEST_SYSTEM("test_suite");
     TEST_NORMAL_CASE(Test_Function_Object(0),LEVEL_PROD);
     TEST_NORMAL_CASE(Test_Function_Object(1),LEVEL_DEBUG);
     TEST_NORMAL_CASE(Test_Function_Object(2),LEVEL_AUDIT);
@@ -90,7 +90,7 @@ void erronous_composition_attempts(Test_Data & test_data)
 {
     // a test_suite with all variations which are offered by the macros of test_case_cstr.hpp
     // same as in normal_composition.
-    TEST_INTERNAL_BUILD_TEST_SYSTEM("test_suite");
+    TEST_BUILD_TEST_SYSTEM("test_suite");
     TEST_NORMAL_CASE(Test_Function_Object(0),LEVEL_PROD);
     TEST_NORMAL_CASE(Test_Function_Object(1),LEVEL_DEBUG);
     TEST_NORMAL_CASE(Test_Function_Object(2),LEVEL_AUDIT);

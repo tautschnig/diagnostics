@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: pre-alpha] Macros to construct Test_Suites. 
  *
- * $Id: test_case_cstr.hpp,v 1.20 2003/07/28 19:28:55 christian Exp $
+ * $Id: test_case_cstr.hpp,v 1.21 2003/08/23 14:44:25 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -72,13 +72,10 @@
 #include <diagnostics/unittest/build_test_suite.hpp>
 
 /**
- * @brief Builds the @ref diagnostics::unittest::Test_Suite to be used. 
+ * @brief Builds a standard @ref diagnostics::unittest::Test_Suite. 
  *
- * This is an internal macro, used by @ref TEST_SUITE_BEGIN. However,
- * it is used by the module test test_test_case_cstr.cpp. This test
- * depends on the details of this macro. 
  */
-#define TEST_INTERNAL_BUILD_TEST_SYSTEM(NAME) \
+#define TEST_BUILD_TEST_SYSTEM(NAME) \
    ::diagnostics::unittest::Test_Suite* fct_test_suite=     new ::diagnostics::unittest::Test_Suite("fct"); \
    ::diagnostics::unittest::Test_Suite* normal_test_suite=  new ::diagnostics::unittest::Test_Suite("normal"); \
    ::diagnostics::unittest::Test_Suite* abnormal_test_suite=new ::diagnostics::unittest::Test_Suite("abnormal"); \
@@ -106,7 +103,7 @@
 #define TEST_SUITE_BEGIN \
 ::diagnostics::unittest::Test_Suite* build_test_suite() \
 { \
-   TEST_INTERNAL_BUILD_TEST_SYSTEM(TEST_INTERNAL_TO_STRING(TEST_COMPONENT_NAME)); \
+   TEST_BUILD_TEST_SYSTEM(TEST_INTERNAL_TO_STRING(TEST_COMPONENT_NAME)); \
    using namespace :: TEST_COMPONENT_NAMESPACE; \
    using namespace :: TEST_COMPONENT_NAMESPACE :: TEST_NAMESPACE; \
    using namespace :: TEST_COMPONENT_NAMESPACE :: TEST_NAMESPACE :: TEST_COMPONENT_TEST_NAMESPACE
@@ -221,4 +218,11 @@ DIAGNOSTICS_NAMESPACE_END;
   ::diagnostics::unittest::internal::fct_test_case_add((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,::diagnostics::LEVEL_PROD,impl_test_suite)
 
 
+/**
+ * @brief Adds a @ref diagnostics::unittest::Test_Suite
+ *
+ * @param FUNC a procedure which generates the suite or a directly a
+ * suite.
+ */
+#define TEST_ADD_SUITE(FUNC) test_suite->add(FUNC)
 #endif
