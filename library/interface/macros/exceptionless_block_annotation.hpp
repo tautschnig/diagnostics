@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/exceptionless_block_annotation.hpp
  *
- * $Id: exceptionless_block_annotation.hpp,v 1.1 2003/05/17 22:01:47 christian Exp $
+ * $Id: exceptionless_block_annotation.hpp,v 1.2 2003/05/17 22:37:33 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -15,6 +15,8 @@
 // ::diagnostics::logging_facility::log
 #include <diagnostics/frame/logging_facility.hpp>
 
+// DIAGNOSTICS_BASE_CONCAT
+#include <diagnostics/macros/util.hpp>
 
 /**
  * @brief opens a @ref DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT
@@ -59,12 +61,12 @@
  */
 #define DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL,RETHROW,HANDLE_TE_EXLPLICITLY,BASE,NAME,WHAT) \
     } \
-    DIAGNOSTICS_INTERNAL_EXCEPTIONLESS_HANDLE_TE ## HANDLE_TE_EXLPLICITLY(LEVEL,RETHROW) \
+    DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_EXCEPTIONLESS_HANDLE_TE,HANDLE_TE_EXLPLICITLY)(LEVEL,RETHROW) \
     catch(BASE & e) { \
       DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_UNEXPECTED_EXCEPTION,NAME(e),WHAT(e)); \
       if(RETHROW) throw; \
     } \
-     catch(...) { \
+    catch(...) { \
       DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_UNEXPECTED_EXCEPTION,"Unknown Exception",""); \
       if(RETHROW) throw; \
     } } while(false)
