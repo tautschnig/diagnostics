@@ -6,18 +6,37 @@ GUIDELINES:
   the libraries which use it
 
 
-TODO:
+STEP I -- UNITTEST:
+  * Test_Run_Results contains records
+  * Test_System_Core returns Test_Run_Results and Test_List_Results
+      and takes a Test_Suite and a Test_Data object  
+    -  Test_Logger offers Test_Run_Results (detail of the core)
+    -  List_Test_Suite_Traversal and Run_Test_Suite_Traversal are used by the core (detail of the core)
+ * Local_Test_System takes a file_name for the test_data
+    - opens a file_test_data_source
+    - wrapps around a Local_Test_System_adaptor
+    - uses Test_System_Core to run the commands
+    - communicates via cin,cout
+    - no command line means interactive (list and run command)
 
-* finish the controller interface internally, i.e., the log_stream
-  and data handling. 
+STEP II -- SELFTEST
+ * all small classes which do not interact which are testable without plugging them into the logging framework
+        - Test_Run_Result
+        - Test_List_Result
+	- all Loggers
+        - List_Test_Suite_Traversal
+        - Test_Case
+        - Test_Suite
+        - Filter_Test_Data_Source (helper Test_Data_Source)
+        - Record
+        - all macros (helper Logger)
+  * provide integration tests with input/output pairs along with a script. 
 
-* bring the controller to a run-all, interactive and non-interactive
-  (consider the data sets...)
-
-* add diagnostics::exceptions... hmpf, especially, uinttest::exceptions. 
-
-* check all the code for error-handling -- it does not do anything
-  right now. diagnostics is the last resort, if it fails, it 
-  shuts down the process. 
-
-* provide a binary logger
+STEP III: -- close Version 1
+  * misc
+       - stream logger (indentation and error handling)
+       - copy cstr/assignment/clone completion
+       - documentation
+       - factorize internal marshaling
+       - build binary logger
+  
