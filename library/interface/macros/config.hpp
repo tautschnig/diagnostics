@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/config.hpp
  *
- * $Id: config.hpp,v 1.7 2003/05/10 17:22:05 christian Exp $
+ * $Id: config.hpp,v 1.8 2003/05/10 18:28:15 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -33,6 +33,19 @@
 #ifndef DIAGNOSTICS_EXCEPTION_TYPE
 #  define DIAGNOSTICS_EXCEPTION_TYPE ::diagnostics::Exception
 #  include <diagnostics/exception.hpp>
+#  define DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY 0
+#endif
+
+/**
+ * @brief Some errors are directly detected by ::diagnostics (in case
+ * of unittesting) and are expressed in terms of a @ref
+ * Test_Exception. If @ref Test_Exception is not a subtype of @ref
+ * DIAGNOSTICS_EXCEPTION_TYPE, then it should be handled explicitly, i.e.,
+ * @ref DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY should be set to 1.
+ */
+#ifndef DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY
+#  define DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY 1
+#  include <diagnostics/unittest/test_exception.hpp>
 #endif
 
 /**

@@ -4,13 +4,14 @@
  * @brief [LEVEL: alpha] implementation of
  * diagnostics/unittest/test_case_cstr.hpp methods
  *
- * $Id: test_case_cstr.cpp,v 1.3 2003/05/08 14:36:59 christian Exp $
+ * $Id: test_case_cstr.cpp,v 1.4 2003/05/10 18:28:25 christian Exp $
  * 
  * @author Christian Schallhart
  */
 
 #include <diagnostics/unittest/test_case_cstr.hpp>
 
+#include <diagnostics/frame/logging_config.hpp>
 #include <diagnostics/frame/logging_config_exception.hpp>
 #include <diagnostics/logger/file_logger.hpp>
 
@@ -30,6 +31,7 @@ void test_case_cstr_set_initial_loggers(::std::vector<Logger *> & loggers)
 int test_case_cstr_main(int argc,char ** argv,int const debug_level,Test_Suite *const suite)
 try 
    { 
+       Logging_Config::init();
        Local_Test_System test_system(static_cast<Level_t>(debug_level), 
 				     argc,argv,"test/test.dat","test/result.log"); 
        test_system.add(suite); 
