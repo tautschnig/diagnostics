@@ -2,7 +2,7 @@
  * @file executables/unittest/frame/logging_config.t.cpp
  * @brief [LEVEL: alpha] testing @ref Logging_Config
  *
- * $Id: logging_config.t.cpp,v 1.2 2003/04/23 23:16:09 christian Exp $
+ * $Id: logging_config.t.cpp,v 1.3 2003/04/23 23:26:49 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -37,11 +37,15 @@ void register_unregister(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,test_logger->is_closed()==0);
     TEST_ASSERT(Test_Exception,test_logger->records().size()==1);
     TEST_ASSERT(Test_Exception,test_logger->records()[0].type()==TYPE_LOG_OPEN);
+    // line == 1 iff logger is an initial one 
+    TEST_ASSERT(Test_Exception,test_logger->records()[0].line()!=1);
     
     Logging_Config::unregister_logger(test_logger);
     TEST_ASSERT(Test_Exception,test_logger->is_closed()==0);
     TEST_ASSERT(Test_Exception,test_logger->records().size()==2);
     TEST_ASSERT(Test_Exception,test_logger->records()[1].type()==TYPE_LOG_CLOSE);
+    // line == 1 iff logger is an final one 
+    TEST_ASSERT(Test_Exception,test_logger->records()[0].line()!=1);
 }
 
 /**
@@ -58,6 +62,8 @@ void invalid_register_unregister(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,test_logger->is_closed()==0);
     TEST_ASSERT(Test_Exception,test_logger->records().size()==1);
     TEST_ASSERT(Test_Exception,test_logger->records()[0].type()==TYPE_LOG_OPEN);
+    // line == 1 iff logger is an initial one 
+    TEST_ASSERT(Test_Exception,test_logger->records()[0].line()!=1);
 
     // same logger registered twice
     TEST_THROWING_BLOCK_ENTER;
@@ -66,13 +72,14 @@ void invalid_register_unregister(Test_Data & test_data)
     // logger unchanged
     TEST_ASSERT(Test_Exception,test_logger->is_closed()==0);
     TEST_ASSERT(Test_Exception,test_logger->records().size()==1);
-    TEST_ASSERT(Test_Exception,test_logger->records()[0].type()==TYPE_LOG_OPEN);
 
     // unregistering... ok
     Logging_Config::unregister_logger(test_logger);
     TEST_ASSERT(Test_Exception,test_logger->is_closed()==0);
     TEST_ASSERT(Test_Exception,test_logger->records().size()==2);
     TEST_ASSERT(Test_Exception,test_logger->records()[1].type()==TYPE_LOG_CLOSE);
+    // line == 1 iff logger is an final one 
+    TEST_ASSERT(Test_Exception,test_logger->records()[0].line()!=1);
 
     // unregistering a second time
     TEST_THROWING_BLOCK_ENTER;
@@ -81,7 +88,6 @@ void invalid_register_unregister(Test_Data & test_data)
     // logger unchanged
     TEST_ASSERT(Test_Exception,test_logger->is_closed()==0);
     TEST_ASSERT(Test_Exception,test_logger->records().size()==2);
-    TEST_ASSERT(Test_Exception,test_logger->records()[1].type()==TYPE_LOG_CLOSE);
 
     // registering a NULL pointer
     TEST_THROWING_BLOCK_ENTER;
