@@ -2,7 +2,7 @@
  * @file executables/unittest/unittest/std_test_case.t.cpp
  * @brief [LEVEL: alpha] testing @ref Std_Test_Case
  *
- * $Id: std_test_case.t.cpp,v 1.2 2003/04/23 20:58:14 christian Exp $
+ * $Id: std_test_case.t.cpp,v 1.3 2003/04/25 19:54:47 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -133,6 +133,17 @@ void empty_name(Test_Data & test_data)
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 }
 
+/**
+ * @brief [PRO] fct/abnormal: is_testable_at with LEVEL_TEST
+ */
+void is_testable_at_LEVEL_TEST(Test_Data & test_data) 	
+{
+    Test_Test_Case t("name1",2,true,true,false,false);
+    TEST_THROWING_BLOCK_ENTER;
+    t.is_testable_at(LEVEL_TEST);
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+}
+
 
 TESTING_NAMESPACE_END;
 
@@ -146,4 +157,5 @@ ABNORMAL_TEST_CASE(&case_seperator,LEVEL_PROD);
 ABNORMAL_TEST_CASE(&empty_name,LEVEL_PROD);
 ABNORMAL_TEST_CASE(&data_seperator,LEVEL_PROD);
 ABNORMAL_TEST_CASE(&timeout_lt_0,LEVEL_PROD);
+ABNORMAL_TEST_CASE(&is_testable_at_LEVEL_TEST,LEVEL_PROD);
 TEST_SUITE_END;

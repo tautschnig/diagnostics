@@ -2,7 +2,7 @@
  * @file executables/unittest/unittest/test_system/list_test_suite_traversal.t.cpp
  * @brief [LEVEL: alpha] testing @ref List_Test_Suite_Traversal
  *
- * $Id: list_test_suite_traversal.t.cpp,v 1.1 2003/04/23 20:58:16 christian Exp $
+ * $Id: list_test_suite_traversal.t.cpp,v 1.2 2003/04/25 19:54:49 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -27,7 +27,65 @@ void dump_simple_test_suite(Test_Data & test_data)
     
     Test_Suite *s1(simple_test_suite());
 
-    test_data.compare("A",dump_test_suite(s1,"/*",LEVEL_TEST));
+    TEST_ASSERT(Test_Exception,test_data.compare("A",dump_test_suite(s1,"/*",LEVEL_TEST)));
+    TEST_ASSERT(Test_Exception,test_data.compare("A-S2-A",dump_test_suite(s1,"/*/S2/*",LEVEL_TEST)));
+    TEST_ASSERT(Test_Exception,test_data.compare("A-S3-A",dump_test_suite(s1,"/*/S3/*",LEVEL_TEST)));
+    TEST_ASSERT(Test_Exception,test_data.compare("A-A-C1",dump_test_suite(s1,"/*/*/C1",LEVEL_TEST)));
+    TEST_ASSERT(Test_Exception,test_data.compare("A-A-C2",dump_test_suite(s1,"/*/*/C2",LEVEL_TEST)));
+    TEST_ASSERT(Test_Exception,test_data.compare("A-A-A",dump_test_suite(s1,"/*/*/*",LEVEL_TEST)));
+    TEST_ASSERT(Test_Exception,test_data.compare("A-C1",dump_test_suite(s1,"/*/C1",LEVEL_TEST)));
+    TEST_ASSERT(Test_Exception,test_data.compare("A-A",dump_test_suite(s1,"/*/*",LEVEL_TEST)));
+
+    delete s1;
+}
+
+
+void dump_simple_unnamed_test_suite(Test_Data & test_data)
+{
+    
+    Test_Suite *s1(simple_unnamed_test_suite());
+
+    TEST_ASSERT(Test_Exception,test_data.compare("A",dump_test_suite(s1,"/*",LEVEL_TEST)));
+
+    delete s1;
+}
+
+
+void dump_test_suite_all_test_case_variations(Test_Data & test_data)
+{
+    
+    Test_Suite *s1(test_suite_all_test_case_variations());
+
+    TEST_ASSERT(Test_Exception,test_data.compare("A",dump_test_suite(s1,"/*",LEVEL_TEST)));
+    TEST_ASSERT(Test_Exception,test_data.compare("A-S2-A",dump_test_suite(s1,"/*/S2/*",LEVEL_TEST)));
+    TEST_ASSERT(Test_Exception,test_data.compare("A-S3-A",dump_test_suite(s1,"/*/S3/*",LEVEL_TEST)));
+    TEST_ASSERT(Test_Exception,test_data.compare("A-A-name2",dump_test_suite(s1,"/*/*/name2",LEVEL_TEST)));
+    TEST_ASSERT(Test_Exception,test_data.compare("A-A-name3",dump_test_suite(s1,"/*/*/name3",LEVEL_TEST)));
+    TEST_ASSERT(Test_Exception,test_data.compare("A-A-A",dump_test_suite(s1,"/*/*/*",LEVEL_TEST)));
+    TEST_ASSERT(Test_Exception,test_data.compare("A-name2",dump_test_suite(s1,"/*/name2",LEVEL_TEST)));
+    TEST_ASSERT(Test_Exception,test_data.compare("A-A",dump_test_suite(s1,"/*/*",LEVEL_TEST)));
+
+    delete s1;
+}
+
+void dump_and_traverse_simple_test_suite_twice(Test_Data & test_data)
+{
+    
+    Test_Suite *s1(simple_test_suite());
+
+    typedef ::diagnostics::unittest::List_Test_Suite_Traversal::Test_List_Results_t Results_t;
+    Results_t results;
+    ::diagnostics::unittest::List_Test_Suite_Traversal trav(results);
+    
+    trav.traverse(*s1,"/*",LEVEL_TEST);
+    trav.traverse(*s1,"/*",LEVEL_TEST);
+    
+    Results_t::const_iterator cur(results.begin());
+    Results_t::const_iterator const end(results.end());
+    ::std::ostringstream stream;
+    for(;cur!=end;++cur) stream << *cur << '\n';
+
+    TEST_ASSERT(Test_Exception,test_data.compare("twice",stream.str()));
 
     delete s1;
 }
@@ -39,6 +97,9 @@ TESTING_NAMESPACE_END;
 TEST_SUITE_BEGIN("List_Test_Suite_Traversal");
 using namespace testing;
 NORMAL_TEST_CASE(&dump_simple_test_suite,LEVEL_PROD);
+NORMAL_TEST_CASE(&dump_simple_unnamed_test_suite,LEVEL_PROD);
+NORMAL_TEST_CASE(&dump_test_suite_all_test_case_variations,LEVEL_PROD);
+NORMAL_TEST_CASE(&dump_and_traverse_simple_test_suite_twice,LEVEL_PROD);
 //ABNORMAL_TEST_CASE(Incorrect_Trace_Processing<Trace_With_Two_Test_Case_Enter_Msgs>(),LEVEL_PROD);
 TEST_SUITE_END;
 

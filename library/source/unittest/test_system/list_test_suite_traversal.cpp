@@ -38,6 +38,10 @@ void List_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
     ::std::string test_case_path;
     Path_t::const_iterator current(path.begin());
     Path_t::const_iterator const end(path.end());
+    
+    // take care of empty name in the root suite.
+    if(current->size()!=0) test_case_path+=DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR;
+    
     for(;current!=end;++current) test_case_path+= (*current) + DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR;
     test_case_path+=test_case.name();
 

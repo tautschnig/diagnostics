@@ -2,7 +2,7 @@
  * @file executables/unittest/unittest/test_system/test_run_result.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Run_Result
  *
- * $Id: test_run_result.t.cpp,v 1.4 2003/04/24 16:35:11 christian Exp $
+ * $Id: test_run_result.t.cpp,v 1.5 2003/04/25 19:54:49 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -217,87 +217,97 @@ public:
     }
     
 
-    void operator()(Test_Data & test_data) const
-    {
-	Records_t const records(m_record_vector->records());
-	copy_as_whole(records,test_data);
-	manual_copy(records,test_data);
-    }
+    void operator()(Test_Data & test_data) const;
 
 private:
-    void copy_as_whole(Records_t const & orig,Test_Data & test_data) const
-    {
-	// copy as whole here
-	Test_Run_Result result(LEVEL_PROD,orig); 
-	// check the level
-	TEST_ASSERT(Test_Exception,result.level()==LEVEL_PROD);
-	// check the operator<<
-	TEST_ASSERT(Test_Exception,
-		    test_data.compare("result",
-				      ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
-
-	// check the records iteself
-	cmp_records_and_completion(orig,result);
-
-	// copy cstr
-	Test_Run_Result result1(result);
-	TEST_ASSERT(Test_Exception,result==result1);
-	cmp_records_and_completion(orig,result1);
-	// assignment
-	Test_Run_Result result2;
-	TEST_ASSERT(Test_Exception,result!=result2);
-	result2=result;
-	TEST_ASSERT(Test_Exception,result==result2);
-	cmp_records_and_completion(orig,result2);	
-    }
-
-
-    void manual_copy(Records_t const & orig,Test_Data & test_data) const
-    {
-	// empty copy
-	Test_Run_Result result(LEVEL_PROD); 
-	// check the level
-	TEST_ASSERT(Test_Exception,result.level()==LEVEL_PROD); 
-	// really empty?
-	TEST_ASSERT(Test_Exception,result.abstract_state()==Test_Run_Result::STATE_EMPTY); 
-	
-	// do a manual copy just leaving out the last record
-	Const_Iterator_t cur(orig.begin());
-	Const_Iterator_t const end(orig.end()-1);
-	for(;cur!=end;++cur) {
-	    result.add_record(*cur);
-	    // check incomplete state
-	    TEST_ASSERT(Test_Exception,result.abstract_state()==Test_Run_Result::STATE_INCOMPLETE); 
-	}
-	// add last (check for completion (if complete) is in cmp_records_and_completion... by m_record_vector->check)
-	result.add_record(*cur);
-
-	// check operator<<
-	TEST_ASSERT(Test_Exception,
-		    test_data.compare("result",
-				      ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
-
-	// check the records itself 
-	cmp_records_and_completion(orig,result);
-    }
-
+    void copy_as_whole(Records_t const & orig,Test_Data & test_data) const;
+    void manual_copy(Records_t const & orig,Test_Data & test_data) const;
     void cmp_records_and_completion(Records_t const & orig,
-				    Test_Run_Result & result) const
-    {
-	// check the records iteself
-	cmp_records(orig,result.records());
-	// check the derived variables
-	m_record_vector->check(result); 
+				    Test_Run_Result & result) const;
+    void cmp_records(Records_t const & orig,
+		     Records_t const & copy) const;
+};
+
+void Correct_Trace_Processing::operator()(Test_Data & test_data) const
+{
+    Records_t const records(m_record_vector->records());
+    copy_as_whole(records,test_data);
+    manual_copy(records,test_data);
+}
+
+void Correct_Trace_Processing::copy_as_whole(Records_t const & orig,Test_Data & test_data) const
+{
+    // copy as whole here
+    Test_Run_Result result(LEVEL_PROD,orig); 
+    // check the level
+    TEST_ASSERT(Test_Exception,result.level()==LEVEL_PROD);
+    // check the operator<<
+    TEST_ASSERT(Test_Exception,
+		test_data.compare("result",
+				  ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
+
+    // check the records iteself
+    cmp_records_and_completion(orig,result);
+
+    // copy cstr
+    Test_Run_Result result1(result);
+    TEST_ASSERT(Test_Exception,result==result1);
+    cmp_records_and_completion(orig,result1);
+    // assignment
+    Test_Run_Result result2;
+    TEST_ASSERT(Test_Exception,result!=result2);
+    result2=result;
+    TEST_ASSERT(Test_Exception,result==result2);
+    cmp_records_and_completion(orig,result2);	
+}
+
+
+void Correct_Trace_Processing::manual_copy(Records_t const & orig,Test_Data & test_data) const
+{
+    // empty copy
+    Test_Run_Result result(LEVEL_PROD); 
+    // check the level
+    TEST_ASSERT(Test_Exception,result.level()==LEVEL_PROD); 
+    // really empty?
+    TEST_ASSERT(Test_Exception,result.abstract_state()==Test_Run_Result::STATE_EMPTY); 
 	
-	// check whether TYPE_LOG_OPEN and TYPE_LOG_CLOSE are really ignored 
-	result.add_record(CSTR_RECORD("ignored",LEVEL_PROD,TYPE_LOG_OPEN));
-	result.add_record(CSTR_RECORD("ignored",LEVEL_PROD,TYPE_LOG_CLOSE));
-	result.add_record(CSTR_RECORD("ignored",LEVEL_DEBUG,TYPE_LOG_OPEN));
-	result.add_record(CSTR_RECORD("ignored",LEVEL_DEBUG,TYPE_LOG_CLOSE));
-	result.add_record(CSTR_RECORD("ignored",LEVEL_AUDIT,TYPE_LOG_OPEN));
-	result.add_record(CSTR_RECORD("ignored",LEVEL_AUDIT,TYPE_LOG_CLOSE));
-	result.add_record(CSTR_RECORD("ignored",LEVEL_TEST,TYPE_LOG_OPEN));
-	result.add_record(CSTR_RECORD("ignored",LEVEL_TEST,TYPE_LOG_CLOSE));
+    // do a manual copy just leaving out the last record
+    Const_Iterator_t cur(orig.begin());
+    Const_Iterator_t const end(orig.end()-1);
+    for(;cur!=end;++cur) {
+	result.add_record(*cur);
+	// check incomplete state
+	TEST_ASSERT(Test_Exception,result.abstract_state()==Test_Run_Result::STATE_INCOMPLETE); 
+    }
+    // add last (check for completion (if complete) is in cmp_records_and_completion... by m_record_vector->check)
+    result.add_record(*cur);
+
+    // check operator<<
+    TEST_ASSERT(Test_Exception,
+		test_data.compare("result",
+				  ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
+
+    // check the records itself 
+    cmp_records_and_completion(orig,result);
+}
+
+void Correct_Trace_Processing::cmp_records_and_completion(Records_t const & orig,
+							  Test_Run_Result & result) const
+{
+    // check the records iteself
+    cmp_records(orig,result.records());
+    // check the derived variables
+    m_record_vector->check(result); 
+	
+    // check whether TYPE_LOG_OPEN and TYPE_LOG_CLOSE are really ignored 
+    result.add_record(CSTR_RECORD("ignored",LEVEL_PROD,TYPE_LOG_OPEN));
+    result.add_record(CSTR_RECORD("ignored",LEVEL_PROD,TYPE_LOG_CLOSE));
+    result.add_record(CSTR_RECORD("ignored",LEVEL_DEBUG,TYPE_LOG_OPEN));
+    result.add_record(CSTR_RECORD("ignored",LEVEL_DEBUG,TYPE_LOG_CLOSE));
+    result.add_record(CSTR_RECORD("ignored",LEVEL_AUDIT,TYPE_LOG_OPEN));
+    result.add_record(CSTR_RECORD("ignored",LEVEL_AUDIT,TYPE_LOG_CLOSE));
+    result.add_record(CSTR_RECORD("ignored",LEVEL_TEST,TYPE_LOG_OPEN));
+    result.add_record(CSTR_RECORD("ignored",LEVEL_TEST,TYPE_LOG_CLOSE));
 
 #define CHECK_IMPOSSIBLE_ADDING(TYPE) \
 	TEST_THROWING_BLOCK_ENTER; \
@@ -313,45 +323,44 @@ private:
 	result.add_record(CSTR_RECORD("invalid add",LEVEL_TEST,TYPE)); \
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception); 
 
-        CHECK_IMPOSSIBLE_ADDING(TYPE_BLOCK_ENTER);
-        CHECK_IMPOSSIBLE_ADDING(TYPE_BLOCK_EXIT);
-        CHECK_IMPOSSIBLE_ADDING(TYPE_PROCEDURE_ENTER);
-        CHECK_IMPOSSIBLE_ADDING(TYPE_PROCEDURE_EXIT);
-        CHECK_IMPOSSIBLE_ADDING(TYPE_METHOD_ENTER);
-        CHECK_IMPOSSIBLE_ADDING(TYPE_METHOD_EXIT);
-        CHECK_IMPOSSIBLE_ADDING(TYPE_TRACE);
-        CHECK_IMPOSSIBLE_ADDING(TYPE_TRACE_BINARY);
-        CHECK_IMPOSSIBLE_ADDING(TYPE_FAILED_CHECK);
-        CHECK_IMPOSSIBLE_ADDING(TYPE_UNEXPECTED_EXCEPTION);
-        CHECK_IMPOSSIBLE_ADDING(TYPE_WRONG_EXCEPTION);
-        CHECK_IMPOSSIBLE_ADDING(TYPE_MISSING_EXCEPTION);
-        CHECK_IMPOSSIBLE_ADDING(TYPE_TESTCASE_ENTER);
-        CHECK_IMPOSSIBLE_ADDING(TYPE_TESTCASE_EXIT);
+    CHECK_IMPOSSIBLE_ADDING(TYPE_BLOCK_ENTER);
+    CHECK_IMPOSSIBLE_ADDING(TYPE_BLOCK_EXIT);
+    CHECK_IMPOSSIBLE_ADDING(TYPE_PROCEDURE_ENTER);
+    CHECK_IMPOSSIBLE_ADDING(TYPE_PROCEDURE_EXIT);
+    CHECK_IMPOSSIBLE_ADDING(TYPE_METHOD_ENTER);
+    CHECK_IMPOSSIBLE_ADDING(TYPE_METHOD_EXIT);
+    CHECK_IMPOSSIBLE_ADDING(TYPE_TRACE);
+    CHECK_IMPOSSIBLE_ADDING(TYPE_TRACE_BINARY);
+    CHECK_IMPOSSIBLE_ADDING(TYPE_FAILED_CHECK);
+    CHECK_IMPOSSIBLE_ADDING(TYPE_UNEXPECTED_EXCEPTION);
+    CHECK_IMPOSSIBLE_ADDING(TYPE_WRONG_EXCEPTION);
+    CHECK_IMPOSSIBLE_ADDING(TYPE_MISSING_EXCEPTION);
+    CHECK_IMPOSSIBLE_ADDING(TYPE_TESTCASE_ENTER);
+    CHECK_IMPOSSIBLE_ADDING(TYPE_TESTCASE_EXIT);
 
 #undef CHECK_IMPOSSIBLE_ADDING
 
-	// check the records again
-	cmp_records(orig,result.records());
-	// check the derived variables
-	m_record_vector->check(result); 
-    }
+    // check the records again
+    cmp_records(orig,result.records());
+    // check the derived variables
+    m_record_vector->check(result); 
+}
 
 
-    void cmp_records(Records_t const & orig,
-		     Records_t const & copy) const
-    {
-	Const_Iterator_t cur(orig.begin());
-	Const_Iterator_t const end(orig.end());
-	Const_Iterator_t cur2(copy.begin());
-	Const_Iterator_t const end2(copy.end());
-	for(;cur!=end;++cur) {
-	    if(cur->type()==TYPE_LOG_OPEN) continue;
-	    if(cur->type()==TYPE_LOG_CLOSE) continue;
-	    TEST_ASSERT(Test_Exception,*cur==*cur2++);
-	}
-	TEST_ASSERT(Test_Exception,cur2==end2);
+void Correct_Trace_Processing::cmp_records(Records_t const & orig,
+					   Records_t const & copy) const
+{
+    Const_Iterator_t cur(orig.begin());
+    Const_Iterator_t const end(orig.end());
+    Const_Iterator_t cur2(copy.begin());
+    Const_Iterator_t const end2(copy.end());
+    for(;cur!=end;++cur) {
+	if(cur->type()==TYPE_LOG_OPEN) continue;
+	if(cur->type()==TYPE_LOG_CLOSE) continue;
+	TEST_ASSERT(Test_Exception,*cur==*cur2++);
     }
-};
+    TEST_ASSERT(Test_Exception,cur2==end2);
+}
 
 
 /**
@@ -389,75 +398,84 @@ public:
     }
 
 
-    void operator()(Test_Data & test_data) const
-    {
-	Records_t const records(m_record_vector->records());
-	copy_as_whole(records,test_data);
-	manual_copy(records,test_data);
-    }
+    void operator()(Test_Data & test_data) const;
+    
 private:
-    void copy_as_whole(Records_t const & orig,Test_Data & test_data) const
-    {
-	// copy as whole here
-	TEST_THROWING_BLOCK_ENTER;
-	Test_Run_Result result(LEVEL_PROD,orig); 
-	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
-    }
-
-
-    void manual_copy(Records_t const & orig,Test_Data & test_data) const
-    {
-	// empty copy
-	Test_Run_Result result(LEVEL_PROD); 
-	// check the level
-	TEST_ASSERT(Test_Exception,result.level()==LEVEL_PROD); 
-	// really empty?
-	TEST_ASSERT(Test_Exception,result.abstract_state()==Test_Run_Result::STATE_EMPTY); 
-	
-	
-	// do a manual copy just leaving out the last record
-	Const_Iterator_t cur(orig.begin());
-	Const_Iterator_t const end(orig.end()-1);
-	for(;cur!=end;++cur) {
-	    result.add_record(*cur);
-	    // check (in)complete state
-	    TEST_ASSERT(Test_Exception,result.abstract_state()==
-			(cur->type()==TYPE_TESTCASE_EXIT 
-			 ? Test_Run_Result::STATE_COMPLETE 
-			 : Test_Run_Result::STATE_INCOMPLETE)); 
-	}
-
-	// add last -- must fail
-	TEST_THROWING_BLOCK_ENTER;
-	result.add_record(*cur);
-	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
-
-	// check operator<<
-	TEST_ASSERT(Test_Exception,
-		    test_data.compare("result",
-				      ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
-
-	// check the records itself 
-	check_result(orig,result);
-    }
-
+    void copy_as_whole(Records_t const & orig,Test_Data & test_data) const;
+    void manual_copy(Records_t const & orig,Test_Data & test_data) const;
     void check_result(Records_t const & orig,
-		      Test_Run_Result const & result) const
-    {
-	Const_Iterator_t cur(orig.begin());
-	Const_Iterator_t const end(orig.end()-1); // NOT the last one
-	Const_Iterator_t cur2(result.records().begin());
-	Const_Iterator_t const end2(result.records().end());
-	for(;cur!=end;++cur) {
-	    if(cur->type()==TYPE_LOG_OPEN) continue;
-	    if(cur->type()==TYPE_LOG_CLOSE) continue;
-	    TEST_ASSERT(Test_Exception,*cur==*cur2++);
-	}
-	TEST_ASSERT(Test_Exception,cur2==end2);
-	m_record_vector->check(result);
-    }
-
+		      Test_Run_Result const & result) const;
 };
+
+
+void Incorrect_Trace_Processing::operator()(Test_Data & test_data) const
+{
+    Records_t const records(m_record_vector->records());
+    copy_as_whole(records,test_data);
+    manual_copy(records,test_data);
+}
+
+void Incorrect_Trace_Processing::copy_as_whole(Records_t const & orig,Test_Data & test_data) const
+{
+    // copy as whole here
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Run_Result result(LEVEL_PROD,orig); 
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+}
+
+
+void Incorrect_Trace_Processing::manual_copy(Records_t const & orig,Test_Data & test_data) const
+{
+    // empty copy
+    Test_Run_Result result(LEVEL_PROD); 
+    // check the level
+    TEST_ASSERT(Test_Exception,result.level()==LEVEL_PROD); 
+    // really empty?
+    TEST_ASSERT(Test_Exception,result.abstract_state()==Test_Run_Result::STATE_EMPTY); 
+    
+    
+    // do a manual copy just leaving out the last record
+    Const_Iterator_t cur(orig.begin());
+    Const_Iterator_t const end(orig.end()-1);
+    for(;cur!=end;++cur) {
+	result.add_record(*cur);
+	// check (in)complete state
+	TEST_ASSERT(Test_Exception,result.abstract_state()==
+		    (cur->type()==TYPE_TESTCASE_EXIT 
+		     ? Test_Run_Result::STATE_COMPLETE 
+		     : Test_Run_Result::STATE_INCOMPLETE)); 
+    }
+    
+    // add last -- must fail
+    TEST_THROWING_BLOCK_ENTER;
+    result.add_record(*cur);
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+    
+    // check operator<<
+    TEST_ASSERT(Test_Exception,
+		test_data.compare("result",
+				  ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
+    
+    // check the records itself 
+    check_result(orig,result);
+}
+
+void Incorrect_Trace_Processing::check_result(Records_t const & orig,
+					      Test_Run_Result const & result) const
+{
+    Const_Iterator_t cur(orig.begin());
+    Const_Iterator_t const end(orig.end()-1); // NOT the last one
+    Const_Iterator_t cur2(result.records().begin());
+    Const_Iterator_t const end2(result.records().end());
+    for(;cur!=end;++cur) {
+	if(cur->type()==TYPE_LOG_OPEN) continue;
+	if(cur->type()==TYPE_LOG_CLOSE) continue;
+	TEST_ASSERT(Test_Exception,*cur==*cur2++);
+    }
+    TEST_ASSERT(Test_Exception,cur2==end2);
+    m_record_vector->check(result);
+}
+
 
 
 TESTING_NAMESPACE_END;

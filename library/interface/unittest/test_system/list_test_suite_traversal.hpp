@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/list_test_suite_traversal.hpp
  * @brief [LEVEL: alpha] List_Test_Suite_Traversal class
  *
- * $Id: list_test_suite_traversal.hpp,v 1.5 2003/04/23 20:58:24 christian Exp $
+ * $Id: list_test_suite_traversal.hpp,v 1.6 2003/04/25 19:54:54 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -29,8 +29,15 @@ class Test_List_Result;
  * @class List_Test_Suite_Traversal diagnostics/unittest/test_system/list_test_suite_traversal.hpp
  *
  * @brief Provides a Traversal through a @ref Test_Suite which adds
- * Test_List_Result to a vector which describe the visited Test_Cases
- * which match the mask and build-level.
+ * @ref Test_List_Result to a vector which describe the visited
+ * Test_Cases which match the mask and build-level. The path in each
+ * Test_List_Result will can be used to match the corresponding @ref
+ * Test_Case. 
+ *
+ * In particular, if the traversed Test_Suite comes with an
+ * empty-named root-Test_Suite, it is not reflected in the paths (it
+ * is also ignored in the matching algorithm of @ref
+ * Test_Suite_Traversal).
  *
  * @test executables/unittest/unittest/test_system/list_test_suite_traversal.t.cpp
  *

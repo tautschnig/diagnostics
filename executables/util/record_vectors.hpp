@@ -40,37 +40,42 @@ struct Record_Vector
 struct Empty_Trace_0sec_0usec 
     : public Record_Vector
 {
-    virtual Record_Vector* clone() const
-    {
-	return new Empty_Trace_0sec_0usec;
-    }
-
-    virtual ::std::vector< ::diagnostics::Record> records()
-    {
-	using namespace diagnostics;
-
-	::std::vector<Record> result;
-	PUSH_RECORD("empty_test_case_0sec_0usec",LEVEL_TEST,TYPE_TESTCASE_ENTER);
-	PUSH_RECORD("empty_test_case_0sec_0usec",LEVEL_TEST,TYPE_TESTCASE_EXIT);
-	return result;
-    }
-
+    virtual Record_Vector* clone() const;
+    virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false)
-    {
-	using namespace diagnostics;
-	using namespace unittest;
-
-	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
-	TEST_ASSERT(Test_Exception,t.failure_count()==0);
-	TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-	TEST_ASSERT(Test_Exception,t.sec()==0);
-	TEST_ASSERT(Test_Exception,t.usec()==0);
-#endif
-	TEST_ASSERT(Test_Exception,t.records().size()==2);
-    }
+		       bool const logging=false);
 };
+
+Record_Vector* Empty_Trace_0sec_0usec::clone() const
+{
+    return new Empty_Trace_0sec_0usec;
+}
+
+::std::vector< ::diagnostics::Record> Empty_Trace_0sec_0usec::records()
+{
+    using namespace diagnostics;
+    
+    ::std::vector<Record> result;
+    PUSH_RECORD("empty_test_case_0sec_0usec",LEVEL_TEST,TYPE_TESTCASE_ENTER);
+    PUSH_RECORD("empty_test_case_0sec_0usec",LEVEL_TEST,TYPE_TESTCASE_EXIT);
+    return result;
+}
+
+void Empty_Trace_0sec_0usec::check(::diagnostics::unittest::Test_Run_Result const & t,
+				   bool const logging)
+{
+    using namespace diagnostics;
+    using namespace unittest;
+    
+    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(Test_Exception,t.failure_count()==0);
+    TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+    TEST_ASSERT(Test_Exception,t.sec()==0);
+    TEST_ASSERT(Test_Exception,t.usec()==0);
+#endif
+    TEST_ASSERT(Test_Exception,t.records().size()==2);
+}
 
     
 ////////////////////////////////////////////////////////////////////////////////
@@ -78,53 +83,57 @@ struct Empty_Trace_0sec_0usec
 struct Empty_Trace_1sec_1usec_No_Carry 
     : public Record_Vector
 {
-    virtual Record_Vector* clone() const
-    {
-	return new Empty_Trace_1sec_1usec_No_Carry;
-    }
-
-    virtual ::std::vector< ::diagnostics::Record> records()
-    {
-	using namespace diagnostics;
-
-	::std::vector<Record> result;
-	
-	result.push_back(Record(LEVEL_TEST,
-				TYPE_TESTCASE_ENTER,
-				"empty_test_case_1sec_1usec_no_carry","","base","file",1
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-				,10,100,1000,10000,"host"
-#endif
-				));
-	
-	result.push_back(Record(LEVEL_TEST,
-				TYPE_TESTCASE_EXIT,
-				"empty_test_case_1sec_1usec_no_carry","","base","file",1
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-				,10,100,1001,10001,
-				"host"
-#endif
-				));
-	return result;
-    }
-
+    virtual Record_Vector* clone() const;
+    virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false)
-    {
-	using namespace diagnostics;
-	using namespace unittest;
+		       bool const logging=false);
+};
 
-	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
-	TEST_ASSERT(Test_Exception,t.failure_count()==0);
-	TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-	TEST_ASSERT(Test_Exception,t.sec()==1);
-	TEST_ASSERT(Test_Exception,t.usec()==1);
-#endif
-	TEST_ASSERT(Test_Exception,t.records().size()==2);
-    }
+Record_Vector* Empty_Trace_1sec_1usec_No_Carry::clone() const
+{
+    return new Empty_Trace_1sec_1usec_No_Carry;
 }
-;
+
+::std::vector< ::diagnostics::Record> Empty_Trace_1sec_1usec_No_Carry::records()
+{
+    using namespace diagnostics;
+    
+    ::std::vector<Record> result;
+    
+    result.push_back(Record(LEVEL_TEST,
+			    TYPE_TESTCASE_ENTER,
+			    "empty_test_case_1sec_1usec_no_carry","","base","file",1
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+			    ,10,100,1000,10000,"host"
+#endif
+			    ));
+    
+    result.push_back(Record(LEVEL_TEST,
+			    TYPE_TESTCASE_EXIT,
+			    "empty_test_case_1sec_1usec_no_carry","","base","file",1
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+			    ,10,100,1001,10001,
+			    "host"
+#endif
+			    ));
+    return result;
+}
+
+void Empty_Trace_1sec_1usec_No_Carry::check(::diagnostics::unittest::Test_Run_Result const & t,
+					    bool const logging)
+{
+    using namespace diagnostics;
+    using namespace unittest;
+    
+    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(Test_Exception,t.failure_count()==0);
+    TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+    TEST_ASSERT(Test_Exception,t.sec()==1);
+    TEST_ASSERT(Test_Exception,t.usec()==1);
+#endif
+    TEST_ASSERT(Test_Exception,t.records().size()==2);
+}
 
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -132,51 +141,56 @@ struct Empty_Trace_1sec_1usec_No_Carry
 struct Empty_Trace_1sec_1usec_With_Carry 
     : public Record_Vector
 {
-    virtual Record_Vector* clone() const
-    {
-	return new Empty_Trace_1sec_1usec_With_Carry;
-    }
-
-    virtual ::std::vector< ::diagnostics::Record> records()
-    {
-	using namespace diagnostics;
-
-	::std::vector<Record> result;
-	
-	result.push_back(Record(LEVEL_TEST,
-				TYPE_TESTCASE_ENTER,
-				"empty_test_case_1sec_1usec_with_carry","","base","file",1
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-				,10,100,1001,1000*1000-1,"host"
-#endif
-				));
-	
-	result.push_back(Record(LEVEL_TEST,
-				TYPE_TESTCASE_EXIT,
-				"empty_test_case_1sec_1usec_with_carry","","base","file",1
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-				,10,100,1003,0,"host"
-#endif
-				));
-	return result;
-    }
-    
+    virtual Record_Vector* clone() const;
+    virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false)
-    {
-	using namespace diagnostics;
-	using namespace unittest;
-
-	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
-	TEST_ASSERT(Test_Exception,t.failure_count()==0);
-	TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-	TEST_ASSERT(Test_Exception,t.sec()==1);
-	TEST_ASSERT(Test_Exception,t.usec()==1);
-#endif
-	TEST_ASSERT(Test_Exception,t.records().size()==2);
-    }
+		       bool const logging=false);
 };
+
+Record_Vector* Empty_Trace_1sec_1usec_With_Carry::clone() const
+{
+    return new Empty_Trace_1sec_1usec_With_Carry;
+}
+
+::std::vector< ::diagnostics::Record> Empty_Trace_1sec_1usec_With_Carry::records()
+{
+    using namespace diagnostics;
+    
+    ::std::vector<Record> result;
+    
+    result.push_back(Record(LEVEL_TEST,
+			    TYPE_TESTCASE_ENTER,
+			    "empty_test_case_1sec_1usec_with_carry","","base","file",1
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+			    ,10,100,1001,1000*1000-1,"host"
+#endif
+			    ));
+    
+    result.push_back(Record(LEVEL_TEST,
+			    TYPE_TESTCASE_EXIT,
+			    "empty_test_case_1sec_1usec_with_carry","","base","file",1
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+			    ,10,100,1003,0,"host"
+#endif
+			    ));
+    return result;
+}
+
+void Empty_Trace_1sec_1usec_With_Carry::check(::diagnostics::unittest::Test_Run_Result const & t,
+						  bool const logging)
+{
+    using namespace diagnostics;
+    using namespace unittest;
+    
+    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(Test_Exception,t.failure_count()==0);
+    TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+    TEST_ASSERT(Test_Exception,t.sec()==1);
+    TEST_ASSERT(Test_Exception,t.usec()==1);
+#endif
+    TEST_ASSERT(Test_Exception,t.records().size()==2);
+}
 
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -184,75 +198,87 @@ struct Empty_Trace_1sec_1usec_With_Carry
 struct Trace_With_One_Failure 
     : public Record_Vector
 {
-    virtual Record_Vector* clone() const
-    {
-	return new Trace_With_One_Failure;
-    }
-
-    virtual ::std::vector< ::diagnostics::Record> records()
-    {
-	using namespace diagnostics;
-	::std::vector<Record> result;
-	PUSH_RECORD("trace_with_one_failure",LEVEL_TEST,TYPE_TESTCASE_ENTER);
-	PUSH_RECORD("failure",LEVEL_TEST,TYPE_FAILED_ASSERTION);
-	PUSH_RECORD("trace_with_one_failure",LEVEL_TEST,TYPE_TESTCASE_EXIT);
-	return result;
-    }
-    
+    virtual Record_Vector* clone() const;
+    virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false)
-    {
-	using namespace diagnostics;
-	using namespace unittest;
-
-	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
-	TEST_ASSERT(Test_Exception,t.failure_count()==1);
-	TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-	TEST_ASSERT(Test_Exception,t.sec()==0);
-	TEST_ASSERT(Test_Exception,t.usec()==0);
-#endif
-	TEST_ASSERT(Test_Exception,t.records().size()==3);
-    }
+		       bool const logging=false);
 };
+
+
+Record_Vector*  Trace_With_One_Failure::clone() const
+{
+    return new Trace_With_One_Failure;
+}
+
+::std::vector< ::diagnostics::Record> Trace_With_One_Failure::records()
+{
+    using namespace diagnostics;
+    ::std::vector<Record> result;
+    PUSH_RECORD("trace_with_one_failure",LEVEL_TEST,TYPE_TESTCASE_ENTER);
+    PUSH_RECORD("failure",LEVEL_TEST,TYPE_FAILED_ASSERTION);
+    PUSH_RECORD("trace_with_one_failure",LEVEL_TEST,TYPE_TESTCASE_EXIT);
+    return result;
+}
+    
+void Trace_With_One_Failure::check(::diagnostics::unittest::Test_Run_Result const & t,
+				   bool const logging)
+{
+    using namespace diagnostics;
+    using namespace unittest;
+    
+    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(Test_Exception,t.failure_count()==1);
+    TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+    TEST_ASSERT(Test_Exception,t.sec()==0);
+    TEST_ASSERT(Test_Exception,t.usec()==0);
+#endif
+    TEST_ASSERT(Test_Exception,t.records().size()==3);
+}
 
 ////////////////////////////////////////////////////////////////////////////////
 
 struct Trace_With_One_Invalidation 
     : public Record_Vector
 {
-    virtual Record_Vector* clone() const
-    {
-	return new Trace_With_One_Invalidation;
-    }
-
-    virtual ::std::vector< ::diagnostics::Record> records()
-    {
-	using namespace diagnostics;
-
-	::std::vector<Record> result;
-	PUSH_RECORD("trace_with_one_failure",LEVEL_TEST,TYPE_TESTCASE_ENTER);
-	PUSH_RECORD("failed check -- invalidation",LEVEL_TEST,TYPE_FAILED_CHECK);
-	PUSH_RECORD("trace_with_one_failure",LEVEL_TEST,TYPE_TESTCASE_EXIT);
-	return result;
-    }
-    
+    virtual Record_Vector* clone() const;
+    virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false)
-    {
-	using namespace diagnostics;
-	using namespace unittest;
-
-	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
-	TEST_ASSERT(Test_Exception,t.failure_count()==0);
-	TEST_ASSERT(Test_Exception,t.invalidation_count()==1);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-	TEST_ASSERT(Test_Exception,t.sec()==0);
-	TEST_ASSERT(Test_Exception,t.usec()==0);
-#endif
-	TEST_ASSERT(Test_Exception,t.records().size()==3);
-    }
+		       bool const logging=false);
 };
+
+
+Record_Vector* Trace_With_One_Invalidation::clone() const
+{
+    return new Trace_With_One_Invalidation;
+}
+
+::std::vector< ::diagnostics::Record> Trace_With_One_Invalidation::records()
+{
+    using namespace diagnostics;
+    
+    ::std::vector<Record> result;
+    PUSH_RECORD("trace_with_one_failure",LEVEL_TEST,TYPE_TESTCASE_ENTER);
+    PUSH_RECORD("failed check -- invalidation",LEVEL_TEST,TYPE_FAILED_CHECK);
+    PUSH_RECORD("trace_with_one_failure",LEVEL_TEST,TYPE_TESTCASE_EXIT);
+    return result;
+}
+
+void Trace_With_One_Invalidation::check(::diagnostics::unittest::Test_Run_Result const & t,
+					bool const logging)
+{
+    using namespace diagnostics;
+    using namespace unittest;
+    
+    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(Test_Exception,t.failure_count()==0);
+    TEST_ASSERT(Test_Exception,t.invalidation_count()==1);
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+    TEST_ASSERT(Test_Exception,t.sec()==0);
+    TEST_ASSERT(Test_Exception,t.usec()==0);
+#endif
+    TEST_ASSERT(Test_Exception,t.records().size()==3);
+}
 
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -260,78 +286,89 @@ struct Trace_With_One_Invalidation
 struct Trace_With_One_Failed_Check 
     : public Record_Vector
 {
-    virtual Record_Vector* clone() const
-    {
-	return new Trace_With_One_Failed_Check;
-    }
-
-    virtual ::std::vector< ::diagnostics::Record> records()
-    {
-	using namespace diagnostics;
-
-	::std::vector<Record> result;
-	PUSH_RECORD("trace_with_one_failure",LEVEL_TEST,TYPE_TESTCASE_ENTER);
-	PUSH_RECORD("failed check",LEVEL_AUDIT,TYPE_FAILED_CHECK);
-	PUSH_RECORD("trace_with_one_failure",LEVEL_TEST,TYPE_TESTCASE_EXIT);
-	return result;
-    }
-    
+    virtual Record_Vector* clone() const;
+    virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false)
-    {
-	using namespace diagnostics;
-	using namespace unittest;
-
-	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
-	TEST_ASSERT(Test_Exception,t.failure_count()==0);
-	TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-	TEST_ASSERT(Test_Exception,t.sec()==0);
-	TEST_ASSERT(Test_Exception,t.usec()==0);
-#endif
-	TEST_ASSERT(Test_Exception,t.records().size()== (logging ? 2 : 3));
-    }
+		       bool const logging=false);
 };
+
+Record_Vector* Trace_With_One_Failed_Check::clone() const
+{
+    return new Trace_With_One_Failed_Check;
+}
+
+::std::vector< ::diagnostics::Record> Trace_With_One_Failed_Check::records()
+{
+    using namespace diagnostics;
+    
+    ::std::vector<Record> result;
+    PUSH_RECORD("trace_with_one_failure",LEVEL_TEST,TYPE_TESTCASE_ENTER);
+    PUSH_RECORD("failed check",LEVEL_AUDIT,TYPE_FAILED_CHECK);
+    PUSH_RECORD("trace_with_one_failure",LEVEL_TEST,TYPE_TESTCASE_EXIT);
+    return result;
+}
+
+void Trace_With_One_Failed_Check::check(::diagnostics::unittest::Test_Run_Result const & t,
+					bool const logging)
+{
+    using namespace diagnostics;
+    using namespace unittest;
+    
+    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(Test_Exception,t.failure_count()==0);
+    TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+    TEST_ASSERT(Test_Exception,t.sec()==0);
+    TEST_ASSERT(Test_Exception,t.usec()==0);
+#endif
+    TEST_ASSERT(Test_Exception,t.records().size()== (logging ? 2 : 3));
+}
 
 ////////////////////////////////////////////////////////////////////////////////
 
 struct Trace_With_All_Level_Type_Combinations 
     : public Record_Vector
 {
-    virtual Record_Vector* clone() const
-    {
-	return new Trace_With_All_Level_Type_Combinations;
-    }
-
-    static void inner_records(::std::vector< ::diagnostics::Record> & result);
-    
-    virtual ::std::vector< ::diagnostics::Record> records()
-    {
-	using namespace diagnostics;
-
-	::std::vector<Record> result;
-	PUSH_RECORD("trace_with_all_level_type_combinations",LEVEL_TEST,TYPE_TESTCASE_ENTER);
-	inner_records(result);
-	PUSH_RECORD("trace_with_all_level_type_combinations",LEVEL_TEST,TYPE_TESTCASE_EXIT);
-	return result;
-    }
-    
+    virtual Record_Vector* clone() const;
+    virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false)
-    {
-	using namespace diagnostics;
-	using namespace unittest;
-
-	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
-	TEST_ASSERT(Test_Exception,t.failure_count()==7);
-	TEST_ASSERT(Test_Exception,t.invalidation_count()==1);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-	TEST_ASSERT(Test_Exception,t.sec()==0);
-	TEST_ASSERT(Test_Exception,t.usec()==0);
-#endif
-	TEST_ASSERT(Test_Exception,t.records().size()==(logging ? (16+2) : (13*4+2)));
-    }
+		       bool const logging=false);
+    
+    static void inner_records(::std::vector< ::diagnostics::Record> & result);
 };
+
+Record_Vector* Trace_With_All_Level_Type_Combinations::clone() const
+{
+    return new Trace_With_All_Level_Type_Combinations;
+}
+
+
+::std::vector< ::diagnostics::Record> Trace_With_All_Level_Type_Combinations::records()
+{
+    using namespace diagnostics;
+    
+    ::std::vector<Record> result;
+    PUSH_RECORD("trace_with_all_level_type_combinations",LEVEL_TEST,TYPE_TESTCASE_ENTER);
+    inner_records(result);
+    PUSH_RECORD("trace_with_all_level_type_combinations",LEVEL_TEST,TYPE_TESTCASE_EXIT);
+    return result;
+}
+
+void Trace_With_All_Level_Type_Combinations::check(::diagnostics::unittest::Test_Run_Result const & t,
+						   bool const logging)
+{
+    using namespace diagnostics;
+    using namespace unittest;
+    
+    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(Test_Exception,t.failure_count()==7);
+    TEST_ASSERT(Test_Exception,t.invalidation_count()==1);
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+    TEST_ASSERT(Test_Exception,t.sec()==0);
+    TEST_ASSERT(Test_Exception,t.usec()==0);
+#endif
+    TEST_ASSERT(Test_Exception,t.records().size()==(logging ? (16+2) : (13*4+2)));
+}
 
 void Trace_With_All_Level_Type_Combinations::inner_records(::std::vector< ::diagnostics::Record> & result)
 {
@@ -426,146 +463,168 @@ void Trace_With_All_Level_Type_Combinations::inner_records(::std::vector< ::diag
 struct Trace_With_All_Level_Type_Combinations_Times_2 
     : public Record_Vector
 {
-    virtual Record_Vector* clone() const
-    {
-	return new Trace_With_All_Level_Type_Combinations_Times_2;
-    }
-
-    virtual ::std::vector< ::diagnostics::Record> records()
-    {
-	using namespace diagnostics;
-
-	::std::vector<Record> result;
-	PUSH_RECORD("trace_with_all_level_type_combinations_times_2",LEVEL_TEST,TYPE_TESTCASE_ENTER);
-	Trace_With_All_Level_Type_Combinations::inner_records(result);
-	Trace_With_All_Level_Type_Combinations::inner_records(result);
-	PUSH_RECORD("trace_with_all_level_type_combinations_times_2",LEVEL_TEST,TYPE_TESTCASE_EXIT);
-
-	return result;
-    }
-    
+    virtual Record_Vector* clone() const;
+    virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false)
-    {
-	using namespace diagnostics;
-	using namespace unittest;
-
-	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
-	TEST_ASSERT(Test_Exception,t.failure_count()==7*2);
-	TEST_ASSERT(Test_Exception,t.invalidation_count()==1*2);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-	TEST_ASSERT(Test_Exception,t.sec()==0);
-	TEST_ASSERT(Test_Exception,t.usec()==0);
-#endif
-	TEST_ASSERT(Test_Exception,t.records().size()==(logging ? (32+2) : ((13*4)*2+2)));
-    }
+		       bool const logging=false);
 };
+
+Record_Vector* Trace_With_All_Level_Type_Combinations_Times_2::clone() const
+{
+    return new Trace_With_All_Level_Type_Combinations_Times_2;
+}
+
+::std::vector< ::diagnostics::Record> Trace_With_All_Level_Type_Combinations_Times_2::records()
+{
+    using namespace diagnostics;
+    
+    ::std::vector<Record> result;
+    PUSH_RECORD("trace_with_all_level_type_combinations_times_2",LEVEL_TEST,TYPE_TESTCASE_ENTER);
+    Trace_With_All_Level_Type_Combinations::inner_records(result);
+    Trace_With_All_Level_Type_Combinations::inner_records(result);
+    PUSH_RECORD("trace_with_all_level_type_combinations_times_2",LEVEL_TEST,TYPE_TESTCASE_EXIT);
+    
+    return result;
+}
+
+void Trace_With_All_Level_Type_Combinations_Times_2::check(::diagnostics::unittest::Test_Run_Result const & t,
+							   bool const logging)
+{
+    using namespace diagnostics;
+    using namespace unittest;
+    
+    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(Test_Exception,t.failure_count()==7*2);
+    TEST_ASSERT(Test_Exception,t.invalidation_count()==1*2);
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+    TEST_ASSERT(Test_Exception,t.sec()==0);
+    TEST_ASSERT(Test_Exception,t.usec()==0);
+#endif
+    TEST_ASSERT(Test_Exception,t.records().size()==(logging ? (32+2) : ((13*4)*2+2)));
+}
 
 
 struct Trace_With_Two_Test_Case_Enter_Msgs 
     : public Record_Vector
 {
-    virtual Record_Vector* clone() const
-    {
-	return new Trace_With_Two_Test_Case_Enter_Msgs;
-    }
-
-    virtual ::std::vector< ::diagnostics::Record> records()
-    {
-	using namespace diagnostics;
-
-	::std::vector<Record> result;
-	PUSH_RECORD("trace_with_two_test_case_enter_msgs",LEVEL_TEST,TYPE_TESTCASE_ENTER);
-	PUSH_RECORD("some trace",LEVEL_TEST,TYPE_TRACE);
-	PUSH_RECORD("trace_with_two_test_case_enter_msgs",LEVEL_TEST,TYPE_TESTCASE_ENTER);
-	return result;
-    }
-    
+    virtual Record_Vector* clone() const;
+    virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false)
-    {
-	using namespace diagnostics;
-	using namespace unittest;
-
-	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_INCOMPLETE);
-	TEST_ASSERT(Test_Exception,t.failure_count()==0);
-	TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
-	TEST_ASSERT(Test_Exception,t.records().size()==2);
-    }
+		       bool const logging=false);
 };
+
+
+Record_Vector* Trace_With_Two_Test_Case_Enter_Msgs::clone() const
+{
+    return new Trace_With_Two_Test_Case_Enter_Msgs;
+}
+
+::std::vector< ::diagnostics::Record> Trace_With_Two_Test_Case_Enter_Msgs::records()
+{
+    using namespace diagnostics;
+    
+    ::std::vector<Record> result;
+    PUSH_RECORD("trace_with_two_test_case_enter_msgs",LEVEL_TEST,TYPE_TESTCASE_ENTER);
+    PUSH_RECORD("some trace",LEVEL_TEST,TYPE_TRACE);
+    PUSH_RECORD("trace_with_two_test_case_enter_msgs",LEVEL_TEST,TYPE_TESTCASE_ENTER);
+    return result;
+}
+
+void Trace_With_Two_Test_Case_Enter_Msgs::check(::diagnostics::unittest::Test_Run_Result const & t,
+						bool const logging)
+{
+    using namespace diagnostics;
+    using namespace unittest;
+    
+    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_INCOMPLETE);
+    TEST_ASSERT(Test_Exception,t.failure_count()==0);
+    TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+    TEST_ASSERT(Test_Exception,t.records().size()==2);
+}
 
 ////////////////////////////////////////////////////////////////////////////////
 
 struct Trace_With_No_Test_Case_Enter 
     : public Record_Vector
 {
-    virtual Record_Vector* clone() const
-    {
-	return new Trace_With_No_Test_Case_Enter;
-    }
-
-    virtual ::std::vector< ::diagnostics::Record> records()
-    {
-	using namespace diagnostics;
-
-	::std::vector<Record> result;
-	PUSH_RECORD("some trace",LEVEL_TEST,TYPE_TRACE);
-	return result;
-    }
-    
+    virtual Record_Vector* clone() const;
+    virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false)
-    {
-	using namespace diagnostics;
-	using namespace unittest;
-
-	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_EMPTY);
-	TEST_ASSERT(Test_Exception,t.failure_count()==0);
-	TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
-	TEST_ASSERT(Test_Exception,t.records().size()==0);
-    }
+		       bool const logging=false);
 };
+
+
+Record_Vector* Trace_With_No_Test_Case_Enter::clone() const
+{
+    return new Trace_With_No_Test_Case_Enter;
+}
+
+::std::vector< ::diagnostics::Record> Trace_With_No_Test_Case_Enter::records()
+{
+    using namespace diagnostics;
+    
+    ::std::vector<Record> result;
+    PUSH_RECORD("some trace",LEVEL_TEST,TYPE_TRACE);
+    return result;
+}
+
+void Trace_With_No_Test_Case_Enter::check(::diagnostics::unittest::Test_Run_Result const & t,
+					  bool const logging)
+{
+    using namespace diagnostics;
+    using namespace unittest;
+    
+    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_EMPTY);
+    TEST_ASSERT(Test_Exception,t.failure_count()==0);
+    TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+    TEST_ASSERT(Test_Exception,t.records().size()==0);
+}
+
 
 ////////////////////////////////////////////////////////////////////////////////
 
 struct Trace_With_Two_Test_Case_Exits 
     : public Record_Vector
 {
-    virtual Record_Vector* clone() const
-    {
-	return new Trace_With_Two_Test_Case_Exits;
-    }
-
-    virtual ::std::vector< ::diagnostics::Record> records()
-    {
-	using namespace diagnostics;
-
-	::std::vector<Record> result;
-	PUSH_RECORD("trace_with_all_level_type_combinations",LEVEL_TEST,TYPE_TESTCASE_ENTER);
-	Trace_With_All_Level_Type_Combinations::inner_records(result);
-	PUSH_RECORD("trace_with_all_level_type_combinations",LEVEL_TEST,TYPE_TESTCASE_EXIT);
-	PUSH_RECORD("trace_with_all_level_type_combinations",LEVEL_TEST,TYPE_TESTCASE_EXIT);
-	return result;
-    }
-    
+    virtual Record_Vector* clone() const;
+    virtual ::std::vector< ::diagnostics::Record> records();
     virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
-		       bool const logging=false)
-    {
-	using namespace diagnostics;
-	using namespace unittest;
-
-	TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
-	TEST_ASSERT(Test_Exception,t.failure_count()==7);
-	TEST_ASSERT(Test_Exception,t.invalidation_count()==1);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-	TEST_ASSERT(Test_Exception,t.sec()==0);
-	TEST_ASSERT(Test_Exception,t.usec()==0);
-#endif
-	TEST_ASSERT(Test_Exception,t.records().size()==(logging ? 16 : (13*4+2)));
-    }
+		       bool const logging=false);
 };
 
 
+Record_Vector* Trace_With_Two_Test_Case_Exits::clone() const
+{
+    return new Trace_With_Two_Test_Case_Exits;
+}
+
+::std::vector< ::diagnostics::Record> Trace_With_Two_Test_Case_Exits::records()
+{
+    using namespace diagnostics;
+    
+    ::std::vector<Record> result;
+    PUSH_RECORD("trace_with_all_level_type_combinations",LEVEL_TEST,TYPE_TESTCASE_ENTER);
+    Trace_With_All_Level_Type_Combinations::inner_records(result);
+    PUSH_RECORD("trace_with_all_level_type_combinations",LEVEL_TEST,TYPE_TESTCASE_EXIT);
+    PUSH_RECORD("trace_with_all_level_type_combinations",LEVEL_TEST,TYPE_TESTCASE_EXIT);
+    return result;
+}
+
+void Trace_With_Two_Test_Case_Exits::check(::diagnostics::unittest::Test_Run_Result const & t,
+					   bool const logging)
+{
+    using namespace diagnostics;
+    using namespace unittest;
+    
+    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(Test_Exception,t.failure_count()==7);
+    TEST_ASSERT(Test_Exception,t.invalidation_count()==1);
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+    TEST_ASSERT(Test_Exception,t.sec()==0);
+    TEST_ASSERT(Test_Exception,t.usec()==0);
+#endif
+    TEST_ASSERT(Test_Exception,t.records().size()==(logging ? 16 : (13*4+2)));
+}
 
 
 #undef PUSH_RECORD

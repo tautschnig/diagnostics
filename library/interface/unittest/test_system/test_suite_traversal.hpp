@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_suite_traversal.hpp
  * @brief [LEVEL: alpha] Test_Suite_Traversal middle-class
  *
- * $Id: test_suite_traversal.hpp,v 1.7 2003/04/25 18:15:23 christian Exp $
+ * $Id: test_suite_traversal.hpp,v 1.8 2003/04/25 19:54:54 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -38,7 +38,8 @@ class Test_Case;
  * @brief Provides a Traversal through a @ref Test_Suite, whereby it
  * is possible to select Test_Suites and Test_Cases which are going to
  * be visited by a string mask and the build-level they are supposed
- * to work at. Concrete Traversals must implement the hook methods.
+ * to work at (LEVEL_TEST matches all). Concrete Traversals must
+ * implement the hook methods.
  *
  * The traversal order is as follows:
  * @arg visit_hook /S1
@@ -68,6 +69,10 @@ class Test_Case;
  * @arg visit_hook /S1/S3/C2
  * @arg leave_hook /S1/S3
  * @arg leave_hook /S1
+ *
+ * @note There exist nameless Test_Suites. However, they can only be
+ * the root of a Test_Suite-Tree. In such a case, the first element in
+ * the path is an empty string.
  *
  * @test executables/unittest/unittest/test_system/test_suite_traversal.t.cpp
  *
@@ -117,7 +122,13 @@ public:
      * @brief Traverse the @a test_suite and visit all Test_Suites and Test_Cases which
      * have a path that matches the @a mask and which are testable at @a level.
      *
-     * @throw anything
+     * @pre @a mask[0] == @ref DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR
+     * @pre @a mask does not contain a @ref DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATRO
+     * @pre @a mask does not contain two @ref DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR
+     * without any other character inbetween
+     *
+     * @throw anything (since it is potentially overridden...)
+     * @throw Test_System_Exception if the precondition is not met.
      */
     virtual void traverse(Test_Suite const & test_suite,
 			  ::std::string mask,

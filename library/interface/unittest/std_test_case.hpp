@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/std_test_case.hpp
  * @brief [LEVEL: alpha] Std_Test_Case class 
  *
- * $Id: std_test_case.hpp,v 1.6 2003/04/23 20:58:23 christian Exp $
+ * $Id: std_test_case.hpp,v 1.7 2003/04/25 19:54:51 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -123,7 +123,9 @@ public:
      * @brief returns true for @a level if the Test_Case is supposed
      * to succeed at build level @a level 
      *
-     * @throw never
+     * @pre @a level != @ref LEVEL_TEST
+     *
+     * @throw Test_System_Exception
      */
     virtual bool is_testable_at(Level_t const level) const;
 

@@ -4,6 +4,8 @@
 #include <diagnostics/unittest/test_suite.hpp>
 #include <diagnostics/unittest/test_case.hpp>
 
+#include <diagnostics/unittest/test_exception.hpp>
+
 #include "library/source/unittest/name_separators.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -22,6 +24,24 @@ void Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
 				    ::std::string mask,
 				    Level_t const level)
 {
+    // must begin with a '/' (DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR)
+    if(mask[0]!='/') 
+	throw Test_System_Exception("The mask must start with a '" 
+				    DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "'");
+    // is not allowed to conatain '//' (DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR)
+    if(mask.find(DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR)!= ::std::string::npos)
+	throw Test_System_Exception("The mask is not allowed to contain a '" 
+				    DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR "'");
+
+    // is not allowed to contain a CASE_SEPERATOR directly followed by another one.
+    // at the moment, that's the same as the previous check -- but who knows.... the future.
+    if(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR !=
+       DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR)
+	if(mask.find(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
+		     DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR)!= ::std::string::npos)
+	    throw Test_System_Exception("The mask is not allowed to contain a '" 
+					DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
+					"' direclty followed by another one");
     Path_t path;
     traverse(test_suite,mask,path,level);
 }
@@ -76,7 +96,8 @@ void Test_Suite_Traversal::traverse(Test_Case const & test_case,
 				    Path_t const & path,
 				    Level_t const level)
 {
-    if(!test_case.is_testable_at(level) && level!=LEVEL_TEST) return;
+    // order is essential in this test. is_testable_at(LEVEL_TEST) throws!
+    if(level!=LEVEL_TEST && !test_case.is_testable_at(level)) return;
 
     // asterisk or name matches
     if(mask==DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "*" || 
