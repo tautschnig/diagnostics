@@ -1,7 +1,7 @@
 /**
- * @file "library/source/frame/exception.cpp"
+ * @file "library/interface/exception.cpp"
  *
- * $Id: exception.cpp,v 1.7 2003/04/23 20:58:25 christian Exp $
+ * $Id: exception.cpp,v 1.1 2003/04/26 12:48:25 christian Exp $
  *
  * @author Christian Schallhart
  *

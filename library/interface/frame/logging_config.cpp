@@ -1,6 +1,6 @@
 /**
- * @file "library/source/frame/logging_config.cpp"
- * $Id: logging_config.cpp,v 1.2 2003/04/24 01:18:11 christian Exp $
+ * @file "library/interface/frame/logging_config.cpp"
+ * $Id: logging_config.cpp,v 1.1 2003/04/26 12:48:27 christian Exp $
  *
  * @author Christian Schallhart
  *

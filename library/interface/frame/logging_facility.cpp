@@ -1,7 +1,7 @@
 /**
- * @file "library/source/frame/logging_facility.cpp"
+ * @file "library/interface/frame/logging_facility.cpp"
  *
- * $Id: logging_facility.cpp,v 1.11 2003/04/24 01:18:11 christian Exp $
+ * $Id: logging_facility.cpp,v 1.1 2003/04/26 12:48:27 christian Exp $
  *
  * @author Christian Schallhart
  *

@@ -1,7 +1,7 @@
 /**
- * @file "library/source/frame/record.cpp"
+ * @file "library/interface/frame/record.cpp"
  *
- * $Id: record.cpp,v 1.9 2003/04/23 23:19:22 christian Exp $
+ * $Id: record.cpp,v 1.1 2003/04/26 12:48:27 christian Exp $
  *
  * @author Christian Schallhart
  *
