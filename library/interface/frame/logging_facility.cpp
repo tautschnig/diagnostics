@@ -1,7 +1,7 @@
 /**
  * @file "library/interface/frame/logging_facility.cpp"
  *
- * $Id: logging_facility.cpp,v 1.1 2003/04/26 12:48:27 christian Exp $
+ * $Id: logging_facility.cpp,v 1.2 2003/05/10 18:18:02 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -39,8 +39,8 @@ void Logging_Facility::log(Level_t const level,
 			   int const line) 
     try
 {
-    DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD;
-    if(DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED)
+    DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(guard);
+    if(DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED(guard))
 	DIAGNOSTICS_PANIC_LOG_INTERNAL("Recursive Lock: Logging_Facility::log(",
 				       ::std::string(level_to_string(level)) + ","
 				       + type_to_string(type) + ","

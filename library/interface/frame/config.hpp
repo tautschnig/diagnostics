@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/frame/config.hpp
  *
- * $Id: config.hpp,v 1.6 2003/04/23 20:58:21 christian Exp $
+ * $Id: config.hpp,v 1.7 2003/05/10 18:18:02 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -46,6 +46,7 @@ typedef ACE_thread_t Tid_t;
 
 typedef long Sec_t;
 typedef long Usec_t;
+
 
 DIAGNOSTICS_NAMESPACE_END;
 

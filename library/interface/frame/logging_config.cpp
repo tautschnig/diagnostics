@@ -1,6 +1,6 @@
 /**
  * @file "library/interface/frame/logging_config.cpp"
- * $Id: logging_config.cpp,v 1.1 2003/04/26 12:48:27 christian Exp $
+ * $Id: logging_config.cpp,v 1.2 2003/05/10 18:18:02 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -18,8 +18,8 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 
 void Logging_Config::register_logger(Logger * const logger)
 {
-    DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD;
-    if(DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED)
+    DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(guard);
+    if(DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED(guard))
 	throw Logging_Config_Exception("Recursive Lock: in Logging_Config::register_logger");
 
     // Aborts if instance fails (precisely, the internal cstr).
@@ -32,8 +32,8 @@ void Logging_Config::register_logger(Logger * const logger)
 
 void Logging_Config::unregister_logger(Logger * const logger)
 {
-    DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD;
-    if(DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED)
+    DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(guard);
+    if(DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED(guard))
 	throw Logging_Config_Exception("Recursive Lock: in Logging_Config::unregister_logger");
 
     // Aborts if instance fails (precisely, the internal cstr).
@@ -45,8 +45,8 @@ void Logging_Config::unregister_logger(Logger * const logger)
 
 void Logging_Config::init()
 {
-    DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD;
-    if(DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED)
+    DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(guard);
+    if(DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED(guard))
 	throw Logging_Config_Exception("Recursive Lock: in Logging_Config::init");
 
     // Aborts if instance fails (precisely, the internal cstr).
