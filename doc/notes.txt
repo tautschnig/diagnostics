@@ -1,0 +1,23 @@
+
+GUIDELINES:
+
+* no use of annotations in library/interface -- thus the
+  diagnostics can be compiled at another diagnostic-level than
+  the libraries which use it
+
+
+TODO:
+
+* finish the controller interface internally, i.e., the log_stream
+  and data handling. 
+
+* bring the controller to a run-all, interactive and non-interactive
+  (consider the data sets...)
+
+* add diagnostics::exceptions... hmpf, especially, uinttest::exceptions. 
+
+* check all the code for error-handling -- it does not do anything
+  right now. diagnostics is the last resort, if it fails, it 
+  shuts down the process. 
+
+* provide a binary logger
