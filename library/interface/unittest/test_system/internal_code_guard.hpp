@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/internal_code_guard.hpp
  * @brief [LEVEL: pre-alpha] class @ref Internal_Code_Guard
  *
- * $Id: internal_code_guard.hpp,v 1.3 2003/05/21 00:30:48 christian Exp $
+ * $Id: internal_code_guard.hpp,v 1.4 2003/05/21 17:11:08 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -50,7 +50,7 @@ struct Internal_Code_Guard
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
-#define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER do { Internal_Code_Guard internal_code_guard(); { ((void)0)
+#define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER do { ::diagnostics::unittest::Internal_Code_Guard internal_code_guard(); { ((void)0)
 #define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT } } while(false)
 
 #endif
