@@ -1,3 +1,12 @@
+/**
+ * @file diagnostics/marcos/front_end.hpp
+ *
+ * $Id: front_end.hpp,v 1.5 2003/05/11 15:43:47 christian Exp $
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: alpha] Conditional Macros for logging and debuging
+ */
 #ifndef DIAGNOSTICS__MACROS__FRONT_END_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__MACROS__FRONT_END_HPP__INCLUDE_GUARD
 
