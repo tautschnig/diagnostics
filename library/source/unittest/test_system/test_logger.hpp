@@ -2,7 +2,7 @@
  * @file "library/source/unittest/test_system/test_case.hpp"
  * @brief [LEVEL: alpha] Test_Logger Class 
  *
- * $Id: test_logger.hpp,v 1.5 2003/04/24 16:09:52 christian Exp $
+ * $Id: test_logger.hpp,v 1.6 2003/04/25 17:47:35 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -140,21 +140,21 @@ public:
      * @attention In the following postcondition we present all valid
      * transitions. If none of the above implicants is met, a message
      * is written to the @ref DIAGNOSTICS_PANIC_LOG -- and the record
-     * is ignored. '[ADDED]' means that the record has been added to
-     * the Test_Run_Result. '[OPEN]' means that ne
+     * is ignored.
      *
      * @post (PRE.abstract_state() == @ref STATE_PASSIVE 
      *       &&  @a record.type() == @ref TYPE_TESTCASE_ENTER) 
      *       --> POST.abstract_state()== @ref STATE_ACTIVE 
-     *           [a new Test_Run_Result is opened and @a record is added]
+     *           [a new Test_Run_Result is opened and the current @a record is added to it]
      *
      * @post (PRE.abstract_state() == @ref STATE_ACTIVE 
      *       &&  @a record.type() == @ref TYPE_TESTCASE_EXIT) 
      *       --> POST.abstract_state()== @ref STATE_PASSIVE 
-     *           [@a record is added to the current Test_Run_Result, then it is closed]
+     *           [the current @a record is added to the current @ref Test_Run_Result, 
+     *           then the @ref Test_Run_Result is closed]
      *
      * @post (PRE.abstract_state() == @ref STATE_PASSIVE 
-     *       &&  @a record.type() != @ref TYPE_TESTCASE_ENTER) 
+     *       &&  @a record.type() != TYPE_TESTCASE_*) 
      *       --> POST.abstract_state()== @ref STATE_PASSIVE 
      *
      * @post (PRE.abstract_state() == @ref STATE_ACTIVE 
@@ -170,17 +170,17 @@ public:
     virtual void log(Record const & record);
 
     /**
-     * @brief closing -- if abstract_state() == @ref STATE_ACTIVE the
-     * current @ref Test_Run_Result is droped.
+     * @brief closing -- do nothing
      *
-     * @post (PRE.abstract_state() == @ref STATE_ACTIVE) ->
-     *       (POST.abstract_state() == @ref STATE_PASSIVE)
-     *       the current @ref Test_Run_Result is droped
+     * @note In the current usage, the Test_Logger is not receiving
+     * this message, since it is unregistered after testing. However,
+     * if it ever happens, it will do exactly nothing.
      *
      * @throw never
      */
     virtual void close();
     // @}
+
 
     ////////////////////////////////////////////////////////////////////////////////
     /**
