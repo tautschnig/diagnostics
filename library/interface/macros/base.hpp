@@ -176,19 +176,25 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #define DIAGNOSTICS_THROWING_BLOCK_ENTER(LEVEL) \
-     {  \
+     { bool internal__caught_exception=false; \
        try { 
 
 #define DIAGNOSTICS_THROWING_BLOCK_EXIT(LEVEL,EXCEP,RETHROW) \
     } \
-    catch(EXCEP & e) { if(RETHROW) throw; } \
-    catch(DIAGNOSTICS_EXCEPTION_TYPE & e) { \
-      DIAGNOSTICS_LOGGING_FACILITY_LOG(LEVEL,type_wrong_exception,DIAGNOSTICS_EXCEPTION_NAME(e),DIAGNOSTICS_EXCEPTION_WHAT(e)); \
+    catch(EXCEP & e) { internal__caught_exception=true; if(RETHROW) throw;  } \
+    catch(DIAGNOSTICS_EXCEPTION_TYPE & e) { internal__caught_exception=true; \
+      DIAGNOSTICS_LOGGING_FACILITY_LOG(LEVEL, \
+                                       type_wrong_exception, \
+                                       DIAGNOSTICS_EXCEPTION_NAME(e),\
+                                       DIAGNOSTICS_EXCEPTION_WHAT(e) + " [expected " #EXCEP "]"); \
       if(RETHROW) throw; \
     } \
-     catch(...) { \
+     catch(...) { internal__caught_exception=true; \
       DIAGNOSTICS_LOGGING_FACILITY_LOG(LEVEL,type_wrong_exception,"Unknown Exception",""); \
       if(RETHROW) throw; \
+    } \
+    if(!internal__caught_exception) { \
+      DIAGNOSTICS_LOGGING_FACILITY_LOG(LEVEL,type_missing_exception,#EXCEP,""); \
     } }
 
 
