@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/invariance_annotation.hpp
  *
- * $Id: invariance_annotation.hpp,v 1.4 2003/05/20 19:07:41 christian Exp $
+ * $Id: invariance_annotation.hpp,v 1.5 2003/06/09 23:21:30 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -88,33 +88,36 @@ DIAGNOSTICS_NAMESPACE_END;
 	    internal__invariance_guard(this,&Self::m_class_invariance); try { 
 
 
-#define DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE1(LEVEL) \
+#define DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE1(LEVEL,CUSTOM) \
 	      catch(::diagnostics::unittest::Test_Exception & e) { \
 		  DIAGNOSTICS_BASE_LOG(LEVEL, \
 				       ::diagnostics::TYPE_TRACE, \
+                                       CUSTOM, \
 				       ::std::string("Exit by Exception -- Invariance check produced: ") + e.name(), \
 				       e.what()); \
 	      } 
-#define DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE0(LEVEL) 
+#define DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE0(LEVEL,CUSTOM) 
 
-#define DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL,HANDLE_TE_EXLPLICITLY,BASE,NAME,WHAT) \
+#define DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL,CUSTOM,HANDLE_TE_EXLPLICITLY,BASE,NAME,WHAT) \
           } \
           catch(...) { \
               internal__invariance_guard.no_final_check(); \
 	      try { \
 		  this->m_class_invariance(); \
 	      } \
-              DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE,HANDLE_TE_EXLPLICITLY)(LEVEL) \
+              DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE,HANDLE_TE_EXLPLICITLY)((LEVEL),(CUSTOM)) \
 	      catch(BASE & e) { \
-		  DIAGNOSTICS_BASE_LOG(LEVEL, \
+		  DIAGNOSTICS_BASE_LOG((LEVEL), \
 				       ::diagnostics::TYPE_TRACE, \
+                                       (CUSTOM), \
 				       ::std::string("Exit by Exception -- Invariance check produced: ") \
                                        + NAME(e), \
 				       WHAT(e)); \
 	      } \
 	      catch(...){ \
-		  DIAGNOSTICS_BASE_LOG(LEVEL, \
+		  DIAGNOSTICS_BASE_LOG((LEVEL), \
 				       ::diagnostics::TYPE_TRACE, \
+                                       (CUSTOM), \
 				       "Exit by Exception -- Invariance check produced: Unknown Exception", \
 				       ""); \
 	      } \

@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/block_annotation.hpp
  *
- * $Id: block_annotation.hpp,v 1.4 2003/06/09 15:44:12 christian Exp $
+ * $Id: block_annotation.hpp,v 1.5 2003/06/09 23:21:23 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -24,7 +24,7 @@ INTERNAL_NAMESPACE_BEGIN;
  * @brief helper for enter/exit log-messages. Constructor sends the enter,
  * destructor sends the exit record.
  */
-template<Type_t TYPE_ENTER,Type_t TYPE_EXIT,Level_t LEVEL,int LINE>
+template<Type_t TYPE_ENTER,Type_t TYPE_EXIT,Level_t LEVEL,int CUSTOM,int LINE>
 class Block_Guard
 {
 public:
@@ -40,6 +40,7 @@ public:
 	::DIAGNOSTICS_NAMESPACE::Logging_Facility::log
 	      (LEVEL, 
 	       TYPE_ENTER,
+	       CUSTOM,
 	       m_name,
 	       m_what,
 	       m_base_file_name,
@@ -51,6 +52,7 @@ public:
 	::DIAGNOSTICS_NAMESPACE::Logging_Facility::log
 	      (LEVEL, 
 	       TYPE_EXIT,
+	       CUSTOM,
 	       m_name,
 	       m_what,
 	       m_base_file_name,
@@ -80,11 +82,12 @@ DIAGNOSTICS_NAMESPACE_END;
  *
  * @test library/interface/macros/block_annotation.t.cpp
  */
-#define DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL,TYPE_ENTER,TYPE_EXIT,NAME,WHAT) \
+#define DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL,TYPE_ENTER,TYPE_EXIT,CUSTOM,NAME,WHAT) \
           ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Block_Guard< \
                           TYPE_ENTER, \
                           TYPE_EXIT, \
                           LEVEL, \
+                          CUSTOM, \
                           __LINE__ > \
 				diagnostics__internal__block_guard(NAME,WHAT, DIAGNOSTICS_BASE_FILE, __FILE__)
 
@@ -96,8 +99,8 @@ DIAGNOSTICS_NAMESPACE_END;
  *
  * @test library/interface/macros/block_annotation.t.cpp
  */
-#define DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL,TYPE_ENTER,TYPE_EXIT,NAME,WHAT) \
-          do { DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL,TYPE_ENTER,TYPE_EXIT,NAME,WHAT); { 
+#define DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL,TYPE_ENTER,TYPE_EXIT,CUSTOM,NAME,WHAT) \
+          do { DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL,TYPE_ENTER,TYPE_EXIT,CUSTOM,NAME,WHAT); { 
 /**
  * @brief closes a @ref DIAGNOSTICS_BASE_BLOCK_ENTER.
  */

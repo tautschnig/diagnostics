@@ -4,7 +4,7 @@
  * DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT
  *
- * $Id: throwing_block_annotation.t.cpp,v 1.4 2003/05/20 20:39:19 christian Exp $
+ * $Id: throwing_block_annotation.t.cpp,v 1.5 2003/06/09 23:21:35 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -61,7 +61,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	TEST_NO_IMPLICIT_LOGGING_ENTER; \
 	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER;  \
 	throw 5; \
-	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_PROD,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_PROD,10,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT; \
 	TEST_THROWING_BLOCK_EXIT(int); \
  \
@@ -71,14 +71,14 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
  \
 	TEST_NO_IMPLICIT_LOGGING_ENTER; \
 	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
-	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_TEST,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_TEST,20,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT; \
  \
 	TEST_THROWING_BLOCK_ENTER; \
 	TEST_NO_IMPLICIT_LOGGING_ENTER; \
 	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
 	throw 5.5f; \
-	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_DEBUG,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_DEBUG,30,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT; \
 	TEST_THROWING_BLOCK_EXIT(float); \
  \
@@ -86,7 +86,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	TEST_NO_IMPLICIT_LOGGING_ENTER;	 \
 	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
 	throw Test_Exception("what"); \
-	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,40,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT; \
 	TEST_THROWING_BLOCK_EXIT1(Test_Exception,"what");	 \
  \
@@ -94,7 +94,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	TEST_NO_IMPLICIT_LOGGING_ENTER;	 \
 	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
 	throw Test_Exception("huhu"); \
-	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE,int,NAME_INT,WHAT_INT); \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,50,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE,int,NAME_INT,WHAT_INT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT; \
 	TEST_THROWING_BLOCK_EXIT1(Test_Exception,"huhu"); \
  \
@@ -102,7 +102,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	TEST_NO_IMPLICIT_LOGGING_ENTER;	 \
 	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
 	throw Test_Exception("what"); \
-	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT, \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,60, \
                                              Test_Exception, \
                                              PRED_WHAT("other"), \
                                              NAME, \
@@ -115,7 +115,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	TEST_NO_IMPLICIT_LOGGING_ENTER; \
 	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER;  \
 	throw 5; \
-	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_PROD,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_PROD,10,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT; \
 	TEST_EXCEPTIONLESS_BLOCK_EXIT; \
  \
@@ -125,14 +125,14 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
  \
 	TEST_NO_IMPLICIT_LOGGING_ENTER; \
 	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
-	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_TEST,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_TEST,20,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT; \
  \
 	TEST_EXCEPTIONLESS_BLOCK_ENTER; \
 	TEST_NO_IMPLICIT_LOGGING_ENTER; \
 	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
 	throw "bla"; \
-	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_DEBUG,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_DEBUG,30,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT; \
 	TEST_EXCEPTIONLESS_BLOCK_EXIT; \
  \
@@ -140,7 +140,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	TEST_NO_IMPLICIT_LOGGING_ENTER;	 \
 	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
 	throw Test_Exception("what"); \
-	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,40,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT; \
 	TEST_EXCEPTIONLESS_BLOCK_EXIT; \
  \
@@ -148,7 +148,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	TEST_NO_IMPLICIT_LOGGING_ENTER;	 \
 	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
 	throw Test_Exception("huhu"); \
-	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE,int,NAME_INT,WHAT_INT); \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,50,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE,int,NAME_INT,WHAT_INT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT; \
 	TEST_EXCEPTIONLESS_BLOCK_EXIT; \
  \
@@ -156,7 +156,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	TEST_NO_IMPLICIT_LOGGING_ENTER;	 \
 	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
 	throw Test_Exception("what"); \
-	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT, \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,60, \
                                              Test_Exception, \
                                              PRED_WHAT("other"), \
                                              NAME, \

@@ -1,7 +1,7 @@
 /**
  * @file "library/source/frame/logging_implementation.hpp"
  *
- * $Id: logging_implementation.hpp,v 1.5 2003/05/22 14:28:45 christian Exp $
+ * $Id: logging_implementation.hpp,v 1.6 2003/06/09 23:21:40 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -142,6 +142,7 @@ public:
      */
     inline void log(Level_t const level,
 		    Type_t const type,
+		    int const custom,
 		    ::std::string const & name,
 		    ::std::string const & what,
 		    char const * const base_file_name,
@@ -200,27 +201,28 @@ Logging_Implementation* Logging_Implementation::instance()
 ////////////////////////////////////////////////////////////////////////////////
 
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-#  define DIAGNOSTICS_RECORD(level,type,name,what,base_file_name,file_name,line) \
+#  define DIAGNOSTICS_RECORD(level,type,custom,name,what,base_file_name,file_name,line) \
     Sec_t sec; \
     Usec_t usec; \
     Platform::get_time(sec,usec); \
-    Record record(level,type,name,what,base_file_name,file_name,line, \
+    Record record(level,type,custom,name,what,base_file_name,file_name,line, \
 		  m_pid,Platform::get_tid(),sec,usec,m_hostname)
 #else 
-#  define DIAGNOSTICS_RECORD(level,type,name,what,base_file_name,file_name,line) \
-    Record record(level,type,name,what,base_file_name,file_name,line)
+#  define DIAGNOSTICS_RECORD(level,type,custom,name,what,base_file_name,file_name,line) \
+    Record record(level,type,custom,name,what,base_file_name,file_name,line)
 #endif
 
 
 void Logging_Implementation::log(Level_t const level,
 				 Type_t const type,
+				 int const custom,
 				 ::std::string const & name,
 				 ::std::string const & what,
 				 char const * const base_file_name,
 				 char const * const file_name,
 				 int const line)
 {
-    DIAGNOSTICS_RECORD(level,type,name,what,base_file_name,file_name,line);
+    DIAGNOSTICS_RECORD(level,type,custom,name,what,base_file_name,file_name,line);
 
     Loggers_t::iterator current(m_loggers.begin());
     Loggers_t::iterator const end(m_loggers.end());

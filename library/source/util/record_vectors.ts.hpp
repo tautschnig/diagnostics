@@ -41,6 +41,7 @@ struct Record_Vector
 #  define CSTR_RECORD(NAME,LEVEL,TYPE) \
 	  Record(LEVEL, \
 		 TYPE, \
+                 0, \
 		 NAME,"","base","file",1, \
 		 10,100,1000,10000,"host" \
 		 )
@@ -48,6 +49,7 @@ struct Record_Vector
 #  define CSTR_RECORD(NAME,LEVEL,TYPE) \
 	  Record(LEVEL, \
 		 TYPE, \
+                 0, \
 		 NAME,"","base","file",1 \
 		 )
 #endif

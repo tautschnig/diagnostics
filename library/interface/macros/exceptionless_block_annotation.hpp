@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/exceptionless_block_annotation.hpp
  *
- * $Id: exceptionless_block_annotation.hpp,v 1.3 2003/05/20 19:07:40 christian Exp $
+ * $Id: exceptionless_block_annotation.hpp,v 1.4 2003/06/09 23:21:27 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -30,7 +30,7 @@
 
 #define DIAGNOSTICS_INTERNAL_EXCEPTIONLESS_HANDLE_TE1(LEVEL,RETHROW) \
     catch(::diagnostics::unittest::Test_Exception & e) { \
-      DIAGNOSTICS_BASE_LOG(LEVEL,::diagnostics::TYPE_UNEXPECTED_EXCEPTION,e.name(),e.what()); \
+      DIAGNOSTICS_BASE_LOG(LEVEL,::diagnostics::TYPE_UNEXPECTED_EXCEPTION,0,e.name(),e.what()); \
       if(RETHROW) throw; \
     } 
 
@@ -59,15 +59,15 @@
  *
  * @test library/interface/macros/exceptionless_block_annotation.t.cpp
  */
-#define DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL,RETHROW,HANDLE_TE_EXLPLICITLY,BASE,NAME,WHAT) \
+#define DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL,CUSTOM,RETHROW,HANDLE_TE_EXLPLICITLY,BASE,NAME,WHAT) \
     } \
     DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_EXCEPTIONLESS_HANDLE_TE,HANDLE_TE_EXLPLICITLY)(LEVEL,RETHROW) \
     catch(BASE & e) { \
-      DIAGNOSTICS_BASE_LOG(LEVEL,::diagnostics::TYPE_UNEXPECTED_EXCEPTION,NAME(e),WHAT(e)); \
+      DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_UNEXPECTED_EXCEPTION,(CUSTOM),NAME(e),WHAT(e)); \
       if(RETHROW) throw; \
     } \
     catch(...) { \
-      DIAGNOSTICS_BASE_LOG(LEVEL,::diagnostics::TYPE_UNEXPECTED_EXCEPTION,"Unknown Exception",""); \
+      DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_UNEXPECTED_EXCEPTION,(CUSTOM),"Unknown Exception",""); \
       if(RETHROW) throw; \
     } } while(false)
 

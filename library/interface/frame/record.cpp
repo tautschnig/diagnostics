@@ -1,7 +1,7 @@
 /**
  * @file "library/interface/frame/record.cpp"
  *
- * $Id: record.cpp,v 1.1 2003/04/26 12:48:27 christian Exp $
+ * $Id: record.cpp,v 1.2 2003/06/09 23:21:16 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -14,6 +14,7 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 
 Record::Record(Level_t const level,
 	       Type_t const type,
+	       int const custom,
 	       ::std::string const & name,
 	       ::std::string const & what,
 	       char const * const base_file_name,
@@ -30,6 +31,7 @@ Record::Record(Level_t const level,
 	       ) 
     : m_level(level),
       m_type(type),
+      m_custom(custom),
       m_name(name),
       m_what(what),
       m_base_file_name(base_file_name),
@@ -49,6 +51,7 @@ Record::Record(Level_t const level,
 Record::Record(Self const & other) 
     : m_level(other.m_level),
       m_type(other.m_type),
+      m_custom(other.m_custom),
       m_name(other.m_name),
       m_what(other.m_what),
       m_base_file_name(other.m_base_file_name),
@@ -69,6 +72,7 @@ Record & Record::operator=(Self const & other)
 {
     m_level=other.m_level;
     m_type=other.m_type;
+    m_custom=other.m_custom;
     m_name=other.m_name;
     m_what=other.m_what;
     m_base_file_name=other.m_base_file_name;
@@ -88,6 +92,7 @@ bool Record::operator==(Self const & other) const
 {
     return m_level==other.m_level
 	&& m_type==other.m_type
+	&& m_custom==other.m_custom
 	&& m_name==other.m_name
 	&& m_what==other.m_what
 	&& m_base_file_name==other.m_base_file_name
@@ -112,6 +117,7 @@ DIAGNOSTICS_NAMESPACE_END;
     
     stream << level_to_string(record.level()) << " "
 	   << type_to_string(record.type()) << " "
+	   << record.custom() << " " 
 	   << record.name() << " " 
 	   << record.what() << " ["
 	   << record.base_file_name() << " "

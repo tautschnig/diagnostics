@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/check_annotations.hpp
  *
- * $Id: check_annotation.hpp,v 1.2 2003/05/20 19:07:39 christian Exp $
+ * $Id: check_annotation.hpp,v 1.3 2003/06/09 23:21:25 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -28,10 +28,10 @@
  *
  * @test library/interface/macrs/check_annotation.t.cpp
  */
-#define DIAGNOSTICS_BASE_CHECK(LEVEL,NAME,COND,WHAT,ACTION) \
+#define DIAGNOSTICS_BASE_CHECK(LEVEL,CUSTOM,NAME,COND,WHAT,ACTION) \
     do { if(!(COND)) { \
-         DIAGNOSTICS_BASE_LOG(LEVEL,::diagnostics::TYPE_FAILED_CHECK,#NAME,WHAT); \
-         ACTION(LEVEL,NAME,WHAT); \
+         DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_FAILED_CHECK,(CUSTOM),#NAME,(WHAT)); \
+         ACTION((LEVEL),(CUSTOM),NAME,(WHAT)); \
       } \
     } while(false)
 

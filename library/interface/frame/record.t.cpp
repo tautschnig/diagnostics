@@ -2,7 +2,7 @@
  * @file "library/interface/frame/record.t.cpp"
  * @brief [LEVEL: alpha] testing @ref Record
  *
- * $Id: record.t.cpp,v 1.5 2003/05/20 20:39:12 christian Exp $
+ * $Id: record.t.cpp,v 1.6 2003/06/09 23:21:18 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -29,14 +29,14 @@ using namespace unittest;
  */
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 #  define RECORD_1 \
-    Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,"name","what","base","file",1,2,3,4,5,"host")
+    Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"name","what","base","file",1,2,3,4,5,"host")
 #  define RECORD_2 \
-    Record r2(LEVEL_AUDIT,TYPE_TESTCASE_EXIT,"name1","what1","base1","file1",2,3,4,5,6,"host1")
+    Record r2(LEVEL_AUDIT,TYPE_TESTCASE_EXIT,1,"name1","what1","base1","file1",2,3,4,5,6,"host1")
 #else 
 #  define RECORD_1 \
-    Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,"name","what","base","file",1)
+    Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"name","what","base","file",1)
 #  define RECORD_2 \
-    Record r2(LEVEL_AUDIT,TYPE_TESTCASE_EXIT,"name1","what1","base1","file1",2)
+    Record r2(LEVEL_AUDIT,TYPE_TESTCASE_EXIT,1,"name1","what1","base1","file1",2)
 #endif
 
 /**

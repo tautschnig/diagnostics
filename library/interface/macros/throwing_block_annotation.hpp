@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/throwing_block_annotation.hpp
  *
- * $Id: throwing_block_annotation.hpp,v 1.4 2003/05/20 19:07:44 christian Exp $
+ * $Id: throwing_block_annotation.hpp,v 1.5 2003/06/09 23:21:34 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -25,12 +25,13 @@
        try { 
 
 
-#define DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE0(LEVEL,RETHROW,EXCEP) 
+#define DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE0(LEVEL,CUSTOM,RETHROW,EXCEP) 
 
-#define DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE1(LEVEL,RETHROW,EXCEP) \
+#define DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE1(LEVEL,CUSTOM,RETHROW,EXCEP) \
     catch(::diagnostics::unittest::Test_Exception & e) { \
       DIAGNOSTICS_BASE_LOG(LEVEL, \
                            ::diagnostics::TYPE_WRONG_EXCEPTION, \
+                           CUSTOM, \
                            e.name() + ::std::string(" [expected " #EXCEP "]"),\
                            e.what()); \
       if(RETHROW) throw; else internal__caught_exception=true;  \
@@ -45,12 +46,11 @@
  * no log message is generated.
  *
  * If an exception e of type @a EXCEP occurs which does not satisfy @a
- * PRED, then a (@a LEVEL, @ref TYPE_WRONG_EXCEPTION, @a PRED_NAME(e)
- * + " [expected " # @a EXCEP " satisfying " # @a PRED " ]", @a
- * PRED_WHAT(e)) is logged.
+ * PRED, then a (@a LEVEL, @ref TYPE_WRONG_EXCEPTION, @a PRED_NAME(e), @a
+ * PRED_WHAT(e) + " [does not satisfy " #PRED " ]") is logged.
  *
  * If an exception e of a type not being convertible to @a EXCEP but
- * of type @ra BASE occurs, a (@a LEVEL, @ref TYPE_WRONG_EXCEPTION, @a
+ * of type @a BASE occurs, a (@a LEVEL, @ref TYPE_WRONG_EXCEPTION, @a
  * NAME(e) + " [expected " # @a EXCEP "]", @a WHAT(e)) message is
  * logged.
  *
@@ -72,12 +72,13 @@
  *
  * @test library/internal/macros/throwing_block_annotation.t.cpp
  */
-#define DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL,EXCEP,PRED,PRED_NAME,PRED_WHAT,RETHROW,HANDLE_TE_EXLPLICITLY,BASE,NAME,WHAT) \
+#define DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL,CUSTOM,EXCEP,PRED,PRED_NAME,PRED_WHAT,RETHROW,HANDLE_TE_EXLPLICITLY,BASE,NAME,WHAT) \
     } \
     catch(EXCEP & e) { \
       if(!(PRED)) { \
-        DIAGNOSTICS_BASE_LOG(LEVEL, \
+        DIAGNOSTICS_BASE_LOG((LEVEL), \
                              ::diagnostics::TYPE_WRONG_EXCEPTION, \
+                             (CUSTOM), \
                              PRED_NAME(e), \
                              PRED_WHAT(e) + ::std::string(" [does not satisfy " DIAGNOSTICS_BASE_STRINGIZE(PRED) " ]")); \
         if(RETHROW) throw; else internal__caught_exception=true; \
@@ -86,20 +87,21 @@
        if(RETHROW) throw; else internal__caught_exception=true;  \
       } \
     } \
-    DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE,HANDLE_TE_EXLPLICITLY)(LEVEL,RETHROW,EXCEP) \
+    DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE,HANDLE_TE_EXLPLICITLY)((LEVEL),(CUSTOM),(RETHROW),EXCEP) \
     catch(BASE & e) { \
-      DIAGNOSTICS_BASE_LOG(LEVEL, \
+      DIAGNOSTICS_BASE_LOG((LEVEL), \
                            ::diagnostics::TYPE_WRONG_EXCEPTION, \
+                           (CUSTOM), \
                            NAME(e) + ::std::string(" [expected " #EXCEP "]"),\
                            WHAT(e)); \
       if(RETHROW) throw; else internal__caught_exception=true; \
     } \
      catch(...) { \
-      DIAGNOSTICS_BASE_LOG(LEVEL,::diagnostics::TYPE_WRONG_EXCEPTION,"Unknown Exception [expected " #EXCEP "]",""); \
+      DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_WRONG_EXCEPTION,(CUSTOM),"Unknown Exception [expected " #EXCEP "]",""); \
       if(RETHROW) throw; else internal__caught_exception=true;  \
     } \
     if(!internal__caught_exception) { \
-      DIAGNOSTICS_BASE_LOG(LEVEL,::diagnostics::TYPE_MISSING_EXCEPTION,#EXCEP,""); \
+      DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_MISSING_EXCEPTION,(CUSTOM),#EXCEP,""); \
     } } while(false)
 
 

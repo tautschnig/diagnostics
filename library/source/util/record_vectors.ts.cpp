@@ -9,12 +9,13 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 TEST_NAMESPACE_BEGIN;
 
-
+#if 0
 
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 #  define CSTR_RECORD(NAME,LEVEL,TYPE) \
 	  Record(LEVEL, \
 		 TYPE, \
+                 0, \
 		 NAME,"","base","file",1, \
 		 10,100,1000,10000,"host" \
 		 )
@@ -22,8 +23,11 @@ TEST_NAMESPACE_BEGIN;
 #  define CSTR_RECORD(NAME,LEVEL,TYPE) \
 	  Record(LEVEL, \
 		 TYPE, \
+                 0, \
 		 NAME,"","base","file",1 \
 		 )
+#endif
+
 #endif
 
 #define PUSH_RECORD(NAME,LEVEL,TYPE) result.push_back(CSTR_RECORD(NAME,LEVEL,TYPE))
@@ -79,6 +83,7 @@ Record_Vector* Empty_Trace_1sec_1usec_No_Carry::clone() const
     
     result.push_back(Record(LEVEL_TEST,
 			    TYPE_TESTCASE_ENTER,
+			    0,
 			    "empty_test_case_1sec_1usec_no_carry","","base","file",1
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 			    ,10,100,1000,10000,"host"
@@ -87,6 +92,7 @@ Record_Vector* Empty_Trace_1sec_1usec_No_Carry::clone() const
     
     result.push_back(Record(LEVEL_TEST,
 			    TYPE_TESTCASE_EXIT,
+			    0,
 			    "empty_test_case_1sec_1usec_no_carry","","base","file",1
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 			    ,10,100,1001,10001,
@@ -130,6 +136,7 @@ Record_Vector* Empty_Trace_1sec_1usec_With_Carry::clone() const
     
     result.push_back(Record(LEVEL_TEST,
 			    TYPE_TESTCASE_ENTER,
+			    0,
 			    "empty_test_case_1sec_1usec_with_carry","","base","file",1
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 			    ,10,100,1001,1000*1000-1,"host"
@@ -138,6 +145,7 @@ Record_Vector* Empty_Trace_1sec_1usec_With_Carry::clone() const
     
     result.push_back(Record(LEVEL_TEST,
 			    TYPE_TESTCASE_EXIT,
+			    0,
 			    "empty_test_case_1sec_1usec_with_carry","","base","file",1
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 			    ,10,100,1003,0,"host"

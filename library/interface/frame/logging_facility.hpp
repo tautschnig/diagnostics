@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] The @ref Logging_Facility facade
  *
- * $Id: logging_facility.hpp,v 1.12 2003/05/20 19:07:36 christian Exp $
+ * $Id: logging_facility.hpp,v 1.13 2003/06/09 23:21:14 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -77,6 +77,7 @@ public:
      */
     static void log(Level_t const level,
 		    Type_t const type,
+		    int const custom,
 		    ::std::string const & name,
 		    ::std::string const & what,
 		    char const * const base_file_name,
@@ -113,10 +114,11 @@ DIAGNOSTICS_NAMESPACE_END;
  * @param NAME must be convertible to ::std::string (should represent static information)
  * @param WHAT must be convertible to ::std::string (should represent dynamic information)
  */
-#define DIAGNOSTICS_BASE_LOG(LEVEL,TYPE,NAME,WHAT) \
+#define DIAGNOSTICS_BASE_LOG(LEVEL,TYPE,CUSTOM,NAME,WHAT) \
 ::DIAGNOSTICS_NAMESPACE::Logging_Facility::log( \
 (LEVEL), \
 (TYPE),  \
+(CUSTOM), \
 (NAME), \
 (WHAT), \
 DIAGNOSTICS_BASE_FILE, \

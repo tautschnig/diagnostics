@@ -9,7 +9,7 @@
  * wrapers. If they do so, they can use another configuration for
  * their testing while providing complilte-time independence.
  *
- * $Id: local_test_system_backend.hpp,v 1.4 2003/05/22 18:52:23 christian Exp $
+ * $Id: local_test_system_backend.hpp,v 1.5 2003/06/09 23:21:37 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -61,9 +61,9 @@ DIAGNOSTICS_NAMESPACE_END;\
 int main(int argc,char ** argv) \
 { \
     int result; \
-    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_PROCEDURE_ENTER,DIAGNOSTICS_FUNC_NAME,argv[0]); \
+    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_PROCEDURE_ENTER,0,DIAGNOSTICS_FUNC_NAME,argv[0]); \
     result= ::diagnostics::unittest::Local_Test_System_Backend::main(argc,argv,DEBUG__LEVEL__,build_test_suite()); \
-    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_FUNC_NAME,argv[0]); \
+    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_PROCEDURE_EXIT,0,DIAGNOSTICS_FUNC_NAME,argv[0]); \
     return result; \
 } \
 

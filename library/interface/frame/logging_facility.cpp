@@ -1,7 +1,7 @@
 /**
  * @file "library/interface/frame/logging_facility.cpp"
  *
- * $Id: logging_facility.cpp,v 1.2 2003/05/10 18:18:02 christian Exp $
+ * $Id: logging_facility.cpp,v 1.3 2003/06/09 23:21:13 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -32,6 +32,7 @@ void Logging_Facility::panic_log(::std::string const & name,
 
 void Logging_Facility::log(Level_t const level,
 			   Type_t const type,
+			   int const custom,
 			   ::std::string const & name,
 			   ::std::string const & what,
 			   char const * const base_file_name,
@@ -44,6 +45,7 @@ void Logging_Facility::log(Level_t const level,
 	DIAGNOSTICS_PANIC_LOG_INTERNAL("Recursive Lock: Logging_Facility::log(",
 				       ::std::string(level_to_string(level)) + ","
 				       + type_to_string(type) + ","
+				       + internal::to_string(custom) + ","
 				       + name + ","
 				       + what + ","
 				       + base_file_name + ","
@@ -54,7 +56,7 @@ void Logging_Facility::log(Level_t const level,
     // aborts if instance fails (precisely, the internal cstr)
     // should not throw at all -- since the loggers should not throw. 
     INTERNAL_NAMESPACE::Logging_Implementation::instance()->log
-	(level,type,name,what,base_file_name,file_name,line);
+	(level,type,custom,name,what,base_file_name,file_name,line);
 }
 catch(...)
 {
@@ -62,6 +64,7 @@ catch(...)
     DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected exception in Logging_Facility::log(",
 				   (::std::string(level_to_string(level)) + ","
 				    + type_to_string(type) + ","
+				    + internal::to_string(custom) + ","
 				    + name + ","
 				    + what + ","
 				    + base_file_name + ","

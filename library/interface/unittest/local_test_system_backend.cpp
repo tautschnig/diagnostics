@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref Local_Test_System_Backend
  *
- * $Id: local_test_system_backend.cpp,v 1.5 2003/05/22 18:52:22 christian Exp $
+ * $Id: local_test_system_backend.cpp,v 1.6 2003/06/09 23:21:36 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -46,12 +46,12 @@ int Local_Test_System_Backend::main(int const argc,char const * const * const ar
 	} 
     catch(::diagnostics::Exception & e) { 
 	DIAGNOSTICS_PANIC_LOG(e.name(),e.what());
-	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,e.name(),e.what());
+	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,0,e.name(),e.what());
 	result=-1;
     }
     catch(...) { 
 	DIAGNOSTICS_PANIC_LOG("Unknown Exception","");
-	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,"Unknown Exception","");
+	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,0,"Unknown Exception","");
 	result=-1;
     }
     return result; 

@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] The @ref Record class
  *
- * $Id: record.hpp,v 1.11 2003/05/07 22:23:39 christian Exp $
+ * $Id: record.hpp,v 1.12 2003/06/09 23:21:17 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -78,6 +78,7 @@ public:
      */
     Record(Level_t const level,
 	   Type_t const type,
+	   int const custom,
 	   ::std::string const & name,
 	   ::std::string const & what,
 	   char const * const base_file_name,
@@ -131,6 +132,8 @@ public:
     inline ::std::string const & base_file_name() const { return m_base_file_name; }
     inline ::std::string const & file_name()    const   { return m_file_name; }
     inline int                   line()         const   { return m_line; }
+    inline int                   custom()       const   { return m_custom; }
+    
 						
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
     inline Pid_t                 pid()          const   { return m_pid; }
@@ -149,6 +152,7 @@ public:
 private:
     Level_t m_level;
     Type_t m_type;
+    int m_custom;
     ::std::string m_name;
     ::std::string m_what;
     ::std::string m_base_file_name;

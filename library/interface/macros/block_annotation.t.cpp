@@ -3,7 +3,7 @@
  * [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_BLOCK_EXIT
  *
- * $Id: block_annotation.t.cpp,v 1.5 2003/06/09 15:44:13 christian Exp $
+ * $Id: block_annotation.t.cpp,v 1.6 2003/06/09 23:21:24 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -50,15 +50,15 @@ void block_guard(Test_Data & data)
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     using ::diagnostics::internal::Block_Guard;
     {
-	Block_Guard<TYPE_TRACE,TYPE_TRACE_BINARY,LEVEL_PROD,1> guard("name","what","base","file");
+	Block_Guard<TYPE_TRACE,TYPE_TRACE_BINARY,LEVEL_PROD,0,1> guard("name","what","base","file");
     }
     {
-	Block_Guard<TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,LEVEL_DEBUG,2> guard("name1","what1","base1","file1");
+	Block_Guard<TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,LEVEL_DEBUG,0,2> guard("name1","what1","base1","file1");
     }
 
     {
-	Block_Guard<TYPE_TRACE,TYPE_TRACE_BINARY,LEVEL_PROD,1> guard("name","what","base","file");
-	Block_Guard<TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,LEVEL_DEBUG,2> guard1("name1","what1","base1","file1");
+	Block_Guard<TYPE_TRACE,TYPE_TRACE_BINARY,LEVEL_PROD,0,1> guard("name","what","base","file");
+	Block_Guard<TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,LEVEL_DEBUG,0,2> guard1("name1","what1","base1","file1");
     }
     TEST_NO_IMPLICIT_LOGGING_EXIT;
 
@@ -108,16 +108,16 @@ void block_guard_macro(Test_Data & data)
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     using ::diagnostics::internal::Block_Guard;
     {
-	DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_PROD,TYPE_TRACE,TYPE_TRACE_BINARY,"name","what");
+	DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_PROD,TYPE_TRACE,TYPE_TRACE_BINARY,10,"name","what");
     }
     {
-	DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_DEBUG,TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,"name1","what1");
+	DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_DEBUG,TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,1000,"name1","what1");
     }
 
     {
-	DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_PROD,TYPE_TRACE,TYPE_TRACE_BINARY,"name","what"); 
+	DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_PROD,TYPE_TRACE,TYPE_TRACE_BINARY,10,"name","what"); 
 	{
-	    DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_DEBUG,TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,"name1","what1");
+	    DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_DEBUG,TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,1000,"name1","what1");
 	}
     }
     TEST_NO_IMPLICIT_LOGGING_EXIT;
@@ -165,8 +165,8 @@ void block_enter_exit(Test_Data & data)
     Logging_Config::register_logger(logger);
 
     TEST_NO_IMPLICIT_LOGGING_ENTER;
-    DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_AUDIT,TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,"name","what");
-    DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_DEBUG,TYPE_METHOD_ENTER,TYPE_METHOD_EXIT,"name1","what1");
+    DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_AUDIT,TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,10,"name","what");
+    DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_DEBUG,TYPE_METHOD_ENTER,TYPE_METHOD_EXIT,1000,"name1","what1");
     DIAGNOSTICS_BASE_BLOCK_EXIT;
     DIAGNOSTICS_BASE_BLOCK_EXIT;
     TEST_NO_IMPLICIT_LOGGING_EXIT;

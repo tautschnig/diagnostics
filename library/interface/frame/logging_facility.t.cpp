@@ -2,7 +2,7 @@
  * @file "library/interface/frame/logging_facility.t.cpp"
  * @brief [LEVEL: alpha] testing @ref Logging_Facility
  *
- * $Id: logging_facility.t.cpp,v 1.8 2003/05/20 20:39:12 christian Exp $
+ * $Id: logging_facility.t.cpp,v 1.9 2003/06/09 23:21:15 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -40,7 +40,7 @@ void register_send_unregister(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
     TEST_ASSERT(Test_Exception,dummy_logger->records().size()==0);
 
-    Logging_Facility::log(LEVEL_DEBUG,TYPE_TRACE_BINARY,"name2","what2","base2","file2",3);
+    Logging_Facility::log(LEVEL_DEBUG,TYPE_TRACE_BINARY,0,"name2","what2","base2","file2",3);
     TEST_ASSERT(Test_Exception,dummy_logger->records().size()==0);
 
     Logging_Config::register_logger(dummy_logger);
@@ -48,12 +48,13 @@ void register_send_unregister(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,dummy_logger->records().size()==1);
     TEST_ASSERT(Test_Exception,dummy_logger->records()[0].type()==TYPE_LOG_OPEN);
     
-    Logging_Facility::log(LEVEL_AUDIT,TYPE_TRACE,"name","what","base","file",1);
+    Logging_Facility::log(LEVEL_AUDIT,TYPE_TRACE,0,"name","what","base","file",1);
     TEST_ASSERT(Test_Exception,dummy_logger->records().size()==2);
     {
 	Record const & r(dummy_logger->records()[1]);
 	TEST_ASSERT(Test_Exception,r.level()==LEVEL_AUDIT);
 	TEST_ASSERT(Test_Exception,r.type()==TYPE_TRACE);
+	TEST_ASSERT(Test_Exception,r.custom()==0);
 	TEST_ASSERT(Test_Exception,r.name()=="name");
 	TEST_ASSERT(Test_Exception,r.what()== "what");
 	TEST_ASSERT(Test_Exception,r.base_file_name()=="base");
@@ -62,12 +63,13 @@ void register_send_unregister(Test_Data & test_data)
     }
     
 
-    Logging_Facility::log(LEVEL_DEBUG,TYPE_TRACE_BINARY,"name1","what1","base1","file1",2);
+    Logging_Facility::log(LEVEL_DEBUG,TYPE_TRACE_BINARY,1,"name1","what1","base1","file1",2);
     TEST_ASSERT(Test_Exception,dummy_logger->records().size()==3);
     {
 	Record const & r(dummy_logger->records()[2]);
 	TEST_ASSERT(Test_Exception,r.level()==LEVEL_DEBUG);
 	TEST_ASSERT(Test_Exception,r.type()==TYPE_TRACE_BINARY);
+	TEST_ASSERT(Test_Exception,r.custom()==1);
 	TEST_ASSERT(Test_Exception,r.name()=="name1");
 	TEST_ASSERT(Test_Exception,r.what()== "what1");
 	TEST_ASSERT(Test_Exception,r.base_file_name()=="base1");
@@ -80,7 +82,7 @@ void register_send_unregister(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,dummy_logger->records().size()==4);
     TEST_ASSERT(Test_Exception,dummy_logger->records()[3].type()==TYPE_LOG_CLOSE);
 
-    Logging_Facility::log(LEVEL_DEBUG,TYPE_TRACE_BINARY,"name2","what2","base2","file2",3);
+    Logging_Facility::log(LEVEL_DEBUG,TYPE_TRACE_BINARY,0,"name2","what2","base2","file2",3);
     TEST_ASSERT(Test_Exception,dummy_logger->records().size()==4);
 }
 
@@ -88,7 +90,7 @@ void register_send_unregister(Test_Data & test_data)
 void log_1024_1024(Test_Data & data)
 {
     for(int i=0;i<1024*1024;++i)
-	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_TRACE,"xxx","YY");
+	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_TRACE,0,"xxx","YY");
 }
 
 
