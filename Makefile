@@ -78,7 +78,21 @@ DOXY_MACRO_PREDEFINED=DEBUG__LEVEL__=2  #DIAGNOSTICS_USE_ACE=1
 
 include $(ENV_LIB_ROOT)/makefiles/framework/Makefile.postludium
 
+.PHONY: rega regd regb reg
 
+rega: $(addprefix $(audit_dir_t)/,$(cc_lib_t_cpp_with_path:.cpp=)) \
+      $(addprefix $(audit_dir_t)/,$(cc_lib_interface_t_cpp_with_path:.cpp=)) 
+	for i in $? ; do command $$i run "/*" ; done
+
+regd: $(addprefix $(debug_dir_t)/,$(cc_lib_t_cpp_with_path:.cpp=)) \
+      $(addprefix $(debug_dir_t)/,$(cc_lib_interface_t_cpp_with_path:.cpp=)) 
+	for i in $? ; do command $$i run "/*" ; done
+
+regb: $(addprefix $(binary_dir_t)/,$(cc_lib_t_cpp_with_path:.cpp=)) \
+      $(addprefix $(binary_dir_t)/,$(cc_lib_interface_t_cpp_with_path:.cpp=)) 
+	for i in $? ; do command $$i run "/*" ; done
+
+reg: rega regd regb
 
 # Local Variables:
 # mode:makefile
