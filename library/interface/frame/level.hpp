@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] definition of the diagnostic levels: @ref Level_t
  *
- * $Id: level.hpp,v 1.10 2003/05/11 12:45:41 christian Exp $
+ * $Id: level.hpp,v 1.11 2003/05/26 12:02:28 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -77,6 +77,9 @@ typedef enum {
      * should use this diagnostic level. 
      */
     LEVEL_TEST=3
+    /**
+     *
+     */
 } Level_t;
 
 /**
