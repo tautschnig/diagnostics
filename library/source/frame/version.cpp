@@ -3,15 +3,17 @@
 
 namespace 
 {
-    static char const log[]="$Log: version.cpp,v $
-    static char const log[]="Revision 1.1  2003/04/21 00:00:55  christian
-    static char const log[]="init
-    static char const log[]="";
+    static char const log[]="\
+$Log: version.cpp,v $
+Revision 1.2  2003/04/21 00:01:59  christian
+init
+ \
+";
 }
 
 
 char const * diagnostics_version()
 {
-    return "$Id: version.cpp,v 1.1 2003/04/21 00:00:55 christian Exp $";
+    return "$Id: version.cpp,v 1.2 2003/04/21 00:01:59 christian Exp $";
 }
 
