@@ -130,7 +130,7 @@ void Test_Run_Result::add_record(Record const & record)
 		}
 		else {
 		    m_sec-=m_records[0].sec()+1;
-		    m_usec=1000*1000-(m_records[0].usec()-m_usec);
+		    m_usec=1000*1000-m_records[0].usec()+m_usec;
 		}
 #endif
 	    }
