@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_exception.hpp
  * @brief [LEVEL: alpha] @ref Test_Exception and @ref Test_System_Exception classes 
  *
- * $Id: test_exception.hpp,v 1.6 2003/04/27 13:23:20 christian Exp $
+ * $Id: test_exception.hpp,v 1.7 2003/05/16 12:05:46 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -44,6 +44,11 @@ public:
     /**
      * @throw never
      */
+    virtual ~Test_Exception();
+    
+    /**
+     * @throw never
+     */
     virtual char const * name() const;
 };
 
@@ -70,6 +75,12 @@ public:
 	Std_Exception(what)
     {
     }
+
+    /**
+     * @throw never
+     */
+    virtual ~Test_System_Exception();
+
     /**
      * @throw never
      */

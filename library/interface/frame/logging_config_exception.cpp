@@ -1,6 +1,6 @@
 /**
  * @file "library/interface/frame/logging_config_exception.cpp"
- * $Id: logging_config_exception.cpp,v 1.1 2003/04/26 12:48:27 christian Exp $
+ * $Id: logging_config_exception.cpp,v 1.2 2003/05/16 12:05:40 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -10,6 +10,11 @@
 #include <diagnostics/frame/logging_config_exception.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
+
+Logging_Config_Exception::~Logging_Config_Exception()
+{
+}
+
 
 char const * Logging_Config_Exception::name() const 
 {

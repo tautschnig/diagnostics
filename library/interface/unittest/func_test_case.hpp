@@ -4,7 +4,7 @@
  * @brief [LEVEL: alpha] Func_Test_Case class and @ref
  * create_func_test_case builder.
  *
- * $Id: func_test_case.hpp,v 1.9 2003/05/08 14:56:19 christian Exp $
+ * $Id: func_test_case.hpp,v 1.10 2003/05/16 12:05:42 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -96,6 +96,11 @@ public:
 		   bool const testable_at_prod,
 		   bool const testable_at_debug,
 		   bool const testable_at_audit);
+
+    /**
+     * @throw never
+     */
+    virtual ~Func_Test_Case();
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////
@@ -143,6 +148,12 @@ void Func_Test_Case<FUNC>::run(Test_Data & test_data) const
 {
     m_func(test_data);
 }
+
+template<typename FUNC>
+Func_Test_Case<FUNC>::~Func_Test_Case()
+{
+}
+
 
 /**
  * @brief wrapper for the cstr to get rid of explicit template

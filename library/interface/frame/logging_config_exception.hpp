@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] The @ref Logging_Config_Exception class
  *
- * $Id: logging_config_exception.hpp,v 1.1 2003/04/24 01:18:00 christian Exp $
+ * $Id: logging_config_exception.hpp,v 1.2 2003/05/16 12:05:41 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -45,6 +45,11 @@ public:
 	: Super(what)
     {
     }
+
+    /**
+     * @throw never
+     */
+    virtual ~Logging_Config_Exception();
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////

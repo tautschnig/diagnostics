@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/filter_test_data.cpp
  * @brief [LEVEL: alpha] implementation of @ref Filter_Test_Data class
  *
- * $Id: filter_test_data.cpp,v 1.1 2003/04/28 17:54:13 christian Exp $
+ * $Id: filter_test_data.cpp,v 1.2 2003/05/16 12:05:47 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -12,6 +12,11 @@
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
+
+Filter_Test_Data::~Filter_Test_Data()
+{
+}
+
 
 Filter_Test_Data::Filter_Test_Data() :
     m_prefix(""),

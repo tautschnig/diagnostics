@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/read_only_test_data_adaptor.cpp
  * @brief [LEVEL: alpha] implementation of @ref Read_Only_Test_Data_Adaptor class
  *
- * $Id: read_only_test_data_adaptor.cpp,v 1.2 2003/04/28 18:27:12 christian Exp $
+ * $Id: read_only_test_data_adaptor.cpp,v 1.3 2003/05/16 12:05:49 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -14,6 +14,10 @@
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
+
+Read_Only_Test_Data_Adaptor::~Read_Only_Test_Data_Adaptor()
+{
+}
 
 
 Read_Only_Test_Data_Adaptor::Read_Only_Test_Data_Adaptor() 

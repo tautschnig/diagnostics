@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/std_test_case.hpp
  * @brief [LEVEL: alpha] @ref Std_Test_Case class 
  *
- * $Id: std_test_case.hpp,v 1.8 2003/04/27 13:23:20 christian Exp $
+ * $Id: std_test_case.hpp,v 1.9 2003/05/16 12:05:44 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -92,6 +92,11 @@ protected:
 		  bool const testable_at_prod,
 		  bool const testable_at_debug,
 		  bool const testable_at_audit);
+
+    /**
+     * @throw never
+     */
+    virtual ~Std_Test_Case();
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////

@@ -3,7 +3,7 @@
  * @brief [LEVEL: alpha] implementation of @ref Test_Exception and
  * @ref Test_System_Exception classes
  *
- * $Id: test_exception.cpp,v 1.3 2003/04/27 23:50:43 christian Exp $
+ * $Id: test_exception.cpp,v 1.4 2003/05/16 12:05:45 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -12,6 +12,14 @@
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
+
+Test_Exception::~Test_Exception()
+{
+}
+
+Test_System_Exception::~Test_System_Exception()
+{
+}
 
 char const * Test_Exception::name() const
 {

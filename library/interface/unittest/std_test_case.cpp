@@ -2,7 +2,7 @@
  * @file library/interface/unittest/std_test_case.cpp
  * @brief [LEVEL: alpha] Implementation of @ref Std_Test_Case
  *
- * $Id: std_test_case.cpp,v 1.4 2003/05/06 12:02:47 christian Exp $
+ * $Id: std_test_case.cpp,v 1.5 2003/05/16 12:05:43 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -15,6 +15,10 @@
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
+
+Std_Test_Case::~Std_Test_Case()
+{
+}
 
 Std_Test_Case::Std_Test_Case(::std::string const & name,
 			     int const timeout,

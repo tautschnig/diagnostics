@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/stdio_interactive_test_data_adaptor.cpp
  * @brief [LEVEL: alpha] implementation of @ref Stdio_Interactive_Test_Data_Adaptor class
  *
- * $Id: stdio_interactive_test_data_adaptor.cpp,v 1.2 2003/04/30 12:56:33 christian Exp $
+ * $Id: stdio_interactive_test_data_adaptor.cpp,v 1.3 2003/05/16 12:05:51 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -16,6 +16,10 @@
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
+
+Stdio_Interactive_Test_Data_Adaptor::~Stdio_Interactive_Test_Data_Adaptor()
+{
+}
 
 
 Stdio_Interactive_Test_Data_Adaptor::Stdio_Interactive_Test_Data_Adaptor() 

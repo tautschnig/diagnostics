@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/filter_test_data.hpp
  * @brief [LEVEL: alpha] @ref Filter_Test_Data class
  *
- * $Id: filter_test_data.hpp,v 1.3 2003/05/07 11:07:29 christian Exp $
+ * $Id: filter_test_data.hpp,v 1.4 2003/05/16 12:05:48 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -43,6 +43,11 @@ public:
      * @throw never
      */
     Filter_Test_Data();
+
+    /**
+     * @throw never
+     */
+    virtual ~Filter_Test_Data();
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////

@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/stdio_interactive_test_data_adaptor.hpp
  * @brief [LEVEL: alpha] @ref Stdio_Interactive_Test_Data_Adaptor class
  *
- * $Id: stdio_interactive_test_data_adaptor.hpp,v 1.1 2003/04/30 12:55:51 christian Exp $
+ * $Id: stdio_interactive_test_data_adaptor.hpp,v 1.2 2003/05/16 12:05:52 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -62,6 +62,13 @@ public:
      * @throw never
      */
     Stdio_Interactive_Test_Data_Adaptor();
+
+    /**
+     * @brief noop
+     *
+     * @throw never
+     */
+    virtual ~Stdio_Interactive_Test_Data_Adaptor();
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////
