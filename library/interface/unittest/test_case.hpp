@@ -22,7 +22,8 @@ protected:
 	      bool const is_rerunable) 
 	throw(Test_System_Exception);
 public:
-    virtual ~Test_Case();
+    virtual ~Test_Case()
+	throw();
 
     virtual void run(Test_Data & test_data) const=0;
     virtual bool is_testable_at(Level_t const level) const throw()=0;

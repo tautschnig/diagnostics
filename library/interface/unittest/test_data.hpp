@@ -14,7 +14,8 @@ UNITTEST_NAMESPACE_BEGIN;
 class Test_Data
 {
 public:
-    virtual ~Test_Data();
+    virtual ~Test_Data()
+	throw();
 
     virtual ::std::string const & get(::std::string const & id) const 
 	throw(Test_Exception,

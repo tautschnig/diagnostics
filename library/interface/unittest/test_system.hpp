@@ -13,7 +13,8 @@ UNITTEST_NAMESPACE_BEGIN;
 class Test_System
 {
 public:
-    virtual ~Test_System();
+    virtual ~Test_System()
+	throw();
     
     virtual void add(Test_Suite * const test_suite)
 	throw(Test_System_Exception)

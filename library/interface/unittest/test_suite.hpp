@@ -15,7 +15,8 @@ UNITTEST_NAMESPACE_BEGIN;
 class Test_Suite
 {
 public:
-    ~Test_Suite();
+    ~Test_Suite()
+	throw();
     Test_Suite(::std::string const & name) 
 	throw(Test_System_Exception);
 

@@ -23,7 +23,8 @@ public:
 		      ::std::string const & default_result_log_file_name)
 	throw(Test_System_Exception);
     
-    virtual ~Local_Test_System();
+    virtual ~Local_Test_System()
+	throw();
     
     virtual void add(Test_Suite * const test_suite) 
 	throw(Test_System_Exception);
