@@ -2,15 +2,13 @@
  * @file library/interface/unittest/test_system/filter_test_data.cpp
  * @brief [LEVEL: alpha] implementation of @ref Filter_Test_Data class
  *
- * $Id: filter_test_data.cpp,v 1.4 2003/05/21 11:37:40 christian Exp $
+ * $Id: filter_test_data.cpp,v 1.5 2003/05/21 17:11:53 christian Exp $
  * 
  * @author Christian Schallhart
  */
 #include <diagnostics/unittest/test_system/filter_test_data.hpp>
 
 #include <diagnostics/unittest/test_exception.hpp>
-
-#include <diagnostics/unittest/test_system/internal_code_guard.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
