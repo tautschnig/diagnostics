@@ -1,0 +1,49 @@
+
+################################################################################
+#
+# BUILD ENVIRONMENT CONFIGURATION
+#
+################################################################################
+
+ENV_LIB_ROOT=../../../../env
+
+include $(ENV_LIB_ROOT)/makefiles/framework/Makefile.preludium
+
+################################################################################
+#
+# PACKAGE CONFIG
+#
+################################################################################
+
+include Makefile.config.package
+
+# override paths (must be done before Makefile.postludium is included)
+DEPS_DIR=.deps/gcc32
+BUILD_PATH=$(ENV_LIB_ROOT)/../build/gcc32
+
+# no ACE with gcc-3.2
+CONFIG_EXTERNAL_LIBS=
+
+################################################################################
+#
+# BUILD ENVIRONMENT LOADING
+#
+################################################################################
+
+include $(ENV_LIB_ROOT)/makefiles/framework/Makefile.postludium
+
+################################################################################
+#
+# MODULES CONFIG
+#
+################################################################################
+
+include Makefile.config.modules
+
+CC_FLAGS=-DDIAGNOSTICS_USE_ACE=0
+CC_COMPILER=g++-3.2
+LINKER=g++-3.2
+
+# Local Variables:
+# mode:makefile
+# End:

@@ -1,0 +1,64 @@
+
+################################################################################
+#
+# BUILD MANAGEMENT
+#
+################################################################################
+
+# BUILD_PATH=$(ENV_LIB_ROOT)/../build
+# BUILD_SOURCE=stable
+# BUILD_TARGET=exp
+
+################################################################################
+#
+# PROJECT MANAGEMENT
+#
+################################################################################
+
+LIB_NAME=diagnostics-ext-mem
+PROJECT_NAME=diagnostics/extensions/memory
+PROJECT_INTERFACE_ROOT=diagnostics/extensions
+
+################################################################################
+#
+# EXTERNAL SOURCES
+#
+################################################################################
+
+# libs which are third party provided
+# LIB_PATH=
+# LIBS=
+CONFIG_EXTERNAL_LIBS=ace-dynamic
+
+# libs which are built by ourselves 
+CONFIG_OWN_LIBS=diagnostics-dynamic
+
+################################################################################
+#
+# INTENRAL SOURCE
+#
+################################################################################
+
+# DOC_DIR=doc
+
+# LIB_INTERFACE_DIR=library/interface
+# LIB_SOURCE_DIR=library/source
+
+# EXEC_DIR=executables
+
+# DEPS_DIR=.deps
+
+# DOXY_TAG_FILES=
+
+################################################################################
+#
+# MAKEFILE MODULES
+#
+################################################################################
+
+CONFIG_MODULES=cc link doxy emacstags listing sizes cvs unittest
+
+
+# Local Variables:
+# mode:makefile
+# End:
