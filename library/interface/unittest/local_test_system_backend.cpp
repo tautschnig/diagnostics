@@ -1,10 +1,9 @@
 /**
  * @file library/interface/unittest/local_test_system_backend.cpp
  *
- * @brief [LEVEL: alpha] implementation of
- * diagnostics/unittest/local_test_system_backend.hpp methods
+ * @brief [LEVEL: alpha] implementation of @ref Local_Test_System_Backend
  *
- * $Id: local_test_system_backend.cpp,v 1.2 2003/05/20 20:40:13 christian Exp $
+ * $Id: local_test_system_backend.cpp,v 1.3 2003/05/20 22:54:29 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -22,15 +21,14 @@
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
-INTERNAL_NAMESPACE_BEGIN;
 
-void local_test_system_backend_set_initial_loggers(::std::vector<Logger *> & loggers) 
+void Local_Test_System_Backend::set_initial_loggers(::std::vector<Logger *> & loggers) 
 { 
     loggers.push_back(new File_Logger("test/diagnostic.log")); 
 } 
 
 
-int local_test_system_backend_main(int argc,char ** argv,int const debug_level,Test_Suite *const suite)
+int Local_Test_System_Backend::main(int argc,char ** argv,int const debug_level,Test_Suite *const suite)
 try 
    { 
        Logging_Config::init();
@@ -60,6 +58,5 @@ catch(...)
     return -1;
 }
 
-INTERNAL_NAMESPACE_END;
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
