@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref Local_Test_System Class
  *
- * $Id: local_test_system.cpp,v 1.8 2003/05/07 11:07:08 christian Exp $
+ * $Id: local_test_system.cpp,v 1.9 2003/05/10 19:26:14 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -26,6 +26,7 @@
 
 
 #include <fstream>
+#include <iomanip>
 #include <cstdlib>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
