@@ -2,16 +2,12 @@
 #define DIAGNOSTICS_FAILED_ASSERT_ACTION(LEVEL,NAME,COND) ((void)0)
 #define DIAGNOSTICS_FAILED_ASSERT_ACTION1(LEVEL,NAME,COND,WHAT) ((void)0)
 
-#include <diagnostics/frame/namespace.hpp>
-#include <diagnostics/frame/logger.hpp>
-#include <diagnostics/frame/record.hpp>
-#include <diagnostics/frame/logging_facility.hpp>
-#include <diagnostics/frame/logging_config.hpp>
-#include <diagnostics/stream_logger.hpp>
-#include <diagnostics/file_logger.hpp>
+#include <diagnostics/annotations.hpp>
+#include <diagnostics/configuration.hpp>
+#include <diagnostics/test_annotations.hpp>
 
-#include <diagnostics/macros/front_end.hpp>
-#include <diagnostics/macros/test_front_end.hpp>
+#include <diagnostics/logger/stream_logger.hpp>
+#include <diagnostics/logger/file_logger.hpp>
 
 #include <iostream>
 

@@ -48,8 +48,8 @@ private:
 
 #if DIAGNOSTICS_USE_ACE == 1
     Pid_t m_pid;
-    static int const m_hostname_max_len=500;
-    char m_hostname[m_hostname_max_len];
+    static int const m_hostname_Max_Len=500;
+    char m_hostname[m_hostname_Max_Len];
 #endif
 };
 
@@ -69,7 +69,7 @@ Logging_Facility_Internal::Logging_Facility_Internal()
     throw() :
     m_pid(ACE_OS::getpid())
 {
-    ACE_OS::hostname(m_hostname,m_hostname_max_len);
+    ACE_OS::hostname(m_hostname,m_hostname_Max_Len);
 
     Logging_Config::set_Initial_Logger(m_loggers);
 }

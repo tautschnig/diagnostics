@@ -1,5 +1,5 @@
 
-#include <diagnostics/stream_logger.hpp>
+#include <diagnostics/logger/stream_logger.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
