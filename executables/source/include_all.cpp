@@ -90,7 +90,7 @@ public:
 #if DEBUG__LEVEL__ == 2
     void m_class_invariance() const
     {
-	cout << "invar check" << endl;
+	::std::cout << "invar check" << ::std::endl;
 	return;
     }
 #endif
@@ -98,7 +98,7 @@ public:
     {
 	AUDIT_METHOD_ENTER("");
 	AUDIT_CLASS_INVARINACE_ENTER;
-	cout << "haha" << endl;
+	::std::cout << "haha" << ::std::endl;
 	AUDIT_CLASS_INVARINACE_EXIT;
 	AUDIT_METHOD_EXIT;
     }
@@ -180,7 +180,7 @@ int main()
 {
     Logging_Config::init();
     
-    Logging_Config::register_logger(new Stream_Logger(cout));
+    Logging_Config::register_logger(new Stream_Logger(::std::cout));
 
     Logging_Facility::log(level_prod,type_block_enter,"NAME","WHAT","INC","FILE",1);
 

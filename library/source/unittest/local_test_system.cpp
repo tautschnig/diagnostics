@@ -173,25 +173,25 @@ void Local_Test_System_Implementation::loop()
 	::std::string command;
 	::std::string mask;
 	int level;
-	cin >> command;
+	::std::cin >> command;
 	
 	if(command=="run") {
-	    cin >> mask;
-	    cin >> level;
+	    ::std::cin >> mask;
+	    ::std::cin >> level;
 	    run(mask,static_cast<Level_t>(level));
 	}
 	else if(command=="list") {
-	    cin >> mask;
-	    cin >> level;
+	    ::std::cin >> mask;
+	    ::std::cin >> level;
 	    list(mask,static_cast<Level_t>(level));
 	}
 	else if(command=="quit")
 	    break;
 	else {
-	    cout << "Commands: " << endl 
-		 << "run <mask> <level>" << endl
-		 << "list <mask> <level>" << endl
-		 << "quit" << endl;
+	    ::std::cout << "Commands: " << ::std::endl 
+			<< "run <mask> <level>" << ::std::endl
+			<< "list <mask> <level>" << ::std::endl
+			<< "quit" << ::std::endl;
 	}
     }
 }

@@ -91,7 +91,7 @@ public:
 
     virtual void run(Test_Data & test_data) const
     {
-	cout << test_data.get("1") << endl;
+	::std::cout << test_data.get("1") << ::std::endl;
 
 	AUDIT_ASSERT(Test_Exception,test_data.compare("2","hihi"));
 
@@ -129,7 +129,7 @@ public:
 
     virtual void run(Test_Data & test_data) const
     {
-	cout << test_data.get("1") << endl;
+	::std::cout << test_data.get("1") << ::std::endl;
 
 	AUDIT_ASSERT(Test_Exception,test_data.compare("2","hihi"));
 
@@ -154,7 +154,7 @@ int main()
 {
     try {
 	Logging_Config::init();
-	Logging_Config::register_logger(new Stream_Logger(cout));
+	Logging_Config::register_logger(new Stream_Logger(::std::cout));
 	
 	Test_Suite* test_suite=new Test_Suite("test_suite");
 	Test_Suite* test_suite2= new Test_Suite("test_suite2");
@@ -169,8 +169,8 @@ int main()
 	test_system.run();
     }
     catch(::diagnostics::Exception & e){
-	cout << e.name() << endl
-	     << e.what() << endl;
+	::std::cout << e.name() << ::std::endl
+		    << e.what() << ::std::endl;
     }
     
 	////////////////////////////////////////////////////////////////////////////////

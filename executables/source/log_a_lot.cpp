@@ -26,7 +26,7 @@ int main()
     return 0;
 }
 catch(::diagnostics::Exception & e){
-    cout << e.name() << endl
-	 << e.what() << endl;
+    ::std::cout << e.name() << ::std::endl
+		<< e.what() << ::std::endl;
 }
 

@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: logging_facility.cpp,v 1.7 2003/04/19 15:35:13 christian Exp $
+ * $Id: logging_facility.cpp,v 1.8 2003/04/21 01:58:35 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -411,8 +411,8 @@ INTERNAL_NAMESPACE_END;
         return; \
     }
 #else 
-#  define DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD ((void)0)
-#  define DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD1 ((void)0)
+#  define DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(WHAT) ((void)0)
+#  define DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD1(WHAT) ((void)0)
 #endif
 
 ////////////////////////////////////////////////////////////////////////////////
