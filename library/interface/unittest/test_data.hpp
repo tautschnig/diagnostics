@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_data.hpp
  * @brief [LEVEL: alpha] @ref Test_Data Interface
  *
- * $Id: test_data.hpp,v 1.10 2003/04/27 23:50:43 christian Exp $
+ * $Id: test_data.hpp,v 1.11 2003/04/28 18:26:59 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -44,6 +44,8 @@ class Test_Data
 {
 public:
     /**
+     * @brief noop
+     *
      * @throw never
      */
     virtual ~Test_Data();
