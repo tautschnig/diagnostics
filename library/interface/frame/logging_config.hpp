@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] The @ref Logging_Config facade
  *
- * $Id: logging_config.hpp,v 1.8 2003/04/24 01:18:00 christian Exp $
+ * $Id: logging_config.hpp,v 1.9 2003/04/27 13:23:15 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -41,7 +41,7 @@ class Logger;
  * beginning of the main function to ensure that all necessary
  * resources can be allocated (or use @ref register_logger).
  *
- * @test executables/unittest/frame/logging_config.t.cpp
+ * @test library/interface/frame/logging_config.t.cpp
  *
  * @nosubgrouping
  */

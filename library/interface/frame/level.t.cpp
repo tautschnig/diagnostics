@@ -1,11 +1,12 @@
 /**
- * @file executables/unittest/frame/level.t.cpp
+ * @file library/interface/frame/level.t.cpp
  * @brief [LEVEL: alpha] testing level.hpp
  *
- * $Id: level.t.cpp,v 1.1 2003/04/26 13:41:23 christian Exp $
+ * $Id: level.t.cpp,v 1.2 2003/04/27 13:23:15 christian Exp $
  *
  * @author Christian Schallhart
  */
+
 #include <diagnostics/unittest.hpp>
 
 #include <diagnostics/frame/level.hpp>

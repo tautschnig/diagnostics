@@ -1,17 +1,21 @@
 /**
- * @file executables/unittest/unittest/std_test_case.t.cpp
+ * @file "library/interface/unittest/std_test_case.t.cpp"
  * @brief [LEVEL: alpha] testing @ref Std_Test_Case
  *
- * $Id: std_test_case.t.cpp,v 1.2 2003/04/26 16:31:52 christian Exp $
+ * $Id: std_test_case.t.cpp,v 1.3 2003/04/27 13:23:20 christian Exp $
  *
  * @author Christian Schallhart
  */
 
 #include <diagnostics/unittest.hpp>
 
-#include "library/source/unittest/name_separators.hpp"
+#include <diagnostics/unittest/std_test_case.hpp>
+
+// used components
+#include <diagnostics/unittest/name_separators.hpp>
 #include "library/source/util/to_string.hpp"
 
+// test support
 #include "library/source/util/test_test_case.ts.hpp"
 
 #define TEST_COMPONENT_NAME Std_Test_Case

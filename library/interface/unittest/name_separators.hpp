@@ -1,3 +1,15 @@
+/**
+ * @file diagnostics/unittest/name_separators.hpp 
+ *
+ * @brief [LEVEL: alpha] @ref name_adheres_convention and @ref
+ * path_adheres_convention
+ *
+ * $Id: name_separators.hpp,v 1.1 2003/04/27 13:23:20 christian Exp $
+ * 
+ * @author Christian Schallhart
+ *
+ * @todo test
+ */
 
 #ifndef DIAGNOSTICS__UNITTEST__NAME_SEPARATORS_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__NAME_SEPARATORS_HPP__INCLUDE_GUARD

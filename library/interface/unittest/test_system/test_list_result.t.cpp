@@ -1,8 +1,8 @@
 /**
- * @file executables/unittest/unittest/test_system/test_list_result.t.cpp
+ * @file library/interface/unittest/test_system/test_list_result.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_List_Result
  *
- * $Id: test_list_result.t.cpp,v 1.1 2003/04/26 13:41:25 christian Exp $
+ * $Id: test_list_result.t.cpp,v 1.2 2003/04/27 13:23:23 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -10,6 +10,7 @@
 
 #include <diagnostics/unittest/test_system/test_list_result.hpp>
 
+// used components
 #include "library/source/util/to_string.hpp"
 
 #define TEST_COMPONENT_NAME Test_List_Result

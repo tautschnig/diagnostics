@@ -1,13 +1,15 @@
 /**
- * @file executables/unittest/test/func_test_case.t.cpp
+ * @file "library/interface/test/func_test_case.t.cpp"
  * @brief [LEVEL: alpha] testing @ref Func_Test_Case
  *
- * $Id: func_test_case.t.cpp,v 1.1 2003/04/26 13:41:24 christian Exp $
+ * $Id: func_test_case.t.cpp,v 1.2 2003/04/27 13:23:20 christian Exp $
  *
  * @author Christian Schallhart
  */
 
 #include <diagnostics/unittest.hpp>
+
+#include <diagnostics/unittest/func_test_case.hpp>
 
 #define TEST_COMPONENT_NAME Func_Test_Case
 #define TEST_COMPONENT_NAMESPACE diagnostics::unittest

@@ -1,8 +1,8 @@
 /**
- * @file executables/unittest/unittest/test_case_cstr.t.cpp
+ * @file library/interface/unittest/test_case_cstr.t.cpp
  * @brief [LEVEL: alpha] testing test_case_cstr.hpp
  *
- * $Id: test_case_cstr.t.cpp,v 1.2 2003/04/26 16:31:52 christian Exp $
+ * $Id: test_case_cstr.t.cpp,v 1.3 2003/04/27 13:23:20 christian Exp $
  *
  * @author Christian Schallhart
  */

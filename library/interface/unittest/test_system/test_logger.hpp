@@ -1,8 +1,8 @@
 /**
- * @file "library/source/unittest/test_system/test_case.hpp"
- * @brief [LEVEL: alpha] Test_Logger Class 
+ * @file diagnostics/unittest/test_system/test_case.hpp
+ * @brief [LEVEL: alpha] @ref Test_Logger Class 
  *
- * $Id: test_logger.hpp,v 1.6 2003/04/25 17:47:35 christian Exp $
+ * $Id: test_logger.hpp,v 1.3 2003/04/27 13:23:23 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -50,7 +50,7 @@ class Test_Run_Result;
  * the test-code * (which must be supplied to the logger in its
  * constructor).
  *
- * @test executables/unittest/unittest/test_system/test_logger.t.cpp
+ * @test library/interface/unittest/test_system/test_logger.t.cpp
  */
 class Test_Logger :
     public Logger

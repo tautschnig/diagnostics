@@ -1,14 +1,24 @@
+/**
+ * @file library/interface/unittest/test_system/run_test_suite_traversal.cpp
+ * @brief [LEVEL: pre-alpha] Implementation @ref Run_Test_Suite_Traversal class
+ *
+ * $Id: run_test_suite_traversal.cpp,v 1.1 2003/04/27 13:23:23 christian Exp $
+ * 
+ * @author Christian Schallhart
+ *
+ * @todo test and document
+ */
 
-#include "library/source/unittest/test_system/run_test_suite_traversal.hpp"
+#include <diagnostics/unittest/test_system/run_test_suite_traversal.hpp>
 
 #include <diagnostics/frame/logging_config.hpp>
 #include <diagnostics/macros/test_front_end.hpp>
 
 #include <diagnostics/unittest/test_case.hpp>
+#include <diagnostics/unittest/test_system/test_logger.hpp>
+#include <diagnostics/unittest/name_separators.hpp>
 
-#include "library/source/unittest/name_separators.hpp"
 #include "library/source/unittest/test_data_handling/filter_test_data.hpp"
-#include "library/source/unittest/test_system/test_logger.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;

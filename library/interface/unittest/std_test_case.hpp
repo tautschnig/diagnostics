@@ -1,8 +1,8 @@
 /**
  * @file diagnostics/unittest/std_test_case.hpp
- * @brief [LEVEL: alpha] Std_Test_Case class 
+ * @brief [LEVEL: alpha] @ref Std_Test_Case class 
  *
- * $Id: std_test_case.hpp,v 1.7 2003/04/25 19:54:51 christian Exp $
+ * $Id: std_test_case.hpp,v 1.8 2003/04/27 13:23:20 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -25,7 +25,7 @@ UNITTEST_NAMESPACE_BEGIN;
  *
  * Only the @ref run method is left pure virtual.
  *
- * @test executables/unittest/unittest/std_test_case.t.cpp
+ * @test library/interface/unittest/std_test_case.t.cpp
  *
  * @nosubgrouping
  */

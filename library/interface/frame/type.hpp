@@ -3,11 +3,11 @@
  *
  * @brief [LEVEL:alpha] definition of the message and record types: @ref Type_t
  *
- * $Id: type.hpp,v 1.8 2003/04/24 01:18:00 christian Exp $
+ * $Id: type.hpp,v 1.9 2003/04/27 13:23:15 christian Exp $
  *
  * @author Christian Schallhart
  *
- * @test executables/unittest/frame/type.t.cpp
+ * @test library/interface/frame/type.t.cpp
  */
 
 #ifndef DIAGNOSTICS__FRAME__TYPE_HPP__INCLUDE_GUARD

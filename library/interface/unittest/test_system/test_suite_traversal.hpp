@@ -1,8 +1,8 @@
 /**
  * @file diagnostics/unittest/test_system/test_suite_traversal.hpp
- * @brief [LEVEL: alpha] Test_Suite_Traversal middle-class
+ * @brief [LEVEL: alpha] @ref Test_Suite_Traversal middle-class
  *
- * $Id: test_suite_traversal.hpp,v 1.9 2003/04/25 23:01:43 christian Exp $
+ * $Id: test_suite_traversal.hpp,v 1.10 2003/04/27 13:23:23 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -74,7 +74,7 @@ class Test_Case;
  * the root of a Test_Suite-Tree. In such a case, the first element in
  * the path is an empty string.
  *
- * @test executables/unittest/unittest/test_system/test_suite_traversal.t.cpp
+ * @test library/interface/unittest/test_system/test_suite_traversal.t.cpp
  *
  * @nosubgrouping
  */

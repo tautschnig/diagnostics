@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/local_test_system.hpp
  * @brief [LEVEL: alpha] Local_Test_System Class
  *
- * $Id: local_test_system.hpp,v 1.9 2003/04/23 20:58:23 christian Exp $
+ * $Id: local_test_system.hpp,v 1.10 2003/04/27 13:23:20 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -28,9 +28,24 @@ class Local_Test_System_Implementation;
 /**
  * @class Local_Test_System diagnostics/unittest/local_test_system.hpp
  *
- * @brief be detailed
+ * @brief Uses cin/cout for communication with the user. 
  *
- * @test executables/unittest/unittest/local_test_system.t.cpp
+ * If started without arguments, it enters a command-loop, accepting
+ * threee commands:
+ * @arg run <mask> selects all Test_Cases which match the
+ * <mask> and the current build-level  and executes them.
+ * @arg list <mask> <level> selects all Test_Cases which match the
+ * <mask> and <level> and lists them.
+ * @arg quit terminates the session.
+ *
+ * If started with arguments, they have to match the format run <mask>
+ * or list <mask> <level> with the same meaning as in an interactive
+ * session.
+ *
+ * By default, as Test_Data_Source the file test.dat and as log file
+ * result.log is taken. 
+ *
+ * @test no test associated 
  *
  * @nosubgrouping
  */

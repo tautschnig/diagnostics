@@ -1,8 +1,8 @@
 /**
- * @file executables/unittest/frame/type.t.cpp
+ * @file "library/interface/frame/type.t.cpp"
  * @brief [LEVEL: alpha] testing type.hpp
  *
- * $Id: type.t.cpp,v 1.1 2003/04/26 13:41:23 christian Exp $
+ * $Id: type.t.cpp,v 1.2 2003/04/27 13:23:15 christian Exp $
  *
  * @author Christian Schallhart
  */

@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: pre-alpha] Macros to construct Test_Suites. 
  *
- * $Id: test_case_cstr.hpp,v 1.12 2003/04/25 23:01:41 christian Exp $
+ * $Id: test_case_cstr.hpp,v 1.13 2003/04/27 13:23:20 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -52,7 +52,7 @@
  * @attention There can only one Test_Suite constructed this way per
  * executable.
  *
- * @test executables/unittest/unittest/test_case_cstr.t.cpp
+ * @test library/interface/unittest/test_case_cstr.t.cpp
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__TEST_CASE_CSTR_HPP__INCLUDE_GUARD

@@ -1,8 +1,8 @@
 /**
  * @file diagnostics/unittest/test_system/test_system.hpp
- * @brief [LEVEL: alpha] Test_System interface
+ * @brief [LEVEL: alpha] @ref Test_System interface
  *
- * $Id: test_system.hpp,v 1.4 2003/04/23 20:58:24 christian Exp $
+ * $Id: test_system.hpp,v 1.5 2003/04/27 13:23:23 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -30,7 +30,7 @@ class Test_Case;
  * this interface at hand, Test_Cases and Test_Suites can be added and
  * finally they all can be tested by calling @ref run.
  *
- * @test Interface Compliance Test-Suite: executables/unittest/unittest/test_system/test_system_compliance.t.hpp
+ * @test no testing
  *
  * @nosubgrouping
  */

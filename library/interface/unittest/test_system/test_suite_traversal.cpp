@@ -1,12 +1,18 @@
+/**
+ * @file library/interface/unittest/test_system/test_suite_traversal.cpp
+ * @brief [LEVEL: alpha] Implementation of @ref Test_Suite_Traversal middle-class
+ *
+ * $Id: test_suite_traversal.cpp,v 1.2 2003/04/27 13:23:23 christian Exp $
+ * 
+ * @author Christian Schallhart
+ */
 
 #include <diagnostics/unittest/test_system/test_suite_traversal.hpp>
 
 #include <diagnostics/unittest/test_suite.hpp>
 #include <diagnostics/unittest/test_case.hpp>
-
 #include <diagnostics/unittest/test_exception.hpp>
-
-#include "library/source/unittest/name_separators.hpp"
+#include <diagnostics/unittest/name_separators.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;

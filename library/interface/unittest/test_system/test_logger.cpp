@@ -1,5 +1,13 @@
+/**
+ * @file library/interface/unittest/test_system/test_case.cpp
+ * @brief [LEVEL: alpha] Implementation of @ref Test_Logger Class 
+ *
+ * $Id: test_logger.cpp,v 1.1 2003/04/27 13:23:23 christian Exp $
+ * 
+ * @author Christian Schallhart
+ */
 
-#include "library/source/unittest/test_system/test_logger.hpp"
+#include <diagnostics/unittest/test_system/test_logger.hpp>
 
 #include <diagnostics/unittest/test_system/test_run_result.hpp>
 #include <diagnostics/unittest/test_exception.hpp>

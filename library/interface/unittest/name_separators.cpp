@@ -1,5 +1,15 @@
+/**
+ * @file library/interface/unittest/name_separators.cpp 
+ *
+ * @brief [LEVEL: alpha] Implementation of @ref
+ * name_adheres_convention and @ref path_adheres_convention
+ *
+ * $Id: name_separators.cpp,v 1.1 2003/04/27 13:23:20 christian Exp $
+ * 
+ * @author Christian Schallhart
+ */
 
-#include "library/source/unittest/name_separators.hpp"
+#include <diagnostics/unittest/name_separators.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;

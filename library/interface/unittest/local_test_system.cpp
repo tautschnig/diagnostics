@@ -1,3 +1,12 @@
+/**
+ * @file "diagnostics/unittest/local_test_system.cpp"
+ *
+ * @brief [LEVEL: alpha] implementation of @ref Local_Test_System Class
+ *
+ * $Id: local_test_system.cpp,v 1.3 2003/04/27 13:23:20 christian Exp $
+ * 
+ * @author Christian Schallhart
+ */
 
 #include <diagnostics/unittest/local_test_system.hpp>
 
@@ -7,7 +16,7 @@
 #include <diagnostics/unittest/test_system/list_test_suite_traversal.hpp>
 #include <diagnostics/unittest/test_system/test_list_result.hpp>
 
-#include "library/source/unittest/test_system/run_test_suite_traversal.hpp"
+#include <diagnostics/unittest/test_system/run_test_suite_traversal.hpp>
 #include <diagnostics/unittest/test_system/test_run_result.hpp>
 
 #include "library/source/unittest/test_data_handling/file_test_data_source.hpp"
@@ -203,7 +212,7 @@ void Local_Test_System_Implementation::loop()
 	    if(m_argc==3)
 		run(m_argv[2],m_build_level);
 	    else 
-		throw Test_System_Exception("run requires <mask> <level>");
+		throw Test_System_Exception("run requires <mask>");
 	}
 	else throw Test_System_Exception(::std::string("unkown command: ")+m_argv[1]);
     }
@@ -211,16 +220,20 @@ void Local_Test_System_Implementation::loop()
 
 void Local_Test_System_Implementation::interactive_loop()
 {
+    ::std::cout << "Test Data is taken from: " << m_test_data_file_name 
+		<< "Results are written to: " <<  m_result_log_file_name
+		<< ::std::endl;
+
     for(;;) {
 	::std::string command;
 	::std::string mask;
 	int level;
+	::std::cout << "> ";
 	::std::cin >> command;
 	
 	if(command=="run") {
 	    ::std::cin >> mask;
-	    ::std::cin >> level;
-	    run(mask,static_cast<Level_t>(level));
+	    run(mask,m_build_level);
 	}
 	else if(command=="list") {
 	    ::std::cin >> mask;

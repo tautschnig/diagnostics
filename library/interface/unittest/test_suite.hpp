@@ -1,8 +1,8 @@
 /**
  * @file diagnostics/unittest/test_suite.hpp
- * @brief [LEVEL: alpha] Test_Suite class
+ * @brief [LEVEL: alpha] @ref Test_Suite class
  *
- * $Id: test_suite.hpp,v 1.9 2003/04/23 20:58:23 christian Exp $
+ * $Id: test_suite.hpp,v 1.10 2003/04/27 13:23:20 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -40,7 +40,7 @@ class Test_Case;
  * with nodes of unbounded degree where each leave if a @ref Test_Case
  * or an empty Test_Suite.
  *
- * @test executables/unittest/unittest/test_suite.t.cpp
+ * @test library/interface/unittest/test_suite.t.cpp
  *
  * @nosubgrouping
  */

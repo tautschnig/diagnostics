@@ -1,8 +1,8 @@
 /**
  * @file diagnostics/unittest/test_system/test_run_result.hpp
- * @brief [LEVEL: alpha] Test_Run_Result class
+ * @brief [LEVEL: alpha] @ref Test_Run_Result class
  *
- * $Id: test_run_result.hpp,v 1.11 2003/04/23 23:19:21 christian Exp $
+ * $Id: test_run_result.hpp,v 1.12 2003/04/27 13:23:23 christian Exp $
  * 
  * @author Christian Schallhart
  */

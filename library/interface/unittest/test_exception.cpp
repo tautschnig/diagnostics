@@ -1,3 +1,11 @@
+/**
+ * @file diagnostics/unittest/test_exception.cpp
+ * @brief [LEVEL: alpha] implementation of @ref Test_Exception and @ref Test_System_Exception classes 
+ *
+ * $Id: test_exception.cpp,v 1.2 2003/04/27 13:23:20 christian Exp $
+ * 
+ * @author Christian Schallhart
+ */
 
 #include <diagnostics/unittest/test_exception.hpp>
 

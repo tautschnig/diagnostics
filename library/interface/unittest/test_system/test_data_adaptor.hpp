@@ -1,8 +1,8 @@
 /**
  * @file diagnostics/unittest/test_system/test_data_adaptor.hpp
- * @brief [LEVEL: alpha] Test_Data_Adaptor interface
+ * @brief [LEVEL: alpha] @ref Test_Data_Adaptor interface
  *
- * $Id: test_data_adaptor.hpp,v 1.5 2003/04/23 20:58:24 christian Exp $
+ * $Id: test_data_adaptor.hpp,v 1.6 2003/04/27 13:23:23 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -32,7 +32,7 @@ class Test_Data_Source;
  * interactive run, the user might want to have manual control in case
  * of conflicts (a missing entry, or a mismatching entry). 
  *
- * @test Interface Compliance Test-Suite: executables/unittest/unittest/test_system/test_data_adaptor_compliance.t.hpp
+ * @test Interface Compliance Test-Suite: library/interface/unittest/test_system/test_data_adaptor.ts.hpp
  *
  * @nosubgrouping
  */

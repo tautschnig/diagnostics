@@ -1,8 +1,8 @@
 /**
- * @file executables/unittest/frame/logging_config.t.cpp
+ * @file library/interface/frame/logging_config.t.cpp
  * @brief [LEVEL: alpha] testing @ref Logging_Config
  *
- * $Id: logging_config.t.cpp,v 1.2 2003/04/26 16:31:50 christian Exp $
+ * $Id: logging_config.t.cpp,v 1.3 2003/04/27 13:23:15 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -13,10 +13,12 @@
 #include <diagnostics/unittest.hpp>
 
 #include <diagnostics/frame/logging_config.hpp>
-#include <diagnostics/frame/logging_config_exception.hpp>
 
+// used components
+#include <diagnostics/frame/logging_config_exception.hpp>
 #include <diagnostics/frame/record.hpp>
 
+// test support
 #include "library/source/util/test_logger.ts.hpp"
 
 #include <vector>

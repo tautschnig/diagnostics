@@ -1,18 +1,20 @@
 /**
- * @file executables/unittest/unittest/test_system/test_run_result.t.cpp
+ * @file library/interface/unittest/test_system/test_run_result.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Run_Result
  *
- * $Id: test_run_result.t.cpp,v 1.1 2003/04/26 16:55:55 christian Exp $
+ * $Id: test_run_result.t.cpp,v 1.2 2003/04/27 13:23:23 christian Exp $
  *
  * @author Christian Schallhart
  */
 #include <diagnostics/unittest.hpp>
 
+// used components
 #include <diagnostics/unittest/test_system/test_run_result.hpp>
+#include "library/source/util/to_string.hpp"
 
+// test support
 #include "library/source/util/record_vectors.ts.hpp"
 
-#include "library/source/util/to_string.hpp"
 
 #define TEST_COMPONENT_NAME Test_Run_Result
 #define TEST_COMPONENT_NAMESPACE diagnostics::unittest

@@ -1,8 +1,8 @@
 /**
  * @file diagnostics/unittest/test_system/list_test_suite_traversal.hpp
- * @brief [LEVEL: alpha] List_Test_Suite_Traversal class
+ * @brief [LEVEL: alpha] @ref List_Test_Suite_Traversal class
  *
- * $Id: list_test_suite_traversal.hpp,v 1.6 2003/04/25 19:54:54 christian Exp $
+ * $Id: list_test_suite_traversal.hpp,v 1.7 2003/04/27 13:23:23 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -39,7 +39,7 @@ class Test_List_Result;
  * is also ignored in the matching algorithm of @ref
  * Test_Suite_Traversal).
  *
- * @test executables/unittest/unittest/test_system/list_test_suite_traversal.t.cpp
+ * @test library/interface/unittest/test_system/list_test_suite_traversal.t.cpp
  *
  * @nosubgrouping
  */

@@ -1,8 +1,8 @@
 /**
  * @file diagnostics/unittest/test_exception.hpp
- * @brief [LEVEL: alpha] Test_Exception and Test_System_Exception classes 
+ * @brief [LEVEL: alpha] @ref Test_Exception and @ref Test_System_Exception classes 
  *
- * $Id: test_exception.hpp,v 1.5 2003/04/23 20:58:23 christian Exp $
+ * $Id: test_exception.hpp,v 1.6 2003/04/27 13:23:20 christian Exp $
  * 
  * @author Christian Schallhart
  */

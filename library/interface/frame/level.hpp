@@ -3,11 +3,11 @@
  *
  * @brief [LEVEL: alpha] definition of the diagnostic levels: @ref Level_t
  *
- * $Id: level.hpp,v 1.8 2003/04/23 20:58:21 christian Exp $
+ * $Id: level.hpp,v 1.9 2003/04/27 13:23:15 christian Exp $
  *
  * @author Christian Schallhart
  *
- * @test executables/unittest/frame/level.t.cpp
+ * @test library/interface/frame/level.t.cpp
  */
 
 #ifndef DIAGNOSTICS__FRAME__LEVEL_HPP__INCLUDE_GUARD

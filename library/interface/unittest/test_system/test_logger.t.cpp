@@ -1,15 +1,16 @@
 /**
- * @file executables/unittest/unittest/test_system/test_logger.t.cpp
+ * @file library/interface/unittest/test_system/test_logger.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Logger
  *
- * $Id: test_logger.t.cpp,v 1.2 2003/04/26 16:31:57 christian Exp $
+ * $Id: test_logger.t.cpp,v 1.1 2003/04/27 13:23:23 christian Exp $
  *
  * @author Christian Schallhart
  */
 #include <diagnostics/unittest.hpp>
 
-#include "library/source/unittest/test_system/test_logger.hpp"
+#include "library/interface/unittest/test_system/test_logger.hpp"
 
+// test support
 #include "library/source/util/record_vectors.ts.hpp"
 
 #include <sstream>
