@@ -1,12 +1,11 @@
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_RUN_RESULT_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_RUN_RESULT_HPP__INCLUDE_GUARD
 
-#include <diagnostics/frame/config.hpp>
-#include <diagnostics/frame/level.hpp>
-#include <diagnostics/frame/namespace.hpp>
+#include <diagnostics/frame/record.hpp>
 #include <diagnostics/unittest/namespace.hpp>
 
 #include <string>
+#include <vector>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
@@ -19,14 +18,17 @@ public:
      * @throw never
      */
     Test_Run_Result();
+
     /**
      * @throw never
      */
-    Test_Run_Result(::std::string const & name,
-		    int const failures,
-		    int const invalidations,
-		    Level_t const level,
-		    ::std::string const & detail
+    Test_Run_Result(Level_t const level);
+
+    /**
+     * @throw never
+     */
+    Test_Run_Result(Level_t const level,
+		    ::std::vector<Record> const & records
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 		    ,
 		    Sec_t const sec,
@@ -44,21 +46,22 @@ public:
     Self & operator=(Self const & other);
 
 
-    ::std::string const & test_case_name() const { return m_test_case_name; }
-    int failures() const { return m_failures; }
-    int invalidations() const { return m_invalidations; }
     Level_t level() const { return m_level; }
-    ::string const & detail() const { return m_detail; }
+    void    level(Level_t const level)  { m_level=level; }
+
+    ::std::vector<Record> const & records() const { return m_records; }
+    ::std::vector<Record>       & records()       { return m_records; }
+
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
     Sec_t sec() const { return m_sec; }
+    void  sec(Sec_t const sec) { m_sec=sec; }
+
     Usec_t usec() const { return m_usec; }
+    void   usec(Usec_t const usec) { m_usec=usec; }
 #endif
 private:
-    ::std::string m_test_case_name;
-    int m_failures;
-    int m_invalidations;
     Level_t m_level;
-    ::std::string m_detail;
+    ::std::vector<Record> m_records;
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
     Sec_t m_sec;
     Usec_t m_usec;

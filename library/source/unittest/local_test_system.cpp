@@ -3,7 +3,6 @@
 
 #include "library/source/unittest/test_data_handling/file_test_data_source.hpp"
 #include "library/source/unittest/test_data_handling/stdio_interactive_test_data_adaptor.hpp"
-#include "library/source/unittest/test_logging/simple_test_logger.hpp"
 
 #include <diagnostics/unittest/test_system/test_system_core.hpp>
 
@@ -38,7 +37,6 @@ private:
     File_Test_Data_Source m_test_data_source;
     Test_Data_Adaptor * m_test_data_adaptor;
     ::std::ofstream m_result_log_stream;
-    Test_Logger * m_result_logger;
 };
 
 Local_Test_System_Implementation::
@@ -66,10 +64,6 @@ Local_Test_System_Implementation(int const argc,
 	m_test_data_source.init(m_test_data_file_name);
     }
     
-
-    // preparing the logger
-    //m_result_logger=new Forwarding_Test_Logger(new Stream_Logger(m_result_log_stream),true);
-    m_result_logger=new Simple_Test_Logger(m_result_log_stream);
 
     //m_test_data_adaptor=new Read_Only_Test_Data_Adaptor;
     m_test_data_adaptor=new Stdio_Interactive_Test_Data_Adaptor;
@@ -101,10 +95,15 @@ void Local_Test_System_Implementation::add(Test_Case * const test_case)
 void Local_Test_System_Implementation::run()
     throw(Test_System_Exception)
 {
-    Test_System_Core core(m_result_log_stream,
-			  &m_test_suite,
-			  m_test_data_adaptor,
-			  m_result_logger);
+    Test_System_Core core(&m_test_suite,
+			  m_test_data_adaptor);
+
+    typedef Test_System_Core::Test_Run_Results_t Test_Run_Results_t;
+    typedef Test_System_Core::Test_List_Results_t Test_List_Results_t;
+    
+    Test_Run_Results_t run_results;
+    Test_List_Results_t list_results;
+    
 
     for(;;) {
 	::std::string command;
@@ -115,12 +114,12 @@ void Local_Test_System_Implementation::run()
 	if(command=="run") {
 	    cin >> mask;
 	    cin >> level;
-	    core.run(mask,static_cast<Level_t>(level));
+	    core.run(mask,static_cast<Level_t>(level),run_results);
 	}
 	else if(command=="list") {
 	    cin >> mask;
 	    cin >> level;
-	    core.list(mask,static_cast<Level_t>(level));
+	    core.list(mask,static_cast<Level_t>(level),list_results);
 	}
 	else if(command=="quit")
 	    break;

@@ -2,10 +2,13 @@
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_LOGGER_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
+#include <diagnostics/frame/logger.hpp>
+
 #include <diagnostics/unittest/namespace.hpp>
 #include <diagnostics/unittest/test_exception.hpp>
 
-#include <diagnostics/frame/logger.hpp>
+#include <diagnostics/unittest/test_system/test_run_result.hpp>
+
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
@@ -14,14 +17,23 @@ class Test_Logger :
     public Logger
 {
 public:
-    virtual ~Test_Logger()
-	throw();
+    typedef ::std::vector<Test_Run_Result> Test_Run_Results_t;
+    Test_Logger(Level_t const level,
+		Test_Run_Results_t & test_run_results);
 
-    virtual int test_case_count() const throw()=0;
-    virtual int failed_test_case_count() const throw()=0;
-    virtual int invalid_test_case_count() const throw()=0;
+    virtual ~Test_Logger();
+
+    virtual void log(Record const & record);
+    virtual void close();
+private:
+    typedef enum {
+	waiting_state,
+	open_testcase_state
+    } Abstract_state_t;
+    Abstract_state_t m_abstract_state;
     
-    virtual void reset() throw()=0;
+    Level_t const m_level;
+    Test_Run_Results_t & m_test_run_results;
 };
 
 

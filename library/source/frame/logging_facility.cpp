@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: logging_facility.cpp,v 1.6 2003/03/18 00:11:06 christian Exp $
+ * $Id: logging_facility.cpp,v 1.7 2003/04/19 15:35:13 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -155,7 +155,7 @@ private:
      * @brief process id of the process
      */
     Pid_t m_pid;
-    static int const m_hostname_max_len=500;
+    static int const m_hostname_max_len=512;
     /*
      * @brief hostname where the process is running
      */
