@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/run_test_suite_traversal.cpp
  * @brief [LEVEL: pre-alpha] Implementation @ref Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.cpp,v 1.7 2003/05/10 18:46:38 christian Exp $
+ * $Id: run_test_suite_traversal.cpp,v 1.8 2003/05/11 10:01:08 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -83,11 +83,15 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
 	test_case.run(test_data);
     }
     catch(Test_System_Exception & e){
+	Logging_Facility::log(LEVEL_TEST,TYPE_TESTCASE_EXIT,test_case_path,"","","",1);
 	throw; // ok, that's our problem.
     }
     catch(...){
-	// it's the job of the testcase to know which exceptions are
-	// cool and which are not.
+	Logging_Facility::log(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,"At the end of: '" + test_case_path + "'","","","",1);
+	// it is an error to end a test case with an exception. 
+	// However, it is the job of the test case itself to take care for
+	// good reporting. We do not know which exception is coming --
+	// this is configurable with DIAGNOSTICS_EXCEPTION_TYPE.
     }
     Logging_Facility::log(LEVEL_TEST,TYPE_TESTCASE_EXIT,test_case_path,"","","",1);
 }
