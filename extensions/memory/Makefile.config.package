@@ -31,7 +31,7 @@ PROJECT_INTERFACE_ROOT=diagnostics/extensions
 CONFIG_EXTERNAL_LIBS=ace-dynamic
 
 # libs which are built by ourselves 
-CONFIG_OWN_LIBS=diagnostics-dynamic
+CONFIG_OWN_LIBS=diagnostics-static
 
 ################################################################################
 #
