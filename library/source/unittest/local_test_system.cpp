@@ -212,10 +212,12 @@ void Local_Test_System_Implementation::run(::std::string const & mask,
 					<< cur_rec->file_name() << " "
 					<< cur_rec->line() << "]\n";
 		    ++failures;
+		    break;
 		case type_trace_binary:
 		    for(int i=0;i<indentation;++i) m_result_log_stream << ' ';
 		    m_result_log_stream << "trace_binary: " 
 					<< cur_rec->name() << '\n';
+		    break;
 		case type_trace:
 		    for(int i=0;i<indentation;++i) m_result_log_stream << ' ';
 		    m_result_log_stream << "trace: "

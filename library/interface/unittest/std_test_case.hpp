@@ -1,6 +1,6 @@
 /**
  * @file 
- * $Id: std_test_case.hpp,v 1.1 2003/04/20 10:19:57 christian Exp $
+ * $Id: std_test_case.hpp,v 1.2 2003/04/20 13:58:02 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -72,7 +72,7 @@ protected:
      * @throw Test_System_Exception if 
      * @arg @a name does not match the naming convention, i.e.,
      * it does contains a @ref DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR or a 
-     * @ref DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR
+     * @ref DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR or equals the empty string.
      * @arg @a timeout is negative.
      */
     Std_Test_Case(::std::string const & name,

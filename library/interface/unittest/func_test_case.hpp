@@ -1,6 +1,6 @@
 /**
  * @file 
- * $Id: func_test_case.hpp,v 1.2 2003/04/20 11:20:15 christian Exp $
+ * $Id: func_test_case.hpp,v 1.3 2003/04/20 13:58:02 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -70,7 +70,7 @@ public:
      * All other parameters as well as the error conditions are the
      * same as in @ref Std_Test_Case::Std_Test_Case.
      */
-    inline Func_Test_Case(FUNC const func,
+    inline Func_Test_Case(FUNC const & func,
 			  ::std::string const & name,
 			  int const timeout,
 			  bool const is_rerunable,
@@ -95,7 +95,7 @@ private:
 };
 
 template<typename FUNC>
-Func_Test_Case<FUNC>::Func_Test_Case(FUNC const func,
+Func_Test_Case<FUNC>::Func_Test_Case(FUNC const & func,
 				     ::std::string const & name,
 				     int const timeout,
 				     bool const is_rerunable,

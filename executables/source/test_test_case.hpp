@@ -33,6 +33,18 @@ public:
     }
 };
 
+class Stupid_Test_Case :
+    public Test_Test_Case
+{
+    typedef Test_Test_Case Super;
+public:
+    Stupid_Test_Case(::std::string const & name) 
+	: Super(name,0,true,true,true,true)
+    {
+    }
+};
+
+
 TESTING_NAMESPACE_END;
 
 

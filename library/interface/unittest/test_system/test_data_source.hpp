@@ -1,3 +1,12 @@
+/**
+ * @file 
+ * $Id: test_data_source.hpp,v 1.3 2003/04/20 13:58:03 christian Exp $
+ * 
+ * @author Christian Schallhart
+ *
+ * @brief Test_Data_Source interface
+ */
+
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_DATA_SOURCE_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_DATA_SOURCE_HPP__INCLUDE_GUARD
 
@@ -10,7 +19,16 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
-
+/**
+ * @brief a Test_Data_Source allows to maintain a map
+ * ::std::string->::std::string as underlying database for a @ref
+ * Test_Data implementation. However, the implementation details are
+ * hidden and access is limited. 
+ *
+ * There are only three access methods: @ref exists_entry checks
+ * whether an entry exists, @ref get_entry returns an existing entry
+ * and @ref set_entry sets a new entry or modifies an existing one.
+ */
 class Test_Data_Source 
 {
 public:
@@ -20,20 +38,33 @@ public:
     virtual ~Test_Data_Source();
     
     /**
-     * @throw Test_System_Exception
+     * @brief true iff an entry with @a id exists.
+     *
+     * @throw Test_System_Exception if the underlying implementation
+     * is unable to server the request, e.g., it is not initialized
+     * properly.
      */
     virtual bool exists_entry(::std::string const & id) const 
 	=0;
 
     /**
-     * @throw Test_System_Exception
-     * @throw Test_Exception
+     * @brief retuns the entry with @a id 
+     *
+     * @throw Test_System_Exception if the underlying implementation
+     * is unable to server the request, e.g., it is not initialized
+     * properly.
+     *
+     * @throw Test_Exception if no entry with @a id exists.
      */
     virtual ::std::string const & get_entry(::std::string const & id) const 
 	=0;
 
     /**
-     * @throw Test_System_Exception
+     * @brief sets the string with @a id to @a value
+     *
+     * @throw Test_System_Exception  if the underlying implementation
+     * is unable to server the request, e.g., it is not initialized
+     * properly or it is read-only.
      */
     virtual void set_entry(::std::string const & id, ::std::string const & value) 
 	=0;

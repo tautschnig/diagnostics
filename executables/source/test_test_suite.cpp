@@ -1,65 +1,159 @@
 
-#include <diagnostics/configuration.hpp>
 #include <diagnostics/unittest.hpp>
-
 #include <diagnostics/unittest/test_suite.hpp>
 
 #include "library/source/unittest/name_separators.hpp"
 
+
 #include "executables/source/test_test_case.hpp"
 #include "executables/source/to_string.hpp"
 
+TESTING_NAMESPACE_BEGIN;
 using namespace diagnostics;
 using namespace unittest;
-using namespace std;
 
-
-
-
-DIAGNOSTICS_NAMESPACE_BEGIN;
-void Logging_Config::set_initial_logger(::std::vector<Logger *> & loggers)
+void std_usage(Test_Data & test_data)
 {
+    Test_Suite s("suite");
+    TEST_ASSERT(Test_Exception,s.name()=="suite");
+    TEST_ASSERT(Test_Exception,s.test_cases().size()==0);
+    TEST_ASSERT(Test_Exception,s.test_suites().size()==0);
+
+    Stupid_Test_Case *t(new Stupid_Test_Case("case"));
+    s.add(t);
+    TEST_ASSERT(Test_Exception,s.test_cases().size()==1);
+
+    Stupid_Test_Case *t2(new Stupid_Test_Case("case2"));
+    s.add(t2);
+    TEST_ASSERT(Test_Exception,s.test_cases().size()==2);
+
+    Test_Suite *s2(new Test_Suite("suite2"));
+    s.add(s2);
+    TEST_ASSERT(Test_Exception,s.test_suites().size()==1);
+
+    Test_Suite *s3(new Test_Suite("suite3"));
+    s.add(s3);
+    TEST_ASSERT(Test_Exception,s.test_suites().size()==2);
 }
-DIAGNOSTICS_NAMESPACE_END;
 
-
-TESTING_NAMESPACE_BEGIN;
-
-class Interface_Test_Case :
-    public Std_Test_Case
+void invalid_case_adds(Test_Data & test_data)
 {
-    typedef Std_Test_Case Super;
-public:
-    Interface_Test_Case() 
-	: Super("Interface",
-		0,
-		true,
-		true,
-		true,
-		true)
-    {
-    }
+    // valid beginning
+    Test_Suite s("suite");
+    Stupid_Test_Case *t(new Stupid_Test_Case("case"));
+    s.add(t);
+    TEST_ASSERT(Test_Exception,s.test_cases().size()==1);
 
-    virtual void run(Test_Data & test_data) const
-    {
-	using namespace internal;
+    // same name
+    TEST_THROWING_BLOCK_ENTER;
+    Stupid_Test_Case *t2(new Stupid_Test_Case("case")); // never mind the leak
+    s.add(t2);
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+    TEST_ASSERT(Test_Exception,s.test_cases().size()==1);
 
-    }
+    // NULL pointer
+    TEST_THROWING_BLOCK_ENTER;
+    s.add(static_cast<Test_Case*>(NULL));
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+    TEST_ASSERT(Test_Exception,s.test_cases().size()==1);
+
+
+    // correct usage to check
+    Stupid_Test_Case *t2(new Stupid_Test_Case("case2"));
+    s.add(t2);
+    TEST_ASSERT(Test_Exception,s.test_cases().size()==2);
+}
+
+void invalid_suite_adds(Test_Data & test_data)
+{
+    // valid beginning
+    Test_Suite s("suite");
+    Test_Suite *s2=new Test_Suite("suite2");
+    s.add(s2);
+    TEST_ASSERT(Test_Exception,s.test_suites().size()==1);
+
+    // same name
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Suite *s3(new Test_Suite("suite2")); // never mind the leak
+    s.add(s3);
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+    TEST_ASSERT(Test_Exception,s.test_suites().size()==1);
+
+    // NULL pointer
+    TEST_THROWING_BLOCK_ENTER;
+    s.add(static_cast<Test_Suite*>(NULL));
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+    TEST_ASSERT(Test_Exception,s.test_suites().size()==1);
+
+    // empty name
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Suite *s3(new Test_Suite("")); // never mind the leak
+    s.add(s3);
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+    TEST_ASSERT(Test_Exception,s.test_suites().size()==1);
+
+    // correct usage to check
+    Test_Suite *s3(new Test_Suite("suite3"));
+    s.add(s3);
+    TEST_ASSERT(Test_Exception,s.test_suites().size()==2);
+}
+
+
+void case_seperator(Test_Data & test_data)
+{
+    // at the end
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Suite t("name1" DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR);
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
     
-};
+    // at the beginning
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Suite t(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "name1");
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+    
+    // in the middle
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Suite t("name" DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "name1");
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+    
+    // solely the separator
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Suite t(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "name1");
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+}
+
+
+void data_seperator(Test_Data & test_data)
+{
+    // at the end
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Suite t("name1" DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR);
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+    
+    // at the beginning
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Suite t(DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR "name1");
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+    
+    // in the middle
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Suite t("name" DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR "name1");
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+    
+    // solely the separator
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Suite t(DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR "name1");
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+}
 
 TESTING_NAMESPACE_END;
 
-int main()
-{
-    Logging_Config::init();
 
-    Test_Suite* test_suite=new Test_Suite("Test_Suite");
-    test_suite->add(new ::testing::Interface_Test_Case);
-
-    Local_Test_System test_system(0,NULL,"test_data","result_log");
-    test_system.add(test_suite);
-    test_system.run();
-
-    return 0;
-}
+TEST_SUITE_BEGIN("Test_Suite");
+using namespace testing;
+NORMAL_TEST_CASE(std_usage,level_prod);
+ABNORMAL_TEST_CASE(invalid_case_adds,level_prod);
+ABNORMAL_TEST_CASE(invalid_suite_adds,level_prod);
+ABNORMAL_TEST_CASE(case_seperator,level_prod);
+ABNORMAL_TEST_CASE(data_seperator,level_prod);
+TEST_SUITE_END;

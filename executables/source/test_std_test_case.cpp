@@ -98,6 +98,14 @@ void timeout_lt_0(Test_Data & test_data)
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 }
 
+void empty_name(Test_Data & test_data) 	
+{
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Test_Case t("",0,true,true,true,true);
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+}
+
+
 TESTING_NAMESPACE_END;
 
 
@@ -107,6 +115,7 @@ NORMAL_TEST_CASE(timeout_eq_0,level_prod);
 NORMAL_TEST_CASE(timeout_gt_0,level_prod);
 NORMAL_TEST_CASE(all_is_testable_at_combinations,level_prod);
 ABNORMAL_TEST_CASE(case_seperator,level_prod);
+ABNORMAL_TEST_CASE(empty_name,level_prod);
 ABNORMAL_TEST_CASE(data_seperator,level_prod);
 ABNORMAL_TEST_CASE(timeout_lt_0,level_prod);
 TEST_SUITE_END;

@@ -135,6 +135,9 @@ void File_Test_Data_Source::save(::std::string const & file_name)
 {
     if(!m_initialized) throw Test_System_Exception("Attempt to save an uninitialized File_Test_Data_Source");
 
+    // unmodified file
+    if(!m_modified && file_name==m_file_name) return;
+    
     ::std::ofstream file(file_name.c_str());
     if(!file.good()) throw Test_System_Exception("Could not open " + file_name);
 

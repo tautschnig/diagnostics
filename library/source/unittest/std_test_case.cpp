@@ -23,6 +23,8 @@ Std_Test_Case::Std_Test_Case(::std::string const & name,
 {
     if(m_timeout<0) throw Test_System_Exception("Negative timeout value");
 
+    if(name.size()==0) throw Test_System_Exception("Empty Name");
+
     if(::std::string::npos!=name.find(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR))
 	throw Test_System_Exception("A Test_Suit name is not allowed to contain '" 
 			     DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
