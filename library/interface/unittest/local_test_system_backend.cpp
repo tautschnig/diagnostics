@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref Local_Test_System_Backend
  *
- * $Id: local_test_system_backend.cpp,v 1.7 2003/06/15 01:33:48 christian Exp $
+ * $Id: local_test_system_backend.cpp,v 1.8 2003/07/28 15:29:54 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -13,7 +13,7 @@
 #include <diagnostics/frame/logging_config.hpp>
 #include <diagnostics/frame/logging_facility.hpp>
 #include <diagnostics/frame/logging_config_exception.hpp>
-#include <diagnostics/logger/file_logger.hpp>
+#include <diagnostics/logger/intending_file_logger.hpp>
 
 
 #include <diagnostics/unittest/test_exception.hpp>
@@ -28,7 +28,7 @@ UNITTEST_NAMESPACE_BEGIN;
 void Local_Test_System_Backend::set_initial_loggers(::std::vector<Logger *> & loggers) 
 { 
     Test_Logger_Wrapper * const wrapper(new Test_Logger_Wrapper);
-    wrapper->attach(new File_Logger("test/diagnostic.log"));
+    wrapper->attach(new Intending_File_Logger("test/diagnostic.log"));
     loggers.push_back(wrapper); 
 } 
 
