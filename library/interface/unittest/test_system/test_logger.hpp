@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_logger.hpp
  * @brief [LEVEL: alpha] @ref Test_Logger Class 
  *
- * $Id: test_logger.hpp,v 1.4 2003/04/27 23:51:08 christian Exp $
+ * $Id: test_logger.hpp,v 1.5 2003/05/15 17:20:41 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -39,7 +39,9 @@ class Test_Run_Result;
  * appear between a @ref TYPE_TESTCASE_ENTER and a @ref
  * TYPE_TESTCASE_EXIT and which are either of @ref
  * TYPE_FAILED_ASSERTION or at @ref LEVEL_TEST are fed into the
- * corresponding @ref Test_Run_Result.
+ * corresponding @ref Test_Run_Result. Also, we feed those records of
+ * type @ref TYPE_FAILED_CHECK into the @ref Test_Run_Result, which
+ * come with a level larger than the target_level.
  *
  * In other words, once a @ref TYPE_TESTCASE_ENTER occurs, the logger
  * becomes active (@ref STATE_ACTIVE) until a @ref TYPE_TESTCASE_EXIT
@@ -88,14 +90,37 @@ public:
      */
 public:
     /**
-     * @brief Assembly-Cstr: build-level and the vector of
-     * Test_Run_Results to be filled by the logger.
+     * @brief Assembly-Cstr: @a build_level, the @a target_level and
+     * the vector of Test_Run_Results to be filled by the logger.
+     *
+     * The @a build_level is compilation/link-level of the test-code
+     * itself -- this level is stored in each @ref Test_Run_Result
+     * since a Test_Case can behave differently under different
+     * build_levels, in fact, in higher build_levels we employ checks
+     * which can not afforded in production code. Therefore, the code
+     * behaves differently, and consequently, it has to be tested at
+     * all levels.
+     *
+     * The @a target_level is lowest build-level for which a Test_Case
+     * should work correctly. If a Test_Case is targeted for @ref
+     * LEVEL_PROD, it should work properly in @ref LEVEL_DEBUG and in
+     * @ref LEVEL_AUDIT -- however, in none of these three levels, a
+     * check or assertion of @ref LEVEL_AUDIT or @ref LEVEL_DEBUG
+     * should be triggered.
+     *
+     * The converse is not true: A Test targeted for @ref LEVEL_DEBUG
+     * might validate the additional checks of the LEVEL_DEBUG, and
+     * therefore would not succeed if built and executed at level
+     * LEVEL_PROD.
      * 
-     * @pre level != @ref LEVEL_TEST
+     * @pre @a build_level != @ref LEVEL_TEST
+     * @pre @a target_level != @ref LEVEL_TEST
+     * @pre @a build_level >= @a target_level
      *
      * @throw Test_System_Exception if the precondtion is not met
      */
-    Test_Logger(Level_t const level,
+    Test_Logger(Level_t const build_level,
+		Level_t const target_level,
 		Test_Run_Results_t & test_run_results);
 
     /**
@@ -162,7 +187,9 @@ public:
      *       --> POST.abstract_state()== @ref STATE_ACTIVE 
      *           [@a record is added to the current Test_Run_Result, iff
      *           record.level() == @ref LEVEL_TEST 
-     *           || record.type() == @ref TYPE_FAILED_ASSERTION]
+     *           || record.type() == @ref TYPE_FAILED_ASSERTION 
+     *           || (record.type() == @ref TYPE_FAILED_CHECK 
+     *               && record.level()> PRE.m_target_level]
      *
      *
      * @throw never
@@ -188,7 +215,8 @@ public:
      * @{
      */
 private:
-    Level_t const m_level;
+    Level_t const m_build_level;
+    Level_t const m_target_level;
     Test_Run_Results_t & m_test_run_results;
     // @}
 };

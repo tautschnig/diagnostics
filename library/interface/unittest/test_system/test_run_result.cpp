@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_run_result.cpp
  * @brief [LEVEL: alpha] Implementation of @ref Test_Run_Result class
  *
- * $Id: test_run_result.cpp,v 1.3 2003/05/07 22:49:24 christian Exp $
+ * $Id: test_run_result.cpp,v 1.4 2003/05/15 17:20:43 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -20,12 +20,14 @@ UNITTEST_NAMESPACE_BEGIN;
 
 
 
-Test_Run_Result::Test_Run_Result(Level_t const level,
+Test_Run_Result::Test_Run_Result(Level_t const build_level,
+				 Level_t const target_level,
 				 Records_t const & records)
     : m_abstract_state(STATE_EMPTY),
       m_failure_count(0),
       m_invalidation_count(0),
-      m_level(level),
+      m_build_level(build_level),
+      m_target_level(target_level),
       m_records()
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
       ,
@@ -33,8 +35,11 @@ Test_Run_Result::Test_Run_Result(Level_t const level,
       m_usec(0)
 #endif
 {
-    if(m_level==LEVEL_TEST) 
+    if(m_build_level==LEVEL_TEST) 
 	throw Test_System_Exception("LEVEL_TEST is not a valid build level");
+
+    if(m_target_level==LEVEL_TEST) 
+	throw Test_System_Exception("LEVEL_TEST is not a valid target level");
 
     Records_t::const_iterator cur(records.begin());
     Records_t::const_iterator const end(records.end());
@@ -46,7 +51,8 @@ Test_Run_Result::Test_Run_Result()
     : m_abstract_state(STATE_EMPTY), 
       m_failure_count(0),
       m_invalidation_count(0),
-      m_level(LEVEL_TEST),
+      m_build_level(LEVEL_TEST),
+      m_target_level(LEVEL_TEST),
       m_records()
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
       ,
@@ -56,11 +62,13 @@ Test_Run_Result::Test_Run_Result()
 {
 }
 
-Test_Run_Result::Test_Run_Result(Level_t const level) 
+Test_Run_Result::Test_Run_Result(Level_t const build_level,
+				 Level_t const target_level) 
     : m_abstract_state(STATE_EMPTY), 
       m_failure_count(0),
       m_invalidation_count(0),
-      m_level(level),
+      m_build_level(build_level),
+      m_target_level(target_level),
       m_records()
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
       ,
@@ -68,8 +76,11 @@ Test_Run_Result::Test_Run_Result(Level_t const level)
       m_usec(0)
 #endif
 {
-    if(m_level==LEVEL_TEST) 
+    if(m_build_level==LEVEL_TEST) 
 	throw Test_System_Exception("LEVEL_TEST is not a valid build level");
+
+    if(m_target_level==LEVEL_TEST) 
+	throw Test_System_Exception("LEVEL_TEST is not a valid target level");
 }
 
 
@@ -77,7 +88,8 @@ Test_Run_Result::Test_Run_Result(Self const & other)
     : m_abstract_state(other.m_abstract_state),
       m_failure_count(other.m_failure_count),
       m_invalidation_count(other.m_invalidation_count),
-      m_level(other.m_level),
+      m_build_level(other.m_build_level),
+      m_target_level(other.m_target_level),
       m_records(other.m_records)
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
       ,
@@ -87,19 +99,28 @@ Test_Run_Result::Test_Run_Result(Self const & other)
 {
 }
 
-void Test_Run_Result::level(Level_t const level) 
+void Test_Run_Result::build_level(Level_t const build_level) 
 { 
-    if(level==LEVEL_TEST) 
+    if(build_level==LEVEL_TEST) 
 	throw Test_System_Exception("LEVEL_TEST is not a valid build level");
-    m_level=level; 
+    m_build_level=build_level; 
 }
+
+void Test_Run_Result::target_level(Level_t const target_level) 
+{ 
+    if(target_level==LEVEL_TEST) 
+	throw Test_System_Exception("LEVEL_TEST is not a valid target level");
+    m_target_level=target_level; 
+}
+
 
 Test_Run_Result & Test_Run_Result::operator=(Self const & other)
 {
     m_abstract_state=other.m_abstract_state;
     m_failure_count=other.m_failure_count;
     m_invalidation_count=other.m_invalidation_count;
-    m_level=other.m_level;
+    m_build_level=other.m_build_level;
+    m_target_level=other.m_target_level;
     m_records=other.m_records;
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
     m_sec=other.m_sec;
@@ -110,9 +131,10 @@ Test_Run_Result & Test_Run_Result::operator=(Self const & other)
 
 bool Test_Run_Result::operator==(Self const & other) const
 {
-    return m_level==other.m_level
+    return m_build_level==other.m_build_level
+	&& m_target_level==other.m_target_level
 	&& m_records==other.m_records;
-    // all other fields can be derived from these two fields
+    // all other fields can be derived from these three fields
 }    
 
 void Test_Run_Result::add_record(Record const & record) 
@@ -153,7 +175,10 @@ void Test_Run_Result::add_record(Record const & record)
 	case TYPE_FAILED_CHECK:
 	    if(m_abstract_state==STATE_INCOMPLETE) {
 		m_records.push_back(record);
-		if(record.level()==LEVEL_TEST) ++m_invalidation_count;
+		if(record.level()==LEVEL_TEST) 
+		    ++m_invalidation_count;
+		else if(record.level()>m_target_level) 
+		    ++m_failure_count;
 	    }
 	    else if(m_abstract_state==STATE_EMPTY)
 		throw Test_System_Exception("Trace empty" + to_string(record));
@@ -213,7 +238,7 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
     if(r.abstract_state()==Test_Run_Result::STATE_EMPTY) 
-	return stream << "Test_Run_Result: STATE_EMPTY (" << level_to_string(r.level()) << ")\n";
+	return stream << "Test_Run_Result: STATE_EMPTY (" << level_to_string(r.build_level()) << ")\n";
     
     typedef Test_Run_Result::Records_t Records_t;
     Records_t const & records(r.records());
@@ -226,7 +251,8 @@ DIAGNOSTICS_NAMESPACE_END;
 	   << cur_rec->pid() << "/"
 	   << cur_rec->tid() << "]: "
 	   << cur_rec->name() 
-	   << " (" << level_to_string(r.level());
+	   << " (build: " << level_to_string(r.build_level())
+	   << " target: " << level_to_string(r.target_level());
     if(r.abstract_state()==Test_Run_Result::STATE_COMPLETE) {
 	stream << ") in ";
 	/**
@@ -247,7 +273,8 @@ DIAGNOSTICS_NAMESPACE_END;
 #else
     stream << "Test_Run_Result: " 
 	   << cur_rec->name() 
-	   << " (" << level_to_string(r.level())
+	   << " (build: " << level_to_string(r.build_level())
+	   << " target: " << level_to_string(r.target_level())
 	   << (r.abstract_state()==Test_Run_Result::STATE_COMPLETE 
 	       ? ")\n"
 	       : ") STATE_INCOMPLETE\n");
@@ -265,7 +292,7 @@ DIAGNOSTICS_NAMESPACE_END;
 		if(r.invalidation_count()!=0) {
 		    stream << "INVALID: "
 			   << r.invalidation_count()
-			   << " invalidations counted (" 
+			   << " invalidation(s) counted (" 
 			   << r.failure_count() << " failure(s) occured, too)\n\n";
 		}
 		else if(r.failure_count()!=0) {
@@ -278,7 +305,11 @@ DIAGNOSTICS_NAMESPACE_END;
 		break;
 	    case TYPE_FAILED_CHECK:
 		for(int i=0;i<indentation;++i) stream << ' ';
-		stream << (cur_rec->level()==LEVEL_TEST ? "FAILED_CHECK [" : "failed_check [")
+		stream << (cur_rec->level()==LEVEL_TEST 
+			   ? "FAILED_CHECK (INVALIDATION) [" 
+			   : (cur_rec->level()>r.target_level() 
+			      ? "FAILED CHECK (FAILURE) [" 
+			      : "failed_check [")) 
 		       << level_to_string(cur_rec->level()) << "]: "
 		       << cur_rec->name() << " " 
 		       << cur_rec->what() << " ["

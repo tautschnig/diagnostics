@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/run_test_suite_traversal.cpp
  * @brief [LEVEL: pre-alpha] Implementation @ref Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.cpp,v 1.9 2003/05/13 18:54:56 christian Exp $
+ * $Id: run_test_suite_traversal.cpp,v 1.10 2003/05/15 17:20:38 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -39,12 +39,13 @@ Run_Test_Suite_Traversal::Run_Test_Suite_Traversal(Level_t const build_level,
 {
 }
 
+/*
 void Run_Test_Suite_Traversal::enter_hook(Test_Suite const & test_suite,
 					  ::std::string const & mask,
 					  Level_t const level)
 {
     // creating the logger, storing it and placing it in the Current_Test_Logger. 
-    internal::Current_Test_Logger::set_logger(m_logger=new Test_Logger(m_build_level,m_results));
+    internal::Current_Test_Logger::set_logger(m_logger=new Test_Logger(m_build_level,m_build_level,m_results));
 
     // registering the logger
     Logging_Config::register_logger(m_logger);
@@ -62,7 +63,7 @@ void Run_Test_Suite_Traversal::exit_hook(Test_Suite const & test_suite,
 
     delete m_logger;
 }
-
+*/
 
 void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
 					  Path_t const & path,
@@ -78,12 +79,25 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
     Filter_Test_Data test_data;
     test_data.attatch(test_data_filter,&m_test_data);
 
+    // determining the target_level, i.e., the lowest testable level.
+    Level_t target_level(LEVEL_AUDIT);
+    if(test_case.is_testable_at(LEVEL_DEBUG)) target_level=LEVEL_DEBUG;
+    if(test_case.is_testable_at(LEVEL_PROD)) target_level=LEVEL_PROD;
+
+    // creating the logger, storing it and placing it in the
+    // Current_Test_Logger and registering it
+    Test_Logger logger(m_build_level,target_level,m_results);
+    internal::Current_Test_Logger::set_logger(&logger);
+    Logging_Config::register_logger(&logger);
+
     Logging_Facility::log(LEVEL_TEST,TYPE_TESTCASE_ENTER,test_case_path,"","","",1);
     try {
 	test_case.run(test_data);
     }
     catch(Test_System_Exception & e){
 	Logging_Facility::log(LEVEL_TEST,TYPE_TESTCASE_EXIT,test_case_path,"","","",1);
+	Logging_Config::unregister_logger(&logger);
+	internal::Current_Test_Logger::set_logger(NULL);
 	throw; // ok, that's our problem.
     }
     catch(Exception & e) {
@@ -103,6 +117,8 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
 	Logging_Facility::log(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,"At the end of: '" + test_case_path + "'","","","",1);
     }
     Logging_Facility::log(LEVEL_TEST,TYPE_TESTCASE_EXIT,test_case_path,"","","",1);
+    Logging_Config::unregister_logger(&logger);
+    internal::Current_Test_Logger::set_logger(NULL);
 }
 
 

@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_run_result.hpp
  * @brief [LEVEL: alpha] @ref Test_Run_Result class
  *
- * $Id: test_run_result.hpp,v 1.12 2003/04/27 13:23:23 christian Exp $
+ * $Id: test_run_result.hpp,v 1.13 2003/05/15 17:20:44 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -85,11 +85,12 @@ public:
      * @brief This Cstr is only here to support stl-container (DO NOT USE DIRECTLY).
      *
      * @attention DO NOT USE this cstr directly but use
-     * Test_Run_Result(Level_t const level) -- @ref level() is set to
+     * Test_Run_Result(Level_t const build_level) -- @ref build_level() is set to
      * @ref LEVEL_TEST which is an invalid setting -- there is no
-     * valid guess.
+     * valid guess. Same for target_level.
      *
-     * @post level() == @ref LEVEL_TEST
+     * @post build_level() == @ref LEVEL_TEST
+     * @post target_level() == @ref LEVEL_TEST
      * @post abstract_state() == @ref STATE_EMPTY
      * @throw never
      */
@@ -100,12 +101,15 @@ public:
      *
      * @throw Test_System_Exception if the precondition is not met
      *
-     * @pre @a level != @ref LEVEL_TEST 
+     * @pre @a build_level != @ref LEVEL_TEST 
+     * @pre @a target_level != @ref LEVEL_TEST 
      *
-     * @post level() == @a level
+     * @post build_level() == @a build_level
+     * @post target_level() == @a target_level
      * @post abstract_state() == @ref STATE_EMPTY
      */
-    Test_Run_Result(Level_t const level);
+    Test_Run_Result(Level_t const build_level,
+		    Level_t const target_level);
 
 
     /**
@@ -113,15 +117,18 @@ public:
      * 
      * @throw Test_System_Exception if the preconditions are not met
      *
-     * @pre @a level != @ref LEVEL_TEST 
+     * @pre @a build_level != @ref LEVEL_TEST 
+     * @pre @a target_level != @ref LEVEL_TEST
      * @pre @a records is valid the sense that copying record by
      * record from the beginning to end with add_record succeeds.
      *
-     * @post level() == @a level
+     * @post build_level() == @a build_level
+     * @post target_level() == @a target_level
      * @post records() == @a records
      * @post all other fields are set according to records(). 
      */
-    Test_Run_Result(Level_t const level,
+    Test_Run_Result(Level_t const build_level,
+		    Level_t const target_level,
 		    Records_t const & records);
     
     /**
@@ -163,7 +170,14 @@ public:
      *
      * @throw never
      */
-    inline Level_t level() const { return m_level; }
+    inline Level_t build_level() const { return m_build_level; }
+
+    /**
+     * @brief the target level of the executed @ref Test_Case
+     *
+     * @throw never
+     */
+    inline Level_t target_level() const { return m_target_level; }
 
     /**
      * @brief whether there occured invalidations, i.e., whether it
@@ -191,13 +205,8 @@ public:
     inline Abstract_state_t abstract_state() const { return m_abstract_state; }
 
     /**
-     * @brief the records which were collected during the execution of the @ref Test_Case.
-     *
-     * @note the vector of @ref Record presents the records in their
-     * correct order starting from the beginning of the execution to
-     * its end. It only contains those records which are critical to
-     * the result of the Test_Case (all records with level()==LEVEL_TEST
-     * and all records with type()==TYPE_FAILED_ASSERTION).
+     * @brief the records which were collected during the execution of
+     * the @ref Test_Case.
      *
      * @throw never
      */
@@ -255,6 +264,9 @@ public:
      *           PRE.failure_count()+1 == POST.failure_count()
      * @post @a record.type() == @ref TYPE_WRONG_EXCEPTION && @a record.level() == @ref LEVEL_TEST --> 
      *           PRE.failure_count()+1 == POST.failure_count()
+     * @post @a record.type() == @ref TYPE_FAILED_CHECK && @a record.level() > target_level() 
+     *                                                  && @a record.level() != @ref LEVEL_TEST --> 
+     *           PRE.failure_count()+1 == POST.failure_count()
      */
     void add_record(Record const & record);
 
@@ -263,10 +275,20 @@ public:
      *
      * @throw Test_System_Exception if the preconditions are not met
      *
-     * @pre @a level != @ref LEVEL_TEST
-     * @post POST.level() == @a level
+     * @pre @a build_level != @ref LEVEL_TEST
+     * @post POST.build_level() == @a build_level
      */
-    void level(Level_t const level);
+    void build_level(Level_t const build_level);
+
+    /**
+     * @brief sets the target level of the executed @ref Test_Case
+     *
+     * @throw Test_System_Exception if the preconditions are not met
+     *
+     * @pre @a target_level != @ref LEVEL_TEST
+     * @post POST.target_level() == @a target_level
+     */
+    void target_level(Level_t const target_level);
     // @}
 
 
@@ -280,7 +302,8 @@ private:
     int m_failure_count;
     int m_invalidation_count;
     
-    Level_t m_level;
+    Level_t m_build_level;
+    Level_t m_target_level;
     Records_t m_records;
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
     Sec_t m_sec;

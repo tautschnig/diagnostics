@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_logger.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Logger
  *
- * $Id: test_logger.t.cpp,v 1.2 2003/05/07 22:51:27 christian Exp $
+ * $Id: test_logger.t.cpp,v 1.3 2003/05/15 17:20:42 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -34,7 +34,28 @@ void wrong_build_level(Test_Data & test_data)
 {
     Test_Logger::Test_Run_Results_t results;
     TEST_THROWING_BLOCK_ENTER;
-    Test_Logger logger(LEVEL_TEST,results);
+    Test_Logger logger(LEVEL_TEST,LEVEL_TEST,results);
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Logger logger(LEVEL_AUDIT,LEVEL_TEST,results);
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Logger logger(LEVEL_TEST,LEVEL_AUDIT,results);
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+
+
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Logger logger(LEVEL_DEBUG,LEVEL_AUDIT,results);
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Logger logger(LEVEL_PROD,LEVEL_AUDIT,results);
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+
+    TEST_THROWING_BLOCK_ENTER;
+    Test_Logger logger(LEVEL_PROD,LEVEL_DEBUG,results);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 }
 
@@ -46,9 +67,14 @@ void wrong_build_level(Test_Data & test_data)
 void correct_build_levels(Test_Data & test_data)
 {
     Test_Logger::Test_Run_Results_t results;
-    Test_Logger logger1(LEVEL_PROD,results);
-    Test_Logger logger2(LEVEL_DEBUG,results);
-    Test_Logger logger3(LEVEL_AUDIT,results);
+    Test_Logger logger1(LEVEL_AUDIT,LEVEL_PROD,results);
+    Test_Logger logger2(LEVEL_DEBUG,LEVEL_PROD,results);
+    Test_Logger logger3(LEVEL_PROD, LEVEL_PROD,results);
+
+    Test_Logger logger4(LEVEL_AUDIT,LEVEL_DEBUG,results);
+    Test_Logger logger5(LEVEL_DEBUG,LEVEL_DEBUG,results);
+
+    Test_Logger logger6(LEVEL_AUDIT,LEVEL_AUDIT,results);
 }
 
 
@@ -63,7 +89,7 @@ void correct_build_levels(Test_Data & test_data)
 void record_sequence_plain_exit(Test_Data & test_data)
 {
     Test_Logger::Test_Run_Results_t results;
-    Test_Logger logger(LEVEL_AUDIT,results);
+    Test_Logger logger(LEVEL_AUDIT,LEVEL_AUDIT,results);
     
     // passive?
     TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE); 
@@ -88,7 +114,7 @@ void record_sequence_plain_exit(Test_Data & test_data)
 void record_sequence_double_enter(Test_Data & test_data)
 {
     Test_Logger::Test_Run_Results_t results;
-    Test_Logger logger(LEVEL_PROD,results);
+    Test_Logger logger(LEVEL_PROD,LEVEL_PROD,results);
     
     // passive?
     TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE);
@@ -127,7 +153,7 @@ void record_sequence_double_enter(Test_Data & test_data)
 void record_sequence_enter_exit_enter(Test_Data & test_data)
 {
     Test_Logger::Test_Run_Results_t results;
-    Test_Logger logger(LEVEL_AUDIT,results);
+    Test_Logger logger(LEVEL_AUDIT,LEVEL_AUDIT,results);
     
     // passive?
     TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE);
@@ -176,7 +202,8 @@ void record_sequence_enter_exit_enter(Test_Data & test_data)
  * the corresponding result.
  */
 void cmp_records(Test_Run_Result::Records_t const & orig,
-		 Test_Run_Result::Records_t const & copy) 
+		 Test_Run_Result::Records_t const & copy,
+		 Level_t const level) 
 {
     typedef Test_Run_Result::Records_t::const_iterator Const_Iterator_t;
     
@@ -187,8 +214,18 @@ void cmp_records(Test_Run_Result::Records_t const & orig,
     for(;cur!=end;++cur) {
 	if(cur->type()==TYPE_LOG_OPEN) continue;
 	if(cur->type()==TYPE_LOG_CLOSE) continue;
-	if(cur->level()==LEVEL_TEST || cur->type()==TYPE_FAILED_ASSERTION) 
+
+	if(cur->type()==TYPE_FAILED_ASSERTION) {
 	    TEST_ASSERT(Test_Exception,*cur==*cur2++);
+	}
+	else if(cur->level()==LEVEL_TEST) {
+	    TEST_ASSERT(Test_Exception,*cur==*cur2++);
+	}
+	else if(cur->type()==TYPE_FAILED_CHECK){
+	    if(cur->level()>level) {
+		TEST_ASSERT(Test_Exception,*cur==*cur2++);
+	    }
+	}
     }
     TEST_ASSERT(Test_Exception,cur2==end2);
 }
@@ -251,10 +288,12 @@ void check_passive(Test_Logger & logger)
  *
  * The given Record_Vector class must produce a single Test_Case
  * execution, starting with an @ref TYPE_TESTCASE_ENTER and ending
- * with a @ref TYPE_TESTCASE_EXIT.
+ * with a @ref TYPE_TESTCASE_EXIT. The following steps are executed
+ * for target_level in {LEVEL_PROD, LEVEL_DEBUG, LEVEL_AUDIT)
  *
- * @arg A constructs a logger with LEVEL_AUDIT and an empty results vector 
- * (check whether the vector remains empty)
+ * @arg A constructs a logger with build_level==LEVEL_AUDIT
+ * target_level and an empty results vector (check whether the vector
+ * remains empty)
  * @arg B check_passive
  * @arg C logs the original records except the last one and checks after
  * each logged record whether the logger is in STATE_ACTIVE
@@ -295,23 +334,26 @@ public:
     void operator()(Test_Data & test_data) const;
 
 private:
-    void feed(Records_t const & orig,Test_Data & test_data) const;
+    void feed(Records_t const & orig,Test_Data & test_data,Level_t const target_level) const;
 };
 
 void Correct_Trace_Processing::operator()(Test_Data & test_data) const
 {
     Records_t const records(m_record_vector->records());
-    feed(records,test_data);
+
+    feed(records,test_data,LEVEL_PROD);
+    feed(records,test_data,LEVEL_DEBUG);
+    feed(records,test_data,LEVEL_AUDIT);
 }
 
 
-void Correct_Trace_Processing::feed(Records_t const & orig,Test_Data & test_data) const
+void Correct_Trace_Processing::feed(Records_t const & orig,Test_Data & test_data,Level_t const target_level) const
 {
     Test_Logger::Test_Run_Results_t results;
 
     // A constructs a logger with LEVEL_AUDIT and an empty results vector
     // (check whether the vector remains empty)
-    Test_Logger logger(LEVEL_AUDIT,results);
+    Test_Logger logger(LEVEL_AUDIT,target_level,results);
     TEST_ASSERT(Test_Exception,results.size()==0);
     
     // B check_passive
@@ -335,20 +377,20 @@ void Correct_Trace_Processing::feed(Records_t const & orig,Test_Data & test_data
     
     // E checks the records in the result -- whether the right subset
     // has been logged or not.
-    cmp_records(orig,results[0].records());
+    cmp_records(orig,results[0].records(),target_level);
     // F checks the derived state of the @ref Test_Run_Result and for
     // LEVEL_AUDIT in the Test_Run_Result
-    m_record_vector->check(results[0],true);
-    TEST_ASSERT(Test_Exception,results[0].level()==LEVEL_AUDIT);
+    m_record_vector->check(results[0],true,target_level);
+    TEST_ASSERT(Test_Exception,results[0].build_level()==LEVEL_AUDIT);
     
     // B
     check_passive(logger);
     
     // E
-    cmp_records(orig,results[0].records());
+    cmp_records(orig,results[0].records(),target_level);
     // F
-    m_record_vector->check(results[0],true); 
-    TEST_ASSERT(Test_Exception,results[0].level()==LEVEL_AUDIT);
+    m_record_vector->check(results[0],true,target_level); 
+    TEST_ASSERT(Test_Exception,results[0].build_level()==LEVEL_AUDIT);
     
     // G check whether there is exactly one result
     TEST_ASSERT(Test_Exception,results.size()==1);
@@ -358,10 +400,10 @@ void Correct_Trace_Processing::feed(Records_t const & orig,Test_Data & test_data
     TEST_ASSERT(Test_Exception,results.size()==1);
     
     // E
-    cmp_records(orig,results[0].records());
+    cmp_records(orig,results[0].records(),target_level);
     // F
-    m_record_vector->check(results[0],true); 
-    TEST_ASSERT(Test_Exception,results[0].level()==LEVEL_AUDIT);
+    m_record_vector->check(results[0],true,target_level); 
+    TEST_ASSERT(Test_Exception,results[0].build_level()==LEVEL_AUDIT);
 }
 
 
@@ -374,8 +416,9 @@ void Correct_Trace_Processing::feed(Records_t const & orig,Test_Data & test_data
  *
  * 
  * The following sequence is repeated for each build-level and for
- * each tested Record_Vector -- for each build-level a new Test_Logger
- * is used -- the same Test_Run_Result vector is used all the time.
+ * each tested Record_Vector -- for each valid
+ * build-level/target-level combination a new Test_Logger is used --
+ * the same Test_Run_Result vector is used all the time.
  *
  * @arg A check whether logger is passive check_passive(logger);
  * @arg B logs the original records except the last one and checks after
@@ -408,7 +451,8 @@ private:
 	      Test_Logger &logger,
 	      Record_Vector & orig_rv,
 	      Test_Data & test_data,
-	      Level_t const level) const;
+	      Level_t const build_level,
+	      Level_t const target_level) const;
 };
 
 void Multiple_Traces_Processing::operator()(Test_Data & test_data) const
@@ -429,24 +473,43 @@ void Multiple_Traces_Processing::operator()(Test_Data & test_data) const
     RV_Iter_t const end(rvs.end());
 
     TEST_ASSERT(Test_Exception,results.size()==0);
-    Test_Logger logger(LEVEL_PROD,results);
+    Test_Logger logger(LEVEL_PROD,LEVEL_PROD,results);
     TEST_ASSERT(Test_Exception,results.size()==0);
     for(;cur!=end;++cur) 
-	feed(results,logger,**cur,test_data,LEVEL_PROD);
+	feed(results,logger,**cur,test_data,LEVEL_PROD,LEVEL_PROD);
 
     TEST_ASSERT(Test_Exception,results.size()==8);
-    Test_Logger logger2(LEVEL_DEBUG,results);
+    Test_Logger logger2(LEVEL_DEBUG,LEVEL_PROD,results);
     TEST_ASSERT(Test_Exception,results.size()==8);
     for(cur=rvs.begin();cur!=end;++cur)
-	feed(results,logger2,**cur,test_data,LEVEL_DEBUG);
+	feed(results,logger2,**cur,test_data,LEVEL_DEBUG,LEVEL_PROD);
 
     TEST_ASSERT(Test_Exception,results.size()==16);
-    Test_Logger logger3(LEVEL_AUDIT,results);
+    Test_Logger logger3(LEVEL_DEBUG,LEVEL_DEBUG,results);
     TEST_ASSERT(Test_Exception,results.size()==16);
     for(cur=rvs.begin();cur!=end;++cur)
-	feed(results,logger3,**cur,test_data,LEVEL_AUDIT);
+	feed(results,logger3,**cur,test_data,LEVEL_DEBUG,LEVEL_DEBUG);
+
 
     TEST_ASSERT(Test_Exception,results.size()==24);
+    Test_Logger logger4(LEVEL_AUDIT,LEVEL_AUDIT,results);
+    TEST_ASSERT(Test_Exception,results.size()==24);
+    for(cur=rvs.begin();cur!=end;++cur)
+	feed(results,logger4,**cur,test_data,LEVEL_AUDIT,LEVEL_AUDIT);
+
+    TEST_ASSERT(Test_Exception,results.size()==32);
+    Test_Logger logger5(LEVEL_AUDIT,LEVEL_DEBUG,results);
+    TEST_ASSERT(Test_Exception,results.size()==32);
+    for(cur=rvs.begin();cur!=end;++cur)
+	feed(results,logger5,**cur,test_data,LEVEL_AUDIT,LEVEL_DEBUG);
+
+    TEST_ASSERT(Test_Exception,results.size()==40);
+    Test_Logger logger6(LEVEL_AUDIT,LEVEL_PROD,results);
+    TEST_ASSERT(Test_Exception,results.size()==40);
+    for(cur=rvs.begin();cur!=end;++cur)
+	feed(results,logger6,**cur,test_data,LEVEL_AUDIT,LEVEL_PROD);
+
+    TEST_ASSERT(Test_Exception,results.size()==48);
 }
 
 
@@ -454,7 +517,8 @@ void Multiple_Traces_Processing::feed(Test_Run_Results_t & results,
 				      Test_Logger &logger,
 				      Record_Vector & orig_rv,
 				      Test_Data & test_data,
-				      Level_t const level) const
+				      Level_t const build_level,
+				      Level_t const target_level) const
 {
     Records_t orig(orig_rv.records());
     
@@ -483,11 +547,22 @@ void Multiple_Traces_Processing::feed(Test_Run_Results_t & results,
     
     // D checks the records in the result -- whether the right subset
     // has been logged or not.
-    cmp_records(orig,results[size].records());
+    cmp_records(orig,results[size].records(),target_level);
     // E checks the derived state of the @ref Test_Run_Result and for
-    // level in the Test_Run_Result
-    orig_rv.check(results[size],true);
-    TEST_ASSERT(Test_Exception,results[size].level()==level);
+    // build_level in the Test_Run_Result
+    orig_rv.check(results[size],true,target_level);
+    TEST_ASSERT(Test_Exception,results[size].build_level()==build_level);
+}
+
+/**
+ * @brief [PRO] impl: The implementation for deciding whether to log
+ * a TYPE_FAILED_CHECK breaks down if the following two assertions are
+ * not met.
+ */
+void level_odering(Test_Data &)
+{
+    TEST_ASSERT(Test_Exception,LEVEL_PROD<LEVEL_DEBUG);
+    TEST_ASSERT(Test_Exception,LEVEL_DEBUG<LEVEL_AUDIT);
 }
 
 
@@ -511,6 +586,7 @@ TEST_NORMAL_CASE(&correct_build_levels,LEVEL_PROD);
 TEST_ABNORMAL_CASE(&record_sequence_plain_exit,LEVEL_PROD);
 TEST_ABNORMAL_CASE(&record_sequence_double_enter,LEVEL_PROD);
 TEST_ABNORMAL_CASE(&wrong_build_level,LEVEL_PROD);
+TEST_IMPL_CASE(&level_odering);
 TEST_SUITE_END;
 
 TEST_SUITE_RUN;

@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_logger.cpp
  * @brief [LEVEL: alpha] Implementation of @ref Test_Logger Class 
  *
- * $Id: test_logger.cpp,v 1.2 2003/04/27 23:51:08 christian Exp $
+ * $Id: test_logger.cpp,v 1.3 2003/05/15 17:20:40 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -20,12 +20,16 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
-Test_Logger::Test_Logger(Level_t const level,
+Test_Logger::Test_Logger(Level_t const build_level,
+			 Level_t const target_level,
 			 Test_Run_Results_t & test_run_results) 
-    : m_level(level),
+    : m_build_level(build_level),
+      m_target_level(target_level),
       m_test_run_results(test_run_results)
 {
-    if(level==LEVEL_TEST) throw Test_System_Exception("level!=LEVEL_TEST failed");
+    if(build_level==LEVEL_TEST) throw Test_System_Exception("build_level!=LEVEL_TEST failed");
+    if(target_level==LEVEL_TEST) throw Test_System_Exception("target_level!=LEVEL_TEST failed");
+    if(build_level<target_level) throw Test_System_Exception("build_level>=target_level");
 }
 
 Test_Logger::~Test_Logger()
@@ -45,7 +49,7 @@ void Test_Logger::log(Record const & record)
 {
     if(m_test_run_results.size()==0) {
 	if(record.type()==TYPE_TESTCASE_ENTER) {
-	    m_test_run_results.push_back(Test_Run_Result(m_level));
+	    m_test_run_results.push_back(Test_Run_Result(m_build_level,m_target_level));
 	    m_test_run_results.back().add_record(record);
 	}
 	else if(record.type()==TYPE_TESTCASE_EXIT)
@@ -56,14 +60,17 @@ void Test_Logger::log(Record const & record)
     switch(m_test_run_results.back().abstract_state()){
 	case Test_Run_Result::STATE_COMPLETE:
 	    if(record.type()==TYPE_TESTCASE_ENTER) {
-		m_test_run_results.push_back(Test_Run_Result(m_level));
+		m_test_run_results.push_back(Test_Run_Result(m_build_level,m_target_level));
 		m_test_run_results.back().add_record(record);
 	    }
 	    else if(record.type()==TYPE_TESTCASE_EXIT)
 		DIAGNOSTICS_PANIC_LOG("TYPE_TESTCASE_EXIT without TYPE_TESTCASE_ENTER",internal::to_string(record));
 	    break;
 	case Test_Run_Result::STATE_INCOMPLETE:
-	    if(record.level()==LEVEL_TEST || record.type()==TYPE_FAILED_ASSERTION) {
+	    if(record.level()==LEVEL_TEST 
+	       || record.type()==TYPE_FAILED_ASSERTION
+	       || (record.type()==TYPE_FAILED_CHECK && record.level()>m_target_level)) 
+		{
 		try{
 		    m_test_run_results.back().add_record(record);
 		}
@@ -83,20 +90,6 @@ void Test_Logger::log(Record const & record)
 
 void Test_Logger::close()
 {
-//    if(m_test_run_results.size()!=0){
-//	switch(m_test_run_results.back().abstract_state()){
-//	    case Test_Run_Result::STATE_COMPLETE:
-//		break;
-//	    case Test_Run_Result::STATE_EMPTY:
-//		m_test_run_results.pop_back();
-//		break;
-//	    case Test_Run_Result::STATE_INCOMPLETE:
-//		DIAGNOSTICS_PANIC_LOG("Received close() -- could not finish an open Test_Case -- it is removed",
-//				      m_test_run_results.back().records()[0].name());
-//		m_test_run_results.pop_back();
-//		break;
-//	}
-//    }
 }
 
 
