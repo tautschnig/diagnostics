@@ -2,14 +2,16 @@
  * @file library/interface/unittest/test_case_cstr.cpp
  * @brief [LEVEL: alpha] implementation @ref Test_Case_Cstr interface 
  *
- * $Id: test_case_cstr.cpp,v 1.1 2003/05/08 14:02:58 christian Exp $
+ * $Id: test_case_cstr.cpp,v 1.2 2003/05/08 14:09:08 christian Exp $
  * 
  * @author Christian Schallhart
  */
 
 #include <diagnostics/unittest/test_case_cstr.hpp>
 
+#include <diagnostics/frame/logging_config_exception.hpp>
 #include <diagnostics/logger/file_logger.hpp>
+
 #include <diagnostics/unittest/local_test_system.hpp>
 #include <diagnostics/unittest/test_exception.hpp>
 
@@ -35,6 +37,13 @@ try
 catch(::diagnostics::unittest::Test_System_Exception & e) 
 { 
     ::std::cerr << "An Error occurred -- caught Test_System_Exception with what '" 
+		<< e.what() 
+		<< "'" << ::std::endl; 
+    return -1;
+}
+catch(::diagnostics::Logging_Config_Exception & e) 
+{ 
+    ::std::cerr << "An Error occurred -- caught Logging_Config_Exception with what '" 
 		<< e.what() 
 		<< "'" << ::std::endl; 
     return -1;

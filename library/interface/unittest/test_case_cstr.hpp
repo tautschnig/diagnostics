@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: pre-alpha] Macros to construct Test_Suites. 
  *
- * $Id: test_case_cstr.hpp,v 1.17 2003/05/07 22:51:23 christian Exp $
+ * $Id: test_case_cstr.hpp,v 1.18 2003/05/08 14:09:08 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -62,14 +62,10 @@
 #define DIAGNOSTICS__UNITTEST__TEST_CASE_CSTR_HPP__INCLUDE_GUARD
 
 #include <diagnostics/configuration.hpp>
-#include <diagnostics/logger/file_logger.hpp>
 
 #include <diagnostics/unittest/testing_namespaces.hpp>
 #include <diagnostics/unittest/func_test_case.hpp>
 #include <diagnostics/unittest/test_suite.hpp>
-
-#include <diagnostics/unittest/local_test_system.hpp>
-#include <diagnostics/unittest/test_exception.hpp>
 
 /**
  * @brief Builds the @ref Test_Suite to be used. 
@@ -214,6 +210,18 @@ DIAGNOSTICS_NAMESPACE_END;
   ::diagnostics::unittest::internal::fct_test_case_add((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,::diagnostics::LEVEL_PROD,impl_test_suite)
 
 
+
+// helpers for @ref TEST_SUITE_RUN
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+INTERNAL_NAMESPACE_BEGIN;
+void test_case_cstr_set_initial_loggers(::std::vector<Logger *> & loggers);
+int test_case_cstr_main(int argc,char ** argv,int const debug_level,Test_Suite *const suite);
+INTERNAL_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+
+
 /**
  * @brief starts the test environment
  *
@@ -222,34 +230,17 @@ DIAGNOSTICS_NAMESPACE_END;
  * Local_Test_System. Then controll is passed to @ref
  * Local_Test_System::run.
  */
-
 #define TEST_SUITE_RUN \
 DIAGNOSTICS_NAMESPACE_BEGIN; \
 void set_initial_loggers(::std::vector<Logger *> & loggers) \
 { \
-  loggers.push_back(new File_Logger("test/diagnostic.log")); \
+   ::diagnostics::unittest::internal::test_case_cstr_set_initial_loggers(loggers); \
 } \
 DIAGNOSTICS_NAMESPACE_END;\
 \
 int main(int argc,char ** argv) \
-try \
-   { \
-   ::diagnostics::unittest::Local_Test_System test_system(static_cast< ::diagnostics::Level_t>(DEBUG__LEVEL__), \
-                                                          argc,argv,"test/test.dat","test/result.log"); \
-   test_system.add(build_test_suite()); \
-   test_system.run(); \
-   return 0; \
-   } \
-catch(::diagnostics::unittest::Test_System_Exception & e) \
 { \
-   ::std::cerr << "An Error occurred -- caught Test_System_Exception with what '" \
-               << e.what() \
-               << "'" << ::std::endl; \
-}\
-catch(...) \
-{ \
-   ::std::cerr << "An Error occurred -- caught an unknown exception" << ::std::endl; \
-}
-
+    return ::diagnostics::unittest::internal::test_case_cstr_main(argc,argv,DEBUG__LEVEL__,build_test_suite()); \
+} \
 
 #endif
