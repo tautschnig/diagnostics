@@ -12,7 +12,8 @@ class Read_Only_Test_Data_Adaptor :
 {
 public:
     Read_Only_Test_Data_Adaptor();
-    virtual ~Read_Only_Test_Data_Adaptor();
+    virtual ~Read_Only_Test_Data_Adaptor()
+	throw();
 
     virtual void attatch(Test_Data_Source * const test_data_source)
 	throw(Test_System_Exception);

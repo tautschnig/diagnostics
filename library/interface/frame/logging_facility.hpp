@@ -1,3 +1,11 @@
+/**
+ * @file
+ * $Id: logging_facility.hpp,v 1.3 2003/03/16 02:43:01 christian Exp $
+ *
+ * @author Christian Schallhart
+ *
+ * @brief The Logging_Facility facade
+ */
 
 #ifndef DIAGNOSTICS__FRAME__LOGGING_FACILITY_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__FRAME__LOGGING_FACILITY_HPP__INCLUDE_GUARD
@@ -10,24 +18,70 @@
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
+/**
+ * @brief The Logging_Facility facade is used to send log messages
+ * into the logging framework. 
+ *
+ * The Logging_Facility is designed to be a minimal interface which
+ * has to be known by a user of the diagnostic framework. The macros
+ * and guards of the file annotations.hpp file are solely built atop
+ * this class.
+ *
+ *
+ */
 class Logging_Facility
 {
 public:
+    /**
+     * @brief The main interface into the logging framework. 
+     *
+     * @a name should contain the static information of the log
+     * message, such as the name of a trace point. @a what should
+     * contain the dynamic part of the log message, such as a time
+     * stamp at a trace point. The distinction between @a name and @a
+     * what is somewhat fuzzy, however, for each @a type of message,
+     * we give a definition of the contents of both arguments.  @a
+     * base_File_Name contains the name of the file which was the root
+     * of the include graph, i.e., if an error in an included pice of
+     * code occurs, @a base_File_Name is the name of file which
+     * included the code. @a file_Name is set to __FILE__ and @a line
+     * to __LINE__.
+     *
+     * These arguments are used to construct a @ref Record which is
+     * then presented to each @ref Logger which is registered to the
+     * logging framework (via @ref Logging_Config::register_logger).
+     *
+     * @throw never throws -- internal errors are reported via
+     * @a panic_log
+     *
+     * @attention The first call @ref Logging_Facility::log or to one
+     * of methods of @ref Logging_Config might cause a call to abort,
+     * if the initialization of the logging framework fails.
+     */
     static void log(Level_t const level,
 		    Type_t const type,
 		    ::std::string const & name,
 		    ::std::string const & what,
-		    char const * const base_File_Name,
-		    char const * const file_Name,
+		    char const * const base_file_name,
+		    char const * const file_name,
 		    int const line) 
 	throw();
 
+    /**
+     * @brief panic_log is used inside of the logging framework and by
+     * implementations @ref Logger to generate error messages.
+     * 
+     * For the arguments, see @ref log. The effect of calling @ref
+     * panic_log is simple: The arugments are printed via ::std::cerr. 
+     *
+     * @throw never throws -- and if it throws, everything is lost. 
+     */
     static void panic_log(::std::string const & name,
 			  ::std::string const & what,
-			  char const * const base_File_Name,
-			  char const * const file_Name,
-			  int const line) 
-	throw();
+			  char const * const base_file_name,
+			  char const * const file_name,
+			  int const line);
+    
 };
 
 

@@ -11,6 +11,7 @@ Read_Only_Test_Data_Adaptor::Read_Only_Test_Data_Adaptor()
 }
 
 Read_Only_Test_Data_Adaptor::~Read_Only_Test_Data_Adaptor()
+    throw()
 {
 }
 

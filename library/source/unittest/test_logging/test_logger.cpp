@@ -5,6 +5,7 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
 Test_Logger::~Test_Logger()
+    throw()
 {
 }
 

@@ -1,20 +1,64 @@
+/**
+ * @file
+ * $Id: logger.hpp,v 1.2 2003/03/16 02:43:01 christian Exp $
+ *
+ * @author Christian Schallhart
+ *
+ * @brief The Logger Interface
+ */
 
 #ifndef DIAGNOSTICS__FRAME__LOGGER_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__FRAME__LOGGER_HPP__INCLUDE_GUARD
 
-#include <diagnostics/frame/config.hpp>
+#include <diagnostics/frame/namespace.hpp>
 #include <diagnostics/frame/record.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
+/**
+ * @brief A Logger can be registered in the logging framework (see
+ * @ref Logging_Config). Each @ref Record being logged subsequently is
+ * passed to the Logger (by invocations of @ref Logging_Facility::log).
+ *
+ * In general, each Logger has to work without throwing any exceptions
+ * since Loggers are used to report errors -- error reporting which
+ * has error conditions is not a good idea. However, to provide a
+ * possibility to report problems, each Logger can use the @ref
+ * DIAGNOSTICS_PANIC_LOG macro to report a problem. If a logger runs
+ * into a problem, it should try to go on as well as possible.
+ *
+ * Logger do not have to take care for mutual exclusion: The framework
+ * is only processing one log message after the other, a logger has
+ * the guarantee that only one thread is accessing it at a time.
+ *
+ * @attention Loggers are not allowed to use the @ref
+ * Logging_Facility::log call directly or indirectly. If @ref
+ * DIAGNOSTICS_CHECK_FOR_NESTING is set to 1, then such nested logging
+ * attempts are checked for and in case, a message is written to the
+ * panic log (see @ref DIAGNOSTICS_PANIC_LOG).
+ */
 class Logger
 {
 public:
-    virtual ~Logger();
-
+    virtual ~Logger()
+	throw();
+    
+    /**
+     * @brief Logs a record. 
+     */
     virtual void log(Record const & record) 
 	throw()=0;
     
+    /** 
+     * @brief Called by the framework, if the framework is shutting down,
+     * and the logger is still registered in the framework.
+     *
+     * Once this method is called, no other method on the Logger will
+     * be invoked again (not even the destructor). This happens
+     * immediately before the process exits. 
+     */
+    virtual void close()
+	throw()=0;
 };
 
 

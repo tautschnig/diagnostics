@@ -11,7 +11,8 @@ class Filter_Test_Data :
     public Test_Data
 {
 public:
-    virtual ~Filter_Test_Data();
+    virtual ~Filter_Test_Data() 
+	throw();
     Filter_Test_Data();
     
     void attatch(::std::string const & prefix, Test_Data * const test_data);

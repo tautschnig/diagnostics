@@ -1,3 +1,11 @@
+/**
+ * @file
+ * $Id: record.cpp,v 1.4 2003/03/16 02:43:07 christian Exp $
+ *
+ * @author Christian Schallhart
+ *
+ * @brief Implementation of Record
+ */
 
 #include <diagnostics/frame/record.hpp>
 
@@ -10,8 +18,8 @@ Record::Record(Level_t const level,
 	       Type_t const type,
 	       ::std::string const & name,
 	       ::std::string const & what,
-	       char const * const base_File_Name,
-	       char const * const file_Name,
+	       char const * const base_file_name,
+	       char const * const file_name,
 	       int const line
 #if DIAGNOSTICS_USE_ACE == 1
 	       ,
@@ -28,8 +36,8 @@ Record::Record(Level_t const level,
       m_type(type),
       m_name(name),
       m_what(what),
-      m_base_File_Name(base_File_Name),
-      m_file_Name(file_Name),
+      m_base_file_name(base_file_name),
+      m_file_name(file_name),
       m_line(line)
 #if DIAGNOSTICS_USE_ACE == 1
       ,
@@ -53,8 +61,8 @@ Record::Record(Self const & other)
       m_type(other.m_type),
       m_name(other.m_name),
       m_what(other.m_what),
-      m_base_File_Name(other.m_base_File_Name),
-      m_file_Name(other.m_file_Name),
+      m_base_file_name(other.m_base_file_name),
+      m_file_name(other.m_file_name),
       m_line(other.m_line)
 #if DIAGNOSTICS_USE_ACE == 1
       ,

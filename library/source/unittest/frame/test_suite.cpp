@@ -21,6 +21,7 @@ Test_Suite::Test_Suite(::std::string const & name)
 }
 
 Test_Suite::~Test_Suite()
+    throw()
 {
     {
 	Test_Cases_t::iterator current(m_test_cases.begin());

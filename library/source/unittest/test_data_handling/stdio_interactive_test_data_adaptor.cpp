@@ -1,6 +1,8 @@
 
 #include "library/source/unittest/test_data_handling/stdio_interactive_test_data_adaptor.hpp"
 
+#include <iostream>
+
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
@@ -11,6 +13,7 @@ Stdio_Interactive_Test_Data_Adaptor::Stdio_Interactive_Test_Data_Adaptor()
 }
 
 Stdio_Interactive_Test_Data_Adaptor::~Stdio_Interactive_Test_Data_Adaptor()
+    throw()
 {
 }
 
@@ -29,12 +32,12 @@ void Stdio_Interactive_Test_Data_Adaptor::attatch(Test_Data_Source * const test_
 {
     if(m_test_data_source->exists_entry(id)) return m_test_data_source->get_entry(id);
 
-    cout << "MISSING ENTRY: ID='" << id << "'" << "proceed ?" << endl;
+    ::std::cout << "MISSING ENTRY: ID='" << id << "'" << "proceed ?" << ::std::endl;
     char c;
-    cin >> c;
+    ::std::cin >> c;
     if(c=='Y' || c=='y') {
 	::std::string initial;
-	cin >> initial;
+	::std::cin >> initial;
 	m_test_data_source->set_entry(id,initial);
 	return m_test_data_source->get_entry(id);
     }
@@ -49,9 +52,9 @@ bool Stdio_Interactive_Test_Data_Adaptor::compare(::std::string const & id,::std
     ::std::string const & original(get(id));
     if(original==data) return true;
 
-    cout << "MISSMATCHING ENTRY: ID='" << id << "'" << "proceed ?" << endl;
+    ::std::cout << "MISSMATCHING ENTRY: ID='" << id << "'" << "proceed ?" << ::std::endl;
     char c;
-    cin >> c;
+    ::std::cin >> c;
     if(c=='Y' || c=='y') {
 	m_test_data_source->set_entry(id,data);
 	return true;

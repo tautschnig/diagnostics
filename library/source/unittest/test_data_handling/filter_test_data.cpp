@@ -13,6 +13,7 @@ Filter_Test_Data::Filter_Test_Data() :
 
 
 Filter_Test_Data::~Filter_Test_Data() 
+    throw()
 {
 }
 

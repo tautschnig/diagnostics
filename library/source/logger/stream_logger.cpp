@@ -3,6 +3,12 @@
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
+Stream_Logger::~Stream_Logger()
+    throw()
+{
+}
+
+
 Stream_Logger::Stream_Logger(::std::ostream & stream) 
     throw() :
     m_stream(stream)
@@ -19,8 +25,8 @@ void Stream_Logger::log(Record const & record)
 	     << type_str << " "
 	     << record.name() << " " 
 	     << record.what() << " ["
-	     << record.base_File_Name() << " "
-	     << record.file_Name() << " "
+	     << record.base_file_name() << " "
+	     << record.file_name() << " "
 	     << record.line() << "] "
 #if DIAGNOSTICS_USE_ACE == 1
 	     << record.pid() << "/" 
@@ -32,6 +38,11 @@ void Stream_Logger::log(Record const & record)
 	     << ::std::endl;
     
 
+}
+
+void Stream_Logger::close()
+    throw()
+{
 }
 
 

@@ -12,7 +12,8 @@ class Stdio_Interactive_Test_Data_Adaptor :
 {
 public:
     Stdio_Interactive_Test_Data_Adaptor();
-    virtual ~Stdio_Interactive_Test_Data_Adaptor();
+    virtual ~Stdio_Interactive_Test_Data_Adaptor()
+	throw();
 
     virtual void attatch(Test_Data_Source * const test_data_source)
 	throw(Test_System_Exception);

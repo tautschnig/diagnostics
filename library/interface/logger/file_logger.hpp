@@ -15,7 +15,13 @@ class File_Logger :
 {
     typedef Stream_Logger Super;
 public:
+    virtual ~File_Logger()
+	throw();
+    
     File_Logger(::std::string const & file_Name);
+
+    virtual void close()
+	throw();
 private:
     ::std::ofstream m_file_stream;
 };

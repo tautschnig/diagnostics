@@ -144,6 +144,7 @@ Local_Test_System::Local_Test_System(int const argc,
 
     
 Local_Test_System::~Local_Test_System() 
+    throw()
 {
     delete m_impl;
 }

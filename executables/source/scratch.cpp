@@ -9,7 +9,7 @@
 
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
-void Logging_Config::set_Initial_Logger(::std::vector<Logger *> & loggers)
+void Logging_Config::set_initial_logger(::std::vector<Logger *> & loggers)
     throw()
 {
 }
@@ -164,7 +164,7 @@ int main()
 {
     try {
 	Logging_Config::init();
-	Logging_Config::register_Logger(new Stream_Logger(cout));
+	Logging_Config::register_logger(new Stream_Logger(cout));
 	
 	Test_Suite* test_suite=new Test_Suite("test_suite");
 	Test_Suite* test_suite2= new Test_Suite("test_suite2");

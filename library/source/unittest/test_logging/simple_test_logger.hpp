@@ -19,8 +19,11 @@ public:
     Simple_Test_Logger(::std::ostream & stream) 
 	throw(Test_System_Exception);
     
-    ~Simple_Test_Logger();
+    virtual ~Simple_Test_Logger()
+	throw();
+
     virtual void log(Record const & record) throw();
+    virtual void close() throw();
 
     virtual int test_case_count() const throw();
     virtual int failed_test_case_count() const throw();

@@ -11,7 +11,8 @@ class Test_Data_Adaptor :
     public Test_Data
 {
 public:
-    virtual ~Test_Data_Adaptor();
+    virtual ~Test_Data_Adaptor()
+	throw();
 
     virtual void attatch(Test_Data_Source * const test_data_source)
 	throw(Test_System_Exception)

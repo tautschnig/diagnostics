@@ -16,6 +16,7 @@ Forwarding_Test_Logger::Forwarding_Test_Logger(Logger * const result_logger,bool
 }
 
 Forwarding_Test_Logger::~Forwarding_Test_Logger()
+    throw()
 {
     if(m_take_ownership) delete m_result_logger;
 }
@@ -38,8 +39,10 @@ void Forwarding_Test_Logger::log(Record const & record) throw()
 		m_invalidation=0;
 		break;
 	    case type_testcase_exit:
-		m_failed_test_case_count+=m_failure;
-		m_invalid_test_case_count+=m_invalidation;
+		if(m_invalidation) 
+		    ++m_invalid_test_case_count;
+		else 
+		    m_failed_test_case_count+=m_failure;
 		break;
 	    case type_failed_assertion:
 	    case type_unexpected_exception:
@@ -58,10 +61,18 @@ void Forwarding_Test_Logger::log(Record const & record) throw()
 	    case type_method_exit:
 	    case type_trace:
 	    case type_trace_binary:
+	    case type_log_open:
+	    case type_log_close:
 		break;
 	}
 	m_result_logger->log(record);
     }
+}
+
+void Forwarding_Test_Logger::close()
+    throw()
+{
+    m_result_logger->close();
 }
 
 int Forwarding_Test_Logger::test_case_count() const 

@@ -40,13 +40,13 @@ void Test_System_Core::run(::std::string const & mask,
     ::std::vector< ::std::string> path;
     
     // registering the logger
-    Logging_Config::register_Logger(m_test_logger);
+    Logging_Config::register_logger(m_test_logger);
 
     Run_Test_Suite_Traversal traversal(m_test_data);
     traversal.traverse(m_test_suite,mask,level);
 
     // unregister the logger -- testing is done
-    Logging_Config::unregister_Logger(m_test_logger);
+    Logging_Config::unregister_logger(m_test_logger);
     
     
     // process the results

@@ -1,3 +1,11 @@
+/**
+ * @file
+ * $Id: namespace.hpp,v 1.3 2003/03/16 02:43:01 christian Exp $
+ *
+ * @author Christian Schallhart
+ *
+ * @brief The used namespaces as macros: diagnostics, internal and unnamed
+ */
 
 #ifndef DIAGNOSTICS__FRAME__NAMESPACE_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__FRAME__NAMESPACE_HPP__INCLUDE_GUARD

@@ -9,6 +9,7 @@ Test_Case::Test_Case(::std::string const & name,
 		     int const timeout,
 		     bool const is_rerunable) 
     throw(Test_System_Exception)
+    try 
     : m_name(name),
       m_timeout(timeout),
       m_is_rerunable(is_rerunable)
@@ -22,9 +23,18 @@ Test_Case::Test_Case(::std::string const & name,
 			     DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR 
 			     "'");
 }
+catch(Test_System_Exception & tse)
+{
+    throw;
+}
+catch(...)
+{
+    throw Test_System_Exception("Unexpected Exception in Test_Case::Test_Case");
+}
 
 
 Test_Case::~Test_Case()
+    throw()
 {
 }
 

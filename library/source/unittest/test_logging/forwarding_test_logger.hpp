@@ -19,8 +19,11 @@ public:
 			   bool const take_ownership) 
 	throw(Test_System_Exception);
     
-    ~Forwarding_Test_Logger();
+    ~Forwarding_Test_Logger()
+	throw();
+
     virtual void log(Record const & record) throw();
+    virtual void close() throw();
 
     virtual int test_case_count() const throw();
     virtual int failed_test_case_count() const throw();

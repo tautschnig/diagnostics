@@ -61,7 +61,7 @@ public:
 
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
-void Logging_Config::set_Initial_Logger(::std::vector<Logger *> & loggers)
+void Logging_Config::set_initial_logger(::std::vector<Logger *> & loggers)
     throw()
 {
 }
@@ -188,13 +188,13 @@ int main()
 {
     Logging_Config::init();
     
-    Logging_Config::register_Logger(new Stream_Logger(cout));
+    Logging_Config::register_logger(new Stream_Logger(cout));
 
     Logging_Facility::log(level_prod,type_block_enter,"NAME","WHAT","INC","FILE",1);
 
     DIAGNOSTICS_BASE_LOG(level_prod,type_block_enter,"NAME","WHAT");
     
-    Logging_Config::register_Logger(new File_Logger("bla"));
+    Logging_Config::register_logger(new File_Logger("bla"));
 
     DIAGNOSTICS_BASE_LOG(level_prod,type_block_enter,"NAME","WHAT");
 

@@ -14,6 +14,7 @@ Simple_Test_Logger::Simple_Test_Logger(::std::ostream & stream)
 }
 
 Simple_Test_Logger::~Simple_Test_Logger()
+    throw()
 {
 }
 
@@ -23,7 +24,6 @@ void Simple_Test_Logger::reset() throw()
     m_failed_test_case_count=0;
     m_invalid_test_case_count=0;
 }
-
 
 void Simple_Test_Logger::log(Record const & record) throw()
 {
@@ -63,8 +63,8 @@ void Simple_Test_Logger::log(Record const & record) throw()
 		m_stream << "FAILED CHECK: "
 			 << record.name() << " " 
 			 << record.what() << " ["
-			 << record.base_File_Name() << " "
-			 << record.file_Name() << " "
+			 << record.base_file_name() << " "
+			 << record.file_name() << " "
 			 << record.line() << "] "
 			 << ::std::endl;
 		++m_invalidations;
@@ -74,8 +74,8 @@ void Simple_Test_Logger::log(Record const & record) throw()
 		m_stream << "FAILED ASSERTION: "
 			 << record.name() << " " 
 			 << record.what() << " ["
-			 << record.base_File_Name() << " "
-			 << record.file_Name() << " "
+			 << record.base_file_name() << " "
+			 << record.file_name() << " "
 			 << record.line() << "] "
 			 << ::std::endl;
 		++m_failures;
@@ -85,8 +85,8 @@ void Simple_Test_Logger::log(Record const & record) throw()
 		m_stream << "UNEXPECTED EXCEPTION: "
 			 << record.name() << " " 
 			 << record.what() << " ["
-			 << record.base_File_Name() << " "
-			 << record.file_Name() << " "
+			 << record.base_file_name() << " "
+			 << record.file_name() << " "
 			 << record.line() << "] "
 			 << ::std::endl;
 		++m_failures;
@@ -96,8 +96,8 @@ void Simple_Test_Logger::log(Record const & record) throw()
 		m_stream << "WRONG EXCEPTION: "
 			 << record.name() << " " 
 			 << record.what() << " ["
-			 << record.base_File_Name() << " "
-			 << record.file_Name() << " "
+			 << record.base_file_name() << " "
+			 << record.file_name() << " "
 			 << record.line() << "] "
 			 << ::std::endl;
 		++m_failures;
@@ -106,8 +106,8 @@ void Simple_Test_Logger::log(Record const & record) throw()
 		for(int i=0;i<m_indentation;++i) m_stream << ' ';
 		m_stream << "MISSING EXCEPTION: "
 			 << record.name() << " ["
-			 << record.base_File_Name() << " "
-			 << record.file_Name() << " "
+			 << record.base_file_name() << " "
+			 << record.file_name() << " "
 			 << record.line() << "] "
 			 << ::std::endl;
 		++m_failures;
@@ -139,8 +139,15 @@ void Simple_Test_Logger::log(Record const & record) throw()
 			 << record.name() << " " 
 			 << record.what() << ::std::endl;
 		break;
+	    case type_log_open:
+	    case type_log_close:
+		break;
 	}
     }
+}
+
+void Simple_Test_Logger::close() throw()
+{
 }
 
 int Simple_Test_Logger::test_case_count() const 
