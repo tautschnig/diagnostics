@@ -1,6 +1,9 @@
 
 #include "library/source/unittest/test_data_handling/stdio_interactive_test_data_adaptor.hpp"
 
+#include <diagnostics/unittest/test_system/test_data_source.hpp>
+#include <diagnostics/unittest/test_exception.hpp>
+
 #include <iostream>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -13,13 +16,11 @@ Stdio_Interactive_Test_Data_Adaptor::Stdio_Interactive_Test_Data_Adaptor()
 }
 
 Stdio_Interactive_Test_Data_Adaptor::~Stdio_Interactive_Test_Data_Adaptor()
-    throw()
 {
 }
 
 
 void Stdio_Interactive_Test_Data_Adaptor::attatch(Test_Data_Source * const test_data_source)
-    throw(Test_System_Exception)
 {
     if(test_data_source==NULL) throw Test_System_Exception("test_data_source==NULL");
     m_test_data_source=test_data_source;
@@ -27,8 +28,6 @@ void Stdio_Interactive_Test_Data_Adaptor::attatch(Test_Data_Source * const test_
 
     
 ::std::string const & Stdio_Interactive_Test_Data_Adaptor::get(::std::string const & id) const 
-    throw(Test_Exception,
-	  Test_System_Exception)
 {
     if(m_test_data_source->exists_entry(id)) return m_test_data_source->get_entry(id);
 
@@ -46,8 +45,6 @@ void Stdio_Interactive_Test_Data_Adaptor::attatch(Test_Data_Source * const test_
 }
 
 bool Stdio_Interactive_Test_Data_Adaptor::compare(::std::string const & id,::std::string const & data)
-    throw(Test_Exception,
-	  Test_System_Exception)
 {
     ::std::string const & original(get(id));
     if(original==data) return true;

@@ -1,47 +1,56 @@
 /**
- * @file 
- * $Id: std_test_case.hpp,v 1.4 2003/04/21 01:14:26 christian Exp $
+ * @file diagnostics/unittest/std_test_case.hpp
+ * @brief [LEVEL: alpha] Std_Test_Case class 
+ *
+ * $Id: std_test_case.hpp,v 1.5 2003/04/22 19:57:24 christian Exp $
  * 
  * @author Christian Schallhart
- *
- * @brief Std_Test_Case class 
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__STD_TEST_CASE_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__STD_TEST_CASE_HPP__INCLUDE_GUARD
 
-#include <diagnostics/frame/namespace.hpp>
-#include <diagnostics/frame/level.hpp>
-
-#include <diagnostics/unittest/namespace.hpp>
+// used as base class
 #include <diagnostics/unittest/test_case.hpp>
-#include <diagnostics/unittest/test_exception.hpp>
+
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
 /**
- * @brief The Test_Case class is a stdandard implementation of the @ref Test_Case interface.
+ * @class Std_Test_Case diagnostics/unittest/std_test_case.hpp
+ *
+ * @brief The Test_Case class is a stdandard implementation of the
+ * @ref Test_Case interface.
  *
  * Only the @ref run method is left pure virtual.
  *
- * The associated module test is located in test_std_test_case.cpp.
+ * @test executables/unittest/test_std_test_case.cpp
  */
 class Std_Test_Case :
     public Test_Case
 {
     ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @name Disabled Construction
+     * @name Types
      * @{
      */
 private:
     typedef Std_Test_Case Self;
 
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Disabled Creation
+     * @{
+     */
+private:
     /**
      * @brief no default cstr
      */
     Std_Test_Case();
+
     /**
      * @brief no copy cstr
      */
@@ -55,7 +64,7 @@ private:
 
     ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @name Construction/Destruction
+     * @name Creation
      * @{
      */
 protected:
@@ -65,10 +74,9 @@ protected:
      * @param name is the test case name.
      * @param timeout is the timeout of the Test_Case in seconds (HYBRID: 0 means no timeout at all).
      * @param is_rerunable is true iff the @ref run method can be called twice.
-     * @param testable_at_prod is true iff the Test_Case is meant to succeed in a @ref level_prod build.
+     * @param testable_at_prod is true iff the Test_Case is meant to succeed in a @ref LEVEL_PROD build.
      * @param testable_at_debug symmetric to @a testable_at_prod
      * @param testable_at_audit symmetric to @a testable_at_prod
-     * @param build_level the current build-level
      *
      * @throw Test_System_Exception if 
      * @arg @a name does not match the naming convention, i.e.,
@@ -86,7 +94,7 @@ protected:
 
     ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @name Hook for Test_Case code
+     * @name Hooks
      * @{
      */
 public:
@@ -105,7 +113,7 @@ public:
     
     ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @name Formal Test_Case description
+     * @name Accessors
      * @{
      */
 public:
@@ -137,6 +145,13 @@ public:
      * @throw never
      */
     virtual bool is_rerunable() const;
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Encapsulated State
+     * @{
+     */
 private:
     ::std::string const m_name;
     int const m_timeout;

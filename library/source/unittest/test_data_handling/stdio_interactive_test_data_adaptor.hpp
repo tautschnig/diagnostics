@@ -11,19 +11,33 @@ class Stdio_Interactive_Test_Data_Adaptor :
     public Test_Data_Adaptor
 {
 public:
+    /**
+     * @throw never
+     */
     Stdio_Interactive_Test_Data_Adaptor();
-    virtual ~Stdio_Interactive_Test_Data_Adaptor()
-	throw();
 
-    virtual void attatch(Test_Data_Source * const test_data_source)
-	throw(Test_System_Exception);
+    /**
+     * @throw never
+     */
+    virtual ~Stdio_Interactive_Test_Data_Adaptor();
     
-    virtual ::std::string const & get(::std::string const & id) const 
-	throw(Test_Exception,
-	      Test_System_Exception);
-    virtual bool compare(::std::string const & id,::std::string const & data)
-	throw(Test_Exception,
-	      Test_System_Exception); 
+    /**
+     * @throw Test_System_Exception
+     */
+    virtual void attatch(Test_Data_Source * const test_data_source);
+    
+    /**
+     * @throw Test_System_Exception
+     * @throw Test_Exception
+     */
+    virtual ::std::string const & get(::std::string const & id) const;
+    
+    /**
+     * @throw Test_System_Exception
+     * @throw Test_Exception
+     */    
+    virtual bool compare(::std::string const & id,::std::string const & data);
+    
 private:
     Test_Data_Source * m_test_data_source;
 };

@@ -14,16 +14,24 @@ public:
     virtual ~Filter_Test_Data() 
 	throw();
     Filter_Test_Data();
-    
-    void attatch(::std::string const & prefix, Test_Data * const test_data)
-	throw(Test_System_Exception);
 
-    virtual ::std::string const & get(::std::string const & id) const
-	throw(Test_Exception,
-	      Test_System_Exception);
-    virtual bool compare(::std::string const & id,::std::string const & data)
-	throw(Test_Exception,
-	      Test_System_Exception); 
+    /**
+     * @throw Test_System_Exception
+     */
+    void attatch(::std::string const & prefix, Test_Data * const test_data);
+
+    /**
+     * @throw Test_Exception
+     * @throw Test_System_Exception
+     */
+    virtual ::std::string const & get(::std::string const & id) const;
+
+    /**
+     * @throw Test_Exception
+     * @throw Test_System_Exception
+     */
+    virtual bool compare(::std::string const & id,::std::string const & data);
+    
 private:
     ::std::string m_prefix;
     Test_Data * m_test_data;

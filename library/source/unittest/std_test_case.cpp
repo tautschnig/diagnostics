@@ -1,6 +1,7 @@
 
-
 #include <diagnostics/unittest/std_test_case.hpp>
+
+#include <diagnostics/unittest/test_exception.hpp>
 
 #include "library/source/unittest/name_separators.hpp"
 
@@ -17,9 +18,9 @@ Std_Test_Case::Std_Test_Case(::std::string const & name,
     : m_name(name),
       m_timeout(timeout),
       m_is_rerunable(is_rerunable),
-      m_testable_at((testable_at_prod   ? (1 << level_prod)  : 0)
-		    |(testable_at_debug ? (1 << level_debug) : 0)
-		    |(testable_at_audit ? (1 << level_audit) : 0))
+      m_testable_at((testable_at_prod   ? (1 << LEVEL_PROD)  : 0)
+		    |(testable_at_debug ? (1 << LEVEL_DEBUG) : 0)
+		    |(testable_at_audit ? (1 << LEVEL_AUDIT) : 0))
 {
     if(m_timeout<0) throw Test_System_Exception("Negative timeout value");
 

@@ -1,6 +1,8 @@
 
 #include <diagnostics/logger/stream_logger.hpp>
 
+#include <diagnostics/frame/record.hpp>
+
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 Stream_Logger::~Stream_Logger()

@@ -2,7 +2,6 @@
 #ifndef DIAGNOSTICS__MACROS__BASE_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__MACROS__BASE_HPP__INCLUDE_GUARD
 
-#include <diagnostics/frame/namespace.hpp>
 #include <diagnostics/frame/logging_facility.hpp>
 
 #include <diagnostics/macros/config.hpp>
@@ -88,7 +87,7 @@ DIAGNOSTICS_NAMESPACE_END;
 
 #define DIAGNOSTICS_BASE_ASSERT(LEVEL,NAME,COND) \
     { if(!(COND)) { \
-         DIAGNOSTICS_BASE_LOG(LEVEL,type_failed_assertion,#NAME,#COND); \
+         DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_FAILED_ASSERTION,#NAME,#COND); \
          DIAGNOSTICS_FAILED_ASSERT_ACTION(LEVEL,NAME,COND); \
       } \
     }
@@ -96,7 +95,7 @@ DIAGNOSTICS_NAMESPACE_END;
 
 #define DIAGNOSTICS_BASE_ASSERT1(LEVEL,NAME,COND,WHAT) \
     { if(!(COND)) { \
-         DIAGNOSTICS_BASE_LOG(LEVEL,type_failed_assertion,#NAME,WHAT); \
+         DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_FAILED_ASSERTION,#NAME,WHAT); \
          DIAGNOSTICS_FAILED_ASSERT_ACTION1(LEVEL,NAME,COND,WHAT); \
       } \
     }
@@ -105,7 +104,7 @@ DIAGNOSTICS_NAMESPACE_END;
 
 #define DIAGNOSTICS_BASE_CHECK(LEVEL,NAME,COND) \
     { if(!(COND)) { \
-         DIAGNOSTICS_BASE_LOG(LEVEL,type_failed_check,#NAME,#COND); \
+         DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_FAILED_CHECK,#NAME,#COND); \
          DIAGNOSTICS_FAILED_CHECK_ACTION(LEVEL,NAME,COND); \
       } \
     }
@@ -113,7 +112,7 @@ DIAGNOSTICS_NAMESPACE_END;
 
 #define DIAGNOSTICS_BASE_CHECK1(LEVEL,NAME,COND,WHAT) \
     { if(!(COND)) { \
-         DIAGNOSTICS_BASE_LOG(LEVEL,type_failed_check,#NAME,WHAT); \
+         DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_FAILED_CHECK,#NAME,WHAT); \
          DIAGNOSTICS_FAILED_CHECK_ACTION1(LEVEL,NAME,COND,WHAT); \
       } \
     }
@@ -128,11 +127,11 @@ DIAGNOSTICS_NAMESPACE_END;
 #define DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL,RETHROW) \
     } \
     catch(DIAGNOSTICS_EXCEPTION_TYPE & e) { \
-      DIAGNOSTICS_BASE_LOG(LEVEL,type_unexpected_exception,DIAGNOSTICS_EXCEPTION_NAME(e),DIAGNOSTICS_EXCEPTION_WHAT(e)); \
+      DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_UNEXPECTED_EXCEPTION,DIAGNOSTICS_EXCEPTION_NAME(e),DIAGNOSTICS_EXCEPTION_WHAT(e)); \
       if(RETHROW) throw; \
     } \
      catch(...) { \
-      DIAGNOSTICS_BASE_LOG(LEVEL,type_unexpected_exception,"Unknown Exception",""); \
+      DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_UNEXPECTED_EXCEPTION,"Unknown Exception",""); \
       if(RETHROW) throw; \
     } }
 
@@ -147,17 +146,17 @@ DIAGNOSTICS_NAMESPACE_END;
     catch(EXCEP & e) { internal__caught_exception=true; if(RETHROW) throw;  } \
     catch(DIAGNOSTICS_EXCEPTION_TYPE & e) { internal__caught_exception=true; \
       DIAGNOSTICS_BASE_LOG(LEVEL, \
-                           type_wrong_exception, \
+                           TYPE_WRONG_EXCEPTION, \
                            DIAGNOSTICS_EXCEPTION_NAME(e),\
                            DIAGNOSTICS_EXCEPTION_WHAT(e) + " [expected " #EXCEP "]"); \
       if(RETHROW) throw; \
     } \
      catch(...) { internal__caught_exception=true; \
-      DIAGNOSTICS_BASE_LOG(LEVEL,type_wrong_exception,"Unknown Exception",""); \
+      DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_WRONG_EXCEPTION,"Unknown Exception",""); \
       if(RETHROW) throw; \
     } \
     if(!internal__caught_exception) { \
-      DIAGNOSTICS_BASE_LOG(LEVEL,type_missing_exception,#EXCEP,""); \
+      DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_MISSING_EXCEPTION,#EXCEP,""); \
     } }
 
 

@@ -1,12 +1,14 @@
 #ifndef DIAGNOSTICS__UNITTEST__TEST_DATA_HANDLING__FILE_TEST_DATA_SOURCE_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_DATA_HANDLING__FILE_TEST_DATA_SOURCE_HPP__INCLUDE_GUARD
 
-#include <diagnostics/unittest/test_data.hpp>
-
+// used as base class
 #include <diagnostics/unittest/test_system/test_data_source.hpp>
 
+// used in the implementation by value
 #include <map>
-#include <fstream>
+
+// used in the implementation by value
+#include <string>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
@@ -15,29 +17,51 @@ class File_Test_Data_Source :
     public Test_Data_Source
 {
 public:
-    virtual ~File_Test_Data_Source()
-	throw();
-    File_Test_Data_Source()
-	throw();
+    /**
+     * @throw never
+     */
+    virtual ~File_Test_Data_Source();
 
-    void init(::std::string const & file_name) 
-	throw();
-    void load(::std::string const & file_name) 
-	throw(Test_System_Exception);
-    void save(::std::string const & file_name) 
-	throw(Test_System_Exception);
+    /**
+     * @throw never
+     */
+    File_Test_Data_Source();
+    
+    /**
+     * @throw never
+     */
+    void init(::std::string const & file_name);
 
+    /**
+     * @throw Test_System_Exception
+     */
+    void load(::std::string const & file_name);
+
+    /**
+     * @throw Test_System_Exception
+     */
+    void save(::std::string const & file_name);
+
+    /**
+     * @throw never
+     */
     bool is_initialized() const { return m_initialized; }
 
-    virtual bool exists_entry(::std::string const & id) const 
-	throw(Test_System_Exception);
-
-    virtual ::std::string const & get_entry(::std::string const & id) const 
-	throw(Test_System_Exception,
-	      Test_Exception);
-
-    virtual void set_entry(::std::string const & id, ::std::string const & value) 
-	throw(Test_System_Exception);
+    /**
+     * @throw Test_System_Exception
+     */
+    virtual bool exists_entry(::std::string const & id) const;
+    
+    /**
+     * @throw Test_System_Exception
+     * @throw Test_Exception
+     */
+    virtual ::std::string const & get_entry(::std::string const & id) const;
+    
+    /**
+     * @throw Test_System_Exception
+     */
+    virtual void set_entry(::std::string const & id, ::std::string const & value);
     
 private:
     bool m_initialized;

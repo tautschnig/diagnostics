@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: level.hpp,v 1.6 2003/03/18 00:10:59 christian Exp $
+ * $Id: level.hpp,v 1.7 2003/04/22 19:57:19 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -22,7 +22,7 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
  * on the debugging level of the build.  Second, a @ref Test_Case can
  * be specified for different build debugging levels, for example, a
  * Test_Case might be supposed to work correctly under @ref
- * level_debug and @ref level_audit but not under @ref level_prod (see
+ * LEVEL_DEBUG and @ref LEVEL_AUDIT but not under @ref LEVEL_PROD (see
  * the detailed description of the levels).
  *
  */
@@ -39,7 +39,7 @@ typedef enum {
      * @attention This means, that a module in the production build is 
      * behaving undefined, if its preconditions are not met.
      */
-    level_prod=0,
+    LEVEL_PROD=0,
     /**
      * In the debug level, each module has to check all inputs for
      * their correctness, i.e., if a module is misused by another
@@ -49,7 +49,7 @@ typedef enum {
      * Summarized, each moduels checks that it is used properly.
      *
      */
-    level_debug=1,
+    LEVEL_DEBUG=1,
     /**
      * In the audit level, each module has to check its internal
      * consistency in addition to preconditions, i.e., it has to
@@ -57,7 +57,7 @@ typedef enum {
      * conditions.  
      *
      * @attention If the module is working correctly, then the outside
-     * observable behavior under level_debug and level_audit should be
+     * observable behavior under LEVEL_DEBUG and LEVEL_AUDIT should be
      * the same (functionally).
      *
      * In addition, the audit level provides massive tracing of the
@@ -68,12 +68,12 @@ typedef enum {
      * Summarized, each moduel checks that it is used properly and
      * works properly.
      */
-    level_audit=2,
+    LEVEL_AUDIT=2,
     /**
      * All code which is written for testing only, i.e., test_cases,
      * should use this diagnostic level. 
      */
-    level_test=3
+    LEVEL_TEST=3
 } Level_t;
 
 /**
@@ -86,7 +86,7 @@ typedef enum {
 inline char const * level_to_string(Level_t const level) 
 {
     char const * const level_map[]= {"PRO","DEB","AUD","TES","UNK"};
-    return (level>level_test ? level_map[level_test+1] : level_map[level]);
+    return (level>LEVEL_TEST ? level_map[LEVEL_TEST+1] : level_map[level]);
 }
 
 

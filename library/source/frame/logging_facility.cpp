@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: logging_facility.cpp,v 1.8 2003/04/21 01:58:35 christian Exp $
+ * $Id: logging_facility.cpp,v 1.9 2003/04/22 19:57:31 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -61,7 +61,7 @@ private:
      *
      * Fetches pid, hostname and startup time from the system.  Calls
      * @ref set_initial_logger to obtain the initial set of loggers sends
-     * them a @ref type_log_open message. 
+     * them a @ref TYPE_LOG_OPEN message. 
      *
      * @throw never -- it aborts on problems after using @ref
      * DIAGNOSTICS_PANIC_LOG.
@@ -71,7 +71,7 @@ private:
     /**
      * @brief Shuts the logging framework down
      *
-     * Sends a @ref type_log_close to all loggers, calls their @ref
+     * Sends a @ref TYPE_LOG_CLOSE to all loggers, calls their @ref
      * Logger::close method and unregisters them.
      *
      * @throw never -- it tries to go on and calls @ref
@@ -197,7 +197,7 @@ Logging_Facility_Internal::Logging_Facility_Internal()
     what << "diagnostics startup time " << m_startup_time.sec() << "-" << m_startup_time.usec();
 #endif
     try {
-	log(level_prod,type_log_open,"Starting Logging Framework",what.str(),"","",1);
+	log(LEVEL_PROD,TYPE_LOG_OPEN,"Starting Logging Framework",what.str(),"","",1);
     }
     catch(...){
 	DIAGNOSTICS_PANIC_LOG("Unexpected Exception while sending log_open -- aborting","");
@@ -209,7 +209,7 @@ Logging_Facility_Internal::~Logging_Facility_Internal()
 {
     // sending final message
     try {
-	log(level_prod,type_log_close,"Stopping Logging Framework","","","",1);
+	log(LEVEL_PROD,TYPE_LOG_CLOSE,"Stopping Logging Framework","","","",1);
     }
     catch(...){
 	DIAGNOSTICS_PANIC_LOG("Unexpected Exception while sending log_close","");
@@ -300,7 +300,7 @@ void Logging_Facility_Internal::register_logger(Logger * const logger)
 #if DIAGNOSTICS_USE_ACE == 1
     what << "diagnostics startup time " << m_startup_time.sec() << "-" << m_startup_time.usec();
 #endif
-    DIAGNOSTICS_RECORD(level_prod,type_log_open,"Starting Logger",what.str(),"","",0);
+    DIAGNOSTICS_RECORD(LEVEL_PROD,TYPE_LOG_OPEN,"Starting Logger",what.str(),"","",0);
 
     // if the logger throws for whatever reason, it is not registered.
     logger->log(record);
@@ -320,7 +320,7 @@ void Logging_Facility_Internal::unregister_logger(Logger * const logger)
 	if(*current==logger) {
 	    m_loggers.erase(current);
 	    // logger is unregistered -- afterwards it might throw...
-	    DIAGNOSTICS_RECORD(level_prod,type_log_close,"Stopping Logger","","","",0);
+	    DIAGNOSTICS_RECORD(LEVEL_PROD,TYPE_LOG_CLOSE,"Stopping Logger","","","",0);
 	    logger->log(record);
 	    return;
 	}

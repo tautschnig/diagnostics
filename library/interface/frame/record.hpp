@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: record.hpp,v 1.7 2003/04/21 19:17:18 christian Exp $
+ * $Id: record.hpp,v 1.8 2003/04/22 19:57:19 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -11,10 +11,18 @@
 #define DIAGNOSTICS__FRAME__RECORD_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
+
+// used in the interface for compile time switching
 #include <diagnostics/frame/config.hpp>
+
+// used in the interface by value
 #include <diagnostics/frame/level.hpp>
+
+// used in the interface by value
 #include <diagnostics/frame/type.hpp>
 
+// used in the interface by reference
+// used in the implementation by value
 #include <string>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -33,11 +41,17 @@ class Record
 {
     ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @name Cstr/Copy/Assignable/Comparable
+     * @name Types
      * @{
      */
 private:
     typedef Record Self;
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Creation
+     * @{
+     */
 public:
     /**
      * @brief assembly cstr  -- copies everything
@@ -88,7 +102,7 @@ public:
 
     ////////////////////////////////////////////////////////////////////////////////
     /*
-     * @name Access Methods
+     * @name Accessors
      * @{
      */
     inline Level_t               level()        const   { return m_level; }
@@ -107,6 +121,12 @@ public:
     inline ::std::string const & hostname()     const   { return m_hostname; }
 #endif
     // *}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Encapsulated States
+     * @{
+     */
 private:
     Level_t m_level;
     Type_t m_type;
@@ -123,6 +143,7 @@ private:
     Usec_t m_usec;
     ::std::string m_hostname;
 #endif
+    // @}
 };
 
 DIAGNOSTICS_NAMESPACE_END;

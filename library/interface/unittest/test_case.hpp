@@ -1,27 +1,34 @@
 /**
- * @file 
- * $Id: test_case.hpp,v 1.13 2003/04/21 01:14:26 christian Exp $
+ * @file diagnostics/unittest/test_case.hpp>
+ * @brief [LEVEL: alpha] Test_Case interface 
+ *
+ * $Id: test_case.hpp,v 1.14 2003/04/22 19:57:24 christian Exp $
  * 
  * @author Christian Schallhart
- *
- * @brief Test_Case interface 
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__TEST_CASE_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_CASE_HPP__INCLUDE_GUARD
 
-#include <diagnostics/frame/namespace.hpp>
+#include <diagnostics/unittest/namespace.hpp>
+
+// used in the interface by value
 #include <diagnostics/frame/level.hpp>
 
-#include <diagnostics/unittest/namespace.hpp>
-#include <diagnostics/unittest/test_data.hpp>
+// used in the interface by reference
+#include <string> 
 
-#include <string>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
+// used in the interface by reference
+// <diagnostics/unittest/test_data.hpp>
+class Test_Data; 
+
 /**
+ * @class Test_Case diagnostics/unittest/test_case.hpp
+ *
  * @brief The Test_Case interface is used to specify Test_Cases to the
  * test system. 
  *
@@ -43,7 +50,7 @@ public:
 
     ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @name Hook for Test_Case code
+     * @name Hooks
      * @{
      */
 public:
@@ -55,6 +62,7 @@ public:
      * This method is only allowed to be invoked twice within the same process iff
      * @ref is_rerunable() returns true. The latter is useful for testcases which
      * test static entities. 
+     *
      * @throw anything
      */
     virtual void run(Test_Data & test_data) const=0;
@@ -62,7 +70,7 @@ public:
     
     ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @name Formal Test_Case description
+     * @name Accessors
      * @{
      */
 public:

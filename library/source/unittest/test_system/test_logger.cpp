@@ -22,18 +22,18 @@ Test_Logger::~Test_Logger()
 void Test_Logger::log(Record const & record)
 {
     switch(m_test_run_results.back().abstract_state()){
-	case Test_Run_Result::complete_state:
-	    if(record.type()==type_testcase_enter) {
+	case Test_Run_Result::STATE_COMPLETE:
+	    if(record.type()==TYPE_TESTCASE_ENTER) {
 		m_test_run_results.push_back(Test_Run_Result(m_level));
 		m_test_run_results.back().add_record(record);
 	    }
 	    break;
-	case Test_Run_Result::empty_state:
-	    if(record.type()==type_testcase_enter) 
+	case Test_Run_Result::STATE_EMPTY:
+	    if(record.type()==TYPE_TESTCASE_ENTER) 
 		m_test_run_results.back().add_record(record);
 	    break;
-	case Test_Run_Result::incomplete_state:
-	    if(record.level()==level_test || record.type()==type_failed_assertion) {
+	case Test_Run_Result::STATE_INCOMPLETE:
+	    if(record.level()==LEVEL_TEST || record.type()==TYPE_FAILED_ASSERTION) {
 		try{
 		    m_test_run_results.back().add_record(record);
 		}
@@ -52,12 +52,12 @@ void Test_Logger::close()
 {
     if(m_test_run_results.size()!=0){
 	switch(m_test_run_results.back().abstract_state()){
-	    case Test_Run_Result::complete_state:
+	    case Test_Run_Result::STATE_COMPLETE:
 		break;
-	    case Test_Run_Result::empty_state:
+	    case Test_Run_Result::STATE_EMPTY:
 		m_test_run_results.pop_back();
 		break;
-	    case Test_Run_Result::incomplete_state:
+	    case Test_Run_Result::STATE_INCOMPLETE:
 		DIAGNOSTICS_PANIC_LOG("Received close() -- could not finish an open Test_Case -- it is removed",
 				      m_test_run_results.back().records()[0].name());
 		m_test_run_results.pop_back();

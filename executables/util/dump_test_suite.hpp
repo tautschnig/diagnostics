@@ -5,6 +5,8 @@
 
 #include <diagnostics/unittest/test_system/list_test_suite_traversal.hpp>
 
+#include <diagnostics/unittest/test_system/test_list_result.hpp>
+
 #include <sstream>
 #include <string>
 

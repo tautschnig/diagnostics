@@ -1,10 +1,28 @@
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_SUITE_TRAVERSAL_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_SUITE_TRAVERSAL_HPP__INCLUDE_GUARD
 
-#include <diagnostics/unittest/test_suite.hpp>
+#include <diagnostics/unittest/namespace.hpp>
+
+// used in the interface by value
+#include <diagnostics/frame/level.hpp>
+
+// used in the interface by reference
+#include <string>
+
+// used in the interface by reference
+#include <vector>
+
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
+
+// used in the interface by reference
+// <diagnostics/unittest/test_suite.hpp>
+class Test_Suite;
+
+// used in the interface by reference
+// <diagnostics/unittest/test_case.hpp>
+class Test_Case;
 
 class Test_Suite_Traversal
 {

@@ -4,6 +4,8 @@
 
 #include <diagnostics/annotations.hpp>
 #include <diagnostics/configuration.hpp>
+#include <diagnostics/logger/stream_logger.hpp>
+#include <diagnostics/logger/file_logger.hpp>
 
 #include <diagnostics/unittest.hpp>
 
@@ -182,18 +184,18 @@ int main()
     
     Logging_Config::register_logger(new Stream_Logger(::std::cout));
 
-    Logging_Facility::log(level_prod,type_block_enter,"NAME","WHAT","INC","FILE",1);
+    Logging_Facility::log(LEVEL_PROD,TYPE_BLOCK_ENTER,"NAME","WHAT","INC","FILE",1);
 
-    DIAGNOSTICS_BASE_LOG(level_prod,type_block_enter,"NAME","WHAT");
+    DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_BLOCK_ENTER,"NAME","WHAT");
     
     Logging_Config::register_logger(new File_Logger("bla"));
 
-    DIAGNOSTICS_BASE_LOG(level_prod,type_block_enter,"NAME","WHAT");
+    DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_BLOCK_ENTER,"NAME","WHAT");
 
-    //DIAGNOSTICS_AUDIT_LOG(type_block_enter,"NAME","WHAT");
-    //DIAGNOSTICS_DEBUG_LOG(type_block_enter,"NAME","WHAT");
-    //DIAGNOSTICS_PROD_LOG(type_block_enter,"NAME","WHAT");
-    //DIAGNOSTICS_TEST_LOG(type_block_enter,"NAME","WHAT");
+    //DIAGNOSTICS_AUDIT_LOG(TYPE_BLOCK_ENTER,"NAME","WHAT");
+    //DIAGNOSTICS_DEBUG_LOG(TYPE_BLOCK_ENTER,"NAME","WHAT");
+    //DIAGNOSTICS_PROD_LOG(TYPE_BLOCK_ENTER,"NAME","WHAT");
+    //DIAGNOSTICS_TEST_LOG(TYPE_BLOCK_ENTER,"NAME","WHAT");
 
     AUDIT_TRACE("tp1","a");
     DEBUG_TRACE("tp2","a");

@@ -27,9 +27,9 @@ void Simple_Test_Logger::reset() throw()
 
 void Simple_Test_Logger::log(Record const & record) throw()
 {
-    if(record.level()==level_test || record.type()==type_failed_assertion) {
+    if(record.level()==LEVEL_TEST || record.type()==TYPE_FAILED_ASSERTION) {
 	switch(record.type()){
-	    case type_testcase_enter:
+	    case TYPE_TESTCASE_ENTER:
 		++m_test_case_count;
 		m_failures=0;
 		m_invalidations=0;
@@ -39,7 +39,7 @@ void Simple_Test_Logger::log(Record const & record) throw()
 			 << record.what()
 			 << ::std::endl;
 		break;
-	    case type_testcase_exit:
+	    case TYPE_TESTCASE_EXIT:
 		if(m_invalidations!=0) {
 		    m_stream << "INVALID: "
 			     << m_invalidations 
@@ -58,7 +58,7 @@ void Simple_Test_Logger::log(Record const & record) throw()
 		else 
 		    m_stream << "SUCCEEDED\n" << ::std::endl;
 		break;
-	    case type_failed_check:
+	    case TYPE_FAILED_CHECK:
 		for(int i=0;i<m_indentation;++i) m_stream << ' ';
 		m_stream << "FAILED CHECK: "
 			 << record.name() << " " 
@@ -69,7 +69,7 @@ void Simple_Test_Logger::log(Record const & record) throw()
 			 << ::std::endl;
 		++m_invalidations;
 		break;
-	    case type_failed_assertion:
+	    case TYPE_FAILED_ASSERTION:
 		for(int i=0;i<m_indentation;++i) m_stream << ' ';
 		m_stream << "FAILED ASSERTION: "
 			 << record.name() << " " 
@@ -80,7 +80,7 @@ void Simple_Test_Logger::log(Record const & record) throw()
 			 << ::std::endl;
 		++m_failures;
 		break;
-	    case type_unexpected_exception:
+	    case TYPE_UNEXPECTED_EXCEPTION:
 		for(int i=0;i<m_indentation;++i) m_stream << ' ';
 		m_stream << "UNEXPECTED EXCEPTION: "
 			 << record.name() << " " 
@@ -91,7 +91,7 @@ void Simple_Test_Logger::log(Record const & record) throw()
 			 << ::std::endl;
 		++m_failures;
 		break;
-	    case type_wrong_exception:
+	    case TYPE_WRONG_EXCEPTION:
 		for(int i=0;i<m_indentation;++i) m_stream << ' ';
 		m_stream << "WRONG EXCEPTION: "
 			 << record.name() << " " 
@@ -102,7 +102,7 @@ void Simple_Test_Logger::log(Record const & record) throw()
 			 << ::std::endl;
 		++m_failures;
 		break;
-	    case type_missing_exception:
+	    case TYPE_MISSING_EXCEPTION:
 		for(int i=0;i<m_indentation;++i) m_stream << ' ';
 		m_stream << "MISSING EXCEPTION: "
 			 << record.name() << " ["
@@ -111,36 +111,36 @@ void Simple_Test_Logger::log(Record const & record) throw()
 			 << record.line() << "] "
 			 << ::std::endl;
 		++m_failures;
-	    case type_trace_binary:
+	    case TYPE_TRACE_BINARY:
 		for(int i=0;i<m_indentation;++i) m_stream << ' ';
 		m_stream << "trace_binary: " 
 			 << record.name() << ::std::endl;
-	    case type_trace:
+	    case TYPE_TRACE:
 		for(int i=0;i<m_indentation;++i) m_stream << ' ';
 		m_stream << "trace: "
 			 << record.name() << " " 
 			 << record.what() << ::std::endl;
 		break;
-	    case type_method_enter:
-	    case type_block_enter:
-	    case type_procedure_enter:
+	    case TYPE_METHOD_ENTER:
+	    case TYPE_BLOCK_ENTER:
+	    case TYPE_PROCEDURE_ENTER:
 		for(int i=0;i<m_indentation;++i) m_stream << ' ';
 		m_stream << type_to_string(record.type()) << " : "
 			 << record.name() << " " 
 			 << record.what() << ::std::endl;
 		m_indentation+=2;
 		break;
-	    case type_procedure_exit:
-	    case type_block_exit:
-	    case type_method_exit:
+	    case TYPE_PROCEDURE_EXIT:
+	    case TYPE_BLOCK_EXIT:
+	    case TYPE_METHOD_EXIT:
 		m_indentation-=2;
 		for(int i=0;i<m_indentation;++i) m_stream << ' ';
 		m_stream << type_to_string(record.type()) << " : "
 			 << record.name() << " " 
 			 << record.what() << ::std::endl;
 		break;
-	    case type_log_open:
-	    case type_log_close:
+	    case TYPE_LOG_OPEN:
+	    case TYPE_LOG_CLOSE:
 		break;
 	}
     }

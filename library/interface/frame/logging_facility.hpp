@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: logging_facility.hpp,v 1.5 2003/03/18 00:10:59 christian Exp $
+ * $Id: logging_facility.hpp,v 1.6 2003/04/22 19:57:19 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -11,9 +11,14 @@
 #define DIAGNOSTICS__FRAME__LOGGING_FACILITY_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
+
+// used in the interface by value
 #include <diagnostics/frame/level.hpp>
+
+// used in the interface by value
 #include <diagnostics/frame/type.hpp>
 
+// used in the interface by reference
 #include <string>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -31,6 +36,11 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
  */
 class Logging_Facility
 {
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Static Modifiers
+     * @{
+     */
 public:
     /**
      * @brief The main interface into the logging framework. 
@@ -80,7 +90,7 @@ public:
 			  char const * const base_file_name,
 			  char const * const file_name,
 			  int const line);
-    
+    // @}
 };
 
 

@@ -1,6 +1,8 @@
 
 #include <diagnostics/unittest/test_system/test_run_result.hpp>
 
+#include <diagnostics/unittest/test_exception.hpp>
+
 #include <iomanip>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -10,7 +12,7 @@ UNITTEST_NAMESPACE_BEGIN;
 
 Test_Run_Result::Test_Run_Result(Level_t const level,
 				 ::std::vector<Record> const & records)
-    : m_abstract_state(empty_state),
+    : m_abstract_state(STATE_EMPTY),
       m_failure_count(0),
       m_invalidation_count(0),
       m_level(level),
@@ -21,8 +23,8 @@ Test_Run_Result::Test_Run_Result(Level_t const level,
       m_usec(0)
 #endif
 {
-    if(m_level==level_test) 
-	throw Test_System_Exception("level_test is not a valid build level");
+    if(m_level==LEVEL_TEST) 
+	throw Test_System_Exception("LEVEL_TEST is not a valid build level");
 
     Records_t::const_iterator cur(records.begin());
     Records_t::const_iterator const end(records.end());
@@ -31,10 +33,10 @@ Test_Run_Result::Test_Run_Result(Level_t const level,
 
 
 Test_Run_Result::Test_Run_Result() 
-    : m_abstract_state(empty_state), 
+    : m_abstract_state(STATE_EMPTY), 
       m_failure_count(0),
       m_invalidation_count(0),
-      m_level(level_test),
+      m_level(LEVEL_TEST),
       m_records()
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
       ,
@@ -45,7 +47,7 @@ Test_Run_Result::Test_Run_Result()
 }
 
 Test_Run_Result::Test_Run_Result(Level_t const level) 
-    : m_abstract_state(empty_state), 
+    : m_abstract_state(STATE_EMPTY), 
       m_failure_count(0),
       m_invalidation_count(0),
       m_level(level),
@@ -56,8 +58,8 @@ Test_Run_Result::Test_Run_Result(Level_t const level)
       m_usec(0)
 #endif
 {
-    if(m_level==level_test) 
-	throw Test_System_Exception("level_test is not a valid build level");
+    if(m_level==LEVEL_TEST) 
+	throw Test_System_Exception("LEVEL_TEST is not a valid build level");
 }
 
 
@@ -77,8 +79,8 @@ Test_Run_Result::Test_Run_Result(Self const & other)
 
 void Test_Run_Result::level(Level_t const level) 
 { 
-    if(level==level_test) 
-	throw Test_System_Exception("level_test is not a valid build level");
+    if(level==LEVEL_TEST) 
+	throw Test_System_Exception("LEVEL_TEST is not a valid build level");
     m_level=level; 
 }
 
@@ -109,18 +111,18 @@ void Test_Run_Result::add_record(Record const & record)
      * @todo use some to_string
      */
     switch(record.type()){
-	case type_testcase_enter:
-	    if(m_abstract_state==empty_state) {
+	case TYPE_TESTCASE_ENTER:
+	    if(m_abstract_state==STATE_EMPTY) {
 		m_records.push_back(record);
-		m_abstract_state=incomplete_state;
+		m_abstract_state=STATE_INCOMPLETE;
 	    }
 	    else 
 		throw Test_System_Exception("Recursive Test_Case: " + record.name());
 	    break;
-	case type_testcase_exit:
-	    if(m_abstract_state==incomplete_state) {
+	case TYPE_TESTCASE_EXIT:
+	    if(m_abstract_state==STATE_INCOMPLETE) {
 		m_records.push_back(record);
-		m_abstract_state=complete_state;
+		m_abstract_state=STATE_COMPLETE;
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 		m_sec=record.sec();
 		m_usec=record.usec();
@@ -134,60 +136,60 @@ void Test_Run_Result::add_record(Record const & record)
 		}
 #endif
 	    }
-	    else if(m_abstract_state==empty_state)
+	    else if(m_abstract_state==STATE_EMPTY)
 		throw Test_System_Exception("Trace empty" + record.name());
 	    else 
 		throw Test_System_Exception("Trace already complete " + record.name());
 	    break;
-	case type_failed_check:
-	    if(m_abstract_state==incomplete_state) {
+	case TYPE_FAILED_CHECK:
+	    if(m_abstract_state==STATE_INCOMPLETE) {
 		m_records.push_back(record);
-		if(record.level()==level_test) ++m_invalidation_count;
+		if(record.level()==LEVEL_TEST) ++m_invalidation_count;
 	    }
-	    else if(m_abstract_state==empty_state)
+	    else if(m_abstract_state==STATE_EMPTY)
 		throw Test_System_Exception("Trace empty" + record.name());
 	    else 
 		throw Test_System_Exception("Trace already complete " + record.name());
 	    break;
-	case type_failed_assertion:
-	    if(m_abstract_state==incomplete_state) {
+	case TYPE_FAILED_ASSERTION:
+	    if(m_abstract_state==STATE_INCOMPLETE) {
 		m_records.push_back(record);
 		++m_failure_count;
 	    }
-	    else if(m_abstract_state==empty_state)
+	    else if(m_abstract_state==STATE_EMPTY)
 		throw Test_System_Exception("Trace empty" + record.name());
 	    else 
 		throw Test_System_Exception("Trace already complete " + record.name());
 	    break;
-	case type_unexpected_exception:
-	case type_wrong_exception:
-	case type_missing_exception:
-	    if(m_abstract_state==incomplete_state) {
+	case TYPE_UNEXPECTED_EXCEPTION:
+	case TYPE_WRONG_EXCEPTION:
+	case TYPE_MISSING_EXCEPTION:
+	    if(m_abstract_state==STATE_INCOMPLETE) {
 		m_records.push_back(record);
-		if(record.level()==level_test) ++m_failure_count;
+		if(record.level()==LEVEL_TEST) ++m_failure_count;
 	    }
-	    else if(m_abstract_state==empty_state)
+	    else if(m_abstract_state==STATE_EMPTY)
 		throw Test_System_Exception("Trace empty" + record.name());
 	    else 
 		throw Test_System_Exception("Trace already complete " + record.name());
 	    break;
-	case type_trace_binary:
-	case type_trace:
-	case type_method_enter:
-	case type_block_enter:
-	case type_procedure_enter:
-	case type_procedure_exit:
-	case type_block_exit:
-	case type_method_exit:
-	    if(m_abstract_state==incomplete_state) 
+	case TYPE_TRACE_BINARY:
+	case TYPE_TRACE:
+	case TYPE_METHOD_ENTER:
+	case TYPE_BLOCK_ENTER:
+	case TYPE_PROCEDURE_ENTER:
+	case TYPE_PROCEDURE_EXIT:
+	case TYPE_BLOCK_EXIT:
+	case TYPE_METHOD_EXIT:
+	    if(m_abstract_state==STATE_INCOMPLETE) 
 		m_records.push_back(record);
-	    else if(m_abstract_state==empty_state)
+	    else if(m_abstract_state==STATE_EMPTY)
 		throw Test_System_Exception("Trace empty" + record.name());
 	    else 
 		throw Test_System_Exception("Trace already complete " + record.name());
 	    break;
-	case type_log_open:
-	case type_log_close:
+	case TYPE_LOG_OPEN:
+	case TYPE_LOG_CLOSE:
 	    break;
     }
 }
@@ -199,41 +201,53 @@ DIAGNOSTICS_NAMESPACE_END;
 {
     using namespace diagnostics;
     using namespace unittest;
+
+
+    if(r.abstract_state()==Test_Run_Result::STATE_EMPTY) 
+	return stream << "Test_Run_Result: STATE_EMPTY (" << level_to_string(r.level()) << ")\n";
     
     typedef Test_Run_Result::Records_t Records_t;
     Records_t const & records(r.records());
     Records_t::const_iterator cur_rec(records.begin());
     Records_t::const_iterator const end_rec(records.end());
 
-    stream << cur_rec->name() 
-	   << " (" << level_to_string(r.level())
+    stream << "Test_Run_Result: " 
+	   << cur_rec->name() 
+	   << " (" << level_to_string(r.level());
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-	   << ") in ";
-    /**
-     * @todo couldn't get fixed -- I have to look up the lib source
-     */
-    stream.setf(::std::ostream::fixed,
-		::std::ostream::floatfield) ;
-    
-    stream << (r.sec() + r.usec()/1000000.0);
-    
-    stream.setf(::std::ostream::fmtflags(0),
-		::std::ostream::floatfield) ;
-    
-    stream << " secs\n";
+    if(r.abstract_state()==Test_Run_Result::STATE_COMPLETE) {
+	stream << ") in ";
+	/**
+	 * @todo couldn't get fixed -- I have to look up the lib source
+	 */
+	stream.setf(::std::ostream::fixed,
+		    ::std::ostream::floatfield) ;
+	
+	stream << (r.sec() + r.usec()/1000000.0);
+	
+	stream.setf(::std::ostream::fmtflags(0),
+		    ::std::ostream::floatfield) ;
+	
+	stream << " secs\n";
+    }
+    else 
+	stream << ") STATE_INCOMPLETE\n";
 #else
-           << ")\n";
+    if(r.abstract_state()==Test_Run_Result::STATE_COMPLETE) 
+	stream << ")\n";
+    else 
+	stream << ") STATE_INCOMPLETE\n";
 #endif
     int indentation(2);
     for(++cur_rec;cur_rec!=end_rec;++cur_rec){
 	switch(cur_rec->type()){
-	    case type_testcase_enter:
+	    case TYPE_TESTCASE_ENTER:
 		stream << "TESTCASE: " 
 		       << cur_rec->name() << " " 
 		       << cur_rec->what()
 		       << '\n';
 		break;
-	    case type_testcase_exit:
+	    case TYPE_TESTCASE_EXIT:
 		if(r.invalidation_count()!=0) {
 		    stream << "INVALID: "
 			   << r.invalidation_count()
@@ -248,7 +262,7 @@ DIAGNOSTICS_NAMESPACE_END;
 		else 
 		    stream << "SUCCEEDED\n\n";
 		break;
-	    case type_failed_check:
+	    case TYPE_FAILED_CHECK:
 		for(int i=0;i<indentation;++i) stream << ' ';
 		stream << "FAILED CHECK: "
 		       << cur_rec->name() << " " 
@@ -257,7 +271,7 @@ DIAGNOSTICS_NAMESPACE_END;
 		       << cur_rec->file_name() << " "
 		       << cur_rec->line() << "]\n";
 		break;
-	    case type_failed_assertion:
+	    case TYPE_FAILED_ASSERTION:
 		for(int i=0;i<indentation;++i) stream << ' ';
 		stream << "FAILED ASSERTION: "
 		       << cur_rec->name() << " " 
@@ -266,7 +280,7 @@ DIAGNOSTICS_NAMESPACE_END;
 		       << cur_rec->file_name() << " "
 		       << cur_rec->line() << "]\n";
 		break;
-	    case type_unexpected_exception:
+	    case TYPE_UNEXPECTED_EXCEPTION:
 		for(int i=0;i<indentation;++i) stream << ' ';
 		stream << "UNEXPECTED EXCEPTION: "
 		       << cur_rec->name() << " " 
@@ -275,7 +289,7 @@ DIAGNOSTICS_NAMESPACE_END;
 		       << cur_rec->file_name() << " "
 		       << cur_rec->line() << "]\n";
 		break;
-	    case type_wrong_exception:
+	    case TYPE_WRONG_EXCEPTION:
 		for(int i=0;i<indentation;++i) stream << ' ';
 		stream << "WRONG EXCEPTION: "
 		       << cur_rec->name() << " " 
@@ -284,7 +298,7 @@ DIAGNOSTICS_NAMESPACE_END;
 		       << cur_rec->file_name() << " "
 		       << cur_rec->line() << "]\n";
 		break;
-	    case type_missing_exception:
+	    case TYPE_MISSING_EXCEPTION:
 		for(int i=0;i<indentation;++i) stream << ' ';
 		stream << "MISSING EXCEPTION: "
 		       << cur_rec->name() << " ["
@@ -292,37 +306,37 @@ DIAGNOSTICS_NAMESPACE_END;
 		       << cur_rec->file_name() << " "
 		       << cur_rec->line() << "]\n";
 		break;
-	    case type_trace_binary:
+	    case TYPE_TRACE_BINARY:
 		for(int i=0;i<indentation;++i) stream << ' ';
 		stream << "trace_binary: " 
 		       << cur_rec->name() << '\n';
 		break;
-	    case type_trace:
+	    case TYPE_TRACE:
 		for(int i=0;i<indentation;++i) stream << ' ';
 		stream << "trace: "
 		       << cur_rec->name() << " " 
 		       << cur_rec->what() << '\n';
 		break;
-	    case type_method_enter:
-	    case type_block_enter:
-	    case type_procedure_enter:
+	    case TYPE_METHOD_ENTER:
+	    case TYPE_BLOCK_ENTER:
+	    case TYPE_PROCEDURE_ENTER:
 		for(int i=0;i<indentation;++i) stream << ' ';
 		stream << type_to_string(cur_rec->type()) << " : "
 		       << cur_rec->name() << " " 
 		       << cur_rec->what() << '\n';
 		indentation+=2;
 		break;
-	    case type_procedure_exit:
-	    case type_block_exit:
-	    case type_method_exit:
+	    case TYPE_PROCEDURE_EXIT:
+	    case TYPE_BLOCK_EXIT:
+	    case TYPE_METHOD_EXIT:
 		indentation-=2;
 		for(int i=0;i<indentation;++i) stream << ' ';
 		stream << type_to_string(cur_rec->type()) << " : "
 		       << cur_rec->name() << " " 
 		       << cur_rec->what() << '\n';
 		break;
-	    case type_log_open:
-	    case type_log_close:
+	    case TYPE_LOG_OPEN:
+	    case TYPE_LOG_CLOSE:
 		break;
 	} // swtich
     } // records

@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: type.hpp,v 1.5 2003/03/16 02:43:01 christian Exp $
+ * $Id: type.hpp,v 1.6 2003/04/22 19:57:19 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -25,42 +25,42 @@ typedef enum {
      * should describe the block, what the value of the significant
      * variables.
      */
-    type_block_enter=0,
+    TYPE_BLOCK_ENTER=0,
     /**
      * Leaving a block -- all values (including file_name, base_file_name and line)
-     * are identical to those of the corresponding type_block_enter.
+     * are identical to those of the corresponding TYPE_BLOCK_ENTER.
      */
-    type_block_exit=1,
+    TYPE_BLOCK_EXIT=1,
 
     /**
      * Entering a free procedure. Name is set to the
      * procedure name. What is free to the user -- and should be used
      * log the invocation parameters.
      */
-    type_procedure_enter=2,
+    TYPE_PROCEDURE_ENTER=2,
     /**
      * Leaving a procedure -- all values (including file_name, base_file_name and line)
-     * are identical to those of the corresponding type_procedure_enter.
+     * are identical to those of the corresponding TYPE_PROCEDURE_ENTER.
      */
-    type_procedure_exit=3,
+    TYPE_PROCEDURE_EXIT=3,
 
     /**
      * Entering and leaving a class method. Name is set to the
      * method name. What is free to the user -- and should be used
      * log the invocation parameters.
      */
-    type_method_enter=4,
+    TYPE_METHOD_ENTER=4,
     /**
      * Leaving a method -- all values (including file_name, base_file_name and line)
-     * are identical to those of the corresponding type_method_enter.
+     * are identical to those of the corresponding TYPE_METHOD_ENTER.
      */
-    type_method_exit=5,
+    TYPE_METHOD_EXIT=5,
 
     /**
      * Human readable trace message -- name should be static to the trace point, 
      * what should describe whatever dynamic content which is of interest.
      */
-    type_trace=6,
+    TYPE_TRACE=6,
 
     /**
      * Binary readable trace message -- name should be static to the
@@ -68,11 +68,11 @@ typedef enum {
      * which is of interest. Don't tell me that you do not want to log
      * pictures at some strange day.
      */
-    type_trace_binary=7,
+    TYPE_TRACE_BINARY=7,
 
     /**
      * A failed assertion, i.e., a error condition which was not
-     * expected to happen (at least in a @ref level_prod build).  Name
+     * expected to happen (at least in a @ref LEVEL_PROD build).  Name
      * is set to the name of the corresponding exception and what to
      * the what argument of this exception.
      *
@@ -80,7 +80,7 @@ typedef enum {
      * diagnostics (see unittest.hpp) independently of the @ref
      * Level_t.
      */
-    type_failed_assertion=8,
+    TYPE_FAILED_ASSERTION=8,
 
     /**
      * A failed check, i.e., a error condition which was 
@@ -89,51 +89,51 @@ typedef enum {
      *
      * This is not treated as an error by the unittest of diagnostics
      * (see unittest.hpp). However, if such a message at level @ref
-     * level_test occurs, a test is treated as invalid, i.e., it was
+     * LEVEL_TEST occurs, a test is treated as invalid, i.e., it was
      * not possible to execute the test to come to a conclusive
      * result.
     */
-    type_failed_check=9,
+    TYPE_FAILED_CHECK=9,
 
     /**
      * An exception occured when none was expected -- Name is set to
      * the name of the exception and what is set to the what field of
      * the exception.
      *
-     * Unittest treats this an error iff it occurs at @ref level_test.
+     * Unittest treats this an error iff it occurs at @ref LEVEL_TEST.
      */
-    type_unexpected_exception=10,
+    TYPE_UNEXPECTED_EXCEPTION=10,
 
     /**
      * An exception occured when another one was expected -- Name is
      * set to the name of the exception and what is set to
      * occured_exception.what()+expected_exception.name().
      *
-     * Unittest treats this an error iff it occurs at @ref level_test.
+     * Unittest treats this an error iff it occurs at @ref LEVEL_TEST.
      */
-    type_wrong_exception=11,
+    TYPE_WRONG_EXCEPTION=11,
 
     /**
      * No exception occured when another one was expected -- Name is
      * set to the name of the expected exception type.
      *
-     * Unittest treats this an error iff it occurs at @ref level_test.
+     * Unittest treats this an error iff it occurs at @ref LEVEL_TEST.
      */
-    type_missing_exception=12,
+    TYPE_MISSING_EXCEPTION=12,
 
     /**
      * A testcase started. Name is set to its name. What is blank.
      */
-    type_testcase_enter=13,
+    TYPE_TESTCASE_ENTER=13,
     /**
      * Leaving a testcase -- all values (including file_name, base_file_name and line)
-     * are identical to those of the corresponding type_testcase_enter.
+     * are identical to those of the corresponding TYPE_TESTCASE_ENTER.
      */
-    type_testcase_exit=14,
+    TYPE_TESTCASE_EXIT=14,
 
     /**
      * Whenever a logger is registered, it first receives a message of
-     * this type at @ref level_prod. All fields are blank with the
+     * this type at @ref LEVEL_PROD. All fields are blank with the
      * exception of name, what and line.
      *
      * If it the logger is one of the initial ones (set by
@@ -144,19 +144,19 @@ typedef enum {
      * says so, what contains two time stamps (framework activation
      * and registration) and line is to 0.
      */
-    type_log_open=15,
+    TYPE_LOG_OPEN=15,
     
     /**
      * Whenever a logger is unregistered, it receives beforehand such
-     * a message at @ref level_prod. 
+     * a message at @ref LEVEL_PROD. 
      *
      * Only name and line are supplied, identically to @ref
-     * type_log_open It is distinguished between manual unregistering
+     * TYPE_LOG_OPEN It is distinguished between manual unregistering
      * and implicit shutdown (in the latter case, the logger is
      * receiving this message before its @ref Logger::close method is
      * invoked).
      */
-    type_log_close=16
+    TYPE_LOG_CLOSE=16
 } Type_t;
 
 
@@ -197,7 +197,7 @@ inline char const * type_to_string(Type_t const type)
  
           "UNKNOWN"};
 
-    return (type>type_log_close ? type_map[type_log_close+1] : type_map[type]);
+    return (type>TYPE_LOG_CLOSE ? type_map[TYPE_LOG_CLOSE+1] : type_map[type]);
 }
 
 

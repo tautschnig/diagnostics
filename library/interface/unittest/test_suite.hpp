@@ -1,10 +1,10 @@
 /**
- * @file 
- * $Id: test_suite.hpp,v 1.7 2003/04/19 20:40:38 christian Exp $
+ * @file diagnostics/unittest/test_suite.hpp
+ * @brief [LEVEL: alpha] Test_Suite class
+ *
+ * $Id: test_suite.hpp,v 1.8 2003/04/22 19:57:24 christian Exp $
  * 
  * @author Christian Schallhart
- *
- * @brief Test_Suite class
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SUITE_HPP__INCLUDE_GUARD
@@ -12,16 +12,25 @@
 
 #include <diagnostics/frame/namespace.hpp>
 #include <diagnostics/unittest/namespace.hpp>
-#include <diagnostics/unittest/test_case.hpp>
-#include <diagnostics/unittest/test_exception.hpp>
 
+// used in the interface by reference
+// used in the implementation by value
 #include <string>
+
+// used in the interface by reference
+// used in the implementation by value
 #include <vector>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
+// used in the interface by pointer
+// <diagnostics/unittest/test_case.hpp>
+class Test_Case;
+
 /**
+ * @class Test_Suite diagnostics/unittest/test_suite.hpp
+ *
  * @brief a Test_Suite is a container for Test_Cases and other Test_Suites
  *
  * The unittest system allows to arrange Test_Cases in a hierarchical
@@ -31,18 +40,26 @@ UNITTEST_NAMESPACE_BEGIN;
  * with nodes of unbounded degree where each leave if a @ref Test_Case
  * or an empty Test_Suite.
  *
- * The associated module test is located in test_test_suite.cpp.
+ * @test executables/unittest/test_test_suite.cpp
  */
 class Test_Suite
 {
     ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @name Construction/Destruction
+     * @name Types
      * @{
      */
 private:
     typedef Test_Suite Self;
 
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Disabled Creation
+     * @{
+     */
+private:
     /**
      * @brief no default cstr
      */
@@ -56,6 +73,13 @@ private:
      * @brief no assignement
      */
     Self & operator=(Self const & other);
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Creation
+     * @{
+     */
 public:
     /**
      * @brief destroys all sub-Test_Suites and Test_Cases
@@ -77,10 +101,10 @@ public:
 
     ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @name Test_Suite Building
+     * @name Modifiers
      * @{
      */
-
+public:
     /**
      * @brief add a Test_Case to the Test_Suite (transfers ownership)
      *
@@ -103,9 +127,10 @@ public:
 
     ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @name Test_Suite Access
+     * @name Accessors
      * @{
      */
+public:
     typedef ::std::vector<Test_Case*> Test_Cases_t;
     typedef ::std::vector<Test_Suite*> Test_Suites_t;
 
@@ -135,7 +160,7 @@ public:
 
     ////////////////////////////////////////////////////////////////////////////////
     /** 
-     * @name Internal State
+     * @name Encapsulated State
      * @{
      */
 private:

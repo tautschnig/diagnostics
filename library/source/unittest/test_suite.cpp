@@ -1,5 +1,10 @@
 
 #include <diagnostics/unittest/test_suite.hpp>
+
+#include <diagnostics/unittest/test_case.hpp>
+#include <diagnostics/unittest/test_exception.hpp>
+
+
 #include "library/source/unittest/name_separators.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;

@@ -1,10 +1,10 @@
 /**
- * @file 
- * $Id: test_data.hpp,v 1.6 2003/04/19 20:40:38 christian Exp $
+ * @file diagnostics/unittest/test_data.hpp
+ * @brief [LEVEL: alpha] Test_Data Interface
+ *
+ * $Id: test_data.hpp,v 1.7 2003/04/22 19:57:24 christian Exp $
  * 
  * @author Christian Schallhart
- *
- * @brief Test_Data Interface
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__TESTDATA_HPP__INCLUDE_GUARD
@@ -12,8 +12,8 @@
 
 #include <diagnostics/frame/namespace.hpp>
 #include <diagnostics/unittest/namespace.hpp>
-#include <diagnostics/unittest/test_exception.hpp>
 
+// used in the interface by reference
 #include <string>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -21,12 +21,16 @@ UNITTEST_NAMESPACE_BEGIN;
 
 
 /**
+ * @class Test_Data diagnostics/unittest/test_data.hpp
+ *
  * @brief A Test_Data Interface is supplied to each @ref Test_Case
- * when its run method is called. The @ref Test_Case can use this
- * interface to obtain data by using the @ref get method and to check
- * whether some results match by invoking the @ref compare method.
- * The handling in the case of an error (non-existing entry or
- * mismatch) depends on the underlying implementation.
+ * when its run method is called to access test-relevant data.
+ *
+ * The @ref Test_Case can use this interface to obtain data by using
+ * the @ref get method and to check whether some results match by
+ * invoking the @ref compare method.  The handling in the case of an
+ * error (non-existing entry or mismatch) depends on the underlying
+ * implementation.
  *
  * @note A concrete implementation might interact with the user in the
  * case of an error and allow the user to modify the underlying
@@ -40,6 +44,13 @@ public:
      */
     virtual ~Test_Data();
 
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Accessors
+     * @{
+     */
+public:
     /**
      * @brief gives a reference to the string with @a id
      *
@@ -51,6 +62,14 @@ public:
     virtual ::std::string const & get(::std::string const & id) const 
 	=0;
 
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Modifiers
+     * @{
+     */
+public:
     /**
      * @brief compares @a data with the string of @a id (returns
      * true in case of a match)
@@ -62,6 +81,7 @@ public:
      */
     virtual bool compare(::std::string const & id,::std::string const & data) 
 	=0;
+    // @}
 };
 
 UNITTEST_NAMESPACE_END;

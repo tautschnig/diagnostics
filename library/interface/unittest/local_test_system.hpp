@@ -3,8 +3,10 @@
 
 #include <diagnostics/frame/namespace.hpp>
 #include <diagnostics/unittest/namespace.hpp>
+
+#include <diagnostics/frame/level.hpp>
+
 #include <diagnostics/unittest/test_system/test_system.hpp>
-#include <diagnostics/unittest/test_exception.hpp>
 
 #include <string>
 

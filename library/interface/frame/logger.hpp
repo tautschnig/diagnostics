@@ -1,6 +1,6 @@
 /**
- * @file
- * $Id: logger.hpp,v 1.3 2003/03/18 00:10:59 christian Exp $
+o * @file
+ * $Id: logger.hpp,v 1.4 2003/04/22 19:57:19 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -11,9 +11,12 @@
 #define DIAGNOSTICS__FRAME__LOGGER_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
-#include <diagnostics/frame/record.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
+
+// used in the interface by reference
+// <diagnostics/frame/record.hpp>
+class Record;
 
 /**
  * @brief A Logger can be registered in the logging framework (see
@@ -45,6 +48,12 @@ public:
      */
     virtual ~Logger();
     
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Modifiers
+     * @{
+     */
+public:
     /**
      * @brief Logs a record. 
      *
@@ -65,6 +74,7 @@ public:
      */
     virtual void close()
 	=0;
+    // @}
 };
 
 

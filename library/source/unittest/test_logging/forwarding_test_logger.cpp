@@ -31,38 +31,38 @@ void Forwarding_Test_Logger::reset() throw()
 
 void Forwarding_Test_Logger::log(Record const & record) throw()
 {
-    if(record.level()==level_test || record.type()==type_failed_assertion) {
+    if(record.level()==LEVEL_TEST || record.type()==TYPE_FAILED_ASSERTION) {
 	switch(record.type()){
-	    case type_testcase_enter:
+	    case TYPE_TESTCASE_ENTER:
 		++m_test_case_count;
 		m_failure=0;
 		m_invalidation=0;
 		break;
-	    case type_testcase_exit:
+	    case TYPE_TESTCASE_EXIT:
 		if(m_invalidation) 
 		    ++m_invalid_test_case_count;
 		else 
 		    m_failed_test_case_count+=m_failure;
 		break;
-	    case type_failed_assertion:
-	    case type_unexpected_exception:
-	    case type_wrong_exception:
-	    case type_missing_exception:
+	    case TYPE_FAILED_ASSERTION:
+	    case TYPE_UNEXPECTED_EXCEPTION:
+	    case TYPE_WRONG_EXCEPTION:
+	    case TYPE_MISSING_EXCEPTION:
 		m_failure=1;
 		break;
-	    case type_failed_check:
+	    case TYPE_FAILED_CHECK:
 		m_invalidation=1;
 		break;
-	    case type_block_enter:
-	    case type_block_exit:
-	    case type_procedure_enter:
-	    case type_procedure_exit:
-	    case type_method_enter:
-	    case type_method_exit:
-	    case type_trace:
-	    case type_trace_binary:
-	    case type_log_open:
-	    case type_log_close:
+	    case TYPE_BLOCK_ENTER:
+	    case TYPE_BLOCK_EXIT:
+	    case TYPE_PROCEDURE_ENTER:
+	    case TYPE_PROCEDURE_EXIT:
+	    case TYPE_METHOD_ENTER:
+	    case TYPE_METHOD_EXIT:
+	    case TYPE_TRACE:
+	    case TYPE_TRACE_BINARY:
+	    case TYPE_LOG_OPEN:
+	    case TYPE_LOG_CLOSE:
 		break;
 	}
 	m_result_logger->log(record);

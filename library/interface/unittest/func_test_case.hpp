@@ -1,19 +1,18 @@
 /**
- * @file 
- * $Id: func_test_case.hpp,v 1.5 2003/04/21 01:14:26 christian Exp $
+ * @file diagnostics/unittest/func_test_case.hpp 
+ *
+ * @brief [LEVEL: alpha] Func_Test_Case class and @ref
+ * create_func_test_case builder.
+ *
+ * $Id: func_test_case.hpp,v 1.6 2003/04/22 19:57:24 christian Exp $
  * 
  * @author Christian Schallhart
- *
- * @brief Func_Test_Case class 
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__FUNC_TEST_CASE_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__FUNC_TEST_CASE_HPP__INCLUDE_GUARD
 
-#include <diagnostics/frame/namespace.hpp>
-#include <diagnostics/frame/level.hpp>
-
-#include <diagnostics/unittest/namespace.hpp>
+// brief used as base class 
 #include <diagnostics/unittest/std_test_case.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -21,13 +20,21 @@ UNITTEST_NAMESPACE_BEGIN;
 
 
 /**
+ * @class Func_Test_Case diagnostics/unittest/func_test_case.hpp
+ *
  * @brief The Func_Test_Case class is used to specify Test_Cases with
  * help of a functional object.
+ *
+ * This class uses @ref Std_Test_Case as base and allows to add an
+ * object which implements void operator()(Test_Data & test_data) (or
+ * just a free function with this signature) to complete the @ref
+ * Test_Case. A convenient way to create instances of this class is
+ * provided by @ref create_func_test_case.
  *
  * @param FUNC must be copyable and must implement void
  * operator()(Test_Data & test_data) const
  *
- * The associated module test is located in test_func_test_case.cpp.
+ * @test executables/unittest/test_func_test_case.cpp
  */
 template <typename FUNC>
 class Func_Test_Case :
@@ -35,13 +42,23 @@ class Func_Test_Case :
 {
     ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @name Disabled Construction
+     * @name Types
      * @{
      */
 private:
     typedef Func_Test_Case<FUNC> Self;
     typedef Std_Test_Case Super;
+public:
+    typedef FUNC Function_t;
 
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Disabled Creation
+     * @{
+     */
+private:
     /**
      * @brief no default cstr
      */
@@ -59,19 +76,18 @@ private:
 
     ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @name Construction/Destruction
+     * @name Creation
      * @{
      */
 public:
     /**
      * @brief the only way to construct a Func_Test_Case. 
      *
-     * @param func is the functional object used by @ref run. 
-     *
-     * All other parameters as well as the error conditions are the
-     * same as in @ref Std_Test_Case::Std_Test_Case.
+     * @a func is the functional object used by @ref run.  All other
+     * parameters as well as the error conditions are the same as in
+     * @ref Std_Test_Case::Std_Test_Case.
      */
-    inline Func_Test_Case(FUNC const & func,
+    inline Func_Test_Case(Function_t const & func,
 			  ::std::string const & name,
 			  int const timeout,
 			  bool const is_rerunable,
@@ -82,7 +98,7 @@ public:
 
     ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @name Hook for Test_Case code
+     * @name Hook Implementation
      * @{
      */
 public:
@@ -90,13 +106,20 @@ public:
      * @brief The run method is only delegating to @ref m_func.
      */
     virtual void run(Test_Data & test_data) const;
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Encapsulated State
+     * @{
+     */
 private:
-    FUNC const m_func;
+    Function_t const m_func;
     // @}
 };
 
 template<typename FUNC>
-Func_Test_Case<FUNC>::Func_Test_Case(FUNC const & func,
+Func_Test_Case<FUNC>::Func_Test_Case(Function_t const & func,
 				     ::std::string const & name,
 				     int const timeout,
 				     bool const is_rerunable,

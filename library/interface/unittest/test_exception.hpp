@@ -1,16 +1,18 @@
 /**
- * @file 
- * $Id: test_exception.hpp,v 1.3 2003/04/19 20:40:38 christian Exp $
+ * @file diagnostics/unittest/test_exception.hpp
+ * @brief [LEVEL: alpha] Test_Exception and Test_System_Exception classes 
+ *
+ * $Id: test_exception.hpp,v 1.4 2003/04/22 19:57:24 christian Exp $
  * 
  * @author Christian Schallhart
- *
- * @brief Test_Exception and Test_System_Exception classes
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__TEST_EXCEPTION_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_EXCEPTION_HPP__INCLUDE_GUARD
 
 #include <diagnostics/unittest/namespace.hpp>
+
+// used as base class
 #include <diagnostics/std_exception.hpp>
 
 
@@ -18,6 +20,8 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
 /**
+ * @class Test_Exception diagnostics/unittest/test_exception.hpp 
+ *
  * @brief Thrown if the test system detects an error of a @ref Test_Case.
  *
  * For example, if a @ref Test_Case tries to get a string from @ref Test_Data
@@ -34,13 +38,16 @@ public:
 	Std_Exception(what)
     {
     }
+
     /**
-       @throw never
+     * @throw never
      */
     virtual char const * name() const;
 };
 
 /**
+ * @class Test_System_Exception diagnostics/unittest/test_exception.hpp 
+ *
  * @brief Thrown if the test system detects detects an internal error or if
  * the client tries to tries to initialize a components of the test system in 
  * an erroneous way.

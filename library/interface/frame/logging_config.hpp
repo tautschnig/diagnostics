@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: logging_config.hpp,v 1.4 2003/03/18 00:10:59 christian Exp $
+ * $Id: logging_config.hpp,v 1.5 2003/04/22 19:57:19 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -11,13 +11,17 @@
 #define DIAGNOSTICS__FRAME__LOGGING_CONFIG_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
-#include <diagnostics/frame/logger.hpp>
 
+// used as base class
 #include <diagnostics/std_exception.hpp>
 
 #include <vector>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
+
+// used in the interface by reference
+// <diagnostics/frame/logger.hpp>
+class Logger;
 
 /**
  * @brief The Logging_Config_Exception is thrown by @ref
@@ -28,6 +32,9 @@ class Logging_Config_Exception :
 {
     typedef Std_Exception Super;
 public:
+    /**
+     * @throw never
+     */
     inline Logging_Config_Exception(::std::string const & what) 
 	: Super(what)
     {
@@ -71,11 +78,16 @@ public:
  */
 class Logging_Config
 {
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Static Modifiers
+     * @{
+     */
 public:
     /**
      * @brief Registers a new logger in the logging framework.
      *
-     * The @a logger receives a @ref type_log_open message
+     * The @a logger receives a @ref TYPE_LOG_OPEN message
      * immediately. If an exception occurs, @a logger is not
      * registered. However, the message might be sent already.
      *
@@ -91,7 +103,7 @@ public:
     /**
      * @brief Unregisters a new logger in the logging framework.
      *
-     * The @a logger receives a @ref type_log_close message
+     * The @a logger receives a @ref TYPE_LOG_CLOSE message
      * beforehand. 
      *
      * @attention If an exception occurs, the logger might be
@@ -117,7 +129,14 @@ public:
      * occurs, @arg or if the call is nested.
      */
     static void init();
+    // @}
 
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Static Hooks
+     * @{
+     */
+public:
     /**
      * @brief Places in @a loggers the initial set of loggers
      * This methods is to be supplied by the user of this library.
@@ -128,6 +147,7 @@ public:
      * @throw never
      */
     static void set_initial_logger(::std::vector<Logger *> & loggers);
+    // @}
 };
 
 DIAGNOSTICS_NAMESPACE_END;

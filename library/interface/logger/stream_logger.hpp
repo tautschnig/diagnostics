@@ -2,9 +2,10 @@
 #ifndef DIAGNOSTICS__STREAM_LOGGER_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__STREAM_LOGGER_HPP__INCLUDE_GUARD
 
-#include <diagnostics/frame/config.hpp>
+// used as base class
 #include <diagnostics/frame/logger.hpp>
 
+// used in the interface by reference
 #include <iostream>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;

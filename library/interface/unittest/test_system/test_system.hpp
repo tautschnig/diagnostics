@@ -3,11 +3,17 @@
 
 #include <diagnostics/frame/namespace.hpp>
 #include <diagnostics/unittest/namespace.hpp>
-#include <diagnostics/unittest/test_exception.hpp>
-#include <diagnostics/unittest/test_suite.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
+
+// used in the interface by reference
+// <diagnostics/unittest/test_suite.hpp>
+class Test_Suite;
+
+// used in the interface by reference
+// <diagnostics/unittest/test_case.hpp>
+class Test_Case;
 
 class Test_System
 {

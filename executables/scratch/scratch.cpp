@@ -1,11 +1,15 @@
 #include <diagnostics/annotations.hpp>
 #include <diagnostics/configuration.hpp>
+#include <diagnostics/logger/stream_logger.hpp>
+#include <diagnostics/logger/file_logger.hpp>
 
 #include <diagnostics/unittest.hpp>
+#include <diagnostics/unittest/test_exception.hpp>
 
 #include <iostream>
 
 #include "library/source/unittest/test_data_handling/file_test_data_source.hpp"
+
 
 
 DIAGNOSTICS_NAMESPACE_BEGIN;

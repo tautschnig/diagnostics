@@ -1,5 +1,9 @@
 
 #include <diagnostics/unittest/test_system/list_test_suite_traversal.hpp>
+
+#include <diagnostics/unittest/test_case.hpp>
+#include <diagnostics/unittest/test_system/test_list_result.hpp>
+
 #include "library/source/unittest/name_separators.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -40,9 +44,9 @@ void List_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
     m_results.push_back(Test_List_Result(test_case_path,
 					 test_case.timeout(),
 					 test_case.is_rerunable(),
-					 test_case.is_testable_at(level_prod),
-					 test_case.is_testable_at(level_debug),
-					 test_case.is_testable_at(level_audit)));
+					 test_case.is_testable_at(LEVEL_PROD),
+					 test_case.is_testable_at(LEVEL_DEBUG),
+					 test_case.is_testable_at(LEVEL_AUDIT)));
 }
 
 

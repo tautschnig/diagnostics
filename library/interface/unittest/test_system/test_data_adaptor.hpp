@@ -1,21 +1,29 @@
 /**
- * @file 
- * $Id: test_data_adaptor.hpp,v 1.3 2003/04/21 19:17:21 christian Exp $
+ * @file diagnostics/unittest/test_system/test_data_adaptor.hpp
+ * @brief [LEVEL: alpha] Test_Data_Adaptor interface
+ *
+ * $Id: test_data_adaptor.hpp,v 1.4 2003/04/22 19:57:25 christian Exp $
  * 
  * @author Christian Schallhart
  *
- * @brief Test_Data_Adaptor interface
  */
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_DATA_ADAPTOR_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_DATA_ADAPTOR_HPP__INCLUDE_GUARD
 
+// used as base class
 #include <diagnostics/unittest/test_data.hpp>
-#include <diagnostics/unittest/test_system/test_data_source.hpp>
+
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
+// used in the interface by reference
+// <diagnostics/unittest/test_system/test_data_source.hpp>
+class Test_Data_Source;
+
 /**
+ * @class Test_Data_Adaptor diagnostics/unittest/test_system/test_data_adaptor.hpp
+ *
  * @brief a Test_Data_Adaptor adapts a @ref Test_Data_Source to @ref
  * Test_Data interface.
  *
@@ -33,7 +41,13 @@ public:
      * @throw never
      */
     virtual ~Test_Data_Adaptor();
-    
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Modifiers
+     * @{ 
+     */
+public:
     /** 
      * @brief attaches @a test_data_source to the adaptor -- ownership is NOT changed.
      *
@@ -41,6 +55,7 @@ public:
      */
     virtual void attatch(Test_Data_Source * const test_data_source)
 	=0;
+    // @}
 };
 
 UNITTEST_NAMESPACE_END;

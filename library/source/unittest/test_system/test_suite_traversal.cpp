@@ -1,6 +1,9 @@
 
 #include <diagnostics/unittest/test_system/test_suite_traversal.hpp>
 
+#include <diagnostics/unittest/test_suite.hpp>
+#include <diagnostics/unittest/test_case.hpp>
+
 #include "library/source/unittest/name_separators.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -71,7 +74,7 @@ void Test_Suite_Traversal::traverse(Test_Case const & test_case,
 				    ::std::vector< ::std::string> const & path,
 				    Level_t const level)
 {
-    if(!test_case.is_testable_at(level) && level!=level_test) return;
+    if(!test_case.is_testable_at(level) && level!=LEVEL_TEST) return;
 
     // asterisk or name matches
     if(mask==DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "*" || 

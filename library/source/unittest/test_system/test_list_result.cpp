@@ -15,9 +15,9 @@ Test_List_Result::Test_List_Result(::std::string const & path,
     : m_test_case_path(path),
       m_timeout(timeout),
       m_is_rerunable(is_rerunable),
-      m_levels((is_testable_at_prod ? (1<<level_prod) : 0)
-	       |(is_testable_at_debug ? (1<<level_debug) : 0)
-	       |(is_testable_at_audit ? (1<<level_audit) : 0))
+      m_levels((is_testable_at_prod ? (1<<LEVEL_PROD) : 0)
+	       |(is_testable_at_debug ? (1<<LEVEL_DEBUG) : 0)
+	       |(is_testable_at_audit ? (1<<LEVEL_AUDIT) : 0))
 {
 }
 
@@ -69,9 +69,9 @@ DIAGNOSTICS_NAMESPACE_END;
     
     stream << ::std::setw(4) << r.timeout() 
 	   << (r.is_rerunable() ? " REPEAT " : " SINGLE ")
-	   << (r.is_testable_at(level_audit) ? "AUD " : "    ")
-	   << (r.is_testable_at(level_debug) ? "DEB " : "    ")
-	   << (r.is_testable_at(level_prod)  ? "PRO " : "    ")
+	   << (r.is_testable_at(LEVEL_AUDIT) ? "AUD " : "    ")
+	   << (r.is_testable_at(LEVEL_DEBUG) ? "DEB " : "    ")
+	   << (r.is_testable_at(LEVEL_PROD)  ? "PRO " : "    ")
 	   << r.test_case_path();
     return stream;
 }

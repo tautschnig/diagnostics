@@ -1,17 +1,28 @@
-
+/**
+ * @file executables/unittest/test_test_suite.cpp
+ * @brief [LEVEL: alpha] testing @ref Test_Suite
+ *
+ * $Id: test_test_suite.cpp,v 1.3 2003/04/22 19:57:15 christian Exp $
+ *
+ * @author Christian Schallhart
+ */
 #include <diagnostics/unittest.hpp>
+
 #include <diagnostics/unittest/test_suite.hpp>
 
 #include "library/source/unittest/name_separators.hpp"
-
+#include "library/source/util/to_string.hpp"
 
 #include "executables/util/test_test_case.hpp"
-#include "library/source/util/to_string.hpp"
+
 
 TESTING_NAMESPACE_BEGIN;
 using namespace diagnostics;
 using namespace unittest;
 
+/**
+ * @brief [PRO] fct/normal: normal usage
+ */
 void std_usage(Test_Data & test_data)
 {
     Test_Suite s("suite");
@@ -36,6 +47,9 @@ void std_usage(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,s.test_suites().size()==2);
 }
 
+/**
+ * @brief [PRO] fct/abnormal: invalid attempts to add a @ref Test_Case
+ */
 void invalid_case_adds(Test_Data & test_data)
 {
     // valid beginning
@@ -64,6 +78,9 @@ void invalid_case_adds(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,s.test_cases().size()==2);
 }
 
+/**
+ * @brief [PRO] fct/abnormal: invalid attempts to add another Test_Suite
+ */
 void invalid_suite_adds(Test_Data & test_data)
 {
     // valid beginning
@@ -98,7 +115,9 @@ void invalid_suite_adds(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,s.test_suites().size()==2);
 }
 
-
+/**
+ * @brief [PRO] fct/abnormal: invalid construction attempts (case separator)
+ */
 void case_seperator(Test_Data & test_data)
 {
     // at the end
@@ -122,7 +141,9 @@ void case_seperator(Test_Data & test_data)
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 }
 
-
+/**
+ * @brief [PRO] fct/abnormal: invalid construction attempts (data separator)
+ */
 void data_seperator(Test_Data & test_data)
 {
     // at the end
@@ -151,9 +172,9 @@ TESTING_NAMESPACE_END;
 
 TEST_SUITE_BEGIN("Test_Suite");
 using namespace testing;
-NORMAL_TEST_CASE(&std_usage,level_prod);
-ABNORMAL_TEST_CASE(&invalid_case_adds,level_prod);
-ABNORMAL_TEST_CASE(&invalid_suite_adds,level_prod);
-ABNORMAL_TEST_CASE(&case_seperator,level_prod);
-ABNORMAL_TEST_CASE(&data_seperator,level_prod);
+NORMAL_TEST_CASE(&std_usage,LEVEL_PROD);
+ABNORMAL_TEST_CASE(&invalid_case_adds,LEVEL_PROD);
+ABNORMAL_TEST_CASE(&invalid_suite_adds,LEVEL_PROD);
+ABNORMAL_TEST_CASE(&case_seperator,LEVEL_PROD);
+ABNORMAL_TEST_CASE(&data_seperator,LEVEL_PROD);
 TEST_SUITE_END;

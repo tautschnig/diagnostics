@@ -1,4 +1,9 @@
+
 #include "library/source/unittest/test_data_handling/file_test_data_source.hpp"
+
+#include <diagnostics/unittest/test_exception.hpp>
+
+#include <fstream>
 
 #include <boost/scoped_ptr.hpp>
 
@@ -85,19 +90,16 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
 File_Test_Data_Source::File_Test_Data_Source() 
-    throw()
     : m_initialized(false)
 {
 }
 
 
 File_Test_Data_Source::~File_Test_Data_Source() 
-    throw()
 {
 }
 
 void File_Test_Data_Source::init(::std::string const & file_name) 
-    throw()
 {
     m_data=data_t();
     m_initialized=true;
@@ -107,7 +109,6 @@ void File_Test_Data_Source::init(::std::string const & file_name)
 
 
 void File_Test_Data_Source::load(::std::string const & file_name) 
-    throw(Test_System_Exception)
 {
     ::std::ifstream file(file_name.c_str());
     if(!file.good()) throw Test_System_Exception("Could not open " + file_name);
@@ -131,7 +132,6 @@ void File_Test_Data_Source::load(::std::string const & file_name)
 
 
 void File_Test_Data_Source::save(::std::string const & file_name) 
-    throw(Test_System_Exception)
 {
     if(!m_initialized) throw Test_System_Exception("Attempt to save an uninitialized File_Test_Data_Source");
 
@@ -157,7 +157,6 @@ void File_Test_Data_Source::save(::std::string const & file_name)
 
 
 bool File_Test_Data_Source::exists_entry(::std::string const & id) const 
-    throw(Test_System_Exception)
 {
     if(!m_initialized) throw Test_System_Exception("Uninitialized File_Test_Data_Source");
     
@@ -166,8 +165,6 @@ bool File_Test_Data_Source::exists_entry(::std::string const & id) const
 
 
 ::std::string const & File_Test_Data_Source::get_entry(::std::string const & id) const 
-    throw(Test_System_Exception,
-	  Test_Exception)
 {
     if(!m_initialized) throw Test_System_Exception("Uninitialized File_Test_Data_Source");
     if(!exists_entry(id)) throw Test_Exception("Entry with ID: "+id+" does not exist");
@@ -176,7 +173,6 @@ bool File_Test_Data_Source::exists_entry(::std::string const & id) const
 }
 
 void File_Test_Data_Source::set_entry(::std::string const & id, ::std::string const & value) 
-    throw(Test_System_Exception)
 {
     if(!m_initialized) throw Test_System_Exception("Uninitialized File_Test_Data_Source");
     m_data[id]=value;

@@ -1,10 +1,11 @@
 /**
- * @file 
- * $Id: test_case_cstr.hpp,v 1.7 2003/04/21 19:17:19 christian Exp $
+ * @file diagnostics/unittest/test_case_cstr.hpp
+ *
+ * @brief [LEVEL: pre-alpha] Macros to construct Test_Suites. 
+ *
+ * $Id: test_case_cstr.hpp,v 1.8 2003/04/22 19:57:24 christian Exp $
  * 
  * @author Christian Schallhart
- *
- * @brief Macros to construct Test_Suites. 
  *
  * This files contains the macros to construct a standard @ref
  * Test_Suite of name NAME. Such a Test_Suite consists of
@@ -21,11 +22,11 @@
  * such as performance evaluations. A @ref Test_Case is added to this
  * suite with the macro @ref NONFCT_TEST_CASE.
  *
- * Test_Cases in NAME/fct/ can be placed at @ref level_prod, @ref
- * level_debug or @ref level_audit. A test which is placed at
- * level_prod is also placed at the two other levels. A test at
- * level_debug is also placed level_audit. A Test_Case in NAME/nonfct/
- * will be only placed in level_prod.
+ * Test_Cases in NAME/fct/ can be placed at @ref LEVEL_PROD, @ref
+ * LEVEL_DEBUG or @ref LEVEL_AUDIT. A test which is placed at
+ * LEVEL_PROD is also placed at the two other levels. A test at
+ * LEVEL_DEBUG is also placed LEVEL_AUDIT. A Test_Case in NAME/nonfct/
+ * will be only placed in LEVEL_PROD.
  *
  * Please read the documentation of @ref Level_t for a description of
  * the different build-levels.
@@ -51,16 +52,20 @@
  * @attention There can only one Test_Suite constructed this way per
  * executable.
  *
- * The associated module test is loacted in test_test_case_cstr.cpp
+ * @test executables/unittest/test_test_case_cstr.cpp
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__TEST_CASE_CSTR_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_CASE_CSTR_HPP__INCLUDE_GUARD
 
 #include <diagnostics/configuration.hpp>
+#include <diagnostics/logger/file_logger.hpp>
+
 #include <diagnostics/unittest/func_test_case.hpp>
 #include <diagnostics/unittest/test_suite.hpp>
+
 #include <diagnostics/unittest/local_test_system.hpp>
+#include <diagnostics/unittest/test_exception.hpp>
 
 /**
  * @brief Builds the @ref Test_Suite to be used. 
@@ -127,8 +132,8 @@ inline void fct_test_case_add(FUNC const & func,
 			      Test_Suite * suite)
 {
     suite->add(create_func_test_case<FUNC>(func,name,timeout,rerunable,
-					   min_level==level_prod,
-					   min_level!=level_audit,
+					   min_level==LEVEL_PROD,
+					   min_level!=LEVEL_AUDIT,
 					   true));
 }
 
@@ -159,8 +164,9 @@ DIAGNOSTICS_NAMESPACE_END;
  * @param FUNC a procedure or object with the signature void operator()(@ref Test_Data & test_data) const
  * @param LEVEL the lowest build @ref Level_t which this @ref Test_Case is valid for
  */
+// braces around FUNC lead to a parse error of gcc-2.95 in the context of templated objects
 #define NORMAL_TEST_CASE(FUNC,LEVEL)  \
-    ::diagnostics::unittest::internal::fct_test_case_add((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,(LEVEL),normal_test_suite)
+    ::diagnostics::unittest::internal::fct_test_case_add(FUNC,(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,(LEVEL),normal_test_suite)
 
 /**
  * @brief Adds a @ref Test_Case which tests for invalid usage 
@@ -173,13 +179,13 @@ DIAGNOSTICS_NAMESPACE_END;
  * @param LEVEL the lowest build @ref Level_t which this @ref Test_Case is valid for
  */
 #define ABNORMAL_TEST_CASE(FUNC,LEVEL) \
-  ::diagnostics::unittest::internal::fct_test_case_add((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,(LEVEL),abnormal_test_suite)
+  ::diagnostics::unittest::internal::fct_test_case_add(FUNC,(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,(LEVEL),abnormal_test_suite)
 
 /**
  * @brief Adds a @ref Test_Case which test nonfunctional properties 
  *
  * The name of Test_Case is set to #FUNC (a leading '&' is removed),
- * and it is only placed into @ref level_prod.  It is added to the
+ * and it is only placed into @ref LEVEL_PROD.  It is added to the
  * @ref Test_Suite NAME/nonfct.
  *
  * @param FUNC a procedure or object with the signature void operator()(@ref Test_Data & test_data) const

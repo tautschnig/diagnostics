@@ -1,9 +1,10 @@
 
-#include <diagnostics/configuration.hpp>
-
 #include "library/source/unittest/test_system/run_test_suite_traversal.hpp"
 
+#include <diagnostics/frame/logging_config.hpp>
 #include <diagnostics/macros/test_front_end.hpp>
+
+#include <diagnostics/unittest/test_case.hpp>
 
 #include "library/source/unittest/name_separators.hpp"
 #include "library/source/unittest/test_data_handling/filter_test_data.hpp"
