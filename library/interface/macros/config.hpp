@@ -11,7 +11,7 @@
 #endif
 
 #ifndef DIAGNOSTICS_EXCEPTION_TYPE
-#  define DIAGNOSTICS_EXCEPTION_TYPE ::diagnostics::Excpetion
+#  define DIAGNOSTICS_EXCEPTION_TYPE ::diagnostics::Exception
 #  include <diagnostics/exception.hpp>
 #endif
 
