@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_data_adaptor.ts.cpp
  * @brief [LEVEL: alpha] Implementation of the compliance test for @ref Test_Data_Adaptor
  *
- * $Id: test_data_adaptor.ts.cpp,v 1.2 2003/04/30 12:58:47 christian Exp $
+ * $Id: test_data_adaptor.ts.cpp,v 1.3 2003/04/30 15:24:14 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -62,6 +62,13 @@ void Test_Data_Adaptor_Compliance::operator()(Test_Data & test_data) const
     // attatch(&source) --> backend()==&source and get does not throw
     m_adaptor->attatch(&source);
     TEST_ASSERT(Test_Exception,m_adaptor->backend()==&source);
+
+    // attach(NULL) throws and does not change backend()
+    TEST_THROWING_BLOCK_ENTER;
+    m_adaptor->attatch(NULL);
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+    TEST_ASSERT(Test_Exception,m_adaptor->backend()==&source);
+
 
     try {
 	TEST_ASSERT(Test_Exception,m_adaptor->get("1")=="A");
