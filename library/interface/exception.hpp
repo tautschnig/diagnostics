@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/exception.hpp
  *
- * $Id: exception.hpp,v 1.8 2003/04/23 20:58:20 christian Exp $
+ * $Id: exception.hpp,v 1.9 2003/04/23 21:15:49 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -19,6 +19,8 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 /**
+ * @class Exception diagnostics/exception.hpp
+ *
  * @brief Abstract base class for all exceptions. 
  */
 class Exception
