@@ -26,9 +26,9 @@ DIAGNOSTICS_NAMESPACE_END;
 TESTING_NAMESPACE_BEGIN;
 
 class Interface_Test_Case :
-    public Test_Case
+    public Std_Test_Case
 {
-    typedef Test_Case Super;
+    typedef Std_Test_Case Super;
 public:
     Interface_Test_Case() 
 	: Super("Interface",
