@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: pre-alpha] Macros to construct Test_Suites. 
  *
- * $Id: test_case_cstr.hpp,v 1.15 2003/05/06 11:28:24 christian Exp $
+ * $Id: test_case_cstr.hpp,v 1.16 2003/05/07 11:07:08 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -55,6 +55,7 @@
  * @test library/interface/unittest/test_case_cstr.t.cpp
  *
  * @todo comment and test impl testsuite
+ * @todo split the main function and the testsuite construction
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__TEST_CASE_CSTR_HPP__INCLUDE_GUARD
@@ -109,7 +110,7 @@
 DIAGNOSTICS_NAMESPACE_BEGIN; \
 void set_initial_loggers(::std::vector<Logger *> & loggers) \
 { \
-  loggers.push_back(new File_Logger(".diagnostic.log")); \
+  loggers.push_back(new File_Logger("test/diagnostic.log")); \
 } \
 DIAGNOSTICS_NAMESPACE_END;\
 \
@@ -226,7 +227,7 @@ DIAGNOSTICS_NAMESPACE_END;
  */
 #define TEST_SUITE_END \
    ::diagnostics::unittest::Local_Test_System test_system(static_cast< ::diagnostics::Level_t>(DEBUG__LEVEL__), \
-                                                          argc,argv,"test.dat","result.log"); \
+                                                          argc,argv,"test/test.dat","test/result.log"); \
    test_system.add(test_suite); \
    test_system.run(); \
    return 0; \
