@@ -2,7 +2,7 @@
  * @file library/interface/frame/level.t.cpp
  * @brief [LEVEL: alpha] testing level.hpp
  *
- * $Id: level.t.cpp,v 1.3 2003/05/07 22:51:16 christian Exp $
+ * $Id: level.t.cpp,v 1.4 2003/05/11 12:45:41 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -24,10 +24,11 @@ using namespace unittest;
 void test_level_to_string(Test_Data & test_data)
 {
     ::std::ostringstream stream;
-    for(int i=0;i<5;++i)
+    for(int i=0;i<=LEVEL_MAX+1;++i)
 	stream << level_to_string(static_cast<Level_t>(i)) << ::std::endl;
     test_data.compare("all conversions",stream.str());
 }
+
 
 TEST_COMPONENT_TEST_NAMESPACE_END;
 TEST_NAMESPACE_END;

@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL:alpha] definition of the message and record types: @ref Type_t
  *
- * $Id: type.hpp,v 1.9 2003/04/27 13:23:15 christian Exp $
+ * $Id: type.hpp,v 1.10 2003/05/11 12:45:41 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -162,6 +162,11 @@ typedef enum {
     TYPE_LOG_CLOSE=16
 } Type_t;
 
+/**
+ * @brief The maximum integer value of @ref Type_t
+ */
+#define TYPE_MAX TYPE_LOG_CLOSE
+
 
 /**
  * @brief Returns meaningful string for a record type. If the
@@ -200,7 +205,7 @@ inline char const * type_to_string(Type_t const type)
  
           "UNKNOWN"};
 
-    return (type>TYPE_LOG_CLOSE ? type_map[TYPE_LOG_CLOSE+1] : type_map[type]);
+    return (type>TYPE_MAX ? type_map[TYPE_MAX+1] : type_map[type]);
 }
 
 

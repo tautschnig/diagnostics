@@ -2,7 +2,7 @@
  * @file "library/interface/frame/type.t.cpp"
  * @brief [LEVEL: alpha] testing type.hpp
  *
- * $Id: type.t.cpp,v 1.3 2003/05/07 22:51:16 christian Exp $
+ * $Id: type.t.cpp,v 1.4 2003/05/11 12:45:41 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -23,7 +23,7 @@ using namespace unittest;
 void test_type_to_string(Test_Data & test_data)
 {
     ::std::ostringstream stream;
-    for(int i=0;i<18;++i)
+    for(int i=0;i<=TYPE_MAX+1;++i)
 	stream << type_to_string(static_cast<Type_t>(i)) << ::std::endl;
     test_data.compare("all conversions",stream.str());
 }

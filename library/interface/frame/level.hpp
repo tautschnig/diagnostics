@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] definition of the diagnostic levels: @ref Level_t
  *
- * $Id: level.hpp,v 1.9 2003/04/27 13:23:15 christian Exp $
+ * $Id: level.hpp,v 1.10 2003/05/11 12:45:41 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -80,6 +80,11 @@ typedef enum {
 } Level_t;
 
 /**
+ * @brief The maximum integer value of @ref Level_t
+ */
+#define LEVEL_MAX LEVEL_TEST
+
+/**
  * @brief Returns meaningful string for a diagnostic level. If the
  * level is unkown, i.e., a value not defined in the enum is passed,
  * "UNK" is returned.
@@ -89,7 +94,7 @@ typedef enum {
 inline char const * level_to_string(Level_t const level) 
 {
     char const * const level_map[]= {"PRO","DEB","AUD","TES","UNK"};
-    return (level>LEVEL_TEST ? level_map[LEVEL_TEST+1] : level_map[level]);
+    return (level>LEVEL_MAX ? level_map[LEVEL_MAX+1] : level_map[level]);
 }
 
 

@@ -2,7 +2,7 @@
  * @file library/interface/frame/logging_config.t.cpp
  * @brief [LEVEL: alpha] testing @ref Logging_Config
  *
- * $Id: logging_config.t.cpp,v 1.5 2003/05/08 14:08:42 christian Exp $
+ * $Id: logging_config.t.cpp,v 1.6 2003/05/11 12:45:41 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -22,14 +22,14 @@
 #include <diagnostics/unittest/local_test_system.hpp>
 
 // test support
-#include "library/source/util/test_logger.ts.hpp"
+#include "library/source/util/dummy_logger.ts.hpp"
 
 #include <vector>
 
 #define TEST_COMPONENT_NAME Logging_Config
 #define TEST_COMPONENT_NAMESPACE diagnostics
 
-static ::diagnostics::testing::Test_Logger * static_test_logger=NULL;
+static ::diagnostics::testing::Dummy_Logger * static_dummy_logger=NULL;
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 TEST_NAMESPACE_BEGIN;
@@ -41,23 +41,23 @@ using namespace unittest;
  */
 void register_unregister(Test_Data & test_data)
 {
-    Test_Logger * test_logger(new Test_Logger);
-    TEST_ASSERT(Test_Exception,test_logger->is_closed()==0);
-    TEST_ASSERT(Test_Exception,test_logger->records().size()==0);
+    Dummy_Logger * dummy_logger(new Dummy_Logger);
+    TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
+    TEST_ASSERT(Test_Exception,dummy_logger->records().size()==0);
 
-    Logging_Config::register_logger(test_logger);
-    TEST_ASSERT(Test_Exception,test_logger->is_closed()==0);
-    TEST_ASSERT(Test_Exception,test_logger->records().size()==1);
-    TEST_ASSERT(Test_Exception,test_logger->records()[0].type()==TYPE_LOG_OPEN);
+    Logging_Config::register_logger(dummy_logger);
+    TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
+    TEST_ASSERT(Test_Exception,dummy_logger->records().size()==1);
+    TEST_ASSERT(Test_Exception,dummy_logger->records()[0].type()==TYPE_LOG_OPEN);
     // line == 1 iff logger is an initial one 
-    TEST_ASSERT(Test_Exception,test_logger->records()[0].line()!=1);
+    TEST_ASSERT(Test_Exception,dummy_logger->records()[0].line()!=1);
     
-    Logging_Config::unregister_logger(test_logger);
-    TEST_ASSERT(Test_Exception,test_logger->is_closed()==0);
-    TEST_ASSERT(Test_Exception,test_logger->records().size()==2);
-    TEST_ASSERT(Test_Exception,test_logger->records()[1].type()==TYPE_LOG_CLOSE);
+    Logging_Config::unregister_logger(dummy_logger);
+    TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
+    TEST_ASSERT(Test_Exception,dummy_logger->records().size()==2);
+    TEST_ASSERT(Test_Exception,dummy_logger->records()[1].type()==TYPE_LOG_CLOSE);
     // line == 1 iff logger is an final one 
-    TEST_ASSERT(Test_Exception,test_logger->records()[0].line()!=1);
+    TEST_ASSERT(Test_Exception,dummy_logger->records()[0].line()!=1);
 }
 
 /**
@@ -66,40 +66,40 @@ void register_unregister(Test_Data & test_data)
  */
 void invalid_register_unregister(Test_Data & test_data)
 {
-    Test_Logger * test_logger(new Test_Logger);
-    TEST_ASSERT(Test_Exception,test_logger->is_closed()==0);
-    TEST_ASSERT(Test_Exception,test_logger->records().size()==0);
+    Dummy_Logger * dummy_logger(new Dummy_Logger);
+    TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
+    TEST_ASSERT(Test_Exception,dummy_logger->records().size()==0);
 
-    Logging_Config::register_logger(test_logger);
-    TEST_ASSERT(Test_Exception,test_logger->is_closed()==0);
-    TEST_ASSERT(Test_Exception,test_logger->records().size()==1);
-    TEST_ASSERT(Test_Exception,test_logger->records()[0].type()==TYPE_LOG_OPEN);
+    Logging_Config::register_logger(dummy_logger);
+    TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
+    TEST_ASSERT(Test_Exception,dummy_logger->records().size()==1);
+    TEST_ASSERT(Test_Exception,dummy_logger->records()[0].type()==TYPE_LOG_OPEN);
     // line == 1 iff logger is an initial one 
-    TEST_ASSERT(Test_Exception,test_logger->records()[0].line()!=1);
+    TEST_ASSERT(Test_Exception,dummy_logger->records()[0].line()!=1);
 
     // same logger registered twice
     TEST_THROWING_BLOCK_ENTER;
-    Logging_Config::register_logger(test_logger);    
+    Logging_Config::register_logger(dummy_logger);    
     TEST_THROWING_BLOCK_EXIT(Logging_Config_Exception);
     // logger unchanged
-    TEST_ASSERT(Test_Exception,test_logger->is_closed()==0);
-    TEST_ASSERT(Test_Exception,test_logger->records().size()==1);
+    TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
+    TEST_ASSERT(Test_Exception,dummy_logger->records().size()==1);
 
     // unregistering... ok
-    Logging_Config::unregister_logger(test_logger);
-    TEST_ASSERT(Test_Exception,test_logger->is_closed()==0);
-    TEST_ASSERT(Test_Exception,test_logger->records().size()==2);
-    TEST_ASSERT(Test_Exception,test_logger->records()[1].type()==TYPE_LOG_CLOSE);
+    Logging_Config::unregister_logger(dummy_logger);
+    TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
+    TEST_ASSERT(Test_Exception,dummy_logger->records().size()==2);
+    TEST_ASSERT(Test_Exception,dummy_logger->records()[1].type()==TYPE_LOG_CLOSE);
     // line == 1 iff logger is an final one 
-    TEST_ASSERT(Test_Exception,test_logger->records()[0].line()!=1);
+    TEST_ASSERT(Test_Exception,dummy_logger->records()[0].line()!=1);
 
     // unregistering a second time
     TEST_THROWING_BLOCK_ENTER;
-    Logging_Config::unregister_logger(test_logger);    
+    Logging_Config::unregister_logger(dummy_logger);    
     TEST_THROWING_BLOCK_EXIT(Logging_Config_Exception);
     // logger unchanged
-    TEST_ASSERT(Test_Exception,test_logger->is_closed()==0);
-    TEST_ASSERT(Test_Exception,test_logger->records().size()==2);
+    TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
+    TEST_ASSERT(Test_Exception,dummy_logger->records().size()==2);
 
     // registering a NULL pointer
     TEST_THROWING_BLOCK_ENTER;
@@ -113,26 +113,26 @@ void invalid_register_unregister(Test_Data & test_data)
 }
 
 /**
- * @brief checking for the registering a Test_Logger with @ref
+ * @brief checking for the registering a Dummy_Logger with @ref
  * Logging_Config::init
  *
  * @note The converse cannot be checked. Even if we would have an
  * explicit shut-down method, we could not shutdown, since we would
- * kick out the ::diagnostics::unittest::Test_Logger (not the
- * Test_Logger) -- it has to receive close(), which will
+ * kick out the ::diagnostics::unittest::Dummy_Logger (not the
+ * Dummy_Logger) -- it has to receive close(), which will
  * cause it to drop the Test_Case at hand. 
  */
 void static_init(Test_Data & test_data)
 {
-    TEST_ASSERT(Test_Exception,static_test_logger->is_closed()==0);
-    TEST_ASSERT(Test_Exception,static_test_logger->records().size()==2);
+    TEST_ASSERT(Test_Exception,static_dummy_logger->is_closed()==0);
+    TEST_ASSERT(Test_Exception,static_dummy_logger->records().size()==2);
 
     // initial message
-    TEST_ASSERT(Test_Exception,static_test_logger->records()[0].type()==TYPE_LOG_OPEN);
+    TEST_ASSERT(Test_Exception,static_dummy_logger->records()[0].type()==TYPE_LOG_OPEN);
     // line == 1 iff logger is an initial one 
-    TEST_ASSERT(Test_Exception,static_test_logger->records()[0].line()==1);
+    TEST_ASSERT(Test_Exception,static_dummy_logger->records()[0].line()==1);
     // testcase opens...
-    TEST_ASSERT(Test_Exception,static_test_logger->records()[1].type()==TYPE_TESTCASE_ENTER);
+    TEST_ASSERT(Test_Exception,static_dummy_logger->records()[1].type()==TYPE_TESTCASE_ENTER);
 }
 
 
@@ -154,7 +154,7 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 void set_initial_loggers(::std::vector<Logger *> & loggers) 
 { 
   loggers.push_back(new File_Logger("test/diagnostic.log")); 
-  loggers.push_back(static_test_logger=new ::diagnostics::testing::Test_Logger); 
+  loggers.push_back(static_dummy_logger=new ::diagnostics::testing::Dummy_Logger); 
 } 
 DIAGNOSTICS_NAMESPACE_END;
 
