@@ -33,7 +33,7 @@ int main()
     TEST_MEMORY_BALANCE_EXIT;
     TEST_MEMORY_LOG_EXIT;
 
-    TEST_TRACE("*************","");
+    TEST_TRACE("*************");
 
     TEST_MEMORY_BALANCE_ENTER;
     int * p(new int);
@@ -42,10 +42,10 @@ int main()
     delete[] p;
     TEST_MEMORY_BALANCE_EXIT;
 
-    TEST_TRACE("*************","");
+    TEST_TRACE("*************");
 
     TEST_MEMORY_LOG_ENTER;
-    TEST_BLOCK_ENTER("xyz",to_string(5));
+    TEST_BLOCK_ENTER("xyz"+to_string(5));
     int * p(new int);
     int * q(new int[40]);
     p=new(int[2]);
@@ -53,7 +53,7 @@ int main()
     TEST_BLOCK_EXIT;
     TEST_MEMORY_LOG_EXIT;
 
-    TEST_TRACE("*******************************","");
+    TEST_TRACE("*******************************");
 
     TEST_MEMORY_LOG_ENTER;
 
@@ -68,7 +68,7 @@ int main()
 
     TEST_MEMORY_LOG_EXIT;
 
-    TEST_TRACE("*******************************","");
+    TEST_TRACE("*******************************");
 
     TEST_MEMORY_BALANCE_ENTER;
     int *p(new int);
@@ -81,7 +81,7 @@ int main()
     TEST_MEMORY_BALANCE_EXIT;
     TEST_MEMORY_BALANCE_EXIT;
 
-    TEST_TRACE("*******************************","");
+    TEST_TRACE("*******************************");
 
     TEST_MEMORY_ANALYSIS_ENTER;
     TEST_MEMORY_LOG_BALANCE;
@@ -94,12 +94,12 @@ int main()
     TEST_MEMORY_ASSERT_BALANCE;
     TEST_MEMORY_ANALYSIS_EXIT;
 
-    TEST_TRACE("*******************************","");
+    TEST_TRACE("*******************************");
 
     TEST_MEMORY_LOG_ENTER;
     TEST_MEMORY_BALANCE_ENTER;
 
-    TEST_TRACE("hola",to_string(1));
+    TEST_TRACE("hola"+to_string(1));
     
 
     TEST_MEMORY_BALANCE_EXIT;
