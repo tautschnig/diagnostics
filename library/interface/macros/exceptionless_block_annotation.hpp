@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/exceptionless_block_annotation.hpp
  *
- * $Id: exceptionless_block_annotation.hpp,v 1.2 2003/05/17 22:37:33 christian Exp $
+ * $Id: exceptionless_block_annotation.hpp,v 1.3 2003/05/20 19:07:40 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -30,7 +30,7 @@
 
 #define DIAGNOSTICS_INTERNAL_EXCEPTIONLESS_HANDLE_TE1(LEVEL,RETHROW) \
     catch(::diagnostics::unittest::Test_Exception & e) { \
-      DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_UNEXPECTED_EXCEPTION,e.name(),e.what()); \
+      DIAGNOSTICS_BASE_LOG(LEVEL,::diagnostics::TYPE_UNEXPECTED_EXCEPTION,e.name(),e.what()); \
       if(RETHROW) throw; \
     } 
 
@@ -63,11 +63,11 @@
     } \
     DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_EXCEPTIONLESS_HANDLE_TE,HANDLE_TE_EXLPLICITLY)(LEVEL,RETHROW) \
     catch(BASE & e) { \
-      DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_UNEXPECTED_EXCEPTION,NAME(e),WHAT(e)); \
+      DIAGNOSTICS_BASE_LOG(LEVEL,::diagnostics::TYPE_UNEXPECTED_EXCEPTION,NAME(e),WHAT(e)); \
       if(RETHROW) throw; \
     } \
     catch(...) { \
-      DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_UNEXPECTED_EXCEPTION,"Unknown Exception",""); \
+      DIAGNOSTICS_BASE_LOG(LEVEL,::diagnostics::TYPE_UNEXPECTED_EXCEPTION,"Unknown Exception",""); \
       if(RETHROW) throw; \
     } } while(false)
 

@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/block_annotation.hpp
  *
- * $Id: block_annotation.hpp,v 1.2 2003/05/17 21:54:40 christian Exp $
+ * $Id: block_annotation.hpp,v 1.3 2003/05/20 19:07:38 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -83,9 +83,9 @@ DIAGNOSTICS_NAMESPACE_END;
  */
 #define DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL,TYPE_ENTER,TYPE_EXIT,NAME,WHAT) \
           do { ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Block_Guard< \
-                          ::DIAGNOSTICS_NAMESPACE::TYPE_ENTER, \
-                          ::DIAGNOSTICS_NAMESPACE::TYPE_EXIT, \
-                          ::DIAGNOSTICS_NAMESPACE::LEVEL, \
+                          TYPE_ENTER, \
+                          TYPE_EXIT, \
+                          LEVEL, \
                           __LINE__ > \
 				internal__block_guard(NAME,WHAT, DIAGNOSTICS_BASE_FILE, __FILE__); { 
 /**

@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/invariance_annotation.hpp
  *
- * $Id: invariance_annotation.hpp,v 1.3 2003/05/18 00:38:19 christian Exp $
+ * $Id: invariance_annotation.hpp,v 1.4 2003/05/20 19:07:41 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -91,7 +91,7 @@ DIAGNOSTICS_NAMESPACE_END;
 #define DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE1(LEVEL) \
 	      catch(::diagnostics::unittest::Test_Exception & e) { \
 		  DIAGNOSTICS_BASE_LOG(LEVEL, \
-				       TYPE_TRACE, \
+				       ::diagnostics::TYPE_TRACE, \
 				       ::std::string("Exit by Exception -- Invariance check produced: ") + e.name(), \
 				       e.what()); \
 	      } 
@@ -107,14 +107,14 @@ DIAGNOSTICS_NAMESPACE_END;
               DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE,HANDLE_TE_EXLPLICITLY)(LEVEL) \
 	      catch(BASE & e) { \
 		  DIAGNOSTICS_BASE_LOG(LEVEL, \
-				       TYPE_TRACE, \
+				       ::diagnostics::TYPE_TRACE, \
 				       ::std::string("Exit by Exception -- Invariance check produced: ") \
                                        + NAME(e), \
 				       WHAT(e)); \
 	      } \
 	      catch(...){ \
 		  DIAGNOSTICS_BASE_LOG(LEVEL, \
-				       TYPE_TRACE, \
+				       ::diagnostics::TYPE_TRACE, \
 				       "Exit by Exception -- Invariance check produced: Unknown Exception", \
 				       ""); \
 	      } \

@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/throwing_block_annotation.hpp
  *
- * $Id: throwing_block_annotation.hpp,v 1.3 2003/05/18 18:01:36 christian Exp $
+ * $Id: throwing_block_annotation.hpp,v 1.4 2003/05/20 19:07:44 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -30,7 +30,7 @@
 #define DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE1(LEVEL,RETHROW,EXCEP) \
     catch(::diagnostics::unittest::Test_Exception & e) { \
       DIAGNOSTICS_BASE_LOG(LEVEL, \
-                           TYPE_WRONG_EXCEPTION, \
+                           ::diagnostics::TYPE_WRONG_EXCEPTION, \
                            e.name() + ::std::string(" [expected " #EXCEP "]"),\
                            e.what()); \
       if(RETHROW) throw; else internal__caught_exception=true;  \
@@ -77,7 +77,7 @@
     catch(EXCEP & e) { \
       if(!(PRED)) { \
         DIAGNOSTICS_BASE_LOG(LEVEL, \
-                             TYPE_WRONG_EXCEPTION, \
+                             ::diagnostics::TYPE_WRONG_EXCEPTION, \
                              PRED_NAME(e), \
                              PRED_WHAT(e) + ::std::string(" [does not satisfy " DIAGNOSTICS_BASE_STRINGIZE(PRED) " ]")); \
         if(RETHROW) throw; else internal__caught_exception=true; \
@@ -89,17 +89,17 @@
     DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE,HANDLE_TE_EXLPLICITLY)(LEVEL,RETHROW,EXCEP) \
     catch(BASE & e) { \
       DIAGNOSTICS_BASE_LOG(LEVEL, \
-                           TYPE_WRONG_EXCEPTION, \
+                           ::diagnostics::TYPE_WRONG_EXCEPTION, \
                            NAME(e) + ::std::string(" [expected " #EXCEP "]"),\
                            WHAT(e)); \
       if(RETHROW) throw; else internal__caught_exception=true; \
     } \
      catch(...) { \
-      DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_WRONG_EXCEPTION,"Unknown Exception [expected " #EXCEP "]",""); \
+      DIAGNOSTICS_BASE_LOG(LEVEL,::diagnostics::TYPE_WRONG_EXCEPTION,"Unknown Exception [expected " #EXCEP "]",""); \
       if(RETHROW) throw; else internal__caught_exception=true;  \
     } \
     if(!internal__caught_exception) { \
-      DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_MISSING_EXCEPTION,#EXCEP,""); \
+      DIAGNOSTICS_BASE_LOG(LEVEL,::diagnostics::TYPE_MISSING_EXCEPTION,#EXCEP,""); \
     } } while(false)
 
 

@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/assert_annotations.hpp
  *
- * $Id: assert_annotation.hpp,v 1.2 2003/05/17 23:28:28 christian Exp $
+ * $Id: assert_annotation.hpp,v 1.3 2003/05/20 19:07:37 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -31,7 +31,7 @@
  */
 #define DIAGNOSTICS_BASE_ASSERT(LEVEL,NAME,COND,WHAT,ACTION) \
     do { if(!(COND)) { \
-         DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_FAILED_ASSERTION,#NAME,WHAT); \
+         DIAGNOSTICS_BASE_LOG(LEVEL,::diagnostics::TYPE_FAILED_ASSERTION,#NAME,WHAT); \
          ACTION(LEVEL,NAME,WHAT); \
       } \
     } while(false)

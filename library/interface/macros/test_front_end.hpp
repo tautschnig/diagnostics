@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/test_front_end.hpp
  *
- * $Id: test_front_end.hpp,v 1.9 2003/05/18 23:17:34 christian Exp $
+ * $Id: test_front_end.hpp,v 1.10 2003/05/20 19:07:43 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -62,56 +62,70 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-#define TEST_TRACE(NAME,WHAT)        DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TRACE,NAME,WHAT)
-#define TEST_BINARY_TRACE(NAME,WHAT) DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TRACE_BINARY,NAME,WHAT)
+#define TEST_TRACE(NAME,WHAT) \
+   DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_TEST, \
+                        ::diagnostics::TYPE_TRACE,NAME,WHAT)
+#define TEST_BINARY_TRACE(NAME,WHAT) \
+   DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_TEST, \
+                        ::diagnostics::TYPE_TRACE_BINARY,NAME,WHAT)
 
 
 #define TEST_BLOCK_ENTER(NAME,WHAT)  \
-  DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_TEST,\
-                               TYPE_BLOCK_ENTER,\
-                               TYPE_BLOCK_EXIT,\
+  DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_TEST,\
+                               ::diagnostics::TYPE_BLOCK_ENTER,\
+                               ::diagnostics::TYPE_BLOCK_EXIT,\
                                NAME,\
                                WHAT)
 #define TEST_BLOCK_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 
 #define TEST_PROCEDURE_ENTER(WHAT) \
-  DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_TEST,\
-                               TYPE_PROCEDURE_ENTER,\
-                               TYPE_PROCEDURE_EXIT,\
+  DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_TEST,\
+                               ::diagnostics::TYPE_PROCEDURE_ENTER,\
+                               ::diagnostics::TYPE_PROCEDURE_EXIT,\
                                DIAGNOSTICS_FUNC_NAME,\
                                WHAT)
 #define TEST_PROCEDURE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 
 #define TEST_METHOD_ENTER(WHAT) \
-  DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_TEST,\
-                               TYPE_METHOD_ENTER,\
-                               TYPE_METHOD_EXIT,\
+  DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_TEST,\
+                               ::diagnostics::TYPE_METHOD_ENTER,\
+                               ::diagnostics::TYPE_METHOD_EXIT,\
                                DIAGNOSTICS_FUNC_NAME,\
                                WHAT)
 #define TEST_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 
 ////////////////////////////////////////////////////////////////////////////////
 
-#define TEST_ASSERT(NAME,COND)       DIAGNOSTICS_BASE_ASSERT(LEVEL_TEST,NAME,COND,#COND,TEST_FAILED_ASSERT_ACTION)
-#define TEST_ASSERT1(NAME,COND,WHAT) DIAGNOSTICS_BASE_ASSERT(LEVEL_TEST,NAME,COND,WHAT,TEST_FAILED_ASSERT_ACTION)
-#define TEST_CHECK(NAME,COND)        DIAGNOSTICS_BASE_CHECK(LEVEL_TEST,NAME,COND,#COND,TEST_FAILED_CHECK_ACTION)
-#define TEST_CHECK1(NAME,COND,WHAT)  DIAGNOSTICS_BASE_CHECK(LEVEL_TEST,NAME,COND,WHAT,TEST_FAILED_CHECK_ACTION)
+#define TEST_ASSERT(NAME,COND) \
+  DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_TEST, \
+                          NAME,COND,#COND,TEST_FAILED_ASSERT_ACTION)
+#define TEST_ASSERT1(NAME,COND,WHAT) \
+  DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_TEST, \
+                          NAME,COND,WHAT,TEST_FAILED_ASSERT_ACTION)
+#define TEST_CHECK(NAME,COND) \
+  DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_TEST, \
+                         NAME,COND,#COND,TEST_FAILED_CHECK_ACTION)
+#define TEST_CHECK1(NAME,COND,WHAT) \
+  DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_TEST, \
+                         NAME,COND,WHAT,TEST_FAILED_CHECK_ACTION)
 
 
 #define TEST_CLASS_INVARINACE_ENTER DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
-#define TEST_CLASS_INVARINACE_EXIT  DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL_TEST,\
-                                                                           TEST_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
-                                                                           TEST_BASE_EXCEPTION_TYPE,\
-                                                                           TEST_BASE_EXCEPTION_NAME,\
-                                                                           TEST_BASE_EXCEPTION_WHAT)
+#define TEST_CLASS_INVARINACE_EXIT \
+  DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(::diagnostics::LEVEL_TEST,\
+                                         TEST_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
+                                         TEST_BASE_EXCEPTION_TYPE,\
+                                         TEST_BASE_EXCEPTION_NAME,\
+                                         TEST_BASE_EXCEPTION_WHAT)
 
 #define TEST_EXCEPTIONLESS_BLOCK_ENTER  DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER
-#define TEST_EXCEPTIONLESS_BLOCK_EXIT   DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL_TEST,\
-                                                                                  false,\
-                                                                                  TEST_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
-                                                                                  TEST_BASE_EXCEPTION_TYPE,\
-                                                                                  TEST_BASE_EXCEPTION_NAME,\
-                                                                                  TEST_BASE_EXCEPTION_WHAT)
+#define TEST_EXCEPTIONLESS_BLOCK_EXIT \
+  DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(::diagnostics::LEVEL_TEST,\
+                                            false,\
+                                            TEST_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
+                                            TEST_BASE_EXCEPTION_TYPE,\
+                                            TEST_BASE_EXCEPTION_NAME,\
+                                            TEST_BASE_EXCEPTION_WHAT)
 
 
 #define TEST_THROWING_BLOCK_ENTER       DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER
@@ -119,21 +133,22 @@
 #define TEST_INTERNAL_THROWING_BLOCK_EXIT_TRUE true
 #define TEST_INTERNAL_THROWING_BLOCK_EXIT_EMPTY(e) ""
 
-#define TEST_THROWING_BLOCK_EXIT(EXCEP) DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_TEST,\
-                                                                             EXCEP,\
-                                                                             TEST_INTERNAL_THROWING_BLOCK_EXIT_TRUE, \
-                                                                             TEST_INTERNAL_THROWING_BLOCK_EXIT_EMPTY, \
-                                                                             TEST_INTERNAL_THROWING_BLOCK_EXIT_EMPTY, \
-                                                                             false,\
-                                                                             TEST_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
-                                                                             TEST_BASE_EXCEPTION_TYPE,\
-                                                                             TEST_BASE_EXCEPTION_NAME,\
-                                                                             TEST_BASE_EXCEPTION_WHAT)
+#define TEST_THROWING_BLOCK_EXIT(EXCEP) \
+  DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(::diagnostics::LEVEL_TEST,\
+                                       EXCEP,\
+                                       TEST_INTERNAL_THROWING_BLOCK_EXIT_TRUE, \
+                                       TEST_INTERNAL_THROWING_BLOCK_EXIT_EMPTY, \
+                                       TEST_INTERNAL_THROWING_BLOCK_EXIT_EMPTY, \
+                                       false,\
+                                       TEST_HANDLE_TEST_EXCEPTION_EXPLICITLY,\
+                                       TEST_BASE_EXCEPTION_TYPE,\
+                                       TEST_BASE_EXCEPTION_NAME,\
+                                       TEST_BASE_EXCEPTION_WHAT)
 
 #define TEST_INTERNAL_THROWING_BLOCK_EXIT_CHECK_WHAT(WHAT) (TEST_BASE_EXCEPTION_WHAT(e)==WHAT)
 
 #define TEST_THROWING_BLOCK_EXIT1(EXCEP,WHAT) \
-          DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_TEST,\
+          DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(::diagnostics::LEVEL_TEST,\
                                                EXCEP,\
                                                TEST_INTERNAL_THROWING_BLOCK_EXIT_CHECK_WHAT(WHAT), \
                                                TEST_BASE_EXCEPTION_NAME, \
@@ -145,7 +160,7 @@
                                                TEST_BASE_EXCEPTION_WHAT)
 
 #define TEST_THROWING_BLOCK_EXIT2(EXCEP,PRED) \
-          DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_TEST,\
+          DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(::diagnostics::LEVEL_TEST,\
                                                EXCEP,\
                                                PRED, \
                                                TEST_BASE_EXCEPTION_NAME, \
