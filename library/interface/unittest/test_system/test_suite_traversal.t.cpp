@@ -2,11 +2,9 @@
  * @file library/interface/unittest/test_system/test_suite_traversal.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Suite_Traversal
  *
- * $Id: test_suite_traversal.t.cpp,v 1.3 2003/04/27 13:23:23 christian Exp $
+ * $Id: test_suite_traversal.t.cpp,v 1.4 2003/04/30 13:31:58 christian Exp $
  *
  * @author Christian Schallhart
- *
- * @todo add cases
  */
 #include <diagnostics/unittest.hpp>
 
@@ -141,6 +139,60 @@ void empty_suite(Test_Data & test_data)
 }
 
 
+class Throwing_Test_Suite_Traversal :
+    public Test_Suite_Traversal
+{
+public:
+    Throwing_Test_Suite_Traversal() 
+	: m_exception_going_through(false)
+    {
+    }
+
+    bool exception_going_through() const 
+    {
+	return m_exception_going_through;
+    }
+    
+protected:
+    virtual void visit_hook(Test_Case const & test_case,
+			    Path_t const & path,
+			    Level_t const level)
+    {
+	throw 5;
+    }
+
+    virtual void exit_hook(Test_Suite const & test_suite,
+			   ::std::string const & mask,
+			   Level_t const level,
+			   bool const exception_going_through) 
+    {
+	m_exception_going_through=exception_going_through;
+    }
+private:
+    bool m_exception_going_through;
+};
+
+
+void throwing_test_suite_traversal(Test_Data & test_data)
+{
+    Throwing_Test_Suite_Traversal traversal;    
+    Test_Suite *s1(simple_unnamed_test_suite());
+
+    TEST_ASSERT(Test_Exception,traversal.exception_going_through()==false);
+    
+    traversal.traverse(*s1,"/NOTHING",LEVEL_TEST);
+    
+    TEST_ASSERT(Test_Exception,traversal.exception_going_through()==false);
+
+    TEST_THROWING_BLOCK_ENTER;
+    traversal.traverse(*s1,"/*",LEVEL_TEST);
+    TEST_THROWING_BLOCK_EXIT(int);
+    
+    TEST_ASSERT(Test_Exception,traversal.exception_going_through()==true);
+
+}
+
+
 void incorrect_masks(Test_Data & test_data)
 {
     ::std::ostringstream stream;
@@ -188,6 +240,7 @@ TEST_NORMAL_CASE(&dump_simple_unnamed_test_suite,LEVEL_PROD);
 TEST_NORMAL_CASE(&dump_simple_test_suite,LEVEL_PROD);
 TEST_NORMAL_CASE(&dump_test_suite_all_test_case_variations,LEVEL_PROD);
 TEST_NORMAL_CASE(&empty_suite,LEVEL_PROD);
+TEST_NORMAL_CASE(&throwing_test_suite_traversal,LEVEL_PROD);
 TEST_ABNORMAL_CASE(&incorrect_masks,LEVEL_PROD);
 TEST_SUITE_END;
 
