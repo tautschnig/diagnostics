@@ -65,7 +65,8 @@ void Logging_Config::set_Initial_Logger(::std::vector<Logger *> & loggers)
 DIAGNOSTICS_NAMESPACE_END;
 
 
-using namespace DIAGNOSTICS_NAMESPACE;
+using namespace diagnostics;
+using namespace unittest;
 
 void function()
 {
@@ -125,6 +126,46 @@ public:
     
 };
 
+class Test_Case0 :
+    public Test_Case
+{
+    typedef Test_Case Super;
+public:
+    Test_Case0() :
+	Super("Test_Case0",
+	      0,
+	      level_audit,
+	      true)
+    {
+    }
+
+    virtual void run(Test_Data & test_data) const
+    {
+	TEST_TRACE("TRACING","FUN");
+    }
+    
+};
+
+
+class Test_Case2 :
+    public Test_Case
+{
+    typedef Test_Case Super;
+public:
+    Test_Case2() :
+	Super("Test_Case2",
+	      0,
+	      level_production,
+	      true)
+    {
+    }
+
+    virtual void run(Test_Data & test_data) const
+    {
+	throw 6;
+    }
+    
+};
 
 
 int main()
@@ -187,7 +228,11 @@ int main()
     xyz.bla();
 
     Test_Suite test_suite("test_suite");
-    test_suite.add(new Test_Case1);
+    Test_Suite* test_suite2= new Test_Suite("test_suite2");
+    test_suite.add(test_suite2);
+    test_suite2->add(new Test_Case1);
+    test_suite2->add(new Test_Case2);
+    test_suite.add(new Test_Case0);
 
     Test_Controller test_controller;
     test_controller.run(0,
