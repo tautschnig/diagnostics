@@ -53,10 +53,10 @@ template<Type_t TYPE_ENTER,Type_t TYPE_EXIT,Level_t LEVEL,int LINE>
 class Block_Guard
 {
 public:
-    Block_Guard(::std::string const & name,
-		::std::string const & what,
-		char const * const base_file_name,
-		char const * const file_name) :
+    inline Block_Guard(::std::string const & name,
+		       ::std::string const & what,
+		       char const * const base_file_name,
+		       char const * const file_name) :
 	m_name(name),
 	m_what(what),
 	m_base_file_name(base_file_name),
@@ -71,7 +71,7 @@ public:
 	       m_file_name,
 	       LINE);
     }
-    ~Block_Guard()
+    inline ~Block_Guard()
     {
 	::DIAGNOSTICS_NAMESPACE::Logging_Facility::log
 	      (LEVEL, 
@@ -200,13 +200,13 @@ class Class_Invariance_Guard
 {
    typedef void (CLASS::*Class_Invariance_t)() const;
 public:
-    Class_Invariance_Guard(CLASS const * const object,Class_Invariance_t const invariance) :
-	m_object(*object),
-	m_invariance(invariance)
+   inline Class_Invariance_Guard(CLASS const * const object,Class_Invariance_t const invariance) :
+       m_object(*object),
+       m_invariance(invariance)
     {
-        (m_object.*m_invariance)();
+       (m_object.*m_invariance)();
     }
-    ~Class_Invariance_Guard()
+    inline ~Class_Invariance_Guard()
     {
         (m_object.*m_invariance)();
     }
