@@ -14,7 +14,7 @@ OK:
 
 
 
-  --> provide _GUARD macros in addition to the _ENTER/_EXIT macors
+  // --> provide _GUARD macros in addition to the _ENTER/_EXIT macors
 
   --> add a user integral field to the record
         --> rethink the current concept of the record.
