@@ -26,6 +26,8 @@ public:
      */
     virtual void attatch(Test_Data_Source * const test_data_source);
     
+    virtual Test_Data_Source* backend() const;
+
     /**
      * @throw Test_System_Exception
      * @throw Test_Exception

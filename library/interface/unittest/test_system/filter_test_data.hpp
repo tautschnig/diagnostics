@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/filter_test_data.hpp
  * @brief [LEVEL: alpha] @ref Filter_Test_Data class
  *
- * $Id: filter_test_data.hpp,v 1.1 2003/04/28 17:53:52 christian Exp $
+ * $Id: filter_test_data.hpp,v 1.2 2003/04/28 18:27:12 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -57,6 +57,10 @@ public:
      *
      * Once a backend is attatched to this, the @ref get and @ref
      * compare methods can be used.
+     *
+     * @pre @a backend!=NULL
+     * @post POST.backend() == @a backend
+     * @post POST.prefix() == @a prefix
      *
      * @throw Test_System_Exception if test_data==NULL
      */

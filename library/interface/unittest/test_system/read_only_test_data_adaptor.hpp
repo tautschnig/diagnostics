@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/read_only_test_data_adaptor.hpp
  * @brief [LEVEL: alpha] @ref Read_Only_Test_Data_Adaptor class
  *
- * $Id: read_only_test_data_adaptor.hpp,v 1.1 2003/04/28 18:09:42 christian Exp $
+ * $Id: read_only_test_data_adaptor.hpp,v 1.2 2003/04/28 18:27:12 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -46,8 +46,8 @@ public:
 
     ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @name the implementation of the @ref Test_Data_Adaptor
-     * Interface (including the @ref Test_Data interface)
+     * @name Implementation of the @ref Test_Data_Adaptor Interface (including the @ref Test_Data interface) 
+     *
      * @{
      */
 public:
@@ -57,6 +57,9 @@ public:
     /**
      * @brief returns backend().get(@a id)
      *
+     * @pre backend()!=NULL
+     * @pre backend().exists_entry(@a id)
+     *
      * @throw Test_System_Exception if backend()==NULL
      * @throw Test_Exception if !backend().exists_entry(@a id)
      */    
@@ -64,6 +67,9 @@ public:
 
     /**
      * @brief returns backend().compare(@a id, @a data)
+     *
+     * @pre backend()!=NULL
+     * @pre backend().exists_entry(@a id)
      *
      * @throw Test_System_Exception if backend()==NULL
      * @throw Test_Exception if !backend().exists_entry(@a id)

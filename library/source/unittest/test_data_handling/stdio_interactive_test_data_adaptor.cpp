@@ -19,6 +19,11 @@ Stdio_Interactive_Test_Data_Adaptor::~Stdio_Interactive_Test_Data_Adaptor()
 {
 }
 
+Test_Data_Source* Stdio_Interactive_Test_Data_Adaptor::backend() const
+{
+    return m_test_data_source;
+}
+
 
 void Stdio_Interactive_Test_Data_Adaptor::attatch(Test_Data_Source * const test_data_source)
 {

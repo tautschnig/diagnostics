@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/run_test_suite_traversal.cpp
  * @brief [LEVEL: pre-alpha] Implementation @ref Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.cpp,v 1.2 2003/04/27 23:51:08 christian Exp $
+ * $Id: run_test_suite_traversal.cpp,v 1.3 2003/04/28 18:27:12 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -18,7 +18,7 @@
 #include <diagnostics/unittest/test_system/test_logger.hpp>
 #include <diagnostics/unittest/name_separators.hpp>
 
-#include "library/source/unittest/test_data_handling/filter_test_data.hpp"
+#include <diagnostics/unittest/test_system/filter_test_data.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;

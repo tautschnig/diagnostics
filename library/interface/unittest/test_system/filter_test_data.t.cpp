@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/filter_test_data.t.cpp
  * @brief [LEVEL: alpha] testing @ref Filter_Test_Data
  *
- * $Id: filter_test_data.t.cpp,v 1.1 2003/04/28 17:45:37 christian Exp $
+ * $Id: filter_test_data.t.cpp,v 1.2 2003/04/28 18:27:12 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -71,12 +71,21 @@ void zero_filtering(Test_Data & test_data)
 	TEST_ASSERT(Test_Exception,data.get(cur->first)==cur->second);
 	TEST_ASSERT(Test_Exception,data.get(cur->first)==filter.get(cur->first));
     }
+
     TEST_THROWING_BLOCK_ENTER;
     data.get("NOT CONTAINED");
     TEST_THROWING_BLOCK_EXIT(Test_Exception);
 
     TEST_THROWING_BLOCK_ENTER;
     filter.get("NOT CONTAINED");
+    TEST_THROWING_BLOCK_EXIT(Test_Exception);
+
+    TEST_THROWING_BLOCK_ENTER;
+    data.compare("NOT CONTAINED","x");
+    TEST_THROWING_BLOCK_EXIT(Test_Exception);
+
+    TEST_THROWING_BLOCK_ENTER;
+    filter.compare("NOT CONTAINED","x");
     TEST_THROWING_BLOCK_EXIT(Test_Exception);
 }
 
@@ -86,27 +95,36 @@ void filtering1(::std::string const & prefix, Test_Data & test_data)
     
     Dummy_Test_Data data;
     Filter_Test_Data filter;
-    
+
     filter.attatch(prefix,&data);
     
     ::std::string result;
     Iter_t cur(data.data().begin());
     Iter_t const end(data.data().end());
     for(;cur!=end;++cur){
-	if(cur->first.find(prefix)==0) {
+	if(prefix.size()!=0) {
+	    if(cur->first.find(prefix)==0) {
+		::std::string suffix(cur->first);
+		suffix.erase(0,prefix.size());
+		TEST_ASSERT(Test_Exception,data.get(cur->first)==filter.get(suffix));
+		result+= filter.get(suffix) + "\n";
+	    }
+	}
+	else {
 	    ::std::string suffix(cur->first);
-	    suffix.erase(0,prefix.size());
 	    TEST_ASSERT(Test_Exception,data.get(cur->first)==filter.get(suffix));
 	    result+= filter.get(suffix) + "\n";
 	}
+	
     }
     // if Dummy_Test_Data changed somehow
-    TEST_ASSERT(Test_Exception,test_data.compare(prefix,result));
+    TEST_ASSERT(Test_Exception,test_data.compare("Filter: '"+prefix+"'",result));
 }
 
 
 void filtering(Test_Data & test_data)
 {
+    filtering1(::std::string(),test_data);
     filtering1("1",test_data);
     filtering1("10",test_data);
     filtering1("X",test_data);

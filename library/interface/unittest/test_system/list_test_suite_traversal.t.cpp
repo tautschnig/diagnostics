@@ -2,11 +2,9 @@
  * @file library/interface/unittest/test_system/list_test_suite_traversal.t.cpp
  * @brief [LEVEL: alpha] testing @ref List_Test_Suite_Traversal
  *
- * $Id: list_test_suite_traversal.t.cpp,v 1.3 2003/04/27 13:23:23 christian Exp $
+ * $Id: list_test_suite_traversal.t.cpp,v 1.4 2003/04/28 18:27:12 christian Exp $
  *
  * @author Christian Schallhart
- *
- * @todo add cases
  */
 #include <diagnostics/unittest.hpp>
 

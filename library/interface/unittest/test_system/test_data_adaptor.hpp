@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_data_adaptor.hpp
  * @brief [LEVEL: alpha] @ref Test_Data_Adaptor interface
  *
- * $Id: test_data_adaptor.hpp,v 1.6 2003/04/27 13:23:23 christian Exp $
+ * $Id: test_data_adaptor.hpp,v 1.7 2003/04/28 18:27:12 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -54,10 +54,25 @@ public:
     /** 
      * @brief attaches @a test_data_source to the adaptor -- ownership is NOT changed.
      *
+     * @post POST.backend() == @a backend
+     *
      * @throw Test_System_Exception if test_data_source==NULL
      */
-    virtual void attatch(Test_Data_Source * const test_data_source)
-	=0;
+    virtual void attatch(Test_Data_Source * const backend) =0;
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Accessors
+     * @{ 
+     */
+public:
+    /**
+     * @brief returns the current backend.
+     *
+     * @throw never
+     */
+    virtual Test_Data_Source* backend() const=0;
     // @}
 };
 

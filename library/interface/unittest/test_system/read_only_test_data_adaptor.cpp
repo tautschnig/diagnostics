@@ -1,8 +1,8 @@
 /**
- * @file library/interface/unittest/test_system/filter_test_data.cpp
+ * @file library/interface/unittest/test_system/read_only_test_data_adaptor.cpp
  * @brief [LEVEL: alpha] implementation of @ref Read_Only_Test_Data_Adaptor class
  *
- * $Id: read_only_test_data_adaptor.cpp,v 1.1 2003/04/28 18:09:53 christian Exp $
+ * $Id: read_only_test_data_adaptor.cpp,v 1.2 2003/04/28 18:27:12 christian Exp $
  * 
  * @author Christian Schallhart
  */
