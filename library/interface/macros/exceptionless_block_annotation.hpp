@@ -1,0 +1,73 @@
+/**
+ * @file diagnostics/marcos/exceptionless_block_annotation.hpp
+ *
+ * $Id: exceptionless_block_annotation.hpp,v 1.1 2003/05/17 22:01:47 christian Exp $
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: alpha] @ref
+ * DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER and @ref
+ * DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT
+ */
+#ifndef DIAGNOSTICS__MACROS__EXCEPTIONLESS_BLOCK_ANNOTATION_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__MACROS__EXCEPTIONLESS_BLOCK_ANNOTATION_HPP__INCLUDE_GUARD
+
+// ::diagnostics::logging_facility::log
+#include <diagnostics/frame/logging_facility.hpp>
+
+
+/**
+ * @brief opens a @ref DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT
+ */
+#define DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER \
+     do {  \
+       try { 
+
+
+#define DIAGNOSTICS_INTERNAL_EXCEPTIONLESS_HANDLE_TE0(LEVEL,RETHROW) 
+
+#define DIAGNOSTICS_INTERNAL_EXCEPTIONLESS_HANDLE_TE1(LEVEL,RETHROW) \
+    catch(::diagnostics::unittest::Test_Exception & e) { \
+      DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_UNEXPECTED_EXCEPTION,e.name(),e.what()); \
+      if(RETHROW) throw; \
+    } 
+
+/**
+ * @brief Closes a block which is supposed not to throw any exception
+ *
+ * If an exception occurs a @ref TYPE_UNEXPECTED_EXCEPTION record is
+ * logged. More specifically, (@a LEVEL,@ref
+ * TYPE_UNEXPECTED_EXCEPTION, @a NAME(e), @a WHAT(e)) is logged, where
+ * e is the occured execption of type @a BASE. If an occured exception
+ * is not of type @a BASE but is of type @ref Test_Exception, then
+ * name/what fields are read out (if @a HANDLE_TE_EXLPLICITLY is
+ * true). Otherwise the message comes with a name="Unknown Exception"
+ * and what="". If @a RETHROW is true, the exception is rethrown.
+ *
+ * @param LEVEL of type @ref Level_t is the log-level of all messages to be generated
+ * @param RETHROW is true iff a possibly occuring execption should be rethrown (if false it is dropped)
+ * @param HANDLE_TE_EXLPLICITLY is true iff
+ * ::diagnostics::unittest::Test_Exception is to be handled explicitly
+ * (i.e. it is not a sub-type of @a BASE)
+ * @param BASE is the base type of the exception which are could possibly occur 
+ * @param NAME is a macro which takes one argument and should generate a string. It is used to 
+ * access the name-field of an exception.
+ * @param WHAT is a macro which takes one argument and should generate
+ * a string. It is used to access the what-file of an execption.
+ *
+ * @test library/interface/macros/exceptionless_block_annotation.t.cpp
+ */
+#define DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL,RETHROW,HANDLE_TE_EXLPLICITLY,BASE,NAME,WHAT) \
+    } \
+    DIAGNOSTICS_INTERNAL_EXCEPTIONLESS_HANDLE_TE ## HANDLE_TE_EXLPLICITLY(LEVEL,RETHROW) \
+    catch(BASE & e) { \
+      DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_UNEXPECTED_EXCEPTION,NAME(e),WHAT(e)); \
+      if(RETHROW) throw; \
+    } \
+     catch(...) { \
+      DIAGNOSTICS_BASE_LOG(LEVEL,TYPE_UNEXPECTED_EXCEPTION,"Unknown Exception",""); \
+      if(RETHROW) throw; \
+    } } while(false)
+
+#endif
+
