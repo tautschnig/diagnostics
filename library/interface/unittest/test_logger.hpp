@@ -1,0 +1,36 @@
+
+#ifndef DIAGNOSTICS__UNITTEST__TEST_LOGGER_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UNITTEST__TEST_LOGGER_HPP__INCLUDE_GUARD
+
+#include <diagnostics/frame/namespace.hpp>
+#include <diagnostics/unittest/namespace.hpp>
+
+#include <diagnostics/frame/logger.hpp>
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+
+class Test_Logger :
+    public Logger
+{
+public:
+    Test_Logger(Logger * const result_logger);
+    ~Test_Logger();
+    virtual void log(Record const & record) throw();
+
+    inline int test_case_count() const throw() { return m_test_case_count; }
+    inline int failed_test_case_count() const throw() { return m_failed_test_case_count; }
+
+private:
+    int m_test_case_count;
+    int m_failed_test_case_count;
+    int m_failure;
+    Logger * const m_result_logger;
+};
+
+
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+
+#endif
+
