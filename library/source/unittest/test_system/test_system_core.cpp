@@ -2,8 +2,8 @@
 
 #include <diagnostics/configuration.hpp>
 
-#include <diagnostics/unittest/test_system/run_test_suite_traversal.hpp>
-#include <diagnostics/unittest/test_system/list_test_suite_traversal.hpp>
+#include "library/source/unittest/test_system/run_test_suite_traversal.hpp"
+#include "library/source/unittest/test_system/list_test_suite_traversal.hpp"
 
 #include <vector>
 

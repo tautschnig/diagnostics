@@ -1,5 +1,5 @@
 
-#include <diagnostics/unittest/test_system/list_test_suite_traversal.hpp>
+#include "library/source/unittest/test_system/list_test_suite_traversal.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
