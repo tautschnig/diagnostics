@@ -49,17 +49,18 @@ void Test_Suite_Traversal::traverse(Test_Suite const * const test_suite,
     visit_hook(test_suite,path,level);
     path.push_back(test_suite->name());
     {
-	Test_Suite::Test_Suites_t::const_iterator current(test_suite->test_suites().begin());
-	Test_Suite::Test_Suites_t::const_iterator const end(test_suite->test_suites().end());
-	for(;current!=end;++current) traverse(*current,mask,path,level);
-    }
-
-    {
 	Test_Suite::Test_Cases_t::const_iterator current(test_suite->test_cases().begin());
 	Test_Suite::Test_Cases_t::const_iterator const end(test_suite->test_cases().end());
 	for(;current!=end;++current) traverse(*current,mask,path,level);
     }
+
+    {
+	Test_Suite::Test_Suites_t::const_iterator current(test_suite->test_suites().begin());
+	Test_Suite::Test_Suites_t::const_iterator const end(test_suite->test_suites().end());
+	for(;current!=end;++current) traverse(*current,mask,path,level);
+    }
     path.erase(path.end()-1);
+    leave_hook(test_suite,path,level);
 }
 
 

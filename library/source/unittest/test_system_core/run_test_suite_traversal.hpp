@@ -19,6 +19,9 @@ protected:
     virtual void visit_hook(Test_Suite const * const test_suite,
 			    ::std::vector< ::std::string> const & path,
 			    Level_t const level);
+    virtual void leave_hook(Test_Suite const * const test_suite,
+			    ::std::vector< ::std::string> const & path,
+			    Level_t const level);
     virtual void visit_hook(Test_Case const * const test_case,
 			    ::std::vector< ::std::string> const & path,
 			    Level_t const level);

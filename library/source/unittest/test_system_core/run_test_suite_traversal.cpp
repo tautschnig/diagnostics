@@ -23,6 +23,13 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Suite const * const test_suite,
 {
 }
 
+void Run_Test_Suite_Traversal::leave_hook(Test_Suite const * const test_suite,
+					  ::std::vector< ::std::string> const & path,
+					  Level_t const level)
+{
+}
+
+
 void Run_Test_Suite_Traversal::visit_hook(Test_Case const * const test_case,
 					  ::std::vector< ::std::string> const & path,
 					  Level_t const level)
