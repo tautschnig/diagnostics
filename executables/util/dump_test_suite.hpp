@@ -1,0 +1,31 @@
+#ifndef DIAGNOSTICS__EXECUTABLES__UTIL__DUMP_TEST_SUITE_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__EXECUTABLES__UTIL__DUMP_TEST_SUITE_HPP__INCLUDE_GUARD
+
+#include <diagnostics/unittest.hpp>
+
+#include "library/source/unittest/test_system/list_test_suite_traversal.hpp"
+
+#include <sstream>
+#include <string>
+
+TESTING_NAMESPACE_BEGIN;
+
+::std::string dump_test_suite(::diagnostics::unittest::Test_Suite * test_suite,
+			      ::std::string const & mask, 
+			      ::diagnostics::Level_t const level)
+{
+    typedef ::diagnostics::unittest::List_Test_Suite_Traversal::Test_List_Results_t Results_t;
+    Results_t results;
+    List_Test_Suite_Traversal trav(results);
+    trav.traverse(*test_suite,mask,level);
+    Results_t::const_iterator cur(results.begin());
+    Results_t::const_iterator const end(results.end());
+    ::std::ostringstream stream;
+    for(;cur!=end;++cur) stream << *cur << '\n';
+    return stream.str();
+}
+
+TESTING_NAMESPACE_END;
+
+#endif
+
