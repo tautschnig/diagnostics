@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_data.hpp
  * @brief [LEVEL: alpha] @ref Test_Data Interface
  *
- * $Id: test_data.hpp,v 1.9 2003/04/27 13:23:20 christian Exp $
+ * $Id: test_data.hpp,v 1.10 2003/04/27 23:50:43 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -36,7 +36,7 @@ UNITTEST_NAMESPACE_BEGIN;
  * case of an error and allow the user to modify the underlying
  * Test_Data. This is useful for building up Test_Data for Test_Cases.
  *
- * @test Interface Compliance Test-Suite: executables/unittest/unittest/test_data_compliance.t.hpp
+ * @test no testing -- no compliance test
  *
  * @nosubgrouping
  */
@@ -58,8 +58,8 @@ public:
     /**
      * @brief gives a reference to the string with @a id
      *
-     * @throw Test_Exception if no string with @a id can be supplied.
-     *
+     * @throw Test_Exception if no string with @a id can be supplied
+     * 
      * @throw Test_System_Exception if an internal error occurs (not
      * caused by the testcase but by the test environment).
      */

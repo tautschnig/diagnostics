@@ -1,8 +1,8 @@
 /**
- * @file "library/interface/test/func_test_case.t.cpp"
+ * @file library/interface/test/func_test_case.t.cpp
  * @brief [LEVEL: alpha] testing @ref Func_Test_Case
  *
- * $Id: func_test_case.t.cpp,v 1.2 2003/04/27 13:23:20 christian Exp $
+ * $Id: func_test_case.t.cpp,v 1.3 2003/04/27 23:50:43 christian Exp $
  *
  * @author Christian Schallhart
  */

@@ -28,12 +28,20 @@ void Read_Only_Test_Data_Adaptor::attatch(Test_Data_Source * const test_data_sou
 ::std::string const & Read_Only_Test_Data_Adaptor::get(::std::string const & id) const 
 {
     if(m_test_data_source==NULL) throw Test_System_Exception("test_data_source==NULL");
+
+    if(!m_test_data_source->exists_entry(id))
+	throw Test_Exception("entry of id '" + id + "' does not exist");
+
     return m_test_data_source->get_entry(id);
 }
 
 bool Read_Only_Test_Data_Adaptor::compare(::std::string const & id,::std::string const & data)
 {
     if(m_test_data_source==NULL) throw Test_System_Exception("test_data_source==NULL");
+
+    if(!m_test_data_source->exists_entry(id))
+	throw Test_Exception("entry of id '" + id + "' does not exist");
+
     ::std::string const & original(m_test_data_source->get_entry(id));
     return original==data;
 }

@@ -22,7 +22,7 @@ File_Test_Data_Source::~File_Test_Data_Source()
 
 void File_Test_Data_Source::init(::std::string const & file_name) 
 {
-    m_data=data_t();
+    m_data=Data_t();
     m_initialized=true;
     m_modified=false;
     m_file_name=file_name;
@@ -42,7 +42,7 @@ void File_Test_Data_Source::load(::std::string const & file_name)
     file.read(header,header_length);
     if(!file.good()) throw Test_System_Exception("Error while reading " + file_name);
 
-    data_t new_data;
+    Data_t new_data;
     if(!read(file,new_data)) throw Test_System_Exception("Error while reading " + file_name);
 
     m_initialized=false;
@@ -92,9 +92,10 @@ bool File_Test_Data_Source::exists_entry(::std::string const & id) const
 ::std::string const & File_Test_Data_Source::get_entry(::std::string const & id) const 
 {
     if(!m_initialized) throw Test_System_Exception("Uninitialized File_Test_Data_Source");
-    if(!exists_entry(id)) throw Test_Exception("Entry with ID: "+id+" does not exist");
 
-    return m_data.find(id)->second;
+    Data_t::const_iterator iter(m_data.find(id));    
+    if(iter==m_data.end()) throw Test_System_Exception("Entry with ID: "+id+" does not exist");
+    return iter->second;
 }
 
 void File_Test_Data_Source::set_entry(::std::string const & id, ::std::string const & value) 

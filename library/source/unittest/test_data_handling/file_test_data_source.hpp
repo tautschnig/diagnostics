@@ -54,7 +54,6 @@ public:
     
     /**
      * @throw Test_System_Exception
-     * @throw Test_Exception
      */
     virtual ::std::string const & get_entry(::std::string const & id) const;
     
@@ -67,8 +66,8 @@ private:
     bool m_initialized;
     ::std::string m_file_name;
     bool m_modified;
-    typedef ::std::map< ::std::string, ::std::string> data_t;
-    data_t m_data;
+    typedef ::std::map< ::std::string, ::std::string> Data_t;
+    Data_t m_data;
 };
 
 

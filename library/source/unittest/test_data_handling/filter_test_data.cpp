@@ -29,11 +29,13 @@ void Filter_Test_Data::attatch(::std::string const & prefix, Test_Data * const t
 
 ::std::string const & Filter_Test_Data::get(::std::string const & id) const 
 {
+    if(m_test_data==NULL) throw Test_System_Exception("test_data_source==NULL");
     return m_test_data->get(m_prefix+id);
 }
 
 bool Filter_Test_Data::compare(::std::string const & id,::std::string const & data) 
 {
+    if(m_test_data==NULL) throw Test_System_Exception("test_data_source==NULL");
     return m_test_data->compare(m_prefix+id,data);
 }
 

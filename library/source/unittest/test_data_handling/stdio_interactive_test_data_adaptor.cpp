@@ -29,7 +29,10 @@ void Stdio_Interactive_Test_Data_Adaptor::attatch(Test_Data_Source * const test_
     
 ::std::string const & Stdio_Interactive_Test_Data_Adaptor::get(::std::string const & id) const 
 {
-    if(m_test_data_source->exists_entry(id)) return m_test_data_source->get_entry(id);
+    if(m_test_data_source==NULL) throw Test_System_Exception("test_data_source==NULL");
+ 
+   if(m_test_data_source->exists_entry(id)) 
+	return m_test_data_source->get_entry(id);
 
     ::std::cout << "MISSING ENTRY: ID='" << id << "'" << "proceed ?" << ::std::endl;
     char c;
@@ -46,18 +49,40 @@ void Stdio_Interactive_Test_Data_Adaptor::attatch(Test_Data_Source * const test_
 
 bool Stdio_Interactive_Test_Data_Adaptor::compare(::std::string const & id,::std::string const & data)
 {
-    ::std::string const & original(get(id));
-    if(original==data) return true;
+    if(m_test_data_source==NULL) throw Test_System_Exception("test_data_source==NULL");
 
-    ::std::cout << "MISSMATCHING ENTRY: ID='" << id << "'" << "proceed ?" << ::std::endl;
-    ::std::cout << data << ::std::endl;
-    char c;
-    ::std::cin >> c;
-    if(c=='Y' || c=='y') {
-	m_test_data_source->set_entry(id,data);
-	return true;
+    if(!m_test_data_source->exists_entry(id)) {
+	::std::cout << "MISSING ENTRY: ID='" << id << "'" << "proceed ?\n"
+		    << data
+		    << ::std::endl;
+	char c;
+	::std::cin >> c;
+	if(c=='Y' || c=='y') {
+	    m_test_data_source->set_entry(id,data);
+	    return true;
+	}
+	else 
+	    throw Test_Exception("Entry with ID: "+id+" does not exist");
     }
-    return false;
+    else {
+	::std::string const & original(get(id));
+	if(original==data) 
+	    return true;
+	else {
+	    ::std::cout << "MISSMATCHING ENTRY: ID='" << id << "'" << "proceed ?\n"
+			<< original 
+			<< "\n---------------------------------------------------------\n"
+			<< data << ::std::endl;
+	    char c;
+	    ::std::cin >> c;
+	    if(c=='Y' || c=='y') {
+		m_test_data_source->set_entry(id,data);
+		return true;
+	    }
+	    return false;
+	}
+    }
+	
 }
 
 

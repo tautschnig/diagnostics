@@ -1,8 +1,8 @@
 /**
- * @file diagnostics/unittest/test_data.hpp
+ * @file library/interface/unittest/test_data.cpp
  * @brief [LEVEL: alpha] implementation @ref Test_Data interface 
  *
- * $Id: test_data.cpp,v 1.2 2003/04/27 13:23:20 christian Exp $
+ * $Id: test_data.cpp,v 1.3 2003/04/27 23:50:43 christian Exp $
  * 
  * @author Christian Schallhart
  */
