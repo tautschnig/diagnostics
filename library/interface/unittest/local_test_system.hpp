@@ -27,6 +27,9 @@ public:
     
     virtual void add(Test_Suite * const test_suite) 
 	throw(Test_System_Exception);
+
+    virtual void add(Test_Case * const test_case) 
+	throw(Test_System_Exception);
     
     virtual void run()
 	throw(Test_System_Exception);
