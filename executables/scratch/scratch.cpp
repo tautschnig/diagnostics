@@ -5,6 +5,7 @@
 
 #include <diagnostics/unittest.hpp>
 #include <diagnostics/unittest/test_exception.hpp>
+#include <diagnostics/unittest/local_test_system.hpp>
 
 #include <iostream>
 

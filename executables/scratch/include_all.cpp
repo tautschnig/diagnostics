@@ -8,6 +8,7 @@
 #include <diagnostics/logger/file_logger.hpp>
 
 #include <diagnostics/unittest.hpp>
+#include <diagnostics/unittest/local_test_system.hpp>
 
 #include <iostream>
 
