@@ -12,18 +12,23 @@
 #  define DIAGNOSTICS_CHECK_FOR_NESTING 1
 #endif
 
-DIAGNOSTICS_NAMESPACE_BEGIN;
 
 #if DIAGNOSTICS_USE_ACE == 1
 
-typedef int Pid_t;
-typedef int Tid_t;
+#  include <ace/OS.h>
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+
+typedef pid_t Pid_t;
+typedef ACE_thread_t Tid_t;
     
 typedef long Sec_t;
 typedef long Usec_t;
 
+DIAGNOSTICS_NAMESPACE_END;
+
+
 #endif
 
-DIAGNOSTICS_NAMESPACE_END;
 
 #endif
