@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/invariance_annotation.hpp
  *
- * $Id: invariance_annotation.hpp,v 1.7 2003/07/13 22:10:44 christian Exp $
+ * $Id: invariance_annotation.hpp,v 1.8 2003/07/14 12:58:12 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -25,37 +25,66 @@ INTERNAL_NAMESPACE_BEGIN;
 /**
  * @brief Helper for Class-Invariance Checking. On construction and
  * description, the invariance is checked. The check is performed by
+ * calling an argumentless void method. This helper is used when the
+ * invariance is allowed to throw.
+ */
+template<typename CLASS>
+class Class_Invariance_Guard_Throw
+{
+public:
+   inline Class_Invariance_Guard_Throw(CLASS const * const object);
+   inline ~Class_Invariance_Guard_Throw();
+   inline void no_final_check() { m_final_check=false; }
+    
+private:
+    CLASS const & m_object;
+    bool m_final_check;
+};
+
+template<typename CLASS>
+Class_Invariance_Guard_Throw<CLASS>::Class_Invariance_Guard_Throw(CLASS const * const object) 
+    : m_object(*object),
+      m_final_check(true)
+{
+    (m_object.m_class_invariance)();
+}
+
+template<typename CLASS>
+Class_Invariance_Guard_Throw<CLASS>::~Class_Invariance_Guard_Throw()
+{
+    if(m_final_check) (m_object.m_class_invariance)();
+}
+
+
+/**
+ * @brief Helper for Class-Invariance Checking. On construction and
+ * description, the invariance is checked. The check is performed by
  * calling an argumentless void method. 
  */
 template<typename CLASS>
 class Class_Invariance_Guard
 {
-   typedef void (CLASS::*Class_Invariance_t)() const;
 public:
-   inline Class_Invariance_Guard(CLASS const * const object,Class_Invariance_t const invariance);
+   inline Class_Invariance_Guard(CLASS const * const object);
    inline ~Class_Invariance_Guard();
-   inline void no_final_check() { m_final_check=false; }
     
 private:
     CLASS const & m_object;
-    Class_Invariance_t const m_invariance;
-    bool m_final_check;
 };
 
 template<typename CLASS>
-Class_Invariance_Guard<CLASS>::Class_Invariance_Guard(CLASS const * const object,Class_Invariance_t const invariance) 
-    : m_object(*object),
-      m_invariance(invariance),
-      m_final_check(true)
+Class_Invariance_Guard<CLASS>::Class_Invariance_Guard(CLASS const * const object) 
+    : m_object(*object)
 {
-    (m_object.*m_invariance)();
+    (m_object.m_class_invariance)();
 }
 
 template<typename CLASS>
 Class_Invariance_Guard<CLASS>::~Class_Invariance_Guard()
 {
-    if(m_final_check) (m_object.*m_invariance)();
+    (m_object.m_class_invariance)();
 }
+
 
 INTERNAL_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
@@ -65,8 +94,10 @@ DIAGNOSTICS_NAMESPACE_END;
 /**
  * @brief an invariance block. The type Self must be defined in this
  * context and has to refer to the current class. Self must have a
- * method void Self::m_class_invariance() const. This method must
- * implement the invariance check. A new block is opened.
+ * public method void Self::m_class_invariance() const. This method
+ * must implement the invariance check. A new block is
+ * opened. Exceptions thrown by the invariance method are handled as
+ * well as possible.
  *
  * @attention If the block is left by an exception AND the invariance
  * throws an exception, then the invariance's exception (if of type @a
@@ -83,9 +114,9 @@ DIAGNOSTICS_NAMESPACE_END;
  * acceptable.  BUT IT IS NOT ACCEPTABLE TO EXPOSE SUCH A BEHAVIOR TO
  * A CLIENT OF A MODULE.
  */
-#define DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER \
-          do { ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Class_Invariance_Guard<Self> \
-	    internal__invariance_guard(this,&Self::m_class_invariance); try { 
+#define DIAGNOSTICS_BASE_CLASS_THROWING_INVARIANCE_ENTER \
+          do { ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Class_Invariance_Guard_Throw<Self> \
+	    internal__invariance_guard(this); try { 
 
 
 #define DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE1(LEVEL,NR_WHAT) \
@@ -101,7 +132,7 @@ DIAGNOSTICS_NAMESPACE_END;
 	      } 
 #define DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE0(LEVEL,NR_WHAT) 
 
-#define DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT(LEVEL,NR_WHAT,HANDLE_TE_EXLPLICITLY,BASE,STR_WHAT) \
+#define DIAGNOSTICS_BASE_CLASS_THROWING_INVARIANCE_EXIT(LEVEL,NR_WHAT,HANDLE_TE_EXLPLICITLY,BASE,STR_WHAT) \
           } \
           catch(...) { \
               internal__invariance_guard.no_final_check(); \
@@ -125,6 +156,29 @@ DIAGNOSTICS_NAMESPACE_END;
 	      throw; \
 	  } \
 	  } while(false)
+
+
+
+
+
+/**
+ * @brief an invariance block. The type Self must be defined in this
+ * context and has to refer to the current class. Self must have a
+ * public method void Self::m_class_invariance() const. This method
+ * must implement the invariance check. A new block is opened.
+ *
+ * @attention if the invariance method throws, the behavior is undefined. 
+ */
+#define DIAGNOSTICS_BASE_CLASS_INVARIANCE_GUARD \
+            ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Class_Invariance_Guard<Self> \
+	    internal__invariance_guard(this)
+
+#define DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER \
+          do { DIAGNOSTICS_BASE_CLASS_INVARIANCE_GUARD; {
+
+#define DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT \
+          } } while(false)
+
 
 
 #endif

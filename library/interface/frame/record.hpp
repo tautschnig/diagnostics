@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] The @ref Record class
  *
- * $Id: record.hpp,v 1.13 2003/06/15 01:33:34 christian Exp $
+ * $Id: record.hpp,v 1.14 2003/07/14 12:58:10 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -38,8 +38,10 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
  * has further fields, which contain the hostname, the process id, the
  * thread id and a time stamp.
  *
- * This class is intentionally kept flat, so for example no printing
- * capabilities are added to it. It is a pure data-carrier. 
+ * This class is intentionally kept flat. It is a pure
+ * data-carrier. Also, sub-classing is intentionally a non-option: It
+ * would require the registration of record-types which would make the
+ * start-up of the overall framework a relatively complex procedure.
  *
  * @test executables/unittest/frame/record.t.cpp
  *
