@@ -2,12 +2,12 @@
  * @file diagnostics/unittest/local_test_system.hpp
  * @brief [LEVEL: alpha] Local_Test_System Class
  *
- * $Id: local_test_system.hpp,v 1.1 2003/05/20 20:11:26 christian Exp $
+ * $Id: local_test_system.hpp,v 1.2 2003/05/20 20:40:21 christian Exp $
  * 
  * @author Christian Schallhart
  */
-#ifndef DIAGNOSTICS__UNITTEST__LOCAL_TEST_SYSTEM_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__UNITTEST__LOCAL_TEST_SYSTEM_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__LOCAL_TEST_SYSTEM_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__LOCAL_TEST_SYSTEM_HPP__INCLUDE_GUARD
 
 
 // used in the interface by value

@@ -4,7 +4,7 @@
  * @brief [LEVEL: alpha] implementation of
  * diagnostics/unittest/local_test_system_backend.hpp methods
  *
- * $Id: local_test_system_backend.cpp,v 1.1 2003/05/20 20:04:54 christian Exp $
+ * $Id: local_test_system_backend.cpp,v 1.2 2003/05/20 20:40:13 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -15,8 +15,10 @@
 #include <diagnostics/frame/logging_config_exception.hpp>
 #include <diagnostics/logger/file_logger.hpp>
 
-#include <diagnostics/unittest/local_test_system.hpp>
 #include <diagnostics/unittest/test_exception.hpp>
+
+#include <diagnostics/unittest/test_system/local_test_system.hpp>
+
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;

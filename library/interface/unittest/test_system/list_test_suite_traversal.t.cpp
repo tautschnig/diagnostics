@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/list_test_suite_traversal.t.cpp
  * @brief [LEVEL: alpha] testing @ref List_Test_Suite_Traversal
  *
- * $Id: list_test_suite_traversal.t.cpp,v 1.7 2003/05/16 00:19:06 christian Exp $
+ * $Id: list_test_suite_traversal.t.cpp,v 1.8 2003/05/20 20:40:21 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -115,4 +115,4 @@ TEST_NORMAL_CASE(&dump_and_traverse_simple_test_suite_twice,LEVEL_PROD);
 //TEST_ABNORMAL_CASE(Incorrect_Trace_Processing<Trace_With_Two_Test_Case_Enter_Msgs>(),LEVEL_PROD);
 TEST_SUITE_END;
 
-TEST_SUITE_RUN;
+LOCAL_TEST_SYSTEM_BACKEND;

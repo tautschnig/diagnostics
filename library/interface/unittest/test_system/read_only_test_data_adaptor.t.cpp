@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/read_only_test_data_adaptor.t.cpp
  * @brief [LEVEL: pre-alpha] testing @ref Read_Only_Test_Data_Adaptor
  *
- * $Id: read_only_test_data_adaptor.t.cpp,v 1.4 2003/05/07 22:51:27 christian Exp $
+ * $Id: read_only_test_data_adaptor.t.cpp,v 1.5 2003/05/20 20:40:21 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -85,4 +85,4 @@ TEST_NORMAL_CASE(Test_Data_Adaptor_Compliance(new Read_Only_Test_Data_Adaptor),L
 TEST_NORMAL_CASE(&get_compare,LEVEL_PROD);
 TEST_SUITE_END;
 
-TEST_SUITE_RUN;
+LOCAL_TEST_SYSTEM_BACKEND;

@@ -3,15 +3,14 @@
  *
  * @brief [LEVEL: pre-alpha] Macro to start a @ref Local_Test_System. 
  *
- * $Id: local_test_system_backend.hpp,v 1.1 2003/05/20 20:04:30 christian Exp $
+ * $Id: local_test_system_backend.hpp,v 1.2 2003/05/20 20:40:13 christian Exp $
  * 
  * @author Christian Schallhart
  */
 #ifndef DIAGNOSTICS__UNITTEST__LOCAL_TEST_SYSTEM_BACKEND_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__LOCAL_TEST_SYSTEM_BACKEND_HPP__INCLUDE_GUARD
 
-#include <diagnostics/configuration.hpp>
-
+#include <diagnostics/frame/set_initial_loggers.hpp>
 #include <diagnostics/unittest/build_test_suite.hpp>
 
 // helpers for @ref TEST_SUITE_RUN

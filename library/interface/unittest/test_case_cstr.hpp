@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: pre-alpha] Macros to construct Test_Suites. 
  *
- * $Id: test_case_cstr.hpp,v 1.18 2003/05/08 14:09:08 christian Exp $
+ * $Id: test_case_cstr.hpp,v 1.19 2003/05/20 20:40:13 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -55,17 +55,16 @@
  * @test library/interface/unittest/test_case_cstr.t.cpp
  *
  * @todo comment and test impl testsuite
- * @todo split the main function and the testsuite construction
+ * @todo update docu
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__TEST_CASE_CSTR_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_CASE_CSTR_HPP__INCLUDE_GUARD
 
-#include <diagnostics/configuration.hpp>
-
 #include <diagnostics/unittest/testing_namespaces.hpp>
 #include <diagnostics/unittest/func_test_case.hpp>
 #include <diagnostics/unittest/test_suite.hpp>
+#include <diagnostics/unittest/build_test_suite.hpp>
 
 /**
  * @brief Builds the @ref Test_Suite to be used. 
@@ -209,38 +208,5 @@ DIAGNOSTICS_NAMESPACE_END;
 #define TEST_IMPL_CASE(FUNC) \
   ::diagnostics::unittest::internal::fct_test_case_add((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,::diagnostics::LEVEL_PROD,impl_test_suite)
 
-
-
-// helpers for @ref TEST_SUITE_RUN
-DIAGNOSTICS_NAMESPACE_BEGIN;
-UNITTEST_NAMESPACE_BEGIN;
-INTERNAL_NAMESPACE_BEGIN;
-void test_case_cstr_set_initial_loggers(::std::vector<Logger *> & loggers);
-int test_case_cstr_main(int argc,char ** argv,int const debug_level,Test_Suite *const suite);
-INTERNAL_NAMESPACE_END;
-UNITTEST_NAMESPACE_END;
-DIAGNOSTICS_NAMESPACE_END;
-
-
-/**
- * @brief starts the test environment
- *
- * Provides @ref set_initial_loggers and contains a main function
- * which submits the result of build_test_suite() into a @ref
- * Local_Test_System. Then controll is passed to @ref
- * Local_Test_System::run.
- */
-#define TEST_SUITE_RUN \
-DIAGNOSTICS_NAMESPACE_BEGIN; \
-void set_initial_loggers(::std::vector<Logger *> & loggers) \
-{ \
-   ::diagnostics::unittest::internal::test_case_cstr_set_initial_loggers(loggers); \
-} \
-DIAGNOSTICS_NAMESPACE_END;\
-\
-int main(int argc,char ** argv) \
-{ \
-    return ::diagnostics::unittest::internal::test_case_cstr_main(argc,argv,DEBUG__LEVEL__,build_test_suite()); \
-} \
 
 #endif

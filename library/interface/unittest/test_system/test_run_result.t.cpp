@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_run_result.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Run_Result
  *
- * $Id: test_run_result.t.cpp,v 1.7 2003/05/16 00:19:16 christian Exp $
+ * $Id: test_run_result.t.cpp,v 1.8 2003/05/20 20:40:21 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -619,4 +619,4 @@ TEST_ABNORMAL_CASE(Incorrect_Trace_Processing(new Trace_With_Two_Test_Case_Exits
 TEST_IMPL_CASE(&level_odering);
 TEST_SUITE_END;
 
-TEST_SUITE_RUN;
+LOCAL_TEST_SYSTEM_BACKEND;
