@@ -1,4 +1,4 @@
-#include <diagnostics/annotations.hpp>
+#include <diagnostics/macros/front_end.hpp>
 #include <diagnostics/configuration.hpp>
 #include <diagnostics/logger/stream_logger.hpp>
 #include <diagnostics/logger/file_logger.hpp>
