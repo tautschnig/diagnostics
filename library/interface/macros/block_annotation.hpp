@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/block_annotation.hpp
  *
- * $Id: block_annotation.hpp,v 1.6 2003/06/15 01:33:37 christian Exp $
+ * $Id: block_annotation.hpp,v 1.7 2003/07/28 19:28:50 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -69,11 +69,16 @@ DIAGNOSTICS_NAMESPACE_END;
  *
  * @note The line/file/basefile information is taken from the entering position
  *
- * @param LEVEL the log level of type @ref Level_t to be used int the entering/exit messages
- * @param TYPE_ENTER the type of log-message to be generated when entering the block (of type @ref Type_t)
- * @param TYPE_EXIT the type of log-message to be generated when exiting the block (of type @ref Type_t)
- * @param NAME the name field to be used in the entering/exit log message 
- * @param WHAT the what field to be used in the entering/exit log message 
+ * @param LEVEL the log level of type @ref diagnostics::Level_t to be
+ * used int the entering/exit messages
+ * @param TYPE_ENTER the type of log-message to be generated when
+ * entering the block (of type @ref diagnostics::Type_t)
+ * @param TYPE_EXIT the type of log-message to be generated when
+ * exiting the block (of type @ref diagnostics::Type_t)
+ * @param NR_WHAT the client specific nr_what field to be used in the
+ * entering/exit log message
+ * @param STR_WHAT the client specific str_what field to be used in
+ * the entering/exit log message
  *
  * @test library/interface/macros/block_annotation.t.cpp
  */

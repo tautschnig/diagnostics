@@ -1,8 +1,8 @@
 /**
  * @file diagnostics/unittest/test_system/mutexed_test_data.hpp
- * @brief [LEVEL: alpha] @ref Mutexed_Test_Data class
+ * @brief [LEVEL: alpha] @ref diagnostics::unittest::Mutexed_Test_Data class
  *
- * $Id: mutexed_test_data.hpp,v 1.2 2003/05/21 11:37:40 christian Exp $
+ * $Id: mutexed_test_data.hpp,v 1.3 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -19,13 +19,15 @@ UNITTEST_NAMESPACE_BEGIN;
 /**
  * @class Mutexed_Test_Data diagnostics/unittest/test_system/mutexed_test_data.hpp
  *
- * @brief A @ref Test_Data implementation which uses another @ref
- * Test_Data implementation as backend. The calls to @ref
- * Test_Data::get and @ref Test_Data::compare are delegated to the
- * backend, but these calls are all mutexed using @ref
- * Logging_Mutex. Moreover, this class ensures that the @ref
- * Internal_Code_Guard knows that the code executed within an
- * invocation of get or compare is internal to the test-environment.
+ * @brief A @ref diagnostics::unittest::Test_Data implementation which
+ * uses another @ref diagnostics::unittest::Test_Data implementation
+ * as backend. The calls to @ref diagnostics::unittest::Test_Data::get
+ * and @ref diagnostics::unittest::Test_Data::compare are delegated to
+ * the backend, but these calls are all mutexed using @ref
+ * diagnostics::internal::Lock_Guard. Moreover, this class ensures
+ * that the @ref diagnostics::unittest::internal::Internal_Code_Guard
+ * knows that the code executed within an invocation of get or compare
+ * is internal to the test-environment.
  *
  * @test library/interface/unittest/test_system/mutexed_test_data.t.cpp
  *
@@ -88,7 +90,7 @@ public:
 public:
     /**
      * @brief equivalent to backend().get(id) but also mutexed and
-     * guarded by @ref Internal_Code_Guard
+     * guarded by @ref diagnostics::unittest::internal::Internal_Code_Guard
      *
      * @throw Test_System_Exception if the underlying backend throws it or 
      * if @ref backend()==NULL
@@ -98,7 +100,7 @@ public:
 
     /**
      * @brief equivalent to backend().compare(id,data) but also mutexed and
-     * guarded by @ref Internal_Code_Guard
+     * guarded by @ref diagnostics::unittest::internal::Internal_Code_Guard
      *
      * @throw Test_System_Exception if the underlying backend throws it or 
      * if @ref backend()==NULL

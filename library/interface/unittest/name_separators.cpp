@@ -2,10 +2,11 @@
  * @file library/interface/unittest/name_separators.cpp 
  *
  * @brief [LEVEL: alpha] Implementation of @ref
- * name_adheres_convention, @ref path_adheres_convention, and @ref
- * mask_adheres_convention
+ * diagnostics::unittest::name_adheres_convention, @ref
+ * diagnostics::unittest::path_adheres_convention, and @ref
+ * diagnostics::unittest::mask_adheres_convention
  *
- * $Id: name_separators.cpp,v 1.2 2003/05/06 12:02:08 christian Exp $
+ * $Id: name_separators.cpp,v 1.3 2003/07/28 19:28:55 christian Exp $
  * 
  * @author Christian Schallhart
  */

@@ -1,8 +1,9 @@
 /**
  * @file diagnostics/unittest/test_suite.hpp
- * @brief [LEVEL: alpha] @ref Test_Suite class
  *
- * $Id: test_suite.hpp,v 1.10 2003/04/27 13:23:20 christian Exp $
+ * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Suite class
+ *
+ * $Id: test_suite.hpp,v 1.11 2003/07/28 19:28:55 christian Exp $
  * 
  * @author Christian Schallhart
  */

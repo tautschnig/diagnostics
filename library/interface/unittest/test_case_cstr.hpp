@@ -3,33 +3,37 @@
  *
  * @brief [LEVEL: pre-alpha] Macros to construct Test_Suites. 
  *
- * $Id: test_case_cstr.hpp,v 1.19 2003/05/20 20:40:13 christian Exp $
+ * $Id: test_case_cstr.hpp,v 1.20 2003/07/28 19:28:55 christian Exp $
  * 
  * @author Christian Schallhart
  *
  * This files contains the macros to construct a standard @ref
- * Test_Suite of name NAME. Such a Test_Suite consists of
+ * diagnostics::unittest::Test_Suite of name NAME. Such a Test_Suite
+ * consists of
  *
  * @arg NAME/fct/normal Test_Suite which contains those Test_Cases
- * which test for the indented usage. A @ref Test_Case is added to
- * this suite with the macro @ref TEST_NORMAL_CASE.
+ * which test for the indented usage. A @ref
+ * diagnostics::unittest::Test_Case is added to this suite with the
+ * macro @ref TEST_NORMAL_CASE.
  *
- * @arg NAME/fct/abnormal Test_Suite which contains those
- * Test_Cases which test for invalid usage. A @ref Test_Case is added
- * to this suite with the macro @ref TEST_ABNORMAL_CASE.
+ * @arg NAME/fct/abnormal Test_Suite which contains those Test_Cases
+ * which test for invalid usage. A @ref
+ * diagnostics::unittest::Test_Case is added to this suite with the
+ * macro @ref TEST_ABNORMAL_CASE.
  *
- * @arg NAME/nonfct Test_Suite which contains non-functional test
- * such as performance evaluations. A @ref Test_Case is added to this
- * suite with the macro @ref TEST_NONFCT_CASE.
+ * @arg NAME/nonfct Test_Suite which contains non-functional test such
+ * as performance evaluations. A @ref diagnostics::unittest::Test_Case
+ * is added to this suite with the macro @ref TEST_NONFCT_CASE.
  *
- * Test_Cases in NAME/fct/ can be placed at @ref LEVEL_PROD, @ref
- * LEVEL_DEBUG or @ref LEVEL_AUDIT. A test which is placed at
- * LEVEL_PROD is also placed at the two other levels. A test at
- * LEVEL_DEBUG is also placed LEVEL_AUDIT. A Test_Case in NAME/nonfct/
- * will be only placed in LEVEL_PROD.
+ * Test_Cases in NAME/fct/ can be placed at @ref
+ * diagnostics::LEVEL_PROD, @ref diagnostics::LEVEL_DEBUG or @ref
+ * diagnostics::LEVEL_AUDIT. A test which is placed at LEVEL_PROD is
+ * also placed at the two other levels. A test at LEVEL_DEBUG is also
+ * placed LEVEL_AUDIT. A Test_Case in NAME/nonfct/ will be only placed
+ * in LEVEL_PROD.
  *
- * Please read the documentation of @ref Level_t for a description of
- * the different build-levels.
+ * Please read the documentation of @ref diagnostics::Level_t for a
+ * description of the different build-levels.
  *
  * A test suite is consists of a definition of test code in terms
  * procedure with the signature void ()(Test_Data &) or classes with a
@@ -38,10 +42,11 @@
  * with one of the macros TEST_NORMAL_CASE, TEST_ABNORMAL_CASE,
  * TEST_NONFCT_CASE. 
  *
+ * @todo correct the following paragraph
  * The beginning of the main function is provided by TEST_SUITE_BEGIN
  * and the matching tail of the main function is provided by
- * TEST_SUITE_END. If these two macros are used, a @ref File_Logger is
- * set up, which writes into .diagnostic.log and a @ref
+ * TEST_SUITE_END. If these two macros are used, a File_Logger is
+ * set up, which writes into .diagnostic.log and a 
  * Local_Test_System is instiated with the default parameters test.dat
  * and result.log. Controll is finally given to Local_Test_System.run().
  *
@@ -67,7 +72,7 @@
 #include <diagnostics/unittest/build_test_suite.hpp>
 
 /**
- * @brief Builds the @ref Test_Suite to be used. 
+ * @brief Builds the @ref diagnostics::unittest::Test_Suite to be used. 
  *
  * This is an internal macro, used by @ref TEST_SUITE_BEGIN. However,
  * it is used by the module test test_test_case_cstr.cpp. This test
@@ -90,12 +95,12 @@
 #define TEST_INTERNAL_TO_STRING_1(A) #A
 
 /**
- * @brief Building a Standard @ref Test_Suite.
+ * @brief Building a Standard @ref diagnostics::unittest::Test_Suite.
  *
- * Used to build a @ref Test_Suite which contains up the @ref
- * Test_Suite @a /NAME/fct, @a /NAME/fct/normal, @a
+ * Used to build a @ref diagnostics::unittest::Test_Suite which contains up the @ref
+ * diagnostics::unittest::Test_Suite @a /NAME/fct, @a /NAME/fct/normal, @a
  * /NAME/fct/abnormal, @a /NAME/nonfct and @a /NAME/impl_test_suite.
- * This @ref Test_Suite will be returned by TEST_SUITE_END -- where
+ * This @ref diagnostics::unittest::Test_Suite will be returned by TEST_SUITE_END -- where
  * NAME the name of the root Test_Suite.
  */
 #define TEST_SUITE_BEGIN \
@@ -152,14 +157,16 @@ UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 /**
- * @brief Adds a @ref Test_Case which tests for normal usage 
+ * @brief Adds a @ref diagnostics::unittest::Test_Case which tests for normal usage 
  *
  * The name of Test_Case is set to #FUNC (a leading '&' is removed),
  * and its timeout is set to 3 seconds.  It is added to the @ref
- * Test_Suite NAME/fct/normal.
+ * diagnostics::unittest::Test_Suite NAME/fct/normal.
  *
- * @param FUNC a procedure or object with the signature void operator()(@ref Test_Data & test_data) const
- * @param LEVEL the lowest build @ref Level_t which this @ref Test_Case is valid for
+ * @param FUNC a procedure or object with the signature void
+ * operator()(@ref diagnostics::unittest::Test_Data & test_data) const
+ * @param LEVEL the lowest build @ref diagnostics::Level_t which this
+ * @ref diagnostics::unittest::Test_Case is valid for
  */
 // braces around FUNC lead to a parse error of gcc-2.95 in the context of templated objects
 #define TEST_NORMAL_CASE(FUNC,LEVEL)  \
@@ -171,39 +178,44 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 /**
- * @brief Adds a @ref Test_Case which tests for invalid usage 
+ * @brief Adds a @ref diagnostics::unittest::Test_Case which tests for invalid usage 
  *
  * The name of Test_Case is set to #FUNC (a leading '&' is removed),
  * and its timeout is set to 3 seconds.  It is added to the @ref
- * Test_Suite NAME/fct/abnormal.
+ * diagnostics::unittest::Test_Suite NAME/fct/abnormal.
  *
- * @param FUNC a procedure or object with the signature void operator()(@ref Test_Data & test_data) const
- * @param LEVEL the lowest build @ref Level_t which this @ref Test_Case is valid for
+ * @param FUNC a procedure or object with the signature void
+ * operator()(@ref diagnostics::unittest::Test_Data & test_data) const
+ * @param LEVEL the lowest build @ref diagnostics::Level_t which this @ref
+ * diagnostics::unittest::Test_Case is valid for
  */
 #define TEST_ABNORMAL_CASE(FUNC,LEVEL) \
   ::diagnostics::unittest::internal::fct_test_case_add(FUNC,(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,::diagnostics::LEVEL,abnormal_test_suite)
 
 /**
- * @brief Adds a @ref Test_Case which test nonfunctional properties 
+ * @brief Adds a @ref diagnostics::unittest::Test_Case which test nonfunctional properties 
  *
  * The name of Test_Case is set to #FUNC (a leading '&' is removed),
- * and it is only placed into @ref LEVEL_PROD.  It is added to the
- * @ref Test_Suite NAME/nonfct.
+ * and it is only placed into @ref diagnostics::LEVEL_PROD.  It is added to the
+ * @ref diagnostics::unittest::Test_Suite NAME/nonfct.
  *
- * @param FUNC a procedure or object with the signature void operator()(@ref Test_Data & test_data) const
- * @param TIMEOUT the timeout of the @ref Test_Case in seconds
+ * @param FUNC a procedure or object with the signature void
+ * operator()(@ref diagnostics::unittest::Test_Data & test_data) const
+ * @param TIMEOUT the timeout of the @ref
+ * diagnostics::unittest::Test_Case in seconds
  */
 #define TEST_NONFCT_CASE(FUNC,TIMEOUT) \
   ::diagnostics::unittest::internal::nonfct_test_case_add((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),(TIMEOUT),true,nonfct_test_suite)
 
 /**
- * @brief Adds a @ref Test_Case which test implementation details. 
+ * @brief Adds a @ref diagnostics::unittest::Test_Case which test implementation details. 
  *
  * The name of Test_Case is set to #FUNC (a leading '&' is removed),
- * and it is only placed into @ref LEVEL_PROD.  It is added to the
- * @ref Test_Suite NAME/impl. The timeout is set to 3sec.
+ * and it is only placed into @ref diagnostics::LEVEL_PROD.  It is added to the
+ * @ref diagnostics::unittest::Test_Suite NAME/impl. The timeout is set to 3sec.
  *
- * @param FUNC a procedure or object with the signature void operator()(@ref Test_Data & test_data) const
+ * @param FUNC a procedure or object with the signature void
+ * operator()(@ref diagnostics::unittest::Test_Data & test_data) const
  */
 #define TEST_IMPL_CASE(FUNC) \
   ::diagnostics::unittest::internal::fct_test_case_add((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,::diagnostics::LEVEL_PROD,impl_test_suite)

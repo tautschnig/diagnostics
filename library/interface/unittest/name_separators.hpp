@@ -1,10 +1,12 @@
 /**
  * @file diagnostics/unittest/name_separators.hpp 
  *
- * @brief [LEVEL: alpha] @ref name_adheres_convention, @ref
- * path_adheres_convention, and @ref mask_adheres_convention
+ * @brief [LEVEL: alpha] @ref
+ * diagnostics::unittest::name_adheres_convention, @ref
+ * diagnostics::unittest::path_adheres_convention, and @ref
+ * diagnostics::unittest::mask_adheres_convention
  *
- * $Id: name_separators.hpp,v 1.3 2003/05/06 12:02:17 christian Exp $
+ * $Id: name_separators.hpp,v 1.4 2003/07/28 19:28:55 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -19,8 +21,19 @@
 
 #include <string>
 
+/**
+ * @brief to match everything
+ */
 #define DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK "*"
+/**
+ * @brief to sperate parts of a test case path
+ * (test_suite1/test_suite2/test_case)
+ */
 #define DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "/"
+/**
+ * @brief to sperate the test case path from the the test data name
+ * (test_suite1/test_suite2/test_case//data)
+ */
 #define DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR "//"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -54,8 +67,7 @@ bool name_adheres_convention(::std::string const & name);
 bool path_adheres_convention(::std::string const & path);
 
 /**
- * @brief checks whether @a mask can be used as a mask for a @ref
- * to match paths.
+ * @brief checks whether @a mask can be used as a mask to match paths.
  *
  * @returns true iff @a mask 
  * @arg starts with a @ref DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR, 
@@ -66,7 +78,7 @@ bool path_adheres_convention(::std::string const & path);
  * @arg Finally, @mask a @ref DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK is only allowed as suffix, or 
  * it must between two @ref DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR. 
  */
-bool mask_adheres_convention(::std::string const & path);
+bool mask_adheres_convention(::std::string const & mask);
 
 
 UNITTEST_NAMESPACE_END;

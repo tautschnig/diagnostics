@@ -1,9 +1,9 @@
 /**
  * @file diagnostics/frame/logging_config.hpp
  *
- * @brief [LEVEL: alpha] The @ref Logging_Config facade
+ * @brief [LEVEL: alpha] The @ref diagnostics::Logging_Config facade
  *
- * $Id: logging_config.hpp,v 1.9 2003/04/27 13:23:15 christian Exp $
+ * $Id: logging_config.hpp,v 1.10 2003/07/28 19:28:48 christian Exp $
  *
  * @author Christian Schallhart
  */

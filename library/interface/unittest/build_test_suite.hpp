@@ -1,9 +1,9 @@
 /**
  * @file diagnostics/unittest/build_test_suite.hpp
  *
- * @brief [LEVEL: alpha] Declaration of the @ref build_test_suite method.
+ * @brief [LEVEL: alpha] Declaration of the @ref diagnostics::unittest::build_test_suite method.
  *
- * $Id: build_test_suite.hpp,v 1.1 2003/05/20 20:05:54 christian Exp $
+ * $Id: build_test_suite.hpp,v 1.2 2003/07/28 19:28:55 christian Exp $
  * 
  * @author Christian Schallhart
  */

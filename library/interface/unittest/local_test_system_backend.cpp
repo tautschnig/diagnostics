@@ -1,9 +1,9 @@
 /**
  * @file library/interface/unittest/local_test_system_backend.cpp
  *
- * @brief [LEVEL: alpha] implementation of @ref Local_Test_System_Backend
+ * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Local_Test_System_Backend
  *
- * $Id: local_test_system_backend.cpp,v 1.8 2003/07/28 15:29:54 christian Exp $
+ * $Id: local_test_system_backend.cpp,v 1.9 2003/07/28 19:28:55 christian Exp $
  * 
  * @author Christian Schallhart
  */

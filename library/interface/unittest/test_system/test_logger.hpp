@@ -1,8 +1,9 @@
 /**
  * @file diagnostics/unittest/test_system/test_logger.hpp
- * @brief [LEVEL: alpha] @ref Test_Logger Class 
  *
- * $Id: test_logger.hpp,v 1.7 2003/05/26 14:03:20 christian Exp $
+ * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Logger Class 
+ *
+ * $Id: test_logger.hpp,v 1.8 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  */

@@ -1,9 +1,9 @@
 /**
  * @file diagnostics/logger/stream_logger.hpp
  *
- * @brief [LEVEL: pre-alpha] The @ref Stream_Logger class
+ * @brief [LEVEL: pre-alpha] The @ref diagnostics::Stream_Logger class
  *
- * $Id: stream_logger.hpp,v 1.9 2003/05/12 09:39:48 christian Exp $
+ * $Id: stream_logger.hpp,v 1.10 2003/07/28 19:28:49 christian Exp $
  *
  * @author Christian Schallhart
  */

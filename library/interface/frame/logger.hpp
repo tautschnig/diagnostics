@@ -1,9 +1,9 @@
 /**
  * @file diagnostics/frame/logger.hpp
  *
- * @brief [LEVEL: alpha] The @ref Logger Interface
+ * @brief [LEVEL: alpha] The @ref diagnostics::Logger Interface
  *
- * $Id: logger.hpp,v 1.7 2003/05/20 22:56:21 christian Exp $
+ * $Id: logger.hpp,v 1.8 2003/07/28 19:28:48 christian Exp $
  *
  * @author Christian Schallhart
  */

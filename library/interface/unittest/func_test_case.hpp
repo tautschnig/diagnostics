@@ -1,10 +1,10 @@
 /**
  * @file diagnostics/unittest/func_test_case.hpp 
  *
- * @brief [LEVEL: alpha] Func_Test_Case class and @ref
- * create_func_test_case builder.
+ * @brief [LEVEL: alpha] diagnostics::unittest::Func_Test_Case class and @ref
+ * diagnostics::unittest::create_func_test_case builder.
  *
- * $Id: func_test_case.hpp,v 1.10 2003/05/16 12:05:42 christian Exp $
+ * $Id: func_test_case.hpp,v 1.11 2003/07/28 19:28:55 christian Exp $
  * 
  * @author Christian Schallhart
  */

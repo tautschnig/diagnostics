@@ -1,11 +1,11 @@
 /**
  * @file diagnostics/std_exception.hpp
  *
- * $Id: std_exception.hpp,v 1.6 2003/04/23 21:15:49 christian Exp $
+ * $Id: std_exception.hpp,v 1.7 2003/07/28 19:28:47 christian Exp $
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] @ref Std_Exception middle-class
+ * @brief [LEVEL: alpha] @ref diagnostics::Std_Exception middle-class
  */
 
 #ifndef DIAGNOSTICS__STD_EXCEPTION_HPP__INCLUDE_GUARD

@@ -1,9 +1,9 @@
 /**
  * @file library/interface/logger/stream_logger.cpp
  *
- * @brief [LEVEL: alpha] Implementation of the @ref Stream_Logger class
+ * @brief [LEVEL: alpha] Implementation of the @ref diagnostics::Stream_Logger class
  *
- * $Id: stream_logger.cpp,v 1.6 2003/06/15 01:33:35 christian Exp $
+ * $Id: stream_logger.cpp,v 1.7 2003/07/28 19:28:49 christian Exp $
  *
  * @author Christian Schallhart
  */

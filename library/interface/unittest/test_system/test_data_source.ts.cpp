@@ -1,8 +1,10 @@
 /**
  * @file library/interface/unittest/test_system/test_data_source.ts.cpp
- * @brief [LEVEL: alpha] Implementation of the compliance test for @ref Test_Data_Source
  *
- * $Id: test_data_source.ts.cpp,v 1.2 2003/05/07 22:09:28 christian Exp $
+ * @brief [LEVEL: alpha] Implementation of the compliance test for
+ * @ref diagnostics::unittest::Test_Data_Source
+ *
+ * $Id: test_data_source.ts.cpp,v 1.3 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  */

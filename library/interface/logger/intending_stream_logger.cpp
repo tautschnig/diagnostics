@@ -1,9 +1,9 @@
 /**
  * @file library/interface/logger/intending_stream_logger.cpp
  *
- * @brief [LEVEL: alpha] Implementation of the @ref Intending_Stream_Logger class
+ * @brief [LEVEL: alpha] Implementation of the @ref diagnostics::Intending_Stream_Logger class
  *
- * $Id: intending_stream_logger.cpp,v 1.2 2003/07/28 15:29:45 christian Exp $
+ * $Id: intending_stream_logger.cpp,v 1.3 2003/07/28 19:28:49 christian Exp $
  *
  * @author Christian Schallhart
  */

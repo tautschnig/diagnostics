@@ -1,8 +1,9 @@
 /**
  * @file diagnostics/unittest/test_system/test_list_result.hpp
- * @brief [LEVEL: alpha] @ref Test_List_Result class
  *
- * $Id: test_list_result.hpp,v 1.10 2003/05/16 00:19:09 christian Exp $
+ * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_List_Result class
+ *
+ * $Id: test_list_result.hpp,v 1.11 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -162,7 +163,7 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 /**
- * @brief prints a @ref Test_List_Result in one line (no new line)
+ * @brief prints a @ref diagnostics::unittest::Test_List_Result in one line (no new line)
  *
  * @throw never
  */

@@ -1,8 +1,10 @@
 /**
  * @file diagnostics/unittest/test_system/stdio_interactive_test_data_adaptor.hpp
- * @brief [LEVEL: alpha] @ref Stdio_Interactive_Test_Data_Adaptor class
  *
- * $Id: stdio_interactive_test_data_adaptor.hpp,v 1.3 2003/05/21 11:37:41 christian Exp $
+ * @brief [LEVEL: alpha] @ref
+ * diagnostics::unittest::Stdio_Interactive_Test_Data_Adaptor class
+ *
+ * $Id: stdio_interactive_test_data_adaptor.hpp,v 1.4 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  */

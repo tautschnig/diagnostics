@@ -1,8 +1,10 @@
 /**
  * @file diagnostics/unittest/test_system/test_system.hpp
- * @brief [LEVEL: alpha] @ref Test_System interface
  *
- * $Id: test_system.hpp,v 1.5 2003/04/27 13:23:23 christian Exp $
+ * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_System
+ * interface
+ *
+ * $Id: test_system.hpp,v 1.6 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  */

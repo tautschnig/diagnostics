@@ -1,8 +1,10 @@
 /**
  * @file diagnostics/unittest/test_system/test_run_result.hpp
- * @brief [LEVEL: alpha] @ref Test_Run_Result class
  *
- * $Id: test_run_result.hpp,v 1.15 2003/05/26 14:03:20 christian Exp $
+ * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Run_Result
+ * class
+ *
+ * $Id: test_run_result.hpp,v 1.16 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -297,7 +299,7 @@ UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 /**
- * @brief prints a @ref Test_Run_Result into an stream (multiline
+ * @brief prints a @ref diagnostics::unittest::Test_Run_Result into an stream (multiline
  * output, tailing newline added)
  */
 ::std::ostream & operator<<(::std::ostream & stream, ::diagnostics::unittest::Test_Run_Result const & r);

@@ -1,9 +1,9 @@
 /**
  * @file diagnostics/frame/record.hpp
  *
- * @brief [LEVEL: alpha] The @ref Record class
+ * @brief [LEVEL: alpha] The @ref diagnostics::Record class
  *
- * $Id: record.hpp,v 1.14 2003/07/14 12:58:10 christian Exp $
+ * $Id: record.hpp,v 1.15 2003/07/28 19:28:48 christian Exp $
  *
  * @author Christian Schallhart
  */

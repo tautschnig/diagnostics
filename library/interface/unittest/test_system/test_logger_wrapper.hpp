@@ -1,8 +1,10 @@
 /**
  * @file diagnostics/unittest/test_system/test_logger_wrapper.hpp
- * @brief [LEVEL: alpha] @ref Test_Logger_Wrapper Class 
  *
- * $Id: test_logger_wrapper.hpp,v 1.1 2003/05/21 11:21:15 christian Exp $
+ * @brief [LEVEL: alpha] @ref
+ * diagnostics::unittest::Test_Logger_Wrapper Class
+ *
+ * $Id: test_logger_wrapper.hpp,v 1.2 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -30,7 +32,7 @@ UNITTEST_NAMESPACE_BEGIN;
  *
  * @brief This class is used as a wrapper for any @a Logger which is
  * part of a test-environment. It ensures that the @ref
- * Internal_Code_Guard knows that the code executed within an
+ * diagnostics::unittest::internal::Internal_Code_Guard knows that the code executed within an
  * invocation of log is internal to the test-environment.
  *
  * @test library/interface/unittest/test_system/test_logger_wrapper.t.cpp
@@ -84,14 +86,18 @@ public:
      */
 public:
     /**
-     * @brief instantiates a @ref Internal_Code_Guard and delegates the call to backend() 
+     * @brief instantiates a @ref
+     * diagnostics::unittest::internal::Internal_Code_Guard and
+     * delegates the call to backend()
      *
      * @throw never
      */
     virtual void log(Record const & record);
 
     /**
-     * @brief instantiates a @ref Internal_Code_Guard and delegates the call to backend() 
+     * @brief instantiates a @ref
+     * diagnostics::unittest::internal::Internal_Code_Guard
+     * and delegates the call to backend()
      *
      * @throw never
      */

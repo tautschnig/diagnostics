@@ -1,9 +1,11 @@
 /**
  * @file library/interface/unittest/name_separators.t.cpp
- * @brief [LEVEL: alpha] testing @ref name_adheres_convention and @ref
- * path_adheres_convention
  *
- * $Id: name_separators.t.cpp,v 1.3 2003/05/20 20:40:13 christian Exp $
+ * @brief [LEVEL: alpha] testing @ref
+ * diagnostics::unittest::name_adheres_convention and @ref
+ * diagnostics::unittest::path_adheres_convention
+ *
+ * $Id: name_separators.t.cpp,v 1.4 2003/07/28 19:28:55 christian Exp $
  *
  * @author Christian Schallhart
  */

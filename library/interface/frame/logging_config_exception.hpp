@@ -1,9 +1,9 @@
 /**
  * @file diagnostics/frame/logging_config_exception.hpp
  *
- * @brief [LEVEL: alpha] The @ref Logging_Config_Exception class
+ * @brief [LEVEL: alpha] The @ref diagnostics::Logging_Config_Exception class
  *
- * $Id: logging_config_exception.hpp,v 1.2 2003/05/16 12:05:41 christian Exp $
+ * $Id: logging_config_exception.hpp,v 1.3 2003/07/28 19:28:48 christian Exp $
  *
  * @author Christian Schallhart
  */

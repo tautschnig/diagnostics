@@ -1,11 +1,11 @@
 /**
  * @file "library/interface/frame/logging_facility.cpp"
  *
- * $Id: logging_facility.cpp,v 1.4 2003/06/15 01:33:30 christian Exp $
+ * $Id: logging_facility.cpp,v 1.5 2003/07/28 19:28:48 christian Exp $
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Implementation of @ref Logging_Facility
+ * @brief [LEVEL: alpha] Implementation of @ref diagnostics::Logging_Facility
  */
 
 #include <diagnostics/frame/logging_facility.hpp>

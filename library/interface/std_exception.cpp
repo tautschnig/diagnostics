@@ -1,11 +1,11 @@
 /**
  * @file "library/interface/std_exception.cpp"
  *
- * $Id: std_exception.cpp,v 1.1 2003/04/26 12:48:25 christian Exp $
+ * $Id: std_exception.cpp,v 1.2 2003/07/28 19:28:47 christian Exp $
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Implementation of @ref Std_Exception
+ * @brief [LEVEL: alpha] Implementation of @ref diagnostics::Std_Exception
  */
 
 

@@ -1,9 +1,9 @@
 /**
  * @file diagnostics/frame/set_initial_loggers.hpp
  *
- * @brief [LEVEL: alpha] The @ref set_initial_loggers static hook
+ * @brief [LEVEL: alpha] The @ref diagnostics::set_initial_loggers static hook
  *
- * $Id: set_initial_loggers.hpp,v 1.1 2003/04/24 01:18:00 christian Exp $
+ * $Id: set_initial_loggers.hpp,v 1.2 2003/07/28 19:28:48 christian Exp $
  *
  * @author Christian Schallhart
  */

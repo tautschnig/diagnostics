@@ -1,8 +1,9 @@
 /**
  * @file diagnostics/unittest/std_test_case.hpp
- * @brief [LEVEL: alpha] @ref Std_Test_Case class 
  *
- * $Id: std_test_case.hpp,v 1.9 2003/05/16 12:05:44 christian Exp $
+ * @brief [LEVEL: alpha] @ref diagnostics::unittest::Std_Test_Case class 
+ *
+ * $Id: std_test_case.hpp,v 1.10 2003/07/28 19:28:55 christian Exp $
  * 
  * @author Christian Schallhart
  */

@@ -1,8 +1,8 @@
 /**
  * @file diagnostics/interface/unittest/test_system/file_test_data_source.cpp
- * @brief [LEVEL: alpha] Implementation @ref File_Test_Data_Source class
+ * @brief [LEVEL: alpha] Implementation @ref diagnostics::unittest::File_Test_Data_Source class
  *
- * $Id: file_test_data_source.cpp,v 1.3 2003/05/07 22:09:28 christian Exp $
+ * $Id: file_test_data_source.cpp,v 1.4 2003/07/28 19:28:56 christian Exp $
  * 
  * @author Christian Schallhart
  */

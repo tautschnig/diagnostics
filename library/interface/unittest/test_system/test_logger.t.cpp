@@ -1,8 +1,9 @@
 /**
  * @file library/interface/unittest/test_system/test_logger.t.cpp
- * @brief [LEVEL: alpha] testing @ref Test_Logger
  *
- * $Id: test_logger.t.cpp,v 1.6 2003/05/20 20:40:21 christian Exp $
+ * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Test_Logger
+ *
+ * $Id: test_logger.t.cpp,v 1.7 2003/07/28 19:28:57 christian Exp $
  *
  * @author Christian Schallhart
  */

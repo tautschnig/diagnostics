@@ -1,9 +1,9 @@
 /**
  * @file library/interface/unittest/test_system/local_test_system.cpp
  *
- * @brief [LEVEL: alpha] implementation of @ref Local_Test_System Class
+ * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Local_Test_System Class
  *
- * $Id: local_test_system.cpp,v 1.2 2003/05/21 11:37:40 christian Exp $
+ * $Id: local_test_system.cpp,v 1.3 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  */

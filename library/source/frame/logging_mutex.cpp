@@ -1,9 +1,9 @@
 /**
  * @file "library/source/frame/logging_mutex.cpp"
  *
- * @brief [LEVEL: alpha] Implementation of @ref Lock_Guard
+ * @brief [LEVEL: alpha] Implementation of @ref diagnostics::internal::Lock_Guard
  *
- * $Id: logging_mutex.cpp,v 1.1 2003/04/23 20:58:25 christian Exp $
+ * $Id: logging_mutex.cpp,v 1.2 2003/07/28 19:28:59 christian Exp $
  *
  * @author Christian Schallhart
  */

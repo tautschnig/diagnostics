@@ -1,7 +1,7 @@
 /**
- * @file diagnostics/marcos/check_annotations.hpp
+ * @file diagnostics/marcos/check_annotation.hpp
  *
- * $Id: check_annotation.hpp,v 1.5 2003/06/15 10:58:32 christian Exp $
+ * $Id: check_annotation.hpp,v 1.6 2003/07/28 19:28:50 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -16,10 +16,10 @@
 /**
  * @brief Stating a Check. 
  *
- * @param LEVEL is the level of the assertion of type @ref Level_t
+ * @param LEVEL is the level of the assertion of type @ref diagnostics::Level_t
  * @param ACTION_PARAM is an additional parameter for the @a ACTION parameter
  * @param NR_WHAT is a client-specific numerical field.
- * @param STR_NAME is a client-specific string field.  
+ * @param STR_WHAT is a client-specific string field.  
  * @param COND The condition which to be asserted. This condition will
  * be evaluated exactly once.
  *

@@ -1,8 +1,8 @@
 /**
  * @file library/interface/test/func_test_case.t.cpp
- * @brief [LEVEL: alpha] testing @ref Func_Test_Case
+ * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Func_Test_Case
  *
- * $Id: func_test_case.t.cpp,v 1.5 2003/05/20 20:40:13 christian Exp $
+ * $Id: func_test_case.t.cpp,v 1.6 2003/07/28 19:28:55 christian Exp $
  *
  * @author Christian Schallhart
  */

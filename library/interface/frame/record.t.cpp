@@ -1,8 +1,9 @@
 /**
  * @file "library/interface/frame/record.t.cpp"
- * @brief [LEVEL: alpha] testing @ref Record
  *
- * $Id: record.t.cpp,v 1.7 2003/07/13 22:10:39 christian Exp $
+ * @brief [LEVEL: alpha] testing @ref diagnostics::Record
+ *
+ * $Id: record.t.cpp,v 1.8 2003/07/28 19:28:48 christian Exp $
  *
  * @author Christian Schallhart
  */

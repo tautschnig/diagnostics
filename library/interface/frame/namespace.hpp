@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] The used namespaces as macros: diagnostics, internal and unnamed
  *
- * $Id: namespace.hpp,v 1.4 2003/04/23 20:58:21 christian Exp $
+ * $Id: namespace.hpp,v 1.5 2003/07/28 19:28:48 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -26,6 +26,11 @@
 #  define UNNAMED_NAMESPACE_END }
 #endif
 
+/**
+ * @brief the root namespace of the diagnostics package
+ */
+DIAGNOSTICS_NAMESPACE_BEGIN;
+DIAGNOSTICS_NAMESPACE_END;
 
 #endif
 

@@ -1,8 +1,9 @@
 /**
  * @file diagnostics/unittest/test_system/test_data_adaptor.hpp
- * @brief [LEVEL: alpha] @ref Test_Data_Adaptor interface
  *
- * $Id: test_data_adaptor.hpp,v 1.8 2003/05/21 11:37:41 christian Exp $
+ * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Data_Adaptor interface
+ *
+ * $Id: test_data_adaptor.hpp,v 1.9 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  */

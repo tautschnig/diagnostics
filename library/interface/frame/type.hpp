@@ -1,9 +1,10 @@
 /**
  * @file diagnostics/frame/type.hpp
  *
- * @brief [LEVEL:alpha] definition of the message and record types: @ref Type_t
+ * @brief [LEVEL:alpha] definition of the message and record types:
+ * @ref diagnostics::Type_t
  *
- * $Id: type.hpp,v 1.10 2003/05/11 12:45:41 christian Exp $
+ * $Id: type.hpp,v 1.11 2003/07/28 19:28:48 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -20,7 +21,7 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 /**
  * @brief The message types determine the meaning of a log message,
  * i.e., depending on the type of message, the name and what have
- * specific contents -- see @ref Logging_Facility::log.
+ * specific contents -- see @ref diagnostics::Logging_Facility::log.
  */
 typedef enum {
     /**
@@ -163,7 +164,7 @@ typedef enum {
 } Type_t;
 
 /**
- * @brief The maximum integer value of @ref Type_t
+ * @brief The maximum integer value of @ref diagnostics::Type_t
  */
 #define TYPE_MAX TYPE_LOG_CLOSE
 

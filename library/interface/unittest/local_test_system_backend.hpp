@@ -1,15 +1,17 @@
 /**
  * @file diagnostics/unittest/local_test_system_backend.hpp
  *
- * @brief [LEVEL: pre-alpha] Macro to start a @ref Local_Test_System
- * and to initialize the @ref Logging_Config with a @ref
- * File_Logger. Provides insulation from all involved interfaces.
+ * @brief [LEVEL: pre-alpha] Macro to start a @ref
+ * diagnostics::unittest::Local_Test_System and to initialize the @ref
+ * diagnostics::Logging_Config with a @ref
+ * diagnostics::Intending_File_Logger. Provides insulation from all
+ * involved interfaces.
  *
  * Clients have also the option to write their own insulation
  * wrapers. If they do so, they can use another configuration for
  * their testing while providing complilte-time independence.
  *
- * $Id: local_test_system_backend.hpp,v 1.8 2003/07/28 15:29:54 christian Exp $
+ * $Id: local_test_system_backend.hpp,v 1.9 2003/07/28 19:28:55 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -47,7 +49,7 @@ DIAGNOSTICS_NAMESPACE_END;
 
 /**
  * @brief starts a test environment using the methods of @ref
- * Local_Test_System_Backend
+ * diagnostics::unittest::Local_Test_System_Backend
  *
  */
 #define LOCAL_TEST_SYSTEM_BACKEND \

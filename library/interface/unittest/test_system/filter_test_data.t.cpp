@@ -1,8 +1,8 @@
 /**
  * @file library/interface/unittest/test_system/filter_test_data.t.cpp
- * @brief [LEVEL: alpha] testing @ref Filter_Test_Data
+ * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Filter_Test_Data
  *
- * $Id: filter_test_data.t.cpp,v 1.5 2003/05/21 11:37:40 christian Exp $
+ * $Id: filter_test_data.t.cpp,v 1.6 2003/07/28 19:28:57 christian Exp $
  *
  * @author Christian Schallhart
  */

@@ -1,11 +1,12 @@
+
 /**
  * @file "library/source/frame/logging_implementation.hpp"
  *
- * $Id: logging_implementation.hpp,v 1.7 2003/06/15 01:33:56 christian Exp $
+ * $Id: logging_implementation.hpp,v 1.8 2003/07/28 19:28:59 christian Exp $
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Interface of @ref Logging_Implementation
+ * @brief [LEVEL: alpha] Interface of @ref diagnostics::internal::Logging_Implementation
  */
 
 #ifndef DIAGNOSTICS__SOURCE__FRAME__LOGGING_IMPLEMENTATION_HPP__INCLUDE_GUARD

@@ -1,8 +1,8 @@
 /**
  * @file diagnostics/unittest/test_system/filter_test_data.hpp
- * @brief [LEVEL: alpha] @ref Filter_Test_Data class
+ * @brief [LEVEL: alpha] @ref diagnostics::unittest::Filter_Test_Data class
  *
- * $Id: filter_test_data.hpp,v 1.5 2003/05/21 11:37:40 christian Exp $
+ * $Id: filter_test_data.hpp,v 1.6 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  */

@@ -1,10 +1,10 @@
 /**
  * @file "library/interface/frame/logging_config.cpp"
- * $Id: logging_config.cpp,v 1.2 2003/05/10 18:18:02 christian Exp $
+ * $Id: logging_config.cpp,v 1.3 2003/07/28 19:28:48 christian Exp $
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Implementation of @ref Logging_Config
+ * @brief [LEVEL: alpha] Implementation of @ref diagnostics::Logging_Config
  */
 
 #include <diagnostics/frame/logging_config.hpp>

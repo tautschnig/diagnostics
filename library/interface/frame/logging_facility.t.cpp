@@ -1,8 +1,8 @@
 /**
  * @file "library/interface/frame/logging_facility.t.cpp"
- * @brief [LEVEL: alpha] testing @ref Logging_Facility
+ * @brief [LEVEL: alpha] testing @ref diagnostics::Logging_Facility
  *
- * $Id: logging_facility.t.cpp,v 1.11 2003/07/13 22:10:38 christian Exp $
+ * $Id: logging_facility.t.cpp,v 1.12 2003/07/28 19:28:48 christian Exp $
  *
  * @author Christian Schallhart
  *

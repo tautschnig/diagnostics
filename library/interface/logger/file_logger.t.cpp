@@ -1,8 +1,8 @@
 /**
  * @file "library/interface/logger/file_logger.t.cpp"
- * @brief [LEVEL: alpha] testing @ref File_Logger
+ * @brief [LEVEL: alpha] testing @ref diagnostics::File_Logger
  *
- * $Id: file_logger.t.cpp,v 1.6 2003/06/15 10:12:33 christian Exp $
+ * $Id: file_logger.t.cpp,v 1.7 2003/07/28 19:28:49 christian Exp $
  *
  * @author Christian Schallhart
  */

@@ -1,8 +1,10 @@
 /**
  * @file diagnostics/unittest/test_system/test_data_adaptor.ts.hpp
- * @brief [LEVEL: alpha] compliance test for @ref Test_Data_Adaptor
  *
- * $Id: test_data_adaptor.ts.hpp,v 1.3 2003/04/30 13:45:07 christian Exp $
+ * @brief [LEVEL: alpha] compliance test for @ref
+ * diagnostics::unittest::Test_Data_Adaptor
+ *
+ * $Id: test_data_adaptor.ts.hpp,v 1.4 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  */

@@ -1,8 +1,10 @@
 /**
  * @file library/interface/unittest/test_system/mutexed_test_data.cpp
- * @brief [LEVEL: alpha] implementation of @ref Mutexed_Test_Data class
  *
- * $Id: mutexed_test_data.cpp,v 1.2 2003/05/21 11:37:40 christian Exp $
+ * @brief [LEVEL: alpha] implementation of @ref
+ * diagnostics::unittest::Mutexed_Test_Data class
+ *
+ * $Id: mutexed_test_data.cpp,v 1.3 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  */

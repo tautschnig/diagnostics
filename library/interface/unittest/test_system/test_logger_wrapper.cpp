@@ -1,8 +1,10 @@
 /**
  * @file library/interface/unittest/test_system/test_logger_wrapper.cpp
- * @brief [LEVEL: alpha] Implementation of @ref Test_Logger_Wrapper Class 
  *
- * $Id: test_logger_wrapper.cpp,v 1.2 2003/06/15 01:33:53 christian Exp $
+ * @brief [LEVEL: alpha] Implementation of @ref
+ * diagnostics::unittest::Test_Logger_Wrapper Class
+ *
+ * $Id: test_logger_wrapper.cpp,v 1.3 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  */

@@ -1,11 +1,11 @@
 /**
  * @file "library/interface/frame/record.cpp"
  *
- * $Id: record.cpp,v 1.3 2003/06/15 01:33:33 christian Exp $
+ * $Id: record.cpp,v 1.4 2003/07/28 19:28:48 christian Exp $
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Implementation of @ref Record
+ * @brief [LEVEL: alpha] Implementation of @ref diagnostics::Record
  */
 
 #include <diagnostics/frame/record.hpp>

@@ -1,8 +1,10 @@
 /**
  * @file diagnostics/unittest/test_system/run_test_suite_traversal.hpp
- * @brief [LEVEL: pre-alpha] @ref Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.hpp,v 1.8 2003/05/16 00:19:07 christian Exp $
+ * @brief [LEVEL: pre-alpha] @ref
+ * diagnostics::unittest::Run_Test_Suite_Traversal class
+ *
+ * $Id: run_test_suite_traversal.hpp,v 1.9 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -30,7 +32,8 @@ class Test_Logger;
 
 
 /**
- * long distance friend of @ref Current_Test_Logger (DfT)
+ * long distance friend of @ref
+ * diagnostics::unittest::internal::Current_Test_Logger (DfT)
  */
 class Run_Test_Suite_Traversal :
     public Test_Suite_Traversal

@@ -1,9 +1,11 @@
 /**
  * @file library/interface/unittest/test_exception.cpp
- * @brief [LEVEL: alpha] implementation of @ref Test_Exception and
- * @ref Test_System_Exception classes
  *
- * $Id: test_exception.cpp,v 1.4 2003/05/16 12:05:45 christian Exp $
+ * @brief [LEVEL: alpha] implementation of @ref
+ * diagnostics::unittest::Test_Exception and @ref
+ * diagnostics::unittest::Test_System_Exception classes
+ *
+ * $Id: test_exception.cpp,v 1.5 2003/07/28 19:28:55 christian Exp $
  * 
  * @author Christian Schallhart
  */

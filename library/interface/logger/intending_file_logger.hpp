@@ -1,9 +1,9 @@
 /**
  * @file diagnostics/logger/intending_file_logger.hpp
  *
- * @brief [LEVEL: alpha] The @ref Intending_File_Logger class
+ * @brief [LEVEL: alpha] The @ref diagnostics::Intending_File_Logger class
  *
- * $Id: intending_file_logger.hpp,v 1.1 2003/07/28 15:29:45 christian Exp $
+ * $Id: intending_file_logger.hpp,v 1.2 2003/07/28 19:28:49 christian Exp $
  *
  * @author Christian Schallhart
  */

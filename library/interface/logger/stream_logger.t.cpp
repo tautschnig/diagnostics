@@ -1,8 +1,9 @@
 /**
  * @file "library/interface/logger/stream_logger.t.cpp"
- * @brief [LEVEL: alpha] testing @ref Stream_Logger
  *
- * $Id: stream_logger.t.cpp,v 1.5 2003/06/15 02:12:04 christian Exp $
+ * @brief [LEVEL: alpha] testing @ref diagnostics::Stream_Logger
+ *
+ * $Id: stream_logger.t.cpp,v 1.6 2003/07/28 19:28:49 christian Exp $
  *
  * @author Christian Schallhart
  */

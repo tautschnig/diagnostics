@@ -1,9 +1,9 @@
 /**
  * @file diagnostics/logger/file_logger.hpp
  *
- * @brief [LEVEL: alpha] The @ref File_Logger class
+ * @brief [LEVEL: alpha] The @ref diagnostics::File_Logger class
  *
- * $Id: file_logger.hpp,v 1.9 2003/05/08 14:21:17 christian Exp $
+ * $Id: file_logger.hpp,v 1.10 2003/07/28 19:28:49 christian Exp $
  *
  * @author Christian Schallhart
  */

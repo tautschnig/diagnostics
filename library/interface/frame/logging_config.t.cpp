@@ -1,8 +1,9 @@
 /**
  * @file library/interface/frame/logging_config.t.cpp
- * @brief [LEVEL: alpha] testing @ref Logging_Config
  *
- * $Id: logging_config.t.cpp,v 1.8 2003/05/26 14:03:17 christian Exp $
+ * @brief [LEVEL: alpha] testing @ref diagnostics::Logging_Config
+ *
+ * $Id: logging_config.t.cpp,v 1.9 2003/07/28 19:28:48 christian Exp $
  *
  * @author Christian Schallhart
  *

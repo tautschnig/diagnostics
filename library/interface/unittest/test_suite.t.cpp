@@ -1,8 +1,10 @@
 /**
  * @file library/interface/unittest/test_suite.t.cpp
- * @brief [LEVEL: alpha] testing @ref Test_Suite
  *
- * $Id: test_suite.t.cpp,v 1.6 2003/05/20 20:40:13 christian Exp $
+ * @brief [LEVEL: alpha] testing @ref
+ * diagnostics::unittest::Test_Suite
+ *
+ * $Id: test_suite.t.cpp,v 1.7 2003/07/28 19:28:55 christian Exp $
  *
  * @author Christian Schallhart
  */

@@ -1,11 +1,11 @@
 /**
  * @file "library/interface/exception.cpp"
  *
- * $Id: exception.cpp,v 1.1 2003/04/26 12:48:25 christian Exp $
+ * $Id: exception.cpp,v 1.2 2003/07/28 19:28:47 christian Exp $
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Implementation of @ref Exception
+ * @brief [LEVEL: alpha] Implementation of @ref diagnostics::Exception
  */
 
 #include <diagnostics/exception.hpp>

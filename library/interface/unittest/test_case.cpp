@@ -1,8 +1,9 @@
 /**
  * @file library/interface/unittest/test_case.cpp
- * @brief [LEVEL: alpha] implementation @ref Test_Case interface 
  *
- * $Id: test_case.cpp,v 1.3 2003/04/27 23:50:43 christian Exp $
+ * @brief [LEVEL: alpha] implementation @ref diagnostics::unittest::Test_Case interface 
+ *
+ * $Id: test_case.cpp,v 1.4 2003/07/28 19:28:55 christian Exp $
  * 
  * @author Christian Schallhart
  */

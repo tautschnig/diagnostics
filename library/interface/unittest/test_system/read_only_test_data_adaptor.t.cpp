@@ -1,8 +1,10 @@
 /**
  * @file library/interface/unittest/test_system/read_only_test_data_adaptor.t.cpp
- * @brief [LEVEL: pre-alpha] testing @ref Read_Only_Test_Data_Adaptor
  *
- * $Id: read_only_test_data_adaptor.t.cpp,v 1.6 2003/05/21 11:37:40 christian Exp $
+ * @brief [LEVEL: pre-alpha] testing @ref
+ * diagnostics::unittest::Read_Only_Test_Data_Adaptor
+ *
+ * $Id: read_only_test_data_adaptor.t.cpp,v 1.7 2003/07/28 19:28:57 christian Exp $
  *
  * @author Christian Schallhart
  *

@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/exceptionless_block_annotation.hpp
  *
- * $Id: exceptionless_block_annotation.hpp,v 1.6 2003/07/13 22:10:42 christian Exp $
+ * $Id: exceptionless_block_annotation.hpp,v 1.7 2003/07/28 19:28:50 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -42,25 +42,26 @@
 /**
  * @brief Closes a block which is supposed not to throw any exception
  *
- * If an exception occurs a @ref TYPE_UNEXPECTED_EXCEPTION record is
- * logged. More specifically, (@a LEVEL,@ref
- * TYPE_UNEXPECTED_EXCEPTION, @a NAME(e), @a WHAT(e)) is logged, where
+ * If an exception occurs a @ref diagnostics::TYPE_UNEXPECTED_EXCEPTION record is
+ * logged. More specifically, (@a LEVEL, @ref
+ * diagnostics::TYPE_UNEXPECTED_EXCEPTION, @a NAME(e), @a WHAT(e)) is logged, where
  * e is the occured execption of type @a BASE. If an occured exception
- * is not of type @a BASE but is of type @ref Test_Exception, then
+ * is not of type @a BASE but is of type @ref diagnostics::unittest::Test_Exception, then
  * name/what fields are read out (if @a HANDLE_TE_EXLPLICITLY is
  * true). Otherwise the message comes with a name="Unknown Exception"
  * and what="". If @a RETHROW is true, the exception is rethrown.
  *
- * @param LEVEL of type @ref Level_t is the log-level of all messages to be generated
+ * @param LEVEL of type @ref diagnostics::Level_t is the log-level of all messages to be generated
  * @param RETHROW is true iff a possibly occuring execption should be rethrown (if false it is dropped)
  * @param HANDLE_TE_EXLPLICITLY is true iff
  * ::diagnostics::unittest::Test_Exception is to be handled explicitly
  * (i.e. it is not a sub-type of @a BASE)
  * @param BASE is the base type of the exception which are could possibly occur 
- * @param NAME is a macro which takes one argument and should generate a string. It is used to 
- * access the name-field of an exception.
- * @param WHAT is a macro which takes one argument and should generate
- * a string. It is used to access the what-file of an execption.
+ * @param NR_WHAT client specific numerical field
+ * @param STR_WHAT is a macro which takes one argument and should
+ * generate a string. It is used to access the name- and what-field of
+ * an execption and generate a corresponding string for the
+ * log-message
  *
  * @test library/interface/macros/exceptionless_block_annotation.t.cpp
  */

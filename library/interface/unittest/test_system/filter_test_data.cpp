@@ -1,8 +1,8 @@
 /**
  * @file library/interface/unittest/test_system/filter_test_data.cpp
- * @brief [LEVEL: alpha] implementation of @ref Filter_Test_Data class
+ * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Filter_Test_Data class
  *
- * $Id: filter_test_data.cpp,v 1.5 2003/05/21 17:11:53 christian Exp $
+ * $Id: filter_test_data.cpp,v 1.6 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  */

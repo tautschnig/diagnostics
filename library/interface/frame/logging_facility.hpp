@@ -1,9 +1,9 @@
 /**
  * @file diagnostics/frame/logging_facility.hpp
  *
- * @brief [LEVEL: alpha] The @ref Logging_Facility facade
+ * @brief [LEVEL: alpha] The @ref diagnostics::Logging_Facility facade
  *
- * $Id: logging_facility.hpp,v 1.14 2003/06/15 01:33:31 christian Exp $
+ * $Id: logging_facility.hpp,v 1.15 2003/07/28 19:28:48 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -71,9 +71,10 @@ public:
      * which included the code. @a file_name is set to __FILE__ and @a
      * line to __LINE__.
      *
-     * These arguments are used to construct a @ref Record which is
-     * then presented to each @ref Logger which is registered to the
-     * logging framework (via @ref Logging_Config::register_logger).
+     * These arguments are used to construct a @ref
+     * diagnostics::Record which is then presented to each @ref Logger
+     * which is registered to the logging framework (via @ref
+     * Logging_Config::register_logger).
      *
      * @throw never -- internal errors are reported via
      * @a panic_log
@@ -112,10 +113,10 @@ DIAGNOSTICS_NAMESPACE_END;
 
 /**
  * @brief basis for all logging -- adds the basefile, file and line
- * and sends calls @ref Logging_Facility::log.
+ * and sends calls @ref diagnostics::Logging_Facility::log.
  *
- * @param LEVEL must be of type @ref Level_t
- * @param TYPE must of type @ref Type_t
+ * @param LEVEL must be of type @ref diagnostics::Level_t
+ * @param TYPE must of type @ref diagnostics::Type_t
  * @param NR_WHAT must be convertible to int (numerical field which is uninterpreted by the frame)
  * @param STR_WHAT must be convertible to ::std::string (string field which is uninterpreted by the frame)
  */
@@ -132,7 +133,7 @@ __LINE__)
 
 /**
  * @brief basis for all panic logging -- adds the basefile, file and line
- * and sends calls @ref Logging_Facility::panic_log.
+ * and sends calls @ref diagnostics::Logging_Facility::panic_log.
  *
  * @param WHAT must be convertible to ::std::string
  */

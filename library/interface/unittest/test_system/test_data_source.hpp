@@ -1,8 +1,10 @@
 /**
  * @file diagnostics/unittest/test_system/test_data_source.hpp
- * @brief [LEVEL: alpha] @ref Test_Data_Source interface
  *
- * $Id: test_data_source.hpp,v 1.9 2003/05/07 22:09:28 christian Exp $
+ * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Data_Source
+ * interface
+ *
+ * $Id: test_data_source.hpp,v 1.10 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -52,9 +54,6 @@ public:
     /**
      * @brief returns true if the contained set of entries is in a
      * defined state. 
-     *
-     * is_initialized() is a precondition to @ref save
-     * and the methods of the @ref Test_Data_Source interface
      *
      * @throw never
      */

@@ -1,8 +1,10 @@
 /**
  * @file library/interface/unittest/test_system/test_run_result.cpp
- * @brief [LEVEL: alpha] Implementation of @ref Test_Run_Result class
  *
- * $Id: test_run_result.cpp,v 1.7 2003/06/15 01:33:54 christian Exp $
+ * @brief [LEVEL: alpha] Implementation of @ref
+ * diagnostics::unittest::Test_Run_Result class
+ *
+ * $Id: test_run_result.cpp,v 1.8 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  */

@@ -1,8 +1,8 @@
 /**
  * @file library/interface/unittest/test_system/list_test_suite_traversal.t.cpp
- * @brief [LEVEL: alpha] testing @ref List_Test_Suite_Traversal
+ * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::List_Test_Suite_Traversal
  *
- * $Id: list_test_suite_traversal.t.cpp,v 1.8 2003/05/20 20:40:21 christian Exp $
+ * $Id: list_test_suite_traversal.t.cpp,v 1.9 2003/07/28 19:28:57 christian Exp $
  *
  * @author Christian Schallhart
  */

@@ -53,7 +53,7 @@ struct No_Implicit_Test_Logging_Guard
 
 /**
  * @brief A block with no implicit test logging. The test logger is
- * removed from the @ref Logging_Config. Use with extreme care. Only
+ * removed from the @ref diagnostics::Logging_Config. Use with extreme care. Only
  * provided internally, to test some test facilities.
  */
 #define TEST_NO_IMPLICIT_LOGGING_ENTER { ::diagnostics::unittest::internal::No_Implicit_Test_Logging_Guard guard; {

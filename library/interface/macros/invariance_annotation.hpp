@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/invariance_annotation.hpp
  *
- * $Id: invariance_annotation.hpp,v 1.9 2003/07/28 01:03:10 christian Exp $
+ * $Id: invariance_annotation.hpp,v 1.10 2003/07/28 19:28:50 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -102,17 +102,17 @@ DIAGNOSTICS_NAMESPACE_END;
  * @attention If the block is left by an exception AND the invariance
  * throws an exception, then the invariance's exception (if of type @a
  * BASE) is logged with (@a LEVEL,@ref TYPE_TRACE,@a NAME,@a WHAT),
- * and is discared afterwards. Execptions of type @ref Test_Exception
- * can be handled explicitly -- all other exceptions are unkown and
- * coresponding message is generated. The exception of the method is
- * rethrown.  This might lead to counter-intuitive behaviors:
- * Depending on whether an excpetion is thrown or not by the method,
- * invariance violations lead to different behaviors. However, since
- * invariance checking is used for mainly for debuging purposes, and
- * any exception thrown by an invariance check is accompanied by a
- * corresponding log-message, which indicates failure anyhow, this is
- * acceptable.  BUT IT IS NOT ACCEPTABLE TO EXPOSE SUCH A BEHAVIOR TO
- * A CLIENT OF A MODULE.
+ * and is discared afterwards. Execptions of type @ref
+ * diagnostics::unittest::Test_Exception can be handled explicitly --
+ * all other exceptions are unkown and coresponding message is
+ * generated. The exception of the method is rethrown.  This might
+ * lead to counter-intuitive behaviors: Depending on whether an
+ * excpetion is thrown or not by the method, invariance violations
+ * lead to different behaviors. However, since invariance checking is
+ * used for mainly for debuging purposes, and any exception thrown by
+ * an invariance check is accompanied by a corresponding log-message,
+ * which indicates failure anyhow, this is acceptable.  BUT IT IS NOT
+ * ACCEPTABLE TO EXPOSE SUCH A BEHAVIOR TO A CLIENT OF A MODULE.
  */
 #define DIAGNOSTICS_BASE_CLASS_THROWING_INVARIANCE_ENTER \
           do { ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Class_Invariance_Guard_Throw<Self> \

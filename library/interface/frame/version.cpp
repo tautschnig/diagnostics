@@ -1,9 +1,10 @@
 /**
  * @file "library/interface/frame/version.cpp"
  *
- * @brief [LEVEL: alpha] Implementation of @ref diagnostics_library_version
+ * @brief [LEVEL: alpha] Implementation of @ref
+ * diagnostics::diagnostics_library_version
  *
- * $Id: version.cpp,v 1.2 2003/04/27 13:23:15 christian Exp $
+ * $Id: version.cpp,v 1.3 2003/07/28 19:28:48 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -15,7 +16,7 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 char const * diagnostics_library_version(bool const cvs_version)
 {
     if(cvs_version)
-	return "$Id: version.cpp,v 1.2 2003/04/27 13:23:15 christian Exp $";
+	return "$Id: version.cpp,v 1.3 2003/07/28 19:28:48 christian Exp $";
     else
 	return "0.0.0";
 }

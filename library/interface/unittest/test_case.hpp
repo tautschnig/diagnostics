@@ -1,8 +1,9 @@
 /**
  * @file diagnostics/unittest/test_case.hpp
- * @brief [LEVEL: alpha] @ref Test_Case interface 
  *
- * $Id: test_case.hpp,v 1.17 2003/04/27 13:23:20 christian Exp $
+ * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Case interface 
+ *
+ * $Id: test_case.hpp,v 1.18 2003/07/28 19:28:55 christian Exp $
  * 
  * @author Christian Schallhart
  */

@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/throwing_block_annotation.hpp
  *
- * $Id: throwing_block_annotation.hpp,v 1.8 2003/07/13 22:10:46 christian Exp $
+ * $Id: throwing_block_annotation.hpp,v 1.9 2003/07/28 19:28:50 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -53,29 +53,30 @@
  * no log message is generated.
  *
  * If an exception e of type @a EXCEP occurs which does not satisfy @a
- * PRED, then a (@a LEVEL, @ref TYPE_WRONG_EXCEPTION, @a PRED_NAME(e), @a
+ * PRED, then a (@a LEVEL, @ref diagnostics::TYPE_WRONG_EXCEPTION, @a PRED_NAME(e), @a
  * PRED_WHAT(e) + " [does not satisfy " #PRED " ]") is logged.
  *
  * If an exception e of a type not being convertible to @a EXCEP but
- * of type @a BASE occurs, a (@a LEVEL, @ref TYPE_WRONG_EXCEPTION, @a
+ * of type @a BASE occurs, a (@a LEVEL, @ref diagnostics::TYPE_WRONG_EXCEPTION, @a
  * NAME(e) + " [expected " # @a EXCEP "]", @a WHAT(e)) message is
  * logged.
  *
  * If an exception e of a type not being convertible to @a EXCEP and
  * not convertible to @a BASE occurs, a (@a LEVEL, @ref
- * TYPE_WRONG_EXCEPTION, "Unknown Exception [expected " # @a EXCEP
+ * diagnostics::TYPE_WRONG_EXCEPTION, "Unknown Exception [expected " # @a EXCEP
  * "]", "") message is logged.
  *
- * If an exception e of type @ref Test_Exception is raised and @a
+ * If an exception e of type @ref
+ * diagnostics::unittest::Test_Exception is raised and @a
  * HANDLE_TE_EXLPLICITLY == 1) then a (@ a LEVEL, @ref
- * TYPE_WRONG_EXCEPTION, e.name() + "[exception " # @a EXCEP
- * "]",e.what()) message is logged.
+ * diagnostics::TYPE_WRONG_EXCEPTION, e.name() + "[exception " # @a
+ * EXCEP "]",e.what()) message is logged.
  *
  * In all three of the above cases, if @a RETHROW is true, the
  * exception is rethrown, elsewise it is dropped.
  *
  * If no exception is raised, then (@a LEVEL, @ref
- * TYPE_MISSING_EXCEPTION, # @a EXCEP, "") message is logged.
+ * diagnostics::TYPE_MISSING_EXCEPTION, # @a EXCEP, "") message is logged.
  *
  * @test library/internal/macros/throwing_block_annotation.t.cpp
  */

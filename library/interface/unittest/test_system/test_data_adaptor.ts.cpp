@@ -1,8 +1,10 @@
 /**
  * @file diagnostics/unittest/test_system/test_data_adaptor.ts.cpp
- * @brief [LEVEL: alpha] Implementation of the compliance test for @ref Test_Data_Adaptor
  *
- * $Id: test_data_adaptor.ts.cpp,v 1.6 2003/06/15 01:33:51 christian Exp $
+ * @brief [LEVEL: alpha] Implementation of the compliance test for
+ * @ref diagnostics::unittest::Test_Data_Adaptor
+ *
+ * $Id: test_data_adaptor.ts.cpp,v 1.7 2003/07/28 19:28:57 christian Exp $
  * 
  * @author Christian Schallhart
  */

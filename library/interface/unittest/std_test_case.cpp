@@ -1,8 +1,9 @@
 /**
  * @file library/interface/unittest/std_test_case.cpp
- * @brief [LEVEL: alpha] Implementation of @ref Std_Test_Case
  *
- * $Id: std_test_case.cpp,v 1.5 2003/05/16 12:05:43 christian Exp $
+ * @brief [LEVEL: alpha] Implementation of @ref diagnostics::unittest::Std_Test_Case
+ *
+ * $Id: std_test_case.cpp,v 1.6 2003/07/28 19:28:55 christian Exp $
  * 
  * @author Christian Schallhart
  */

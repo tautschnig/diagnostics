@@ -1,9 +1,9 @@
 /**
  * @file diagnostics/logger/intending_stream_logger.hpp
  *
- * @brief [LEVEL: pre-alpha] The @ref Intending_Stream_Logger class
+ * @brief [LEVEL: pre-alpha] The @ref diagnostics::Intending_Stream_Logger class
  *
- * $Id: intending_stream_logger.hpp,v 1.1 2003/07/28 14:51:01 christian Exp $
+ * $Id: intending_stream_logger.hpp,v 1.2 2003/07/28 19:28:49 christian Exp $
  *
  * @author Christian Schallhart
  */
