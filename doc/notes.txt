@@ -1,4 +1,7 @@
 
+add comments for DIAGNOSTICS_BASE_CLASS_INVARIANCE_ASSERT (in invariance_annotation, front_end, lib_front_end)
+   missing in test_front_end
+
 
 OK:
 
