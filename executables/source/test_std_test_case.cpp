@@ -1,8 +1,5 @@
 
-#include <diagnostics/configuration.hpp>
 #include <diagnostics/unittest.hpp>
-
-#include <diagnostics/unittest/test_case.hpp>
 
 #include "library/source/unittest/name_separators.hpp"
 
