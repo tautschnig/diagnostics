@@ -26,11 +26,15 @@ typedef enum {
     type_missing_exception=12,
 
     type_testcase_enter=13,
-    type_testcase_exit=14
+    type_testcase_exit=14,
+
+    type_log_open=15,
+    type_log_close=16
 } Type_t;
 
 
 inline char const * type_to_string(Type_t const type) 
+    throw()
 {
     char const * const type_map[]= 
 	{ "block_enter",
@@ -54,10 +58,13 @@ inline char const * type_to_string(Type_t const type)
 
 	  "testcase_enter",
 	  "testcase_exit",
+
+	  "log_open",
+	  "log_close",
  
           "unknown"};
 
-    return (type>type_testcase_exit ? type_map[type_testcase_exit+1] : type_map[type]);
+    return (type>type_log_close ? type_map[type_log_close+1] : type_map[type]);
 }
 
 

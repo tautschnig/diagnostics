@@ -53,8 +53,6 @@ public:
     inline ::std::string const & hostname()     const throw() { return m_hostname; }
 #endif
 
-    void print(::std::ostream & stream);
-
 private:
     Level_t m_level;
     Type_t m_type;

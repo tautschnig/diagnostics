@@ -13,9 +13,9 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 class Logging_Config
 {
 public:
-    static void register_Logger(Logger * const logger) 
+    static void register_logger(Logger * const logger) 
 	throw();
-    static void unregister_Logger(Logger * const logger) 
+    static void unregister_logger(Logger * const logger) 
 	throw();
 
     static void init()

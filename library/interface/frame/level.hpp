@@ -14,6 +14,7 @@ typedef enum {
 } Level_t;
 
 inline char const * level_to_string(Level_t const level) 
+    throw()
 {
     char const * const level_map[]= {"PRO","DEB","AUD","TES","UNK"};
     return (level>level_test ? level_map[level_test+1] : level_map[level]);
