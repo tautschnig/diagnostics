@@ -20,7 +20,7 @@ public:
 	throw();
 
 private:
-    ::std::ostream & p_stream;
+    ::std::ostream & m_stream;
 };
 
 
