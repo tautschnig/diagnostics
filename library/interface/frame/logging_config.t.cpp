@@ -2,7 +2,7 @@
  * @file library/interface/frame/logging_config.t.cpp
  * @brief [LEVEL: alpha] testing @ref Logging_Config
  *
- * $Id: logging_config.t.cpp,v 1.3 2003/04/27 13:23:15 christian Exp $
+ * $Id: logging_config.t.cpp,v 1.4 2003/05/07 22:41:59 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -138,6 +138,15 @@ TEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 
+TEST_SUITE_BEGIN;
+// must be first
+TEST_NORMAL_CASE1(&static_init,LEVEL_PROD,3,false);
+
+TEST_NORMAL_CASE(&register_unregister,LEVEL_PROD);
+TEST_ABNORMAL_CASE(&invalid_register_unregister,LEVEL_PROD);
+TEST_SUITE_END;
+
+
 DIAGNOSTICS_NAMESPACE_BEGIN; 
 void set_initial_loggers(::std::vector<Logger *> & loggers) 
 { 
@@ -148,21 +157,24 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 /**
- * @brief this is just sick. 
- * 
- * I used the macros to maintain consistency as well as possible with
- * an ordinary Test_Case. I believe it will survive the very next
- * versions. Sooner or later -- it will break.
+ * @brief manual start -- we mess around with the initial logger 
  */
 int main(int argc,char ** argv) 
 try 
-{
-    using namespace ::TEST_COMPONENT_NAMESPACE :: TEST_NAMESPACE :: TEST_COMPONENT_TEST_NAMESPACE;
-
-    TEST_INTERNAL_BUILD_TEST_SYSTEM("Logging_Config") ;
-    // must be first
-    TEST_NORMAL_CASE1(&static_init,LEVEL_PROD,3,false);
-    
-    TEST_NORMAL_CASE(&register_unregister,LEVEL_PROD);
-    TEST_ABNORMAL_CASE(&invalid_register_unregister,LEVEL_PROD);
-TEST_SUITE_END;
+   { 
+   ::diagnostics::unittest::Local_Test_System test_system(static_cast< ::diagnostics::Level_t>(DEBUG__LEVEL__), 
+                                                          argc,argv,"test/test.dat","test/result.log"); 
+   test_system.add(build_test_suite()); 
+   test_system.run(); 
+   return 0; 
+   } 
+catch(::diagnostics::unittest::Test_System_Exception & e) 
+{ 
+   ::std::cerr << "An Error occurred -- caught Test_System_Exception with what '" 
+               << e.what() 
+               << "'" << ::std::endl; 
+}
+catch(...) 
+{ 
+    ::std::cerr << "An Error occurred -- caught an unknown exception" << ::std::endl;
+}
