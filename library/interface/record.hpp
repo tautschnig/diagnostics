@@ -3,6 +3,8 @@
 #define DIAGNOSTICS__RECORD_HPP__INCLUDE_GUARD
 
 #include <diagnostics/config.hpp>
+#include <diagnostics/level.hpp>
+#include <diagnostics/type.hpp>
 
 #include <string>
 
@@ -13,36 +15,6 @@ class Record
 private:
     typedef Record Self;
 public:
-    typedef enum {
-	block_enter=0,
-	block_exit=1,
-
-	procedure_enter=2,
-	procedure_exit=3,
-
-	method_enter=4,
-	method_exit=5,
-
-	trace=6,
-	trace_binary=7,
-
-	failed_assertion=8,
-	
-	unexpected_exception=9,
-	wrong_exception=10,
-	
-	testcase_enter=11,
-	testcase_exit=12
-    } Type_t;
-
-    typedef enum {
-	production=0,
-	debug=1,
-	audit=2,
-	test=3
-    } Level_t;
-    
-
     Record(Level_t const level,
 	   Type_t const type,
 	   char const * const name,

@@ -1,5 +1,6 @@
 
 #include <diagnostics/logging_facility.hpp>
+#include <diagnostics/logging_config.hpp>
 #include <diagnostics/logger.hpp>
 #include <diagnostics/record.hpp>
 
@@ -21,8 +22,8 @@ private:
 	throw();
 
 public:
-    inline void log(Record::Level_t const level,
-		    Record::Type_t const type,
+    inline void log(Level_t const level,
+		    Type_t const type,
 		    char const * const name,
 		    char const * const what,
 		    char const * const include_Root,
@@ -67,7 +68,7 @@ Logging_Facility_Internal::Logging_Facility_Internal()
 {
     ACE_OS::hostname(m_hostname,m_hostname_max_len);
 
-    Logging_Facility::set_Initial_Logger(m_loggers);
+    Logging_Config::set_Initial_Logger(m_loggers);
 }
 
 #else 
@@ -75,13 +76,13 @@ Logging_Facility_Internal::Logging_Facility_Internal()
 Logging_Facility_Internal::Logging_Facility_Internal()
     throw() 
 {
-    Logging_Facility::set_Initial_Logger(m_loggers);
+    Logging_Config::set_Initial_Logger(m_loggers);
 }
 
 #endif
 
-void Logging_Facility_Internal::log(Record::Level_t const level,
-				    Record::Type_t const type,
+void Logging_Facility_Internal::log(Level_t const level,
+				    Type_t const type,
 				    char const * const name,
 				    char const * const what,
 				    char const * const include_Root,
@@ -173,14 +174,8 @@ Lock_Guard::Mutex_t* Lock_Guard::m_mutex=NULL;
 
 INTERNAL_NAMESPACE_END;
 
-
-
-
-
-
-
-void Logging_Facility::log(Record::Level_t const level,
-			   Record::Type_t const type,
+void Logging_Facility::log(Level_t const level,
+			   Type_t const type,
 			   char const * const name,
 			   char const * const what,
 			   char const * const include_Root,
@@ -199,7 +194,8 @@ void Logging_Facility::log(Record::Level_t const level,
 	(level,type,name,what,include_Root,file_Name,line);
 }
 
-void Logging_Facility::register_Logger(Logger * const logger)
+
+void Logging_Config::register_Logger(Logger * const logger)
     throw()
 {
 #if DIAGNOSTICS_USE_ACE == 1
@@ -212,7 +208,7 @@ void Logging_Facility::register_Logger(Logger * const logger)
     INTERNAL_NAMESPACE::Logging_Facility_Internal::instance()->register_Logger(logger);
 }
 
-void Logging_Facility::unregister_Logger(Logger * const logger)
+void Logging_Config::unregister_Logger(Logger * const logger)
     throw()
 {
 #if DIAGNOSTICS_USE_ACE == 1
@@ -225,7 +221,7 @@ void Logging_Facility::unregister_Logger(Logger * const logger)
 }
 
 
-void Logging_Facility::init()
+void Logging_Config::init()
     throw()
 {
 #if DIAGNOSTICS_USE_ACE == 1
