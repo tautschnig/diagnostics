@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/base.hpp
  *
- * $Id: base.hpp,v 1.11 2003/05/10 18:28:15 christian Exp $
+ * $Id: base.hpp,v 1.12 2003/05/11 12:43:44 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -315,39 +315,29 @@ class Class_Invariance_Guard
 {
    typedef void (CLASS::*Class_Invariance_t)() const;
 public:
-    Class_Invariance_Guard(CLASS const * const object,Class_Invariance_t const invariance);
-    ~Class_Invariance_Guard();
+   inline Class_Invariance_Guard(CLASS const * const object,Class_Invariance_t const invariance);
+   inline ~Class_Invariance_Guard();
+   inline void no_final_check() { m_final_check=false; }
     
 private:
     CLASS const & m_object;
     Class_Invariance_t const m_invariance;
+    bool m_final_check;
 };
 
 template<typename CLASS>
-Class_Invariance_Guard<CLASS>::Class_Invariance_Guard(CLASS const * const object,Class_Invariance_t const invariance) :
-    m_object(*object),
-    m_invariance(invariance)
+Class_Invariance_Guard<CLASS>::Class_Invariance_Guard(CLASS const * const object,Class_Invariance_t const invariance) 
+    : m_object(*object),
+      m_invariance(invariance),
+      m_final_check(true)
 {
     (m_object.*m_invariance)();
 }
 
 template<typename CLASS>
 Class_Invariance_Guard<CLASS>::~Class_Invariance_Guard()
-    try 
 {
-    (m_object.*m_invariance)();
-}
-catch(DIAGNOSTICS_EXCEPTION_TYPE & e) { 
-    DIAGNOSTICS_BASE_LOG(LEVEL_PROD, 
-			 TYPE_TRACE, 
-			 ::std::string("Class_Invariance_Guard Destructor caught: ") + DIAGNOSTICS_EXCEPTION_NAME(e),
-			 DIAGNOSTICS_EXCEPTION_WHAT(e)); 
-}
-catch(...){
-    DIAGNOSTICS_BASE_LOG(LEVEL_PROD,
-			 TYPE_TRACE,
-			 "Class_Invariance_Guard Destructor caught: Unknown Exception",
-			 "");
+    if(m_final_check) (m_object.*m_invariance)();
 }
 
 
@@ -359,11 +349,45 @@ DIAGNOSTICS_NAMESPACE_END;
  * context and has to refer to the current class. Self must have a
  * method void Self::m_class_invariance() const. This method must
  * implement the invariance check. A new block is opened.
+ *
+ * @attention If the block is left by an exception AND the invariance
+ * throws an exception, then the invariance's exception is logged with
+ * (LEVEL_TEST,TYPE_TRACE,NAME,WHAT), and is discared afterwards. The
+ * exception of the method is rethrown.  This might lead to
+ * counter-intuitive behaviors: Depending on whether an excpetion is
+ * thrown or not by the method, invariance violations lead to
+ * different behaviors. However, since invariance checking is used for
+ * mainly for debuging purposes, and any exception thrown by an
+ * invariance check is accompanied by a corresponding log-message,
+ * which indicates failure anyhow, this is acceptable.  BUT IT IS NOT
+ * ACCEPTABLE TO EXPOSE SUCH A BEHAVIOR TO A CLIENT OF A MODULE.
  */
 #define DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER \
           { ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Class_Invariance_Guard<Self> \
-	    internal__invariance_guard(this,&Self::m_class_invariance); { 
-#define DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT } }
+	    internal__invariance_guard(this,&Self::m_class_invariance); try { 
+#define DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT \
+          } \
+          catch(...) { \
+              internal__invariance_guard.no_final_check(); \
+	      try { \
+		  this->m_class_invariance(); \
+	      } \
+	      catch(DIAGNOSTICS_EXCEPTION_TYPE & e) { \
+		  DIAGNOSTICS_BASE_LOG(LEVEL_TEST, \
+				       TYPE_TRACE, \
+				       ::std::string("Exit by Exception -- Invariance violated: ") + DIAGNOSTICS_EXCEPTION_NAME(e), \
+				       DIAGNOSTICS_EXCEPTION_WHAT(e)); \
+	      } \
+	      catch(...){ \
+		  DIAGNOSTICS_BASE_LOG(LEVEL_TEST, \
+				       TYPE_TRACE, \
+				       "Exit by Exception -- Invariance violated: Unknown Exception", \
+				       ""); \
+	      } \
+	      throw; \
+	  } \
+	  } 
+
 
 
 #endif
