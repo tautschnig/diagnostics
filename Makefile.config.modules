@@ -1,0 +1,12 @@
+################################################################################
+#
+# MAKEFILE MODULE SETTING
+#
+################################################################################
+
+#DOXY_MACRO_PREDEFINED=DEBUG__LEVEL__=2  #DIAGNOSTICS_USE_ACE=1
+
+
+# Local Variables:
+# mode:makefile
+# End:
