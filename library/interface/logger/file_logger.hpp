@@ -17,7 +17,7 @@ class File_Logger :
 public:
     File_Logger(::std::string const & file_Name);
 private:
-    ofstream m_file_stream;
+    ::std::ofstream m_file_stream;
 };
 
 

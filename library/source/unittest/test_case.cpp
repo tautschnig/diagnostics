@@ -4,7 +4,7 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
-Test_Case::Test_Case(string const & name,
+Test_Case::Test_Case(::std::string const & name,
 		     int const timeout,
 		     Level_t const test_level,
 		     bool const is_rerunable) :

@@ -53,8 +53,8 @@ void Test_Controller::run(int const argc,
     ::std::vector< ::std::string> path;
     run(&test_suite,path, static_cast<Level_t>(DEBUG__LEVEL__) );
 
-    result_log_stream << "COUNT " << test_logger.test_case_count() << endl 
-		      << "FAILURE "  << test_logger.failed_test_case_count() << endl;
+    result_log_stream << "COUNT " << test_logger.test_case_count() << ::std::endl 
+		      << "FAILURE "  << test_logger.failed_test_case_count() << ::std::endl;
     
     Logging_Config::unregister_Logger(&test_logger);
 }

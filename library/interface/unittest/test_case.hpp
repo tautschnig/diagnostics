@@ -17,7 +17,7 @@ UNITTEST_NAMESPACE_BEGIN;
 class Test_Case
 {
 protected:
-    Test_Case(string const & name,
+    Test_Case(::std::string const & name,
 	      int const timeout,
 	      Level_t const test_level,
 	      bool const is_rerunable);
@@ -28,10 +28,10 @@ public:
     virtual void run(Test_Data & test_data) const=0;
 
 
-    string const & name() const throw()          { return m_name; }
-    int            timeout() const throw()       { return m_timeout; }
-    Level_t        test_level() const throw()    { return m_test_level; }
-    bool           is_rerunable()  const throw() { return m_is_rerunable; }
+    ::std::string const & name() const throw()          { return m_name; }
+    int                   timeout() const throw()       { return m_timeout; }
+    Level_t               test_level() const throw()    { return m_test_level; }
+    bool                  is_rerunable()  const throw() { return m_is_rerunable; }
 private:
     ::std::string const m_name;
     int const m_timeout;

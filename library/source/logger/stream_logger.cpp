@@ -58,7 +58,7 @@ void Stream_Logger::log(Record const & record)
 	     << record.usec() << " " 
 	     << record.hostname()
 #endif
-	     << endl;
+	     << ::std::endl;
     
 
 }
