@@ -9,6 +9,7 @@ TEST_NAMESPACE_BEGIN;
 
 Dummy_Test_Data::Dummy_Test_Data()
 {
+    // be aware: Test_Cases depend on exactly this content...
     m_data["1"]="A";
     m_data["2"]="B";
     m_data["3"]="C";
