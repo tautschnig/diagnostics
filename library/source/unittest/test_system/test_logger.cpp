@@ -16,6 +16,8 @@ Test_Logger::Test_Logger(Level_t const level,
     : m_level(level),
       m_test_run_results(test_run_results)
 {
+    if(level==LEVEL_TEST) throw Test_System_Exception("level!=LEVEL_TEST failed");
+    
     m_test_run_results.push_back(Test_Run_Result());
     m_test_run_results.back().level(m_level);
 }
@@ -23,6 +25,14 @@ Test_Logger::Test_Logger(Level_t const level,
 Test_Logger::~Test_Logger()
 {
 }
+
+Test_Logger::Abstract_State_t Test_Logger::abstract_state() const
+{
+    return (m_test_run_results.back().abstract_state()==Test_Run_Result::STATE_INCOMPLETE) 
+	? STATE_ACTIVE
+	: STATE_PASSIVE;
+}
+
 
 void Test_Logger::log(Record const & record)
 {
