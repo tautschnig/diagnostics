@@ -19,6 +19,25 @@ void Test_Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
 }
     
 
+void Test_Test_Suite_Traversal::enter_hook(Test_Suite const & test_suite,
+					   ::std::string const & mask,
+					   Level_t const level)
+{
+    m_stream << "ENTER: " << mask << " " 
+	     << level_to_string(level)
+	     << ::std::endl;
+}
+
+void Test_Test_Suite_Traversal::exit_hook(Test_Suite const & test_suite,
+					  ::std::string const & mask,
+					  Level_t const level)
+{
+    m_stream << "EXIT: " << mask << " " 
+	     << level_to_string(level)
+	     << ::std::endl;
+}
+
+
 void Test_Test_Suite_Traversal::visit_hook(Test_Suite const & test_suite,
 					   Path_t const & path,
 					   Level_t const level)

@@ -22,11 +22,19 @@ class Test_Test_Suite_Traversal :
 public:
     Test_Test_Suite_Traversal(::std::ostream & stream);
     
-    virtual void traverse(Test_Suite const & test_suite,
-			  ::std::string mask,
-			  Level_t const level);
+    void traverse(Test_Suite const & test_suite,
+		  ::std::string mask,
+		  Level_t const level);
 
 protected:
+    virtual void enter_hook(Test_Suite const & test_suite,
+			    ::std::string const & mask,
+			    Level_t const level);
+
+    virtual void exit_hook(Test_Suite const & test_suite,
+			   ::std::string const & mask,
+			    Level_t const level);
+
     virtual void visit_hook(Test_Suite const & test_suite,
 			    Path_t const & path,
 			    Level_t const level);
