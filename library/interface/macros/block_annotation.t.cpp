@@ -3,7 +3,7 @@
  * [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_BLOCK_EXIT
  *
- * $Id: block_annotation.t.cpp,v 1.2 2003/05/17 23:36:45 christian Exp $
+ * $Id: block_annotation.t.cpp,v 1.3 2003/05/18 14:20:38 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -62,8 +62,9 @@ void block_guard(Test_Data & data)
     Logging_Config::unregister_logger(logger);
 
     // checking
-    Iter_t current(records.begin()+1); // skip LOG_OPEN
-
+    Iter_t current(records.begin()); 
+    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN);
+    ++current;
 
     TEST_ASSERT_RECORD(LEVEL_PROD,TYPE_TRACE,"name","what","base","file",1);
     ++current;
@@ -84,8 +85,8 @@ void block_guard(Test_Data & data)
     TEST_ASSERT_RECORD(LEVEL_PROD,TYPE_TRACE_BINARY,"name","what","base","file",1);
     ++current;
 
-    TEST_ASSERT(Test_Exception,current+1==records.end()); // skip LOG_CLOSE
-    	    
+    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE);
+    TEST_ASSERT(Test_Exception,current+1==records.end()); 
     delete logger;
 
 }
@@ -110,8 +111,9 @@ void block_enter_exit(Test_Data & data)
     Logging_Config::unregister_logger(logger);
 
     // checking
-    Iter_t current(records.begin()+1); // skip LOG_OPEN
-
+    Iter_t current(records.begin()); 
+    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN);
+    ++current;
 
     TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_BLOCK_ENTER,"name","what");
     ++current;
@@ -123,7 +125,8 @@ void block_enter_exit(Test_Data & data)
     ++current;
 
 
-    TEST_ASSERT(Test_Exception,current+1==records.end()); // skip LOG_CLOSE
+    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE);
+    TEST_ASSERT(Test_Exception,current+1==records.end()); 
     	    
     delete logger;
 
