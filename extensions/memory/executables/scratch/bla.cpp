@@ -93,6 +93,20 @@ int main()
     TEST_MEMORY_LOG_BALANCE;
     TEST_MEMORY_ASSERT_BALANCE;
     TEST_MEMORY_ANALYSIS_EXIT;
+
+    TEST_TRACE("*******************************","");
+
+    TEST_MEMORY_LOG_ENTER;
+    TEST_MEMORY_BALANCE_ENTER;
+
+    TEST_TRACE("hola",to_string(1));
+    
+
+    TEST_MEMORY_BALANCE_EXIT;
+    TEST_MEMORY_LOG_EXIT;
+
+
+
     
     return 0;
 }

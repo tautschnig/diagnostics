@@ -13,6 +13,16 @@ OK:
   //   --> usage taught me that it was a bad idea to supplement ::diagnostics for level and type parameters.
 
 
+
+  --> provide _GUARD macros in addition to the _ENTER/_EXIT macors
+
+  --> add a user integral field to the record
+        --> rethink the current concept of the record.
+            users need user fields. All be to_string? Or is a 
+            single integral field just fine? 
+  
+
+
   -- complete walk through -- every file in library/interface
 
   -- clean up Local_Test_System_Implementation or provide a better implementation
