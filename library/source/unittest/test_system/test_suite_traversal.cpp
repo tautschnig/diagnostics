@@ -25,7 +25,7 @@ void Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
 				    Level_t const level)
 {
     // must begin with a '/' (DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR)
-    if(mask[0]!='/') 
+    if(mask.find(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR)!=0) 
 	throw Test_System_Exception("The mask must start with a '" 
 				    DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "'");
     // is not allowed to conatain '//' (DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR)

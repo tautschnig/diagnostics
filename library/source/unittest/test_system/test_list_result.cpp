@@ -1,6 +1,10 @@
 
 #include <diagnostics/unittest/test_system/test_list_result.hpp>
 
+#include <diagnostics/unittest/test_exception.hpp>
+
+#include "library/source/unittest/name_separators.hpp"
+
 #include <iomanip>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -19,15 +23,19 @@ Test_List_Result::Test_List_Result(::std::string const & path,
 	       |(is_testable_at_debug ? (1<<LEVEL_DEBUG) : 0)
 	       |(is_testable_at_audit ? (1<<LEVEL_AUDIT) : 0))
 {
+    if(!internal::path_adheres_convention(m_test_case_path))
+	throw Test_System_Exception("path does not follow the conventions: '" + path + "'");
+    if(m_timeout<0)
+	throw Test_System_Exception("timeout < 0");
 }
 
 
 
 
 Test_List_Result::Test_List_Result() 
-    : m_test_case_path(),
+    : m_test_case_path(""),
       m_timeout(0),
-      m_is_rerunable(0),
+      m_is_rerunable(false),
       m_levels(0)
 {
 }
@@ -39,6 +47,14 @@ Test_List_Result::Test_List_Result(Self const & other)
       m_levels(other.m_levels)
 {
 }
+
+bool Test_List_Result::is_testable_at(Level_t const level) const 
+{
+    if(level==LEVEL_TEST) 
+	throw Test_System_Exception("level is not allowed to be set to LEVEL_TEST");
+    return (1<<level)&m_levels; 
+}
+
 
 Test_List_Result & Test_List_Result::operator=(Self const & other) 
 {

@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_list_result.hpp
  * @brief [LEVEL: alpha] Test_List_Result class
  *
- * $Id: test_list_result.hpp,v 1.7 2003/04/23 20:58:24 christian Exp $
+ * $Id: test_list_result.hpp,v 1.8 2003/04/25 20:27:48 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -53,16 +53,24 @@ private:
      */
 public:
     /**
+     * @brief default cstr -- mainly for stl-container
+     *
+     * @post test_case_path()=="" [note: you cannot use such a path with the assembly-cstr]
+     * @post timeout()==0
+     * @post is_rerunable()==false
+     * @post is_testable_at(XYZ)==false
+     *
      * @throw never
      */
     Test_List_Result();
 
     /**
-     * @throw never (that this method never throws might be
-     * controversial -- no check for timeout>=0 or that the name
-     * complies to the naming conventions -- however, this record
-     * primarily constructed by the @ref List_Test_Suite_Traversal,
-     * and thus the additional check appears to be unnecessary).
+     * @brief assembly-cstr
+     *
+     * @pre @ref path_adheres_convention(@a path)==true
+     * @pre timeout>=0
+     *
+     * @throw Test_System_Exception the preconditions are not met
      */
     Test_List_Result(::std::string const & path,
 		     int const timeout,
@@ -129,9 +137,12 @@ public:
     /**
      * @brief whether the @ref Test_Case is supposed to succeed at build level @a level.
      *
-     * @throw never
+     * @pre @a level != @ref LEVEL_TEST
+     *
+     * @throw @ref Test_System_Exception if the precondition is not met
      */
-    inline bool is_testable_at(Level_t const level) const { return (1<<level)&m_levels; }
+    bool is_testable_at(Level_t const level) const;
+
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////
