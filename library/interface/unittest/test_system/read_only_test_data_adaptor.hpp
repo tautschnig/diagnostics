@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/read_only_test_data_adaptor.hpp
  * @brief [LEVEL: alpha] @ref Read_Only_Test_Data_Adaptor class
  *
- * $Id: read_only_test_data_adaptor.hpp,v 1.2 2003/04/28 18:27:12 christian Exp $
+ * $Id: read_only_test_data_adaptor.hpp,v 1.3 2003/04/30 12:58:47 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -30,6 +30,26 @@ UNITTEST_NAMESPACE_BEGIN;
 class Read_Only_Test_Data_Adaptor :
     public Test_Data_Adaptor
 {
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Types
+     * @{
+     */
+private:
+    typedef Read_Only_Test_Data_Adaptor Self;
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Disabled Creation
+     * @{
+     */
+private:
+    Read_Only_Test_Data_Adaptor(Self const & other);
+    Self & operator=(Self const & other);
+
+    // @}
+
     ////////////////////////////////////////////////////////////////////////////////
     /**
      * @name Creation
@@ -66,7 +86,7 @@ public:
     virtual ::std::string const & get(::std::string const & id) const;
 
     /**
-     * @brief returns backend().compare(@a id, @a data)
+     * @brief returns backend().get_entry(@a id) == @a data
      *
      * @pre backend()!=NULL
      * @pre backend().exists_entry(@a id)

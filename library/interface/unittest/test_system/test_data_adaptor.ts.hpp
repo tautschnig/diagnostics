@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_data_adaptor.ts.hpp
  * @brief [LEVEL: alpha] compliance test for @ref Test_Data_Adaptor
  *
- * $Id: test_data_adaptor.ts.hpp,v 1.1 2003/04/27 13:23:23 christian Exp $
+ * $Id: test_data_adaptor.ts.hpp,v 1.2 2003/04/30 12:58:47 christian Exp $
  * 
  * @author Christian Schallhart
  * 
@@ -21,8 +21,34 @@ UNITTEST_NAMESPACE_BEGIN;
 // diagnostics/unittest/test_system/test_data_adaptor.hpp
 class Test_Data_Adaptor;
 
-TEST_NAMESPACE_BEGIN;
+// used in the interface by reference
+// diagnostics/unittest/test_data.hpp
+class Test_Data;
 
+
+TEST_NAMESPACE_BEGIN;
+/**
+ * @brief Compliance test for @ref Test_Data_Adaptor 
+ */
+class Test_Data_Adaptor_Compliance
+{
+private:
+    typedef Test_Data_Adaptor_Compliance Self;
+public:
+    /**
+     * @brief does not take ownership of @a adaptor
+     *
+     * @pre @a adaptor.backend()==NULL
+     */
+    Test_Data_Adaptor_Compliance(Test_Data_Adaptor * const adaptor);
+
+    Test_Data_Adaptor_Compliance(Self const &);
+    Self & operator=(Self const &);
+
+    void operator()(Test_Data & test_data) const;
+private:
+    Test_Data_Adaptor * m_adaptor;
+};
 
 
 TEST_NAMESPACE_END;

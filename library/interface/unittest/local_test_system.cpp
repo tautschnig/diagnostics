@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref Local_Test_System Class
  *
- * $Id: local_test_system.cpp,v 1.4 2003/04/27 23:50:43 christian Exp $
+ * $Id: local_test_system.cpp,v 1.5 2003/04/30 12:58:46 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -20,7 +20,7 @@
 #include <diagnostics/unittest/test_system/test_run_result.hpp>
 
 #include "library/source/unittest/test_data_handling/file_test_data_source.hpp"
-#include "library/source/unittest/test_data_handling/stdio_interactive_test_data_adaptor.hpp"
+#include <diagnostics/unittest/test_system/stdio_interactive_test_data_adaptor.hpp>
 
 #include "library/source/util/from_string.hpp"
 

@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_data_source.hpp
  * @brief [LEVEL: alpha] @ref Test_Data_Source interface
  *
- * $Id: test_data_source.hpp,v 1.7 2003/04/27 23:51:08 christian Exp $
+ * $Id: test_data_source.hpp,v 1.8 2003/04/30 12:58:47 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -56,8 +56,7 @@ public:
      * is unable to serve the request, e.g., it is not initialized
      * properly.
      */
-    virtual bool exists_entry(::std::string const & id) const 
-	=0;
+    virtual bool exists_entry(::std::string const & id) const =0;
 
     /**
      * @brief retuns the entry with @a id 
@@ -67,8 +66,7 @@ public:
      * properly.
      * @throw Test_System_Exception if no entry with @a id exists.
      */
-    virtual ::std::string const & get_entry(::std::string const & id) const 
-	=0;
+    virtual ::std::string const & get_entry(::std::string const & id) const =0;
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////
@@ -84,8 +82,7 @@ public:
      * is unable to server the request, e.g., it is not initialized
      * properly or it is read-only.
      */
-    virtual void set_entry(::std::string const & id, ::std::string const & value) 
-	=0;
+    virtual void set_entry(::std::string const & id, ::std::string const & value) =0;
     //@}
 };
 

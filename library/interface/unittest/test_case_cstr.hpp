@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: pre-alpha] Macros to construct Test_Suites. 
  *
- * $Id: test_case_cstr.hpp,v 1.13 2003/04/27 13:23:20 christian Exp $
+ * $Id: test_case_cstr.hpp,v 1.14 2003/04/30 12:58:46 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -114,6 +114,7 @@ try \
    { \
    ::diagnostics::Logging_Config::init(); \
    TEST_INTERNAL_BUILD_TEST_SYSTEM(TEST_INTERNAL_TO_STRING(TEST_COMPONENT_NAME)); \
+   using namespace :: TEST_COMPONENT_NAMESPACE; \
    using namespace :: TEST_COMPONENT_NAMESPACE :: TEST_NAMESPACE; \
    using namespace :: TEST_COMPONENT_NAMESPACE :: TEST_NAMESPACE :: TEST_COMPONENT_TEST_NAMESPACE
 
