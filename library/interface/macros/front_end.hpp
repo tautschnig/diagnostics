@@ -1,13 +1,14 @@
 /**
  * @file diagnostics/marcos/front_end.hpp
  *
- * $Id: front_end.hpp,v 1.6 2003/05/17 23:36:47 christian Exp $
+ * $Id: front_end.hpp,v 1.7 2003/05/18 15:56:12 christian Exp $
  *
  * @author Christian Schallhart
  *
  * @brief [LEVEL: alpha] Conditional Macros for logging and debuging
- * specific for a library. This file is meant as a template -- copy
- * it, and replace LIB_ by XXX_ if your lib is named XXX. 
+ * specific for a library. This file is meant as a quick interface --
+ * a library should come with its own front-end, such that it can be
+ * used at a specific build level and with a specific configuration.
  */
 #ifndef DIAGNOSTICS__MACROS__FRONT_END__INCLUDE_GUARD
 #define DIAGNOSTICS__MACROS__FRONT_END__INCLUDE_GUARD
@@ -16,7 +17,6 @@
 #include <diagnostics/macros/assert_annotation.hpp>
 #include <diagnostics/macros/block_annotation.hpp>
 #include <diagnostics/macros/invariance_annotation.hpp>
-#include <diagnostics/macros/throwing_block_annotation.hpp>
 #include <diagnostics/macros/exceptionless_block_annotation.hpp>
 
 #ifndef DIAGNOSTICS_DEBUG__LEVEL__

@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/lib_front_end.hpp
  *
- * $Id: lib_front_end.hpp,v 1.3 2003/05/17 23:47:49 christian Exp $
+ * $Id: lib_front_end.hpp,v 1.4 2003/05/18 15:56:12 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -16,7 +16,6 @@
 #include <diagnostics/macros/assert_annotation.hpp>
 #include <diagnostics/macros/block_annotation.hpp>
 #include <diagnostics/macros/invariance_annotation.hpp>
-#include <diagnostics/macros/throwing_block_annotation.hpp>
 #include <diagnostics/macros/exceptionless_block_annotation.hpp>
 
 #ifndef XXX_DEBUG__LEVEL__
