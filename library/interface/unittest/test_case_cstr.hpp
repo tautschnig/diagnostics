@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: pre-alpha] Macros to construct Test_Suites. 
  *
- * $Id: test_case_cstr.hpp,v 1.21 2003/08/23 14:44:25 christian Exp $
+ * $Id: test_case_cstr.hpp,v 1.22 2003/10/13 17:35:25 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -101,6 +101,10 @@
  * NAME the name of the root Test_Suite.
  */
 #define TEST_SUITE_BEGIN \
+   namespace TEST_COMPONENT_NAMESPACE { \
+   namespace TEST_NAMESPACE { \
+   namespace TEST_COMPONENT_TEST_NAMESPACE { } } } \
+\
 ::diagnostics::unittest::Test_Suite* build_test_suite() \
 { \
    TEST_BUILD_TEST_SYSTEM(TEST_INTERNAL_TO_STRING(TEST_COMPONENT_NAME)); \
