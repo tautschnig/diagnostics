@@ -1,0 +1,50 @@
+/**
+ * @file library/interface/unittest/test_case_cstr.cpp
+ * @brief [LEVEL: alpha] implementation @ref Test_Case_Cstr interface 
+ *
+ * $Id: test_case_cstr.cpp,v 1.1 2003/05/08 14:02:58 christian Exp $
+ * 
+ * @author Christian Schallhart
+ */
+
+#include <diagnostics/unittest/test_case_cstr.hpp>
+
+#include <diagnostics/logger/file_logger.hpp>
+#include <diagnostics/unittest/local_test_system.hpp>
+#include <diagnostics/unittest/test_exception.hpp>
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+INTERNAL_NAMESPACE_BEGIN;
+
+void test_case_cstr_set_initial_loggers(::std::vector<Logger *> & loggers) 
+{ 
+    loggers.push_back(new File_Logger("test/diagnostic.log")); 
+} 
+
+
+int test_case_cstr_main(int argc,char ** argv,int const debug_level,Test_Suite *const suite)
+try 
+   { 
+       Local_Test_System test_system(static_cast<Level_t>(debug_level), 
+				     argc,argv,"test/test.dat","test/result.log"); 
+       test_system.add(suite); 
+       test_system.run(); 
+       return 0; 
+   } 
+catch(::diagnostics::unittest::Test_System_Exception & e) 
+{ 
+    ::std::cerr << "An Error occurred -- caught Test_System_Exception with what '" 
+		<< e.what() 
+		<< "'" << ::std::endl; 
+    return -1;
+}
+catch(...) 
+{ 
+    ::std::cerr << "An Error occurred -- caught an unknown exception" << ::std::endl; 
+    return -1;
+}
+
+INTERNAL_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
