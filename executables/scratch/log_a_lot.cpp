@@ -9,7 +9,7 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 void set_initial_loggers(::std::vector<Logger *> & loggers)
 {
-    loggers.push_back(new File_Logger("a.lot"));
+    loggers.push_back(new File_Logger("test/scratch/a.lot"));
 }
 DIAGNOSTICS_NAMESPACE_END;
 
@@ -22,7 +22,7 @@ int main()
 {
     Logging_Config::init();
 
-    for(int i=0;i<1024;++i)
+    for(int i=0;i<1024*1024;++i)
 	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_TRACE,"xxx","YY");
     return 0;
 }
