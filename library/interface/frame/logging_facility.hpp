@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] The @ref Logging_Facility facade
  *
- * $Id: logging_facility.hpp,v 1.8 2003/04/23 23:19:20 christian Exp $
+ * $Id: logging_facility.hpp,v 1.9 2003/04/23 23:54:47 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -11,8 +11,6 @@
 
 #ifndef DIAGNOSTICS__FRAME__LOGGING_FACILITY_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__FRAME__LOGGING_FACILITY_HPP__INCLUDE_GUARD
-
-#include <diagnostics/frame/namespace.hpp>
 
 // used in the interface by value
 #include <diagnostics/frame/level.hpp>
