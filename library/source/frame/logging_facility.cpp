@@ -10,7 +10,7 @@
 #endif
 
 #include <vector>
-
+#include <iostream>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
@@ -187,6 +187,7 @@ INTERNAL_NAMESPACE_END;
 #  define DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD ((void)0)
 #endif
 
+////////////////////////////////////////////////////////////////////////////////
 
 void Logging_Facility::log(Level_t const level,
 			   Type_t const type,
@@ -202,6 +203,24 @@ void Logging_Facility::log(Level_t const level,
 	(level,type,name,what,base_File_Name,file_Name,line);
 }
 
+
+void Logging_Facility::panic_log(::std::string const & name,
+				 ::std::string const & what,
+				 char const * const base_File_Name,
+				 char const * const file_Name,
+				 int const line) 
+    throw()
+{
+    ::std::cerr << "PANIC LOG: " 
+		<< name << " " 
+		<< what << " [ " 
+		<< base_File_Name << " "
+		<< file_Name << " "
+		<< line << " ]" 
+		<< ::std::endl;
+}
+
+////////////////////////////////////////////////////////////////////////////////
 
 void Logging_Config::register_Logger(Logger * const logger)
     throw()
@@ -224,6 +243,8 @@ void Logging_Config::init()
     DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD;
     INTERNAL_NAMESPACE::Logging_Facility_Internal::instance();
 }
+
+
 
     
 

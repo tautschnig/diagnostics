@@ -7,6 +7,7 @@
 #include <diagnostics/frame/type.hpp>
 
 #include <string>
+#include <iostream>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
@@ -51,6 +52,8 @@ public:
     inline Usec_t                usec()         const throw() { return m_usec; }
     inline ::std::string const & hostname()     const throw() { return m_hostname; }
 #endif
+
+    void print(::std::ostream & stream);
 
 private:
     Level_t m_level;

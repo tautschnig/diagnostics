@@ -21,6 +21,13 @@ public:
 		    char const * const file_Name,
 		    int const line) 
 	throw();
+
+    static void panic_log(::std::string const & name,
+			  ::std::string const & what,
+			  char const * const base_File_Name,
+			  char const * const file_Name,
+			  int const line) 
+	throw();
 };
 
 
