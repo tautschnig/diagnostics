@@ -17,8 +17,8 @@ void* operator new(::std::size_t const len)
 void operator delete(void * const p,::std::size_t const len) 
 { 
     if(p==NULL) return;
-    ::diagnostics::memory::Allocation_Database::register_deallocation(p);
-    free(p); 
+    if(::diagnostics::memory::Allocation_Database::register_deallocation(p))
+	free(p); 
 }
 void operator delete(void * const p) 
     throw()

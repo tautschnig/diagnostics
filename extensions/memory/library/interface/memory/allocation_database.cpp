@@ -61,22 +61,26 @@ public:
 		       + " block.size=" + to_string(len)
 		       + " block.tick=" + to_string(m_creation_tick));
     }
-    inline void register_deallocation(void * const p) 
+    inline bool register_deallocation(void * const p) 
     {
 	Allocations_t::iterator const pos(m_allocations.find(p));
-	if(pos==m_allocations.end()) 
+	if(pos==m_allocations.end()) {
 	    MEMORY_LOG(TYPE_FAILED_ASSERTION,
-		      "error=\"Memory_Unknown_Block_Deallocation\" "
-		      "block.address=" + to_string(p));
-	else {
-	    m_size-=pos->second.m_len;
-	    if(m_log_nesting!=0)
-		MEMORY_LOG(TYPE_TRACE,"type=\"Memory_Deallocation\" "
-			   "block.address=" + to_string(p)
-			   + " block.size=" + to_string(pos->second.m_len)
-			   + " block.tick=" + to_string(pos->second.m_creation_tick));
-	    m_allocations.erase(pos);
+		       "error=\"Memory_Unknown_Block_Deallocation\" "
+		       "block.address=" + to_string(p));
+	    return false;
 	}
+
+	// we know the block
+	m_size-=pos->second.m_len;
+	if(m_log_nesting!=0)
+	    MEMORY_LOG(TYPE_TRACE,"type=\"Memory_Deallocation\" "
+		       "block.address=" + to_string(p)
+		       + " block.size=" + to_string(pos->second.m_len)
+		       + " block.tick=" + to_string(pos->second.m_creation_tick));
+	m_allocations.erase(pos);
+	
+	return true;
     }
 
     inline void balance(::std::size_t & size,
@@ -101,6 +105,22 @@ public:
 	    }
 	}
     }
+
+
+    inline Tick_t * unallocated_blocks(Tick_t const start_from,Tick_t * b, Tick_t * const e)
+    {
+	Allocations_t::const_iterator begin(m_allocations.begin());
+	Allocations_t::const_iterator const end(m_allocations.end());
+	for(;begin!=end;++begin) {
+	    if(start_from<=begin->second.m_creation_tick) {
+		*b=begin->second.m_creation_tick;
+		++b;
+		if(b==e) return b;
+	    }
+	}
+	return b;
+    }
+
 
     inline void reset()
     {
@@ -147,12 +167,13 @@ void Allocation_Database::register_allocation(void* const p, ::std::size_t const
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_EXIT;
 }
 
-void Allocation_Database::register_deallocation(void* const p) 
+bool Allocation_Database::register_deallocation(void* const p) 
 {
-    if(Allocation_Database_Implementation::m_check_nesting==0) return;
+    if(Allocation_Database_Implementation::m_check_nesting==0) return true;
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_ENTER;
-    Allocation_Database_Implementation::instance()->register_deallocation(p);
+    return Allocation_Database_Implementation::instance()->register_deallocation(p);
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_EXIT;
+    return true;
 }
 
 void Allocation_Database::balance(Tick_t const start_from,
@@ -163,6 +184,16 @@ void Allocation_Database::balance(Tick_t const start_from,
     Allocation_Database_Implementation::instance()->balance(start_from,size,number);
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
 }
+
+Tick_t * Allocation_Database::unallocated_blocks(Tick_t const start_from,
+					       Tick_t * const b,
+					       Tick_t * const e)
+{
+    DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER;
+    return Allocation_Database_Implementation::instance()->unallocated_blocks(start_from,b,e);
+    DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
+}
+
 
 void Allocation_Database::balance(::std::size_t & size,
 				  Tick_t & number)

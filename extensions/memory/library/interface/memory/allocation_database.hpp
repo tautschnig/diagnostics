@@ -16,9 +16,11 @@ public:
     static void register_allocation(void* const p, ::std::size_t const len);
 
     /**
-     * @brief register a deallocation-call
+     * @brief register a deallocation-call. Returns true if the block
+     * should be deallocated. At the moment, it returns false, if it
+     * does not know the block, thus it could be a double-deallocation.
      */
-    static void register_deallocation(void* const p);
+    static bool register_deallocation(void* const p);
 
     /**
      * @brief reset the complete database
@@ -66,6 +68,10 @@ public:
      */
     static void balance(::std::size_t & size,
 			Tick_t & number);
+
+    static Tick_t* unallocated_blocks(Tick_t const start_from,
+				      Tick_t * const b,
+				      Tick_t * const e);
 };
 
 

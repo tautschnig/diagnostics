@@ -9,6 +9,8 @@
 
 #include <diagnostics/unittest/test_system/internal_code_guard.hpp>
 
+#include <algorithm>
+
 UNNAMED_NAMESPACE_BEGIN;
 
 char const * block_name(bool const log,bool const check)
@@ -92,6 +94,23 @@ void Allocation_Balance_Guard_Base::assert_balance(Level_t const level,int const
 	     0,
 	     "error.name=\"Memory_Leak\" leaked.bytes="+
 	     to_string(size) + " leaked.blocks=" + to_string(number),
+	     m_base_file_name,
+	     m_file_name,
+	     line);
+	Tick_t ticks[128];
+	Tick_t * ticks_begin(ticks);
+	Tick_t * const ticks_end(Allocation_Database::unallocated_blocks(m_creation_tick,ticks,ticks+128));
+	::std::sort(ticks_begin,ticks_end);
+	::std::string tick_report("Leaked Ticks:");
+	for(;ticks_begin!=ticks_end;++ticks_begin){
+	    tick_report+=' ';
+	    tick_report+=to_string(*ticks_begin);
+	}
+	Logging_Facility::log
+	    (level,
+	     TYPE_TRACE,
+	     0,
+	     tick_report,
 	     m_base_file_name,
 	     m_file_name,
 	     line);
