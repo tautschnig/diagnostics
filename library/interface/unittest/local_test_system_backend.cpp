@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref Local_Test_System_Backend
  *
- * $Id: local_test_system_backend.cpp,v 1.3 2003/05/20 22:54:29 christian Exp $
+ * $Id: local_test_system_backend.cpp,v 1.4 2003/05/21 11:37:14 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -17,6 +17,7 @@
 #include <diagnostics/unittest/test_exception.hpp>
 
 #include <diagnostics/unittest/test_system/local_test_system.hpp>
+#include <diagnostics/unittest/test_system/test_logger_wrapper.hpp>
 
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -24,7 +25,9 @@ UNITTEST_NAMESPACE_BEGIN;
 
 void Local_Test_System_Backend::set_initial_loggers(::std::vector<Logger *> & loggers) 
 { 
-    loggers.push_back(new File_Logger("test/diagnostic.log")); 
+    Test_Logger_Wrapper * const wrapper(new Test_Logger_Wrapper);
+    wrapper->attach(new File_Logger("test/diagnostic.log"));
+    loggers.push_back(wrapper); 
 } 
 
 
