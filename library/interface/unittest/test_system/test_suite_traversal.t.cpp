@@ -2,7 +2,7 @@
  * @file executables/unittest/unittest/test_system/test_suite_traversal.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Suite_Traversal
  *
- * $Id: test_suite_traversal.t.cpp,v 1.1 2003/04/26 13:41:25 christian Exp $
+ * $Id: test_suite_traversal.t.cpp,v 1.2 2003/04/26 16:31:56 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -12,8 +12,8 @@
 
 #include <diagnostics/unittest/test_system/test_suite_traversal.hpp>
 
-#include "executables/util/test_test_suite_traversal.hpp"
-#include "executables/util/test_suites.hpp"
+#include "library/source/util/test_test_suite_traversal.ts.hpp"
+#include "library/source/util/test_suites.ts.hpp"
 
 #include "library/source/unittest/name_separators.hpp"
 

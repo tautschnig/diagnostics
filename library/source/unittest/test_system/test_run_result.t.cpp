@@ -2,7 +2,7 @@
  * @file executables/unittest/unittest/test_system/test_run_result.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Run_Result
  *
- * $Id: test_run_result.t.cpp,v 1.1 2003/04/26 13:41:27 christian Exp $
+ * $Id: test_run_result.t.cpp,v 1.2 2003/04/26 16:31:57 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -10,7 +10,7 @@
 
 #include <diagnostics/unittest/test_system/test_run_result.hpp>
 
-#include "executables/util/record_vectors.hpp"
+#include "library/source/util/record_vectors.ts.hpp"
 
 #include "library/source/util/to_string.hpp"
 

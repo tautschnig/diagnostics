@@ -2,7 +2,7 @@
  * @file executables/unittest/frame/logging_config.t.cpp
  * @brief [LEVEL: alpha] testing @ref Logging_Config
  *
- * $Id: logging_config.t.cpp,v 1.1 2003/04/26 13:41:23 christian Exp $
+ * $Id: logging_config.t.cpp,v 1.2 2003/04/26 16:31:50 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -15,7 +15,9 @@
 #include <diagnostics/frame/logging_config.hpp>
 #include <diagnostics/frame/logging_config_exception.hpp>
 
-#include "executables/util/test_logger.hpp"
+#include <diagnostics/frame/record.hpp>
+
+#include "library/source/util/test_logger.ts.hpp"
 
 #include <vector>
 

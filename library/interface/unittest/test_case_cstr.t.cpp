@@ -2,14 +2,14 @@
  * @file executables/unittest/unittest/test_case_cstr.t.cpp
  * @brief [LEVEL: alpha] testing test_case_cstr.hpp
  *
- * $Id: test_case_cstr.t.cpp,v 1.1 2003/04/26 13:41:24 christian Exp $
+ * $Id: test_case_cstr.t.cpp,v 1.2 2003/04/26 16:31:52 christian Exp $
  *
  * @author Christian Schallhart
  */
 
 #include <diagnostics/unittest.hpp>
 
-#include "executables/util/dump_test_suite.hpp"
+#include "library/source/util/dump_test_suite.ts.hpp"
 
 
 #define TEST_COMPONENT_NAME Test_Case_Cstr

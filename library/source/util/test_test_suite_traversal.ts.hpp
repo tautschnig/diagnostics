@@ -1,0 +1,54 @@
+#ifndef DIAGNOSTICS__LIBRARY__SOURCE__UTIL__TEST_TEST_SUITE_TS_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__LIBRARY__SOURCE__UTIL__TEST_TEST_SUITE_TS_HPP__INCLUDE_GUARD
+
+#include <diagnostics/unittest.hpp>
+
+#include <diagnostics/unittest/test_system/test_suite_traversal.hpp>
+
+#include <iostream>
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
+
+class Test_Test_Suite_Traversal :
+    public ::diagnostics::unittest::Test_Suite_Traversal
+{
+    typedef ::diagnostics::unittest::Test_Suite_Traversal Super;
+
+    typedef ::diagnostics::unittest::Test_Suite Test_Suite;
+    typedef ::diagnostics::unittest::Test_Case Test_Case;
+    typedef ::diagnostics::Level_t Level_t;
+public:
+    Test_Test_Suite_Traversal(::std::ostream & stream);
+    
+    virtual void traverse(Test_Suite const & test_suite,
+			  ::std::string mask,
+			  Level_t const level);
+
+protected:
+    virtual void visit_hook(Test_Suite const & test_suite,
+			    Path_t const & path,
+			    Level_t const level);
+
+    virtual void leave_hook(Test_Suite const & test_suite,
+			    Path_t const & path,
+			    Level_t const level);
+
+    virtual void visit_hook(Test_Case const & test_case,
+			    Path_t const & path,
+			    Level_t const level);
+
+private:
+    ::std::ostream & m_stream;
+    int m_indent;
+};
+
+
+
+TEST_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+
+
+#endif

@@ -2,7 +2,7 @@
  * @file executables/unittest/unittest/test_suite.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Suite
  *
- * $Id: test_suite.t.cpp,v 1.1 2003/04/26 13:41:24 christian Exp $
+ * $Id: test_suite.t.cpp,v 1.2 2003/04/26 16:31:52 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -13,7 +13,7 @@
 #include "library/source/unittest/name_separators.hpp"
 #include "library/source/util/to_string.hpp"
 
-#include "executables/util/test_test_case.hpp"
+#include "library/source/util/test_test_case.ts.hpp"
 
 #define TEST_COMPONENT_NAMESPACE diagnostics::unittest
 #define TEST_COMPONENT_NAME Test_Suite

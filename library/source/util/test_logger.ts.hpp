@@ -1,0 +1,36 @@
+#ifndef DIAGNOSTICS__LIBRARY__SOURCE__UTIL__TEST_LOGGER_TS_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__LIBRARY__SOURCE__UTIL__TEST_LOGGER_TS_HPP__INCLUDE_GUARD
+
+#include <diagnostics/unittest.hpp>
+
+#include <diagnostics/frame/logger.hpp>
+
+#include <vector>
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
+
+class Test_Logger
+    : public Logger
+{
+public:
+    typedef ::std::vector<Record> Records_t;
+
+    Test_Logger();
+    
+    virtual void log(Record const & record);
+    virtual void close();
+
+
+    Records_t & records()  { return m_records; }
+    int & is_closed() { return m_is_closed; }
+private:
+    Records_t m_records;
+    int m_is_closed;
+};
+
+TEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+
+#endif
+

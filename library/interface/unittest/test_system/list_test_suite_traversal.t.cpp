@@ -2,7 +2,7 @@
  * @file executables/unittest/unittest/test_system/list_test_suite_traversal.t.cpp
  * @brief [LEVEL: alpha] testing @ref List_Test_Suite_Traversal
  *
- * $Id: list_test_suite_traversal.t.cpp,v 1.1 2003/04/26 13:41:25 christian Exp $
+ * $Id: list_test_suite_traversal.t.cpp,v 1.2 2003/04/26 16:31:56 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -12,9 +12,11 @@
 
 #include <diagnostics/unittest/test_system/list_test_suite_traversal.hpp>
 
-#include "executables/util/dump_test_suite.hpp"
-#include "executables/util/test_test_suite_traversal.hpp"
-#include "executables/util/test_suites.hpp"
+#include <diagnostics/unittest/test_system/test_list_result.hpp>
+
+#include "library/source/util/dump_test_suite.ts.hpp"
+#include "library/source/util/test_test_suite_traversal.ts.hpp"
+#include "library/source/util/test_suites.ts.hpp"
 
 
 #include <sstream>
