@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/invariance_annotation.hpp
  *
- * $Id: invariance_annotation.hpp,v 1.1 2003/05/17 23:24:52 christian Exp $
+ * $Id: invariance_annotation.hpp,v 1.2 2003/05/18 00:29:08 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -13,6 +13,9 @@
 
 // ::diagnostics::logging_facility::log
 #include <diagnostics/frame/logging_facility.hpp>
+
+// DIAGNOSTICS_BASE_CONCAT
+#include <diagnostics/macros/util.hpp>
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -110,7 +113,7 @@ DIAGNOSTICS_NAMESPACE_END;
 	      try { \
 		  this->m_class_invariance(); \
 	      } \
-              DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE ## HANDLE_TE_EXLPLICITLY(LEVEL) \
+              DIAGNOSTICS_BASE_CONCAT(DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE,HANDLE_TE_EXLPLICITLY)(LEVEL) \
 	      catch(BASE & e) { \
 		  DIAGNOSTICS_BASE_LOG(LEVEL, \
 				       TYPE_TRACE, \
