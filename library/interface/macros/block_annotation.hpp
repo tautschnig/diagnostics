@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/block_annotation.hpp
  *
- * $Id: block_annotation.hpp,v 1.1 2003/05/17 21:53:17 christian Exp $
+ * $Id: block_annotation.hpp,v 1.2 2003/05/17 21:54:40 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -89,7 +89,7 @@ DIAGNOSTICS_NAMESPACE_END;
                           __LINE__ > \
 				internal__block_guard(NAME,WHAT, DIAGNOSTICS_BASE_FILE, __FILE__); { 
 /**
- * @brief closes a DIAGNOSTICS_BASE_BLOCK_ENTER.
+ * @brief closes a @ref DIAGNOSTICS_BASE_BLOCK_ENTER.
  */
 #define DIAGNOSTICS_BASE_BLOCK_EXIT } } while(false)
 
