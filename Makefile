@@ -49,7 +49,7 @@ CONFIG_EXTERNAL_LIBS=ace-dynamic
 #
 ################################################################################
 
-CONFIG_MODULES=cc link doxy emacstags listing sizes
+CONFIG_MODULES=cc link doxy emacstags listing sizes cvs
 
 ################################################################################
 #
