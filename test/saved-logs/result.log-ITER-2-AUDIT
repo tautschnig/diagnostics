@@ -1,0 +1,633 @@
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6285/1024]: /Stream_Logger/fct/normal/all_methods (build: AUD target: PRO) in 0.038955 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         1 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           1
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6286/1024]: /File_Logger/fct/normal/all_methods (build: AUD target: PRO) in 0.005191 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6286/1024]: /File_Logger/fct/normal/file_does_not_exist (build: AUD target: PRO) in 0.002388 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         2 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           2
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6287/1024]: /assert_annotation/fct/normal/throw_succeed (build: AUD target: PRO) in 0.000418 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6287/1024]: /assert_annotation/fct/normal/throw_fail (build: AUD target: PRO) in 0.014079 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6287/1024]: /assert_annotation/fct/normal/nothrow_succeed (build: AUD target: PRO) in 0.000335 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6287/1024]: /assert_annotation/fct/normal/nothrow_fail (build: AUD target: PRO) in 0.000659 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         4 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           4
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6288/1024]: /block_annotation/fct/normal/block_guard (build: AUD target: PRO) in 0.000571 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6288/1024]: /block_annotation/fct/normal/block_enter_exit (build: AUD target: PRO) in 0.000334 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         2 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           2
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6289/1024]: /exceptionless_block_annotation/fct/normal/no_explicit_te_rethrow (build: AUD target: PRO) in 0.003821 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6289/1024]: /exceptionless_block_annotation/fct/normal/no_explicit_te_norethrow (build: AUD target: PRO) in 0.000731 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6289/1024]: /exceptionless_block_annotation/fct/normal/explicit_te_rethrow (build: AUD target: PRO) in 0.001419 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6289/1024]: /exceptionless_block_annotation/fct/normal/explicit_te_norethrow (build: AUD target: PRO) in 0.000734 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         4 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           4
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6290/1024]: /check_annotation/fct/normal/throw_succeed (build: AUD target: PRO) in 0.000417 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6290/1024]: /check_annotation/fct/normal/throw_fail (build: AUD target: PRO) in 0.003801 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6290/1024]: /check_annotation/fct/normal/nothrow_succeed (build: AUD target: PRO) in 0.000332 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6290/1024]: /check_annotation/fct/normal/nothrow_fail (build: AUD target: PRO) in 0.000604 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         4 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           4
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6291/1024]: /throwing_block_annotation/fct/normal/no_explicit_te_rethrow (build: AUD target: PRO) in 0.004400 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6291/1024]: /throwing_block_annotation/fct/normal/no_explicit_te_nothrow (build: AUD target: PRO) in 0.000929 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6291/1024]: /throwing_block_annotation/fct/normal/explicit_te_rethrow (build: AUD target: PRO) in 0.002021 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6291/1024]: /throwing_block_annotation/fct/normal/explicit_te_nothrow (build: AUD target: PRO) in 0.001195 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         4 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           4
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6292/1024]: /invariance_annotation/fct/normal/guard (build: AUD target: PRO) in 0.002866 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6292/1024]: /invariance_annotation/fct/normal/macros (build: AUD target: PRO) in 0.000425 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6292/1024]: /invariance_annotation/fct/normal/returning (build: AUD target: PRO) in 0.000366 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6292/1024]: /invariance_annotation/fct/normal/throw_with_implicit_te (build: AUD target: PRO) in 0.000599 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6292/1024]: /invariance_annotation/fct/normal/throw_with_explicit_te (build: AUD target: PRO) in 0.000606 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6292/1024]: /invariance_annotation/fct/normal/throw_with_implicit_te_int_as_base (build: AUD target: PRO) in 0.000600 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         6 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           6
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6293/1024]: /List_Test_Suite_Traversal/fct/normal/dump_simple_test_suite (build: AUD target: PRO) in 0.001862 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6293/1024]: /List_Test_Suite_Traversal/fct/normal/dump_simple_unnamed_test_suite (build: AUD target: PRO) in 0.000393 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6293/1024]: /List_Test_Suite_Traversal/fct/normal/dump_test_suite_all_test_case_variations (build: AUD target: PRO) in 0.035849 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6293/1024]: /List_Test_Suite_Traversal/fct/normal/dump_and_traverse_simple_test_suite_twice (build: AUD target: PRO) in 0.000734 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         4 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           4
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6294/1024]: /Test_List_Result/fct/normal/cstr_copy_assign_compare (build: AUD target: PRO) in 0.000583 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6294/1024]: /Test_List_Result/fct/normal/all_combinations (build: AUD target: PRO) in 0.000061 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6294/1024]: /Test_List_Result/fct/abnormal/is_testable_at (build: AUD target: PRO) in 0.002402 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6294/1024]: /Test_List_Result/fct/abnormal/assembly_cstr (build: AUD target: PRO) in 0.000115 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         4 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           4
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6295/1024]: /Test_Suite_Traversal/fct/normal/dump_simple_unnamed_test_suite (build: AUD target: PRO) in 0.013337 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6295/1024]: /Test_Suite_Traversal/fct/normal/dump_simple_test_suite (build: AUD target: PRO) in 0.003585 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6295/1024]: /Test_Suite_Traversal/fct/normal/dump_test_suite_all_test_case_variations (build: AUD target: PRO) in 0.040388 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6295/1024]: /Test_Suite_Traversal/fct/normal/empty_suite (build: AUD target: PRO) in 0.001009 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6295/1024]: /Test_Suite_Traversal/fct/normal/throwing_test_suite_traversal (build: AUD target: PRO) in 0.013654 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6295/1024]: /Test_Suite_Traversal/fct/abnormal/incorrect_masks (build: AUD target: PRO) in 0.000229 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         6 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           6
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6296/1024]: /Test_Run_Result/fct/normal/cstr_copy_assign_compare_recordless (build: AUD target: PRO) in 0.000803 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6296/1024]: /Test_Run_Result/fct/normal/cstr_copy_assign_compare_with_records (build: AUD target: PRO) in 0.001325 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6296/1024]: /Test_Run_Result/fct/normal/Correct_Trace_Processing(new Empty_Trace_0sec_0usec()) (build: AUD target: PRO) in 0.282150 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6296/1024]: /Test_Run_Result/fct/normal/Correct_Trace_Processing(new Empty_Trace_1sec_1usec_No_Carry()) (build: AUD target: PRO) in 0.213256 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6296/1024]: /Test_Run_Result/fct/normal/Correct_Trace_Processing(new Empty_Trace_1sec_1usec_With_Carry()) (build: AUD target: PRO) in 0.257471 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6296/1024]: /Test_Run_Result/fct/normal/Correct_Trace_Processing(new Trace_With_One_Failure()) (build: AUD target: PRO) in 0.240933 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6296/1024]: /Test_Run_Result/fct/normal/Correct_Trace_Processing(new Trace_With_One_Invalidation()) (build: AUD target: PRO) in 0.303704 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6296/1024]: /Test_Run_Result/fct/normal/Correct_Trace_Processing(new Trace_With_One_Failed_Check()) (build: AUD target: PRO) in 0.266087 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6296/1024]: /Test_Run_Result/fct/normal/Correct_Trace_Processing(new Trace_With_All_Level_Type_Combinations()) (build: AUD target: PRO) in 0.315786 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6296/1024]: /Test_Run_Result/fct/normal/Correct_Trace_Processing(new Trace_With_All_Level_Type_Combinations_Times_2()) (build: AUD target: PRO) in 0.399398 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6296/1024]: /Test_Run_Result/fct/abnormal/invalid_cstr (build: AUD target: PRO) in 0.001061 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6296/1024]: /Test_Run_Result/fct/abnormal/Incorrect_Trace_Processing(new Trace_With_Two_Test_Case_Enter_Msgs()) (build: AUD target: PRO) in 0.000616 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6296/1024]: /Test_Run_Result/fct/abnormal/Incorrect_Trace_Processing(new Trace_With_No_Test_Case_Enter()) (build: AUD target: PRO) in 0.000399 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6296/1024]: /Test_Run_Result/fct/abnormal/Incorrect_Trace_Processing(new Trace_With_Two_Test_Case_Exits()) (build: AUD target: PRO) in 0.025993 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6296/1024]: /Test_Run_Result/impl/level_odering (build: AUD target: PRO) in 0.000044 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS        15 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL          15
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6297/1024]: /Test_Logger/fct/normal/Correct_Trace_Processing(new Empty_Trace_0sec_0usec()) (build: AUD target: PRO) in 0.002108 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6297/1024]: /Test_Logger/fct/normal/Correct_Trace_Processing(new Empty_Trace_1sec_1usec_No_Carry()) (build: AUD target: PRO) in 0.001978 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6297/1024]: /Test_Logger/fct/normal/Correct_Trace_Processing(new Empty_Trace_1sec_1usec_With_Carry()) (build: AUD target: PRO) in 0.002008 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6297/1024]: /Test_Logger/fct/normal/Correct_Trace_Processing(new Trace_With_One_Failure()) (build: AUD target: PRO) in 0.002021 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6297/1024]: /Test_Logger/fct/normal/Correct_Trace_Processing(new Trace_With_One_Invalidation()) (build: AUD target: PRO) in 0.002032 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6297/1024]: /Test_Logger/fct/normal/Correct_Trace_Processing(new Trace_With_One_Failed_Check()) (build: AUD target: PRO) in 0.002004 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6297/1024]: /Test_Logger/fct/normal/Correct_Trace_Processing(new Trace_With_All_Level_Type_Combinations()) (build: AUD target: PRO) in 0.003110 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6297/1024]: /Test_Logger/fct/normal/Correct_Trace_Processing(new Trace_With_All_Level_Type_Combinations_Times_2()) (build: AUD target: PRO) in 0.003519 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6297/1024]: /Test_Logger/fct/normal/Multiple_Traces_Processing() (build: AUD target: PRO) in 0.050927 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6297/1024]: /Test_Logger/fct/normal/record_sequence_enter_exit_enter (build: AUD target: PRO) in 0.000080 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6297/1024]: /Test_Logger/fct/normal/correct_build_levels (build: AUD target: PRO) in 0.000084 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6297/1024]: /Test_Logger/fct/abnormal/record_sequence_plain_exit (build: AUD target: PRO) in 0.040305 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6297/1024]: /Test_Logger/fct/abnormal/record_sequence_double_enter (build: AUD target: PRO) in 0.027868 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6297/1024]: /Test_Logger/fct/abnormal/wrong_build_level (build: AUD target: PRO) in 0.000273 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6297/1024]: /Test_Logger/impl/level_odering (build: AUD target: PRO) in 0.000040 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS        15 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL          15
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6298/1024]: /Filter_Test_Data/fct/normal/attaching (build: AUD target: PRO) in 0.002685 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6298/1024]: /Filter_Test_Data/fct/normal/zero_filtering (build: AUD target: PRO) in 0.000393 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6298/1024]: /Filter_Test_Data/fct/normal/filtering (build: AUD target: PRO) in 0.004850 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         3 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           3
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6299/1024]: /Read_Only_Test_Data_Adaptor/fct/normal/Test_Data_Adaptor_Compliance(new Read_Only_Test_Data_Adaptor) (build: AUD target: PRO) in 0.002636 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6299/1024]: /Read_Only_Test_Data_Adaptor/fct/normal/get_compare (build: AUD target: PRO) in 0.000375 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         2 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           2
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6300/1024]: /Stdio_Interactive_Test_Data_Adaptor/fct/normal/Test_Data_Adaptor_Compliance(new Stdio_Interactive_Test_Data_Adaptor) (build: AUD target: PRO) in 0.002625 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         1 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           1
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6301/1024]: /File_Test_Data_Source/fct/normal/creation (build: AUD target: PRO) in 0.002543 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6301/1024]: /File_Test_Data_Source/fct/normal/init (build: AUD target: PRO) in 0.000130 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6301/1024]: /File_Test_Data_Source/fct/normal/exists_set_get_modified (build: AUD target: PRO) in 0.000472 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6301/1024]: /File_Test_Data_Source/fct/normal/save_load (build: AUD target: PRO) in 0.000510 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6301/1024]: /File_Test_Data_Source/fct/normal/Test_Data_Source_Compliance(source, new File_Test_Data_Source) (build: AUD target: PRO) in 0.000386 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         5 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           5
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6302/1024]: /Func_Test_Case/fct/normal/composition_from_function (build: AUD target: PRO) in 0.002475 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6302/1024]: /Func_Test_Case/fct/normal/composition_from_object (build: AUD target: PRO) in 0.000090 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         2 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           2
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6303/1024]: /Std_Test_Case/fct/normal/timeout_eq_0 (build: AUD target: PRO) in 0.000086 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6303/1024]: /Std_Test_Case/fct/normal/timeout_gt_0 (build: AUD target: PRO) in 0.000048 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6303/1024]: /Std_Test_Case/fct/normal/all_is_testable_at_combinations (build: AUD target: PRO) in 0.000059 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6303/1024]: /Std_Test_Case/fct/abnormal/case_seperator (build: AUD target: PRO) in 0.002560 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6303/1024]: /Std_Test_Case/fct/abnormal/empty_name (build: AUD target: PRO) in 0.000139 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6303/1024]: /Std_Test_Case/fct/abnormal/data_seperator (build: AUD target: PRO) in 0.000225 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6303/1024]: /Std_Test_Case/fct/abnormal/timeout_lt_0 (build: AUD target: PRO) in 0.000078 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6303/1024]: /Std_Test_Case/fct/abnormal/is_testable_at_LEVEL_TEST (build: AUD target: PRO) in 0.000062 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         8 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           8
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6304/1024]: /Test_Case_Cstr/fct/normal/normal_composition (build: AUD target: PRO) in 0.028231 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6304/1024]: /Test_Case_Cstr/fct/abnormal/erronous_composition_attempts (build: AUD target: PRO) in 0.004459 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         2 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           2
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6305/1024]: /Test_Suite/fct/normal/std_usage (build: AUD target: PRO) in 0.000129 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6305/1024]: /Test_Suite/fct/abnormal/invalid_case_adds (build: AUD target: PRO) in 0.002448 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6305/1024]: /Test_Suite/fct/abnormal/invalid_suite_adds (build: AUD target: PRO) in 0.000155 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6305/1024]: /Test_Suite/fct/abnormal/case_seperator (build: AUD target: PRO) in 0.000208 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6305/1024]: /Test_Suite/fct/abnormal/data_seperator (build: AUD target: PRO) in 0.000210 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         5 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           5
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6306/1024]: /name_seperators/fct/normal/test_name_adheres_convention (build: AUD target: PRO) in 0.000117 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6306/1024]: /name_seperators/fct/normal/test_path_adheres_convention (build: AUD target: PRO) in 0.000152 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6306/1024]: /name_seperators/fct/normal/test_mask_adheres_convention (build: AUD target: PRO) in 0.000141 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6306/1024]: /name_seperators/impl/case_seperator_twice_is_data_seperator (build: AUD target: PRO) in 0.000043 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         4 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           4
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6307/1024]: /Level/fct/normal/test_level_to_string (build: AUD target: PRO) in 0.000158 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         1 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           1
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6308/1024]: /Type/fct/normal/test_type_to_string (build: AUD target: PRO) in 0.000419 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         1 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           1
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6309/1024]: /Record/fct/normal/assembly_cstr (build: AUD target: PRO) in 0.000117 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6309/1024]: /Record/fct/normal/stream_operator (build: AUD target: PRO) in 0.000272 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6309/1024]: /Record/fct/normal/comparison (build: AUD target: PRO) in 0.000059 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         3 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           3
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6310/1024]: /Logging_Facility/fct/normal/register_send_unregister (build: AUD target: PRO) in 0.000312 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         1 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           1
+********************************************************************************
+
+********************************************************************************
+Starting run with mask /* and level AUD
+--------------------------------------------------------------------------------
+Test_Run_Result [aschenbach 6311/1024]: /Logging_Config/fct/normal/static_init (build: AUD target: PRO) in 0.000059 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6311/1024]: /Logging_Config/fct/normal/register_unregister (build: AUD target: PRO) in 0.000121 secs
+SUCCEEDED
+
+Test_Run_Result [aschenbach 6311/1024]: /Logging_Config/fct/abnormal/invalid_register_unregister (build: AUD target: PRO) in 0.002636 secs
+SUCCEEDED
+
+--------------------------------------------------------------------------------
+Finished run with mask /* and level AUD
+SUCCESS         3 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           3
+********************************************************************************
+
