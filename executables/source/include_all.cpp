@@ -5,6 +5,7 @@
 #include <diagnostics/logging_facility.hpp>
 #include <diagnostics/logging_config.hpp>
 #include <diagnostics/stream_logger.hpp>
+#include <diagnostics/file_logger.hpp>
 
 #include <iostream>
 
@@ -28,5 +29,9 @@ int main()
 
     DIAGNOSTICS_LOGGING_FACILITY_LOG(level_production,type_block_enter,"NAME","WHAT");
     
+    //Logging_Config::register_Logger(new File_Logger("bla"));
+
+    DIAGNOSTICS_LOGGING_FACILITY_LOG(level_production,type_block_enter,"NAME","WHAT");
+
     return 0;
 }
