@@ -1,0 +1,50 @@
+
+#include "library/source/util/dummy_test_data_source.ts.hpp"
+
+#include <diagnostics/unittest/test_exception.hpp>
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
+
+Dummy_Test_Data_Source::Dummy_Test_Data_Source()
+{
+    m_data["1"]="A";
+    m_data["2"]="B";
+    m_data["3"]="C";
+    m_data["4"]="D";
+
+    m_data["01"]="0A";
+    m_data["02"]="0B";
+    m_data["03"]="0C";
+    m_data["04"]="0D";
+
+    m_data["101"]="10A";
+    m_data["102"]="10B";
+    m_data["103"]="10C";
+    m_data["104"]="10D";
+}
+
+bool Dummy_Test_Data_Source::exists_entry(::std::string const & id) const
+{
+    return m_data.find(id)!=m_data.end();
+}
+
+
+::std::string const & Dummy_Test_Data_Source::get_entry(::std::string const & id) const
+{
+    Data_t::const_iterator iter(m_data.find(id));
+    if(iter==m_data.end()) throw Test_System_Exception("could not find id '" + id + "'");
+    return iter->second;
+}
+
+void Dummy_Test_Data_Source::set_entry(::std::string const & id,::std::string const & data)
+{
+    m_data[id]=data;
+}
+
+
+
+TEST_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
