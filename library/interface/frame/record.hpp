@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: record.hpp,v 1.6 2003/03/18 00:10:59 christian Exp $
+ * $Id: record.hpp,v 1.7 2003/04/21 19:17:18 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -31,14 +31,18 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
  */
 class Record
 {
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Cstr/Copy/Assignable/Comparable
+     * @{
+     */
 private:
     typedef Record Self;
 public:
     /**
      * @brief assembly cstr  -- copies everything
      *
-     * @throw never -- if problems occurs, @ref
-     * DIAGNOSTICS_PANIC_LOG is used.
+     * @throw never
      */
     Record(Level_t const level,
 	   Type_t const type,
@@ -60,12 +64,33 @@ public:
     /**
      * @brief copy cstr -- copies everything
      *
-     * @throw never -- if problems occurs, @ref
-     * DIAGNOSTICS_PANIC_LOG is used.
+     * @throw never 
      */
     Record(Self const &);
 
+    /**
+     * @throw never
+     */
+    Self & operator=(Self const &r);
 
+    /**
+     * @throw never
+     */
+    bool operator==(Self const &r) const;
+
+    /**
+     * @throw never
+     */
+    inline bool operator!=(Self const &r) const { return !operator==(r); }
+    
+
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /*
+     * @name Access Methods
+     * @{
+     */
     inline Level_t               level()        const   { return m_level; }
     inline Type_t                type()         const   { return m_type; }
     inline ::std::string const & name()         const   { return m_name; }
@@ -81,7 +106,7 @@ public:
     inline Usec_t                usec()         const   { return m_usec; }
     inline ::std::string const & hostname()     const   { return m_hostname; }
 #endif
-
+    // *}
 private:
     Level_t m_level;
     Type_t m_type;

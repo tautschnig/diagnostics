@@ -1,6 +1,6 @@
 /**
  * @file
- * $Id: record.cpp,v 1.6 2003/03/18 00:11:06 christian Exp $
+ * $Id: record.cpp,v 1.7 2003/04/21 19:17:22 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -65,6 +65,44 @@ Record::Record(Self const & other)
       m_hostname(other.m_hostname)
 #endif
 {
+}
+
+Record & Record::operator=(Self const & other)
+{
+    m_level=other.m_level;
+    m_type=other.m_type;
+    m_name=other.m_name;
+    m_what=other.m_what;
+    m_base_file_name=other.m_base_file_name;
+    m_file_name=other.m_file_name;
+    m_line=other.m_line;
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+    m_pid=other.m_pid;
+    m_tid=other.m_tid;
+    m_sec=other.m_sec;
+    m_usec=other.m_usec;
+    m_hostname=other.m_hostname;
+#endif
+    return *this;
+}
+
+bool Record::operator==(Self const & other) const
+{
+    return m_level==other.m_level
+	&& m_type==other.m_type
+	&& m_name==other.m_name
+	&& m_what==other.m_what
+	&& m_base_file_name==other.m_base_file_name
+	&& m_file_name==other.m_file_name
+	&& m_line==other.m_line
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+	&& m_pid==other.m_pid
+	&& m_tid==other.m_tid
+	&& m_sec==other.m_sec
+	&& m_usec==other.m_usec
+	&& m_hostname==other.m_hostname
+#endif
+	;
 }
 
 

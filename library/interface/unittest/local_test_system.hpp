@@ -20,7 +20,8 @@ public:
     /**
      * @throw Test_System_Exception
      */
-    Local_Test_System(int const argc,
+    Local_Test_System(Level_t const build_level,
+		      int const argc,
 		      char const * const * argv,
 		      ::std::string const & default_test_data_file_name,
 		      ::std::string const & default_result_log_file_name);

@@ -3,7 +3,7 @@
 
 #include <diagnostics/unittest.hpp>
 
-#include "library/source/unittest/test_system/list_test_suite_traversal.hpp"
+#include <diagnostics/unittest/test_system/list_test_suite_traversal.hpp>
 
 #include <sstream>
 #include <string>

@@ -2,8 +2,24 @@
 #ifndef DIAGNOSTICS__UNITTEST__NAME_SEPARATORS_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__NAME_SEPARATORS_HPP__INCLUDE_GUARD
 
+#include <diagnostics/frame/namespace.hpp>
+#include <diagnostics/unittest/namespace.hpp>
+
+#include <string>
+
 #define DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "/"
 #define DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR "//"
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+INTERNAL_NAMESPACE_BEGIN;
+
+bool name_adheres_convention(::std::string const & name);
+
+INTERNAL_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+
 
 #endif
 

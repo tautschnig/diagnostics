@@ -163,7 +163,7 @@ int main()
 	test_suite2->add(new Test_Case2);
 	test_suite->add(new Test_Case0);
 	
-	Local_Test_System test_system(0,NULL,"test_data","result_log");
+	Local_Test_System test_system(static_cast<Level_t>(DEBUG__LEVEL__),0,NULL,"test_data","result_log");
 	test_system.add(test_suite);
 	test_system.add(new Test_Case_Strange);
 	test_system.run();

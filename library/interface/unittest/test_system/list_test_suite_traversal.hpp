@@ -4,6 +4,8 @@
 #include <diagnostics/unittest/test_system/test_suite_traversal.hpp>
 #include <diagnostics/unittest/test_system/test_list_result.hpp>
 
+#include <vector>
+#include <string>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;

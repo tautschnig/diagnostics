@@ -1,66 +1,92 @@
 
 #include <diagnostics/unittest/test_system/test_run_result.hpp>
 
+#include <iomanip>
+
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
 
 
 Test_Run_Result::Test_Run_Result(Level_t const level,
-				 ::std::vector<Record> const & records
+				 ::std::vector<Record> const & records)
+    : m_abstract_state(empty_state),
+      m_failure_count(0),
+      m_invalidation_count(0),
+      m_level(level),
+      m_records()
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-				 ,
-				 Sec_t const sec,
-				 Usec_t const usec
+      ,
+      m_sec(0),
+      m_usec(0)
 #endif
-				 )
-    : m_level(level),
-      m_records(records)
+{
+    if(m_level==level_test) 
+	throw Test_System_Exception("level_test is not a valid build level");
+
+    Records_t::const_iterator cur(records.begin());
+    Records_t::const_iterator const end(records.end());
+    for(;cur!=end;++cur) add_record(*cur);
+}
+
+
+Test_Run_Result::Test_Run_Result() 
+    : m_abstract_state(empty_state), 
+      m_failure_count(0),
+      m_invalidation_count(0),
+      m_level(level_test),
+      m_records()
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-    ,
-      m_sec(sec),
-      m_usec(usec)
+      ,
+      m_sec(0),
+      m_usec(0)
 #endif
 {
 }
 
 Test_Run_Result::Test_Run_Result(Level_t const level) 
-    : m_level(level),
+    : m_abstract_state(empty_state), 
+      m_failure_count(0),
+      m_invalidation_count(0),
+      m_level(level),
       m_records()
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-    ,
+      ,
       m_sec(0),
       m_usec(0)
 #endif
 {
+    if(m_level==level_test) 
+	throw Test_System_Exception("level_test is not a valid build level");
 }
 
-
-
-Test_Run_Result::Test_Run_Result() 
-    : m_level(level_test),
-      m_records()
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-    ,
-      m_sec(0),
-      m_usec(0)
-#endif
-{
-}
 
 Test_Run_Result::Test_Run_Result(Self const & other)
-    : m_level(other.m_level),
+    : m_abstract_state(other.m_abstract_state),
+      m_failure_count(other.m_failure_count),
+      m_invalidation_count(other.m_invalidation_count),
+      m_level(other.m_level),
       m_records(other.m_records)
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-    ,
+      ,
       m_sec(other.m_sec),
       m_usec(other.m_usec)
 #endif
 {
 }
 
+void Test_Run_Result::level(Level_t const level) 
+{ 
+    if(level==level_test) 
+	throw Test_System_Exception("level_test is not a valid build level");
+    m_level=level; 
+}
+
 Test_Run_Result & Test_Run_Result::operator=(Self const & other)
 {
+    m_abstract_state=other.m_abstract_state;
+    m_failure_count=other.m_failure_count;
+    m_invalidation_count=other.m_invalidation_count;
     m_level=other.m_level;
     m_records=other.m_records;
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
@@ -70,46 +96,101 @@ Test_Run_Result & Test_Run_Result::operator=(Self const & other)
     return *this;
 }    
 
-bool Test_Run_Result::is_valid() const
+bool Test_Run_Result::operator==(Self const & other) const
 {
-    Records_t::const_iterator cur(m_records.begin());
-    Records_t::const_iterator const end(m_records.end());
-    for(;cur!=end;++cur)
-	if(cur->type()==type_failed_check) return false;
-    return true;
-}
+    return m_level==other.m_level
+	&& m_records==other.m_records;
+    // all other fields can be derived from these two fields
+}    
 
-bool Test_Run_Result::is_failure() const
-{
-    Records_t::const_iterator cur(m_records.begin());
-    Records_t::const_iterator const end(m_records.end());
-    for(;cur!=end;++cur) {
-	switch(cur->type()){
-	    case type_failed_check:
-	    case type_testcase_enter:
-	    case type_testcase_exit:
-	    case type_trace_binary:
-	    case type_trace:
-	    case type_method_enter:
-	    case type_block_enter:
-	    case type_procedure_enter:
-	    case type_procedure_exit:
-	    case type_block_exit:
-	    case type_method_exit:
-	    case type_log_open:
-	    case type_log_close:
-		break;
-	    case type_failed_assertion:
-	    case type_unexpected_exception:
-	    case type_wrong_exception:
-	    case type_missing_exception:
-		return true;
-	}
+void Test_Run_Result::add_record(Record const & record) 
+{ 
+    /**
+     * @todo use some to_string
+     */
+    switch(record.type()){
+	case type_testcase_enter:
+	    if(m_abstract_state==empty_state) {
+		m_records.push_back(record);
+		m_abstract_state=incomplete_state;
+	    }
+	    else 
+		throw Test_System_Exception("Recursive Test_Case: " + record.name());
+	    break;
+	case type_testcase_exit:
+	    if(m_abstract_state==incomplete_state) {
+		m_records.push_back(record);
+		m_abstract_state=complete_state;
+#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+		m_sec=record.sec();
+		m_usec=record.usec();
+		if(m_usec>=m_records[0].usec()) {
+		    m_sec-=m_records[0].sec();
+		    m_usec-=m_records[0].usec();
+		}
+		else {
+		    m_sec-=m_records[0].sec()+1;
+		    m_usec=1000*1000-(m_records[0].usec()-m_usec);
+		}
+#endif
+	    }
+	    else if(m_abstract_state==empty_state)
+		throw Test_System_Exception("Trace empty" + record.name());
+	    else 
+		throw Test_System_Exception("Trace already complete " + record.name());
+	    break;
+	case type_failed_check:
+	    if(m_abstract_state==incomplete_state) {
+		m_records.push_back(record);
+		if(record.level()==level_test) ++m_invalidation_count;
+	    }
+	    else if(m_abstract_state==empty_state)
+		throw Test_System_Exception("Trace empty" + record.name());
+	    else 
+		throw Test_System_Exception("Trace already complete " + record.name());
+	    break;
+	case type_failed_assertion:
+	    if(m_abstract_state==incomplete_state) {
+		m_records.push_back(record);
+		++m_failure_count;
+	    }
+	    else if(m_abstract_state==empty_state)
+		throw Test_System_Exception("Trace empty" + record.name());
+	    else 
+		throw Test_System_Exception("Trace already complete " + record.name());
+	    break;
+	case type_unexpected_exception:
+	case type_wrong_exception:
+	case type_missing_exception:
+	    if(m_abstract_state==incomplete_state) {
+		m_records.push_back(record);
+		if(record.level()==level_test) ++m_failure_count;
+	    }
+	    else if(m_abstract_state==empty_state)
+		throw Test_System_Exception("Trace empty" + record.name());
+	    else 
+		throw Test_System_Exception("Trace already complete " + record.name());
+	    break;
+	case type_trace_binary:
+	case type_trace:
+	case type_method_enter:
+	case type_block_enter:
+	case type_procedure_enter:
+	case type_procedure_exit:
+	case type_block_exit:
+	case type_method_exit:
+	    if(m_abstract_state==incomplete_state) 
+		m_records.push_back(record);
+	    else if(m_abstract_state==empty_state)
+		throw Test_System_Exception("Trace empty" + record.name());
+	    else 
+		throw Test_System_Exception("Trace already complete " + record.name());
+	    break;
+	case type_log_open:
+	case type_log_close:
+	    break;
     }
-    return false;
 }
-
-
 
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
@@ -127,13 +208,22 @@ DIAGNOSTICS_NAMESPACE_END;
     stream << cur_rec->name() 
 	   << " (" << level_to_string(r.level())
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-	   << ") in " << (r.sec() + r.usec()/1000000.0)
-	   << " secs\n";
+	   << ") in ";
+    /**
+     * @todo couldn't get fixed -- I have to look up the lib source
+     */
+    stream.setf(::std::ostream::fixed,
+		::std::ostream::floatfield) ;
+    
+    stream << (r.sec() + r.usec()/1000000.0);
+    
+    stream.setf(::std::ostream::fmtflags(0),
+		::std::ostream::floatfield) ;
+    
+    stream << " secs\n";
 #else
            << ")\n";
 #endif
-    int failures(0);
-    int invalidations(0);
     int indentation(2);
     for(++cur_rec;cur_rec!=end_rec;++cur_rec){
 	switch(cur_rec->type()){
@@ -144,15 +234,15 @@ DIAGNOSTICS_NAMESPACE_END;
 		       << '\n';
 		break;
 	    case type_testcase_exit:
-		if(invalidations!=0) {
+		if(r.invalidation_count()!=0) {
 		    stream << "INVALID: "
-			   << invalidations 
+			   << r.invalidation_count()
 			   << " invalidations counted (" 
-			   << failures << " failure(s) occured, too)\n\n";
+			   << r.failure_count() << " failure(s) occured, too)\n\n";
 		}
-		else if(failures!=0) {
+		else if(r.failure_count()!=0) {
 		    stream << "FAILED: "
-			   << failures 
+			   << r.failure_count() 
 			   << " failure(s) counted.\n\n";
 		}
 		else 
@@ -166,7 +256,6 @@ DIAGNOSTICS_NAMESPACE_END;
 		       << cur_rec->base_file_name() << " "
 		       << cur_rec->file_name() << " "
 		       << cur_rec->line() << "]\n";
-		++invalidations;
 		break;
 	    case type_failed_assertion:
 		for(int i=0;i<indentation;++i) stream << ' ';
@@ -176,7 +265,6 @@ DIAGNOSTICS_NAMESPACE_END;
 		       << cur_rec->base_file_name() << " "
 		       << cur_rec->file_name() << " "
 		       << cur_rec->line() << "]\n";
-		++failures;
 		break;
 	    case type_unexpected_exception:
 		for(int i=0;i<indentation;++i) stream << ' ';
@@ -186,7 +274,6 @@ DIAGNOSTICS_NAMESPACE_END;
 		       << cur_rec->base_file_name() << " "
 		       << cur_rec->file_name() << " "
 		       << cur_rec->line() << "]\n";
-		++failures;
 		break;
 	    case type_wrong_exception:
 		for(int i=0;i<indentation;++i) stream << ' ';
@@ -196,7 +283,6 @@ DIAGNOSTICS_NAMESPACE_END;
 		       << cur_rec->base_file_name() << " "
 		       << cur_rec->file_name() << " "
 		       << cur_rec->line() << "]\n";
-		++failures;
 		break;
 	    case type_missing_exception:
 		for(int i=0;i<indentation;++i) stream << ' ';
@@ -205,7 +291,6 @@ DIAGNOSTICS_NAMESPACE_END;
 		       << cur_rec->base_file_name() << " "
 		       << cur_rec->file_name() << " "
 		       << cur_rec->line() << "]\n";
-		++failures;
 		break;
 	    case type_trace_binary:
 		for(int i=0;i<indentation;++i) stream << ' ';

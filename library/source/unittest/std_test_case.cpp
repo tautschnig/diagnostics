@@ -25,14 +25,8 @@ Std_Test_Case::Std_Test_Case(::std::string const & name,
 
     if(name.size()==0) throw Test_System_Exception("Empty Name");
 
-    if(::std::string::npos!=name.find(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR))
-	throw Test_System_Exception("A Test_Suit name is not allowed to contain '" 
-			     DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
-			     "'");
-    if(::std::string::npos!=name.find(DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR))
-	throw Test_System_Exception("A Test_Suit name is not allowed to contain '" 
-			     DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR 
-			     "'");
+    if(!internal::name_adheres_convention(name))
+	throw Test_System_Exception("The Test_Suit name does not comply to the conventions");
 }
 
 bool Std_Test_Case::is_testable_at(Level_t const level) const 

@@ -14,7 +14,8 @@ UNITTEST_NAMESPACE_BEGIN;
 class Local_Test_System_Implementation 
 {
 public:
-    Local_Test_System_Implementation(int const argc,
+    Local_Test_System_Implementation(Level_t const build_level,
+				     int const argc,
 				     char const * const * argv,
 				     ::std::string const & default_test_data_file_name,
 				     ::std::string const & default_result_log_file_name)
@@ -49,7 +50,8 @@ private:
 };
 
 Local_Test_System_Implementation::
-Local_Test_System_Implementation(int const argc,
+Local_Test_System_Implementation(Level_t const build_level,
+				 int const argc,
 				 char const * const * argv,
 				 ::std::string const & default_test_data_file_name,
 				 ::std::string const & default_result_log_file_name) 
@@ -57,7 +59,8 @@ Local_Test_System_Implementation(int const argc,
     : m_test_suite(""),
       m_test_data_file_name(default_test_data_file_name),
       m_result_log_file_name(default_result_log_file_name),
-      m_interactive_test_system_core(m_test_suite,
+      m_interactive_test_system_core(build_level,
+				     m_test_suite,
 				     m_interactive_test_data)
 {
 
@@ -125,8 +128,9 @@ void Local_Test_System_Implementation::run(::std::string const & mask,
     Results_t::const_iterator const end(results.end());
     for(;current!=end;++current){
 	m_result_log_stream << *current;
-	if(current->is_failure()) ++failed_test_case_count;
-	if(!current->is_valid()) ++invalid_test_case_count;
+	if(current->invalidation_count()!=0) ++invalid_test_case_count;
+	else if(current->failure_count()!=0) ++failed_test_case_count;
+
     } 
 
     m_result_log_stream << "--------------------------------------------------------------------------------\n" 
@@ -199,11 +203,13 @@ void Local_Test_System_Implementation::loop()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-Local_Test_System::Local_Test_System(int const argc,
+Local_Test_System::Local_Test_System(Level_t const build_level,
+				     int const argc,
 				     char const * const * argv,
 				     ::std::string const & default_test_data_file_name,
 				     ::std::string const & default_result_log_file_name) 
-    : m_impl(new Local_Test_System_Implementation(argc,
+    : m_impl(new Local_Test_System_Implementation(build_level,
+						  argc,
 						  argv,
 						  default_test_data_file_name,
 						  default_result_log_file_name))

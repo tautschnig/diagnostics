@@ -16,7 +16,8 @@ public:
     typedef ::std::vector<Test_Run_Result> Test_Run_Results_t;
 
     virtual ~Run_Test_Suite_Traversal();
-    Run_Test_Suite_Traversal(Test_Data & test_data,
+    Run_Test_Suite_Traversal(Level_t const build_level,
+			     Test_Data & test_data,
 			     Test_Run_Results_t & results);
     /**
      * @throw anything
@@ -35,6 +36,7 @@ protected:
 			    ::std::vector< ::std::string> const & path,
 			    Level_t const level);
 private:
+    Level_t const m_build_level;
     Test_Data & m_test_data;
     Test_Run_Results_t & m_results;
 };

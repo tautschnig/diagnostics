@@ -1,6 +1,6 @@
 /**
  * @file 
- * $Id: test_case_cstr.hpp,v 1.6 2003/04/21 13:34:22 christian Exp $
+ * $Id: test_case_cstr.hpp,v 1.7 2003/04/21 19:17:19 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -192,7 +192,8 @@ DIAGNOSTICS_NAMESPACE_END;
  * @brief Tail for @ref TEST_SUITE_BEGIN.
  */
 #define TEST_SUITE_END \
-   ::diagnostics::unittest::Local_Test_System test_system(argc,argv,"test.dat","result.log"); \
+   ::diagnostics::unittest::Local_Test_System test_system(static_cast< ::diagnostics::Level_t>(DEBUG__LEVEL__), \
+                                                          argc,argv,"test.dat","result.log"); \
    test_system.add(test_suite); \
    test_system.run(); \
    return 0; \

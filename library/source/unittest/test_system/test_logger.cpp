@@ -1,4 +1,6 @@
 
+#include <diagnostics/macros/panic_log.hpp>
+
 #include "library/source/unittest/test_system/test_logger.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -6,10 +8,11 @@ UNITTEST_NAMESPACE_BEGIN;
 
 Test_Logger::Test_Logger(Level_t const level,
 			 Test_Run_Results_t & test_run_results) 
-    : m_abstract_state(waiting_state),
-      m_level(level),
+    : m_level(level),
       m_test_run_results(test_run_results)
 {
+    m_test_run_results.push_back(Test_Run_Result());
+    m_test_run_results.back().level(m_level);
 }
 
 Test_Logger::~Test_Logger()
@@ -18,53 +21,49 @@ Test_Logger::~Test_Logger()
 
 void Test_Logger::log(Record const & record)
 {
-    if(record.level()==level_test || record.type()==type_failed_assertion) {
-	switch(record.type()){
-	    case type_testcase_enter:
-		if(m_abstract_state==waiting_state) {
-		    m_test_run_results.push_back(Test_Run_Result(m_level));
-		    m_test_run_results.back().records().push_back(record);
-		    m_abstract_state=open_testcase_state;
+    switch(m_test_run_results.back().abstract_state()){
+	case Test_Run_Result::complete_state:
+	    if(record.type()==type_testcase_enter) {
+		m_test_run_results.push_back(Test_Run_Result(m_level));
+		m_test_run_results.back().add_record(record);
+	    }
+	    break;
+	case Test_Run_Result::empty_state:
+	    if(record.type()==type_testcase_enter) 
+		m_test_run_results.back().add_record(record);
+	    break;
+	case Test_Run_Result::incomplete_state:
+	    if(record.level()==level_test || record.type()==type_failed_assertion) {
+		try{
+		    m_test_run_results.back().add_record(record);
 		}
-		else {
-		    // xxxx
+		catch(Test_System_Exception & e){
+		    DIAGNOSTICS_PANIC_LOG(e.name(),e.what());
 		}
-		break;
-	    case type_testcase_exit:
-		if(m_abstract_state==open_testcase_state) {
-		    m_test_run_results.back().records().push_back(record);
-		    m_abstract_state=waiting_state;
+		catch(...){
+		    DIAGNOSTICS_PANIC_LOG("Unknown Exception","");
 		}
-		else {
-		    // xxxx
-		}
-		break;
-	    case type_failed_check:
-	    case type_failed_assertion:
-	    case type_unexpected_exception:
-	    case type_wrong_exception:
-	    case type_missing_exception:
-	    case type_trace_binary:
-	    case type_trace:
-	    case type_method_enter:
-	    case type_block_enter:
-	    case type_procedure_enter:
-	    case type_procedure_exit:
-	    case type_block_exit:
-	    case type_method_exit:
-		if(m_abstract_state==open_testcase_state) 
-		    m_test_run_results.back().records().push_back(record);
-		break;
-	    case type_log_open:
-	    case type_log_close:
-		break;
-	}
+	    }
+	    break;
     }
-
 }
 
 void Test_Logger::close()
 {
+    if(m_test_run_results.size()!=0){
+	switch(m_test_run_results.back().abstract_state()){
+	    case Test_Run_Result::complete_state:
+		break;
+	    case Test_Run_Result::empty_state:
+		m_test_run_results.pop_back();
+		break;
+	    case Test_Run_Result::incomplete_state:
+		DIAGNOSTICS_PANIC_LOG("Received close() -- could not finish an open Test_Case -- it is removed",
+				      m_test_run_results.back().records()[0].name());
+		m_test_run_results.pop_back();
+		break;
+	}
+    }
 }
 
 

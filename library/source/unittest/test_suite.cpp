@@ -9,14 +9,8 @@ Test_Suite::Test_Suite(::std::string const & name)
     : m_name(name)
       
 {
-    if(::std::string::npos!=name.find(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR))
-	throw Test_System_Exception("A Test_Suit name is not allowed to contain '" 
-				    DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
-				    "'");
-    if(::std::string::npos!=name.find(DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR))
-	throw Test_System_Exception("A Test_Suit name is not allowed to contain '" 
-				    DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR 
-				    "'");
+    if(!internal::name_adheres_convention(name))
+	throw Test_System_Exception("The Test_Suite name does not comply to the conventions");
 }
 
 Test_Suite::~Test_Suite()

@@ -26,7 +26,8 @@ public:
     /**
      * @throw Test_System_Exception
      */
-    Test_System_Core(Test_Suite  & test_suite,
+    Test_System_Core(Level_t const build_level,
+		     Test_Suite  & test_suite,
 		     Test_Data   & test_data);
 
     /**
@@ -49,6 +50,7 @@ public:
 	      Test_List_Results_t & results);
 
 private:
+    Level_t const m_build_level;
     Test_Suite  & m_test_suite;
     Test_Data   & m_test_data;
 };

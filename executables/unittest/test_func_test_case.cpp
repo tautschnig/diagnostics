@@ -1,8 +1,6 @@
 
 #include <diagnostics/unittest.hpp>
 
-#include "library/source/unittest/name_separators.hpp"
-
 TESTING_NAMESPACE_BEGIN;
 using namespace diagnostics;
 using namespace unittest;

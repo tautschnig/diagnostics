@@ -16,9 +16,11 @@ Run_Test_Suite_Traversal::~Run_Test_Suite_Traversal()
 {
 }
 
-Run_Test_Suite_Traversal::Run_Test_Suite_Traversal(Test_Data & test_data,
+Run_Test_Suite_Traversal::Run_Test_Suite_Traversal(Level_t const build_level,
+						   Test_Data & test_data,
 						   Test_Run_Results_t & results) 
-    : m_test_data(test_data),
+    : m_build_level(build_level),
+      m_test_data(test_data),
       m_results(results)
 {
 }
@@ -27,7 +29,7 @@ void Run_Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
 					::std::string mask,
 					Level_t const level)
 {
-    Test_Logger test_logger(level,m_results);
+    Test_Logger test_logger(m_build_level,m_results);
     // registering the logger
     Logging_Config::register_logger(&test_logger);
 
