@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/stdio_interactive_test_data_adaptor.hpp
  * @brief [LEVEL: alpha] @ref Stdio_Interactive_Test_Data_Adaptor class
  *
- * $Id: stdio_interactive_test_data_adaptor.hpp,v 1.2 2003/05/16 12:05:52 christian Exp $
+ * $Id: stdio_interactive_test_data_adaptor.hpp,v 1.3 2003/05/21 11:37:41 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -78,7 +78,7 @@ public:
      * @{
      */
 public:
-    virtual void attatch(Test_Data_Source * const test_data_source);
+    virtual void attach(Test_Data_Source * const test_data_source);
     virtual Test_Data_Source* backend() const;
 
     /**

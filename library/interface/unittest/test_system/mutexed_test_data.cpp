@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/mutexed_test_data.cpp
  * @brief [LEVEL: alpha] implementation of @ref Mutexed_Test_Data class
  *
- * $Id: mutexed_test_data.cpp,v 1.1 2003/05/21 11:02:32 christian Exp $
+ * $Id: mutexed_test_data.cpp,v 1.2 2003/05/21 11:37:40 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -27,7 +27,7 @@ Mutexed_Test_Data::Mutexed_Test_Data() :
 }
 
 
-void Mutexed_Test_Data::attatch(Test_Data * const backend) 
+void Mutexed_Test_Data::attach(Test_Data * const backend) 
 {
     if(backend==NULL) throw Test_System_Exception("backend==NULL");
     m_backend=backend;

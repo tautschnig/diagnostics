@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/mutexed_test_data.hpp
  * @brief [LEVEL: alpha] @ref Mutexed_Test_Data class
  *
- * $Id: mutexed_test_data.hpp,v 1.1 2003/05/21 11:02:41 christian Exp $
+ * $Id: mutexed_test_data.hpp,v 1.2 2003/05/21 11:37:40 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -22,7 +22,10 @@ UNITTEST_NAMESPACE_BEGIN;
  * @brief A @ref Test_Data implementation which uses another @ref
  * Test_Data implementation as backend. The calls to @ref
  * Test_Data::get and @ref Test_Data::compare are delegated to the
- * backend, but these calls are all mutexed using @ref Logging_Mutex
+ * backend, but these calls are all mutexed using @ref
+ * Logging_Mutex. Moreover, this class ensures that the @ref
+ * Internal_Code_Guard knows that the code executed within an
+ * invocation of get or compare is internal to the test-environment.
  *
  * @test library/interface/unittest/test_system/mutexed_test_data.t.cpp
  *
@@ -57,9 +60,9 @@ public:
      */
 public:
     /**
-     * @brief attatches @a backend to this -- NO ownership transfer.
+     * @brief attaches @a backend to this -- NO ownership transfer.
      *
-     * Once a backend is attatched to this, the @ref get and @ref
+     * Once a backend is attached to this, the @ref get and @ref
      * compare methods can be used.
      *
      * @pre @a backend!=NULL
@@ -67,10 +70,10 @@ public:
      *
      * @throw Test_System_Exception if the precondition is not met
      */
-    void attatch(Test_Data * const backend);
+    void attach(Test_Data * const backend);
 
     /**
-     * @brief returns the currently attatched backend.
+     * @brief returns the currently attached backend.
      *
      * @throw never
      */
@@ -84,7 +87,8 @@ public:
      */
 public:
     /**
-     * @brief equivalent to backend().get(prefix()+id)
+     * @brief equivalent to backend().get(id) but also mutexed and
+     * guarded by @ref Internal_Code_Guard
      *
      * @throw Test_System_Exception if the underlying backend throws it or 
      * if @ref backend()==NULL
@@ -93,7 +97,8 @@ public:
     virtual ::std::string const & get(::std::string const & id) const;
 
     /**
-     * @brief equivalent to backend().compare(prefix()+id,data)
+     * @brief equivalent to backend().compare(id,data) but also mutexed and
+     * guarded by @ref Internal_Code_Guard
      *
      * @throw Test_System_Exception if the underlying backend throws it or 
      * if @ref backend()==NULL

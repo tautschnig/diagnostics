@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_logger.cpp
  * @brief [LEVEL: alpha] Implementation of @ref Test_Logger Class 
  *
- * $Id: test_logger.cpp,v 1.6 2003/05/21 00:30:48 christian Exp $
+ * $Id: test_logger.cpp,v 1.7 2003/05/21 11:37:41 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -12,7 +12,6 @@
 #include <diagnostics/unittest/test_exception.hpp>
 
 #include <diagnostics/unittest/test_system/test_run_result.hpp>
-#include <diagnostics/unittest/test_system/internal_code_guard.hpp>
 
 // for DIAGNOSTICS_PANIC_LOG
 #include <diagnostics/frame/logging_facility.hpp>
@@ -50,8 +49,6 @@ Test_Logger::Abstract_State_t Test_Logger::abstract_state() const
 
 void Test_Logger::log(Record const & record)
 {
-    DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER;
-    
     if(m_test_run_results.size()==0) {
 	if(record.type()==TYPE_TESTCASE_ENTER) {
 	    m_test_run_results.push_back(new Test_Run_Result(m_build_level,m_target_level));
@@ -91,8 +88,6 @@ void Test_Logger::log(Record const & record)
 	    DIAGNOSTICS_PANIC_LOG("empty TEST_RUN_RESULT -- should never happen",internal::to_string(record));
 	    break;
     }
-
-    DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
 }
 
 void Test_Logger::close()

@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref Local_Test_System Class
  *
- * $Id: local_test_system.cpp,v 1.1 2003/05/20 20:11:41 christian Exp $
+ * $Id: local_test_system.cpp,v 1.2 2003/05/21 11:37:40 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -106,7 +106,7 @@ Local_Test_System_Implementation(Level_t const build_level,
     
 
     //m_test_data_adaptor=new Read_Only_Test_Data_Adaptor;
-    m_interactive_test_data.attatch(&m_test_data_source);
+    m_interactive_test_data.attach(&m_test_data_source);
 }
 
 Local_Test_System_Implementation::~Local_Test_System_Implementation()

@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/read_only_test_data_adaptor.cpp
  * @brief [LEVEL: alpha] implementation of @ref Read_Only_Test_Data_Adaptor class
  *
- * $Id: read_only_test_data_adaptor.cpp,v 1.3 2003/05/16 12:05:49 christian Exp $
+ * $Id: read_only_test_data_adaptor.cpp,v 1.4 2003/05/21 11:37:40 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -26,7 +26,7 @@ Read_Only_Test_Data_Adaptor::Read_Only_Test_Data_Adaptor()
 }
 
 
-void Read_Only_Test_Data_Adaptor::attatch(Test_Data_Source * const test_data_source)
+void Read_Only_Test_Data_Adaptor::attach(Test_Data_Source * const test_data_source)
 {
     if(test_data_source==NULL) throw Test_System_Exception("test_data_source==NULL");
     m_backend=test_data_source;

@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/run_test_suite_traversal.cpp
  * @brief [LEVEL: pre-alpha] Implementation @ref Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.cpp,v 1.10 2003/05/15 17:20:38 christian Exp $
+ * $Id: run_test_suite_traversal.cpp,v 1.11 2003/05/21 11:37:40 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -17,9 +17,11 @@
 #include <diagnostics/unittest/test_case.hpp>
 #include <diagnostics/unittest/test_exception.hpp>
 #include <diagnostics/unittest/test_system/test_logger.hpp>
+#include <diagnostics/unittest/test_system/test_logger_wrapper.hpp>
 #include <diagnostics/unittest/name_separators.hpp>
 
 #include <diagnostics/unittest/test_system/filter_test_data.hpp>
+#include <diagnostics/unittest/test_system/mutexed_test_data.hpp>
 
 #include "library/source/unittest/test_system/current_test_logger.hpp"
 
@@ -76,8 +78,10 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
     test_case_path+=test_case.name();
     ::std::string const test_data_filter(test_case_path+DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR);
 
-    Filter_Test_Data test_data;
-    test_data.attatch(test_data_filter,&m_test_data);
+    Filter_Test_Data filter_test_data;
+    filter_test_data.attach(test_data_filter,&m_test_data);
+    Mutexed_Test_Data test_data;
+    test_data.attach(&filter_test_data);
 
     // determining the target_level, i.e., the lowest testable level.
     Level_t target_level(LEVEL_AUDIT);
@@ -86,7 +90,9 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
 
     // creating the logger, storing it and placing it in the
     // Current_Test_Logger and registering it
-    Test_Logger logger(m_build_level,target_level,m_results);
+    Test_Logger internal_logger(m_build_level,target_level,m_results);
+    Test_Logger_Wrapper logger;
+    logger.attach(&internal_logger);
     internal::Current_Test_Logger::set_logger(&logger);
     Logging_Config::register_logger(&logger);
 

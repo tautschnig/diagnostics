@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/read_only_test_data_adaptor.hpp
  * @brief [LEVEL: alpha] @ref Read_Only_Test_Data_Adaptor class
  *
- * $Id: read_only_test_data_adaptor.hpp,v 1.4 2003/05/16 12:05:50 christian Exp $
+ * $Id: read_only_test_data_adaptor.hpp,v 1.5 2003/05/21 11:37:40 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -78,7 +78,7 @@ public:
      * @{
      */
 public:
-    virtual void attatch(Test_Data_Source * const backend);
+    virtual void attach(Test_Data_Source * const backend);
     virtual Test_Data_Source* backend() const;
     
     /**

@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/filter_test_data.t.cpp
  * @brief [LEVEL: alpha] testing @ref Filter_Test_Data
  *
- * $Id: filter_test_data.t.cpp,v 1.4 2003/05/20 20:40:21 christian Exp $
+ * $Id: filter_test_data.t.cpp,v 1.5 2003/05/21 11:37:40 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -38,19 +38,19 @@ void attaching(Test_Data & test_data)
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
     
-    filter.attatch("",&data);
+    filter.attach("",&data);
 
     TEST_ASSERT(Test_Exception,filter.backend()==&data);
     TEST_ASSERT(Test_Exception,filter.prefix()=="");
 
-    filter.attatch("1",&data);
+    filter.attach("1",&data);
 
     TEST_ASSERT(Test_Exception,filter.backend()==&data);
     TEST_ASSERT(Test_Exception,filter.prefix()=="1");
     
 
     TEST_THROWING_BLOCK_ENTER;
-    filter.attatch("",NULL);
+    filter.attach("",NULL);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
     TEST_ASSERT(Test_Exception,filter.backend()==&data);
     TEST_ASSERT(Test_Exception,filter.prefix()=="1");
@@ -62,7 +62,7 @@ void zero_filtering(Test_Data & test_data)
     Dummy_Test_Data data;
     Filter_Test_Data filter;
 
-    filter.attatch("",&data);
+    filter.attach("",&data);
 
     typedef Dummy_Test_Data::Data_t::const_iterator Iter_t;
     Iter_t cur(data.data().begin());
@@ -96,7 +96,7 @@ void filtering1(::std::string const & prefix, Test_Data & test_data)
     Dummy_Test_Data data;
     Filter_Test_Data filter;
 
-    filter.attatch(prefix,&data);
+    filter.attach(prefix,&data);
     
     ::std::string result;
     Iter_t cur(data.data().begin());

@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/stdio_interactive_test_data_adaptor.cpp
  * @brief [LEVEL: alpha] implementation of @ref Stdio_Interactive_Test_Data_Adaptor class
  *
- * $Id: stdio_interactive_test_data_adaptor.cpp,v 1.3 2003/05/16 12:05:51 christian Exp $
+ * $Id: stdio_interactive_test_data_adaptor.cpp,v 1.4 2003/05/21 11:37:41 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -34,7 +34,7 @@ Test_Data_Source* Stdio_Interactive_Test_Data_Adaptor::backend() const
 }
 
 
-void Stdio_Interactive_Test_Data_Adaptor::attatch(Test_Data_Source * const test_data_source)
+void Stdio_Interactive_Test_Data_Adaptor::attach(Test_Data_Source * const test_data_source)
 {
     if(test_data_source==NULL) throw Test_System_Exception("test_data_source==NULL");
     m_test_data_source=test_data_source;

@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/stdio_interactive_test_data_adaptor.t.cpp
  * @brief [LEVEL: pre-alpha] testing @ref Stdio_Interactive_Test_Data_Adaptor
  *
- * $Id: stdio_interactive_test_data_adaptor.t.cpp,v 1.3 2003/05/20 20:40:21 christian Exp $
+ * $Id: stdio_interactive_test_data_adaptor.t.cpp,v 1.4 2003/05/21 11:37:41 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -46,7 +46,7 @@ void get_compare(Test_Data & test_data)
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
     // attach and check backend()
-    adaptor.attatch(&source);
+    adaptor.attach(&source);
     TEST_ASSERT(Test_Exception,adaptor.backend()==&source);
 
     // get of an existing entry

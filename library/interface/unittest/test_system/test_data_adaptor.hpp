@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_data_adaptor.hpp
  * @brief [LEVEL: alpha] @ref Test_Data_Adaptor interface
  *
- * $Id: test_data_adaptor.hpp,v 1.7 2003/04/28 18:27:12 christian Exp $
+ * $Id: test_data_adaptor.hpp,v 1.8 2003/05/21 11:37:41 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -58,7 +58,7 @@ public:
      *
      * @throw Test_System_Exception if test_data_source==NULL
      */
-    virtual void attatch(Test_Data_Source * const backend) =0;
+    virtual void attach(Test_Data_Source * const backend) =0;
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////

@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/filter_test_data.hpp
  * @brief [LEVEL: alpha] @ref Filter_Test_Data class
  *
- * $Id: filter_test_data.hpp,v 1.4 2003/05/16 12:05:48 christian Exp $
+ * $Id: filter_test_data.hpp,v 1.5 2003/05/21 11:37:40 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -57,22 +57,22 @@ public:
      */
 public:
     /**
-     * @brief attatches @a backend using a @a prefix to this -- NO
+     * @brief attaches @a backend using a @a prefix to this -- NO
      * ownership transfer.
      *
-     * Once a backend is attatched to this, the @ref get and @ref
+     * Once a backend is attached to this, the @ref get and @ref
      * compare methods can be used.
      *
      * @pre @a backend!=NULL
      * @post POST.backend() == @a backend
      * @post POST.prefix() == @a prefix
      *
-     * @throw Test_System_Exception if test_data==NULL
+     * @throw Test_System_Exception if the precondition is not satisfied
      */
-    void attatch(::std::string const & prefix, Test_Data * const backend);
+    void attach(::std::string const & prefix, Test_Data * const backend);
 
     /**
-     * @brief returns the currently attatched backend.
+     * @brief returns the currently attached backend.
      *
      * @throw never
      */

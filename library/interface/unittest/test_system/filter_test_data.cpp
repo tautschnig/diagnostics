@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/filter_test_data.cpp
  * @brief [LEVEL: alpha] implementation of @ref Filter_Test_Data class
  *
- * $Id: filter_test_data.cpp,v 1.3 2003/05/21 00:30:48 christian Exp $
+ * $Id: filter_test_data.cpp,v 1.4 2003/05/21 11:37:40 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -27,7 +27,7 @@ Filter_Test_Data::Filter_Test_Data() :
 }
 
 
-void Filter_Test_Data::attatch(::std::string const & prefix, Test_Data * const test_data) 
+void Filter_Test_Data::attach(::std::string const & prefix, Test_Data * const test_data) 
 {
     if(test_data==NULL) throw Test_System_Exception("test_data_source==NULL");
     m_prefix=prefix;
@@ -37,18 +37,14 @@ void Filter_Test_Data::attatch(::std::string const & prefix, Test_Data * const t
 
 ::std::string const & Filter_Test_Data::get(::std::string const & id) const 
 {
-    DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER;
     if(m_backend==NULL) throw Test_System_Exception("test_data_source==NULL");
     return m_backend->get(m_prefix+id);
-    DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
 }
 
 bool Filter_Test_Data::compare(::std::string const & id,::std::string const & data) 
 {
-    DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER;
     if(m_backend==NULL) throw Test_System_Exception("test_data_source==NULL");
     return m_backend->compare(m_prefix+id,data);
-    DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
 }
 
 
