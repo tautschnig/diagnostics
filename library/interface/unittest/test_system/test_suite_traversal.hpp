@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_suite_traversal.hpp
  * @brief [LEVEL: alpha] Test_Suite_Traversal middle-class
  *
- * $Id: test_suite_traversal.hpp,v 1.8 2003/04/25 19:54:54 christian Exp $
+ * $Id: test_suite_traversal.hpp,v 1.9 2003/04/25 23:01:43 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -123,7 +123,7 @@ public:
      * have a path that matches the @a mask and which are testable at @a level.
      *
      * @pre @a mask[0] == @ref DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR
-     * @pre @a mask does not contain a @ref DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATRO
+     * @pre @a mask does not contain a @ref DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR
      * @pre @a mask does not contain two @ref DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR
      * without any other character inbetween
      *

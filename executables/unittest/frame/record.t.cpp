@@ -2,7 +2,7 @@
  * @file executables/unittest/frame/record.t.cpp
  * @brief [LEVEL: alpha] testing @ref Record
  *
- * $Id: record.t.cpp,v 1.2 2003/04/23 22:25:15 christian Exp $
+ * $Id: record.t.cpp,v 1.3 2003/04/25 23:01:31 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -12,8 +12,12 @@
 
 #include "library/source/util/to_string.hpp"
 
-TESTING_NAMESPACE_BEGIN;
-using namespace diagnostics;
+#define TEST_COMPONENT_NAME Record
+#define TEST_COMPONENT_NAMESPACE diagnostics
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
+TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 using namespace unittest;
 
 /**
@@ -138,14 +142,12 @@ void comparison(Test_Data & test_data)
 }
 
 
+TEST_COMPONENT_TEST_NAMESPACE_END;
+TEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
 
-
-TESTING_NAMESPACE_END;
-
-
-TEST_SUITE_BEGIN("Record");
-using namespace testing;
-NORMAL_TEST_CASE(&assembly_cstr,LEVEL_PROD);
-NORMAL_TEST_CASE(&stream_operator,LEVEL_PROD);
-NORMAL_TEST_CASE(&comparison,LEVEL_PROD);
+TEST_SUITE_BEGIN;
+TEST_NORMAL_CASE(&assembly_cstr,LEVEL_PROD);
+TEST_NORMAL_CASE(&stream_operator,LEVEL_PROD);
+TEST_NORMAL_CASE(&comparison,LEVEL_PROD);
 TEST_SUITE_END;

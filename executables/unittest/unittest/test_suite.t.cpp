@@ -2,7 +2,7 @@
  * @file executables/unittest/unittest/test_suite.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Suite
  *
- * $Id: test_suite.t.cpp,v 1.2 2003/04/23 20:58:14 christian Exp $
+ * $Id: test_suite.t.cpp,v 1.3 2003/04/25 23:01:32 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -15,10 +15,13 @@
 
 #include "executables/util/test_test_case.hpp"
 
+#define TEST_COMPONENT_NAMESPACE diagnostics::unittest
+#define TEST_COMPONENT_NAME Test_Suite
 
-TESTING_NAMESPACE_BEGIN;
-using namespace diagnostics;
-using namespace unittest;
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
+TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 
 /**
  * @brief [PRO] fct/normal: normal usage
@@ -167,14 +170,15 @@ void data_seperator(Test_Data & test_data)
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 }
 
-TESTING_NAMESPACE_END;
+TEST_COMPONENT_TEST_NAMESPACE_END;
+TEST_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
 
-
-TEST_SUITE_BEGIN("Test_Suite");
-using namespace testing;
-NORMAL_TEST_CASE(&std_usage,LEVEL_PROD);
-ABNORMAL_TEST_CASE(&invalid_case_adds,LEVEL_PROD);
-ABNORMAL_TEST_CASE(&invalid_suite_adds,LEVEL_PROD);
-ABNORMAL_TEST_CASE(&case_seperator,LEVEL_PROD);
-ABNORMAL_TEST_CASE(&data_seperator,LEVEL_PROD);
+TEST_SUITE_BEGIN;
+TEST_NORMAL_CASE(&std_usage,LEVEL_PROD);
+TEST_ABNORMAL_CASE(&invalid_case_adds,LEVEL_PROD);
+TEST_ABNORMAL_CASE(&invalid_suite_adds,LEVEL_PROD);
+TEST_ABNORMAL_CASE(&case_seperator,LEVEL_PROD);
+TEST_ABNORMAL_CASE(&data_seperator,LEVEL_PROD);
 TEST_SUITE_END;

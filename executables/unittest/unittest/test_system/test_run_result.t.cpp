@@ -2,7 +2,7 @@
  * @file executables/unittest/unittest/test_system/test_run_result.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Run_Result
  *
- * $Id: test_run_result.t.cpp,v 1.5 2003/04/25 19:54:49 christian Exp $
+ * $Id: test_run_result.t.cpp,v 1.6 2003/04/25 23:01:33 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -14,9 +14,13 @@
 
 #include "library/source/util/to_string.hpp"
 
-TESTING_NAMESPACE_BEGIN;
-using namespace diagnostics;
-using namespace unittest;
+#define TEST_COMPONENT_NAME Test_Run_Result
+#define TEST_COMPONENT_NAMESPACE diagnostics::unittest
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
+TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 
 
 /**
@@ -477,24 +481,25 @@ void Incorrect_Trace_Processing::check_result(Records_t const & orig,
 }
 
 
+TEST_COMPONENT_TEST_NAMESPACE_END;
+TEST_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
 
-TESTING_NAMESPACE_END;
 
-
-TEST_SUITE_BEGIN("Test_Run_Result");
-using namespace testing;
-NORMAL_TEST_CASE(&cstr_copy_assign_compare_recordless,LEVEL_PROD);
-NORMAL_TEST_CASE(&cstr_copy_assign_compare_with_records,LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing(new Empty_Trace_0sec_0usec()),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing(new Empty_Trace_1sec_1usec_No_Carry()),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing(new Empty_Trace_1sec_1usec_With_Carry()),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_One_Failure()),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_One_Invalidation()),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_One_Failed_Check()),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_All_Level_Type_Combinations()),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_All_Level_Type_Combinations_Times_2()),LEVEL_PROD);
-ABNORMAL_TEST_CASE(Incorrect_Trace_Processing(new Trace_With_Two_Test_Case_Enter_Msgs()),LEVEL_PROD);
-ABNORMAL_TEST_CASE(Incorrect_Trace_Processing(new Trace_With_No_Test_Case_Enter()),LEVEL_PROD);
-ABNORMAL_TEST_CASE(Incorrect_Trace_Processing(new Trace_With_Two_Test_Case_Exits()),LEVEL_PROD);
+TEST_SUITE_BEGIN;
+TEST_NORMAL_CASE(&cstr_copy_assign_compare_recordless,LEVEL_PROD);
+TEST_NORMAL_CASE(&cstr_copy_assign_compare_with_records,LEVEL_PROD);
+TEST_NORMAL_CASE(Correct_Trace_Processing(new Empty_Trace_0sec_0usec()),LEVEL_PROD);
+TEST_NORMAL_CASE(Correct_Trace_Processing(new Empty_Trace_1sec_1usec_No_Carry()),LEVEL_PROD);
+TEST_NORMAL_CASE(Correct_Trace_Processing(new Empty_Trace_1sec_1usec_With_Carry()),LEVEL_PROD);
+TEST_NORMAL_CASE(Correct_Trace_Processing(new Trace_With_One_Failure()),LEVEL_PROD);
+TEST_NORMAL_CASE(Correct_Trace_Processing(new Trace_With_One_Invalidation()),LEVEL_PROD);
+TEST_NORMAL_CASE(Correct_Trace_Processing(new Trace_With_One_Failed_Check()),LEVEL_PROD);
+TEST_NORMAL_CASE(Correct_Trace_Processing(new Trace_With_All_Level_Type_Combinations()),LEVEL_PROD);
+TEST_NORMAL_CASE(Correct_Trace_Processing(new Trace_With_All_Level_Type_Combinations_Times_2()),LEVEL_PROD);
+TEST_ABNORMAL_CASE(Incorrect_Trace_Processing(new Trace_With_Two_Test_Case_Enter_Msgs()),LEVEL_PROD);
+TEST_ABNORMAL_CASE(Incorrect_Trace_Processing(new Trace_With_No_Test_Case_Enter()),LEVEL_PROD);
+TEST_ABNORMAL_CASE(Incorrect_Trace_Processing(new Trace_With_Two_Test_Case_Exits()),LEVEL_PROD);
 TEST_SUITE_END;
 

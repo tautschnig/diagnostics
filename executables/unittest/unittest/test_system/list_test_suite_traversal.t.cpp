@@ -2,7 +2,7 @@
  * @file executables/unittest/unittest/test_system/list_test_suite_traversal.t.cpp
  * @brief [LEVEL: alpha] testing @ref List_Test_Suite_Traversal
  *
- * $Id: list_test_suite_traversal.t.cpp,v 1.2 2003/04/25 19:54:49 christian Exp $
+ * $Id: list_test_suite_traversal.t.cpp,v 1.3 2003/04/25 23:01:33 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -18,9 +18,14 @@
 
 
 #include <sstream>
-TESTING_NAMESPACE_BEGIN;
-using namespace diagnostics;
-using namespace unittest;
+
+#define TEST_COMPONENT_NAME List_Test_Suite_Traversal
+#define TEST_COMPONENT_NAMESPACE diagnostics::unittest
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
+TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 
 void dump_simple_test_suite(Test_Data & test_data)
 {
@@ -91,15 +96,16 @@ void dump_and_traverse_simple_test_suite_twice(Test_Data & test_data)
 }
 
 
-TESTING_NAMESPACE_END;
+TEST_COMPONENT_TEST_NAMESPACE_END;
+TEST_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
 
-
-TEST_SUITE_BEGIN("List_Test_Suite_Traversal");
-using namespace testing;
-NORMAL_TEST_CASE(&dump_simple_test_suite,LEVEL_PROD);
-NORMAL_TEST_CASE(&dump_simple_unnamed_test_suite,LEVEL_PROD);
-NORMAL_TEST_CASE(&dump_test_suite_all_test_case_variations,LEVEL_PROD);
-NORMAL_TEST_CASE(&dump_and_traverse_simple_test_suite_twice,LEVEL_PROD);
-//ABNORMAL_TEST_CASE(Incorrect_Trace_Processing<Trace_With_Two_Test_Case_Enter_Msgs>(),LEVEL_PROD);
+TEST_SUITE_BEGIN;
+TEST_NORMAL_CASE(&dump_simple_test_suite,LEVEL_PROD);
+TEST_NORMAL_CASE(&dump_simple_unnamed_test_suite,LEVEL_PROD);
+TEST_NORMAL_CASE(&dump_test_suite_all_test_case_variations,LEVEL_PROD);
+TEST_NORMAL_CASE(&dump_and_traverse_simple_test_suite_twice,LEVEL_PROD);
+//TEST_ABNORMAL_CASE(Incorrect_Trace_Processing<Trace_With_Two_Test_Case_Enter_Msgs>(),LEVEL_PROD);
 TEST_SUITE_END;
 

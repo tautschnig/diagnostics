@@ -2,7 +2,7 @@
  * @file executables/unittest/frame/logging_facility.t.cpp
  * @brief [LEVEL: alpha] testing @ref Logging_Facility
  *
- * $Id: logging_facility.t.cpp,v 1.1 2003/04/23 23:16:18 christian Exp $
+ * $Id: logging_facility.t.cpp,v 1.2 2003/04/25 23:01:31 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -19,8 +19,12 @@
 
 #include <vector>
 
-TESTING_NAMESPACE_BEGIN;
-using namespace diagnostics;
+#define TEST_COMPONENT_NAME Logging_Facility
+#define TEST_COMPONENT_NAMESPACE diagnostics
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
+TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 using namespace unittest;
 
 /**
@@ -30,6 +34,9 @@ void register_send_unregister(Test_Data & test_data)
 {
     Test_Logger * test_logger(new Test_Logger);
     TEST_ASSERT(Test_Exception,test_logger->is_closed()==0);
+    TEST_ASSERT(Test_Exception,test_logger->records().size()==0);
+
+    Logging_Facility::log(LEVEL_DEBUG,TYPE_TRACE_BINARY,"name2","what2","base2","file2",3);
     TEST_ASSERT(Test_Exception,test_logger->records().size()==0);
 
     Logging_Config::register_logger(test_logger);
@@ -68,14 +75,15 @@ void register_send_unregister(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,test_logger->is_closed()==0);
     TEST_ASSERT(Test_Exception,test_logger->records().size()==4);
     TEST_ASSERT(Test_Exception,test_logger->records()[3].type()==TYPE_LOG_CLOSE);
+
+    Logging_Facility::log(LEVEL_DEBUG,TYPE_TRACE_BINARY,"name2","what2","base2","file2",3);
+    TEST_ASSERT(Test_Exception,test_logger->records().size()==4);
 }
 
+TEST_COMPONENT_TEST_NAMESPACE_END;
+TEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
 
-
-TESTING_NAMESPACE_END;
-
-
-TEST_SUITE_BEGIN("Logging_Facility");
-using namespace testing;
-NORMAL_TEST_CASE(&register_send_unregister,LEVEL_PROD);
+TEST_SUITE_BEGIN;
+TEST_NORMAL_CASE(&register_send_unregister,LEVEL_PROD);
 TEST_SUITE_END;

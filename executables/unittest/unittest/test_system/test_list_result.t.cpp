@@ -2,7 +2,7 @@
  * @file executables/unittest/unittest/test_system/test_list_result.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_List_Result
  *
- * $Id: test_list_result.t.cpp,v 1.3 2003/04/25 20:27:47 christian Exp $
+ * $Id: test_list_result.t.cpp,v 1.4 2003/04/25 23:01:33 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -12,9 +12,13 @@
 
 #include "library/source/util/to_string.hpp"
 
-TESTING_NAMESPACE_BEGIN;
-using namespace diagnostics;
-using namespace unittest;
+#define TEST_COMPONENT_NAME Test_List_Result
+#define TEST_COMPONENT_NAMESPACE diagnostics::unittest
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
+TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 
 /**
  * @brief [PRO] fct/normal: default cstr
@@ -144,15 +148,16 @@ void all_combinations(Test_Data & test_data)
     }
 }
 
+TEST_COMPONENT_TEST_NAMESPACE_END;
+TEST_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
 
-TESTING_NAMESPACE_END;
 
-
-TEST_SUITE_BEGIN("Test_List_Result");
-using namespace testing;
-NORMAL_TEST_CASE(&default_cstr,LEVEL_PROD);
-NORMAL_TEST_CASE(&cstr_copy_assign_compare,LEVEL_PROD);
-NORMAL_TEST_CASE(&all_combinations,LEVEL_PROD);
-ABNORMAL_TEST_CASE(&is_testable_at,LEVEL_PROD);
-ABNORMAL_TEST_CASE(&assembly_cstr,LEVEL_PROD);
+TEST_SUITE_BEGIN;
+TEST_NORMAL_CASE(&default_cstr,LEVEL_PROD);
+TEST_NORMAL_CASE(&cstr_copy_assign_compare,LEVEL_PROD);
+TEST_NORMAL_CASE(&all_combinations,LEVEL_PROD);
+TEST_ABNORMAL_CASE(&is_testable_at,LEVEL_PROD);
+TEST_ABNORMAL_CASE(&assembly_cstr,LEVEL_PROD);
 TEST_SUITE_END;

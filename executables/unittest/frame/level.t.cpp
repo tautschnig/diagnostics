@@ -2,7 +2,7 @@
  * @file executables/unittest/frame/level.t.cpp
  * @brief [LEVEL: alpha] testing level.hpp
  *
- * $Id: level.t.cpp,v 1.4 2003/04/23 23:19:18 christian Exp $
+ * $Id: level.t.cpp,v 1.5 2003/04/25 23:01:31 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -12,8 +12,12 @@
 
 #include <sstream>
 
-TESTING_NAMESPACE_BEGIN;
-using namespace diagnostics;
+#define TEST_COMPONENT_NAME Level
+#define TEST_COMPONENT_NAMESPACE diagnostics
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
+TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 using namespace unittest;
 
 void test_level_to_string(Test_Data & test_data)
@@ -24,11 +28,10 @@ void test_level_to_string(Test_Data & test_data)
     test_data.compare("all conversions",stream.str());
 }
 
+TEST_COMPONENT_TEST_NAMESPACE_END;
+TEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
 
-TESTING_NAMESPACE_END;
-
-
-TEST_SUITE_BEGIN("Level");
-using namespace testing;
-NORMAL_TEST_CASE(&test_level_to_string,LEVEL_PROD);
+TEST_SUITE_BEGIN;
+TEST_NORMAL_CASE(&test_level_to_string,LEVEL_PROD);
 TEST_SUITE_END;

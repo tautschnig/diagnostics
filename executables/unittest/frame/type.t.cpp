@@ -2,7 +2,7 @@
  * @file executables/unittest/frame/type.t.cpp
  * @brief [LEVEL: alpha] testing type.hpp
  *
- * $Id: type.t.cpp,v 1.2 2003/04/23 21:10:42 christian Exp $
+ * $Id: type.t.cpp,v 1.3 2003/04/25 23:01:31 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -12,8 +12,12 @@
 
 #include <sstream>
 
-TESTING_NAMESPACE_BEGIN;
-using namespace diagnostics;
+#define TEST_COMPONENT_NAMESPACE diagnostics
+#define TEST_COMPONENT_NAME Type
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
+TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 using namespace unittest;
 
 void test_type_to_string(Test_Data & test_data)
@@ -24,11 +28,10 @@ void test_type_to_string(Test_Data & test_data)
     test_data.compare("all conversions",stream.str());
 }
 
+TEST_COMPONENT_TEST_NAMESPACE_END;
+TEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
 
-TESTING_NAMESPACE_END;
-
-
-TEST_SUITE_BEGIN("Type");
-using namespace testing;
-NORMAL_TEST_CASE(&test_type_to_string,LEVEL_PROD);
+TEST_SUITE_BEGIN;
+TEST_NORMAL_CASE(&test_type_to_string,LEVEL_PROD);
 TEST_SUITE_END;

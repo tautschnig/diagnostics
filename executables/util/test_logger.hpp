@@ -8,8 +8,8 @@
 
 #include <vector>
 
-TESTING_NAMESPACE_BEGIN;
-using namespace diagnostics;
+DIAGNOSTICS_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
 
 class Test_Logger
     : public Logger
@@ -40,7 +40,8 @@ private:
     int m_is_closed;
 };
 
-TESTING_NAMESPACE_END;
+TEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
 
 #endif
 

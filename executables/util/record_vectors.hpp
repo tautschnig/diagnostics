@@ -7,7 +7,9 @@
 
 #include <vector>
 
-TESTING_NAMESPACE_BEGIN;
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
 
 struct Record_Vector
 {
@@ -629,7 +631,8 @@ void Trace_With_Two_Test_Case_Exits::check(::diagnostics::unittest::Test_Run_Res
 
 #undef PUSH_RECORD
 
-TESTING_NAMESPACE_END;
-
+TEST_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
 
 #endif

@@ -2,7 +2,7 @@
  * @file executables/unittest/unittest/local_test_system.t.cpp
  * @brief [LEVEL: pre-alpha] testing @ref Local_Test_System
  *
- * $Id: local_test_system.t.cpp,v 1.1 2003/04/23 20:58:14 christian Exp $
+ * $Id: local_test_system.t.cpp,v 1.2 2003/04/25 23:01:32 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -13,15 +13,21 @@
 #include <diagnostics/unittest/local_test_system.hpp>
 
 
-TESTING_NAMESPACE_BEGIN;
-using namespace diagnostics;
-using namespace unittest;
+#define TEST_COMPONENT_NAME Local_Test_System
+#define TEST_COMPONENT_NAMESPACE diagnostics::unittest
 
-TESTING_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
+TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 
 
-TEST_SUITE_BEGIN("Local_Test_System");
-using namespace testing;
-//NORMAL_TEST_CASE(&std_usage,LEVEL_PROD);
-//ABNORMAL_TEST_CASE(&invalid_case_adds,LEVEL_PROD);
+TEST_COMPONENT_TEST_NAMESPACE_END;
+TEST_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+
+TEST_SUITE_BEGIN;
+//TEST_NORMAL_CASE(&std_usage,LEVEL_PROD);
+//TEST_ABNORMAL_CASE(&invalid_case_adds,LEVEL_PROD);
 TEST_SUITE_END;

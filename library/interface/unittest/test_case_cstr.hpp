@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: pre-alpha] Macros to construct Test_Suites. 
  *
- * $Id: test_case_cstr.hpp,v 1.11 2003/04/24 01:18:08 christian Exp $
+ * $Id: test_case_cstr.hpp,v 1.12 2003/04/25 23:01:41 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -12,15 +12,15 @@
  *
  * @arg NAME/fct/normal Test_Suite which contains those Test_Cases
  * which test for the indented usage. A @ref Test_Case is added to
- * this suite with the macro @ref NORMAL_TEST_CASE.
+ * this suite with the macro @ref TEST_NORMAL_CASE.
  *
  * @arg NAME/fct/abnormal Test_Suite which contains those
  * Test_Cases which test for invalid usage. A @ref Test_Case is added
- * to this suite with the macro @ref ABNORMAL_TEST_CASE.
+ * to this suite with the macro @ref TEST_ABNORMAL_CASE.
  *
  * @arg NAME/nonfct Test_Suite which contains non-functional test
  * such as performance evaluations. A @ref Test_Case is added to this
- * suite with the macro @ref NONFCT_TEST_CASE.
+ * suite with the macro @ref TEST_NONFCT_CASE.
  *
  * Test_Cases in NAME/fct/ can be placed at @ref LEVEL_PROD, @ref
  * LEVEL_DEBUG or @ref LEVEL_AUDIT. A test which is placed at
@@ -35,8 +35,8 @@
  * procedure with the signature void ()(Test_Data &) or classes with a
  * corresponding void operator()(Test_Data &) const. These procedures
  * and and the instances of these classes are placed in the Test_Suite
- * with one of the macros NORMAL_TEST_CASE, ABNORMAL_TEST_CASE,
- * NONFCT_TEST_CASE. 
+ * with one of the macros TEST_NORMAL_CASE, TEST_ABNORMAL_CASE,
+ * TEST_NONFCT_CASE. 
  *
  * The beginning of the main function is provided by TEST_SUITE_BEGIN
  * and the matching tail of the main function is provided by
@@ -61,6 +61,7 @@
 #include <diagnostics/configuration.hpp>
 #include <diagnostics/logger/file_logger.hpp>
 
+#include <diagnostics/unittest/testing_namespaces.hpp>
 #include <diagnostics/unittest/func_test_case.hpp>
 #include <diagnostics/unittest/test_suite.hpp>
 
@@ -83,8 +84,10 @@
    fct_test_suite->add(normal_test_suite); \
    fct_test_suite->add(abnormal_test_suite); \
    test_suite->add(fct_test_suite); \
-   test_suite->add(nonfct_test_suite);
+   test_suite->add(nonfct_test_suite)
 
+#define TEST_INTERNAL_TO_STRING(A) TEST_INTERNAL_TO_STRING_1(A)
+#define TEST_INTERNAL_TO_STRING_1(A) #A
 
 /**
  * @brief Opening a Test_Suite.
@@ -98,7 +101,7 @@
  *
  * @param NAME the name of the root Test_Suite
  */
-#define TEST_SUITE_BEGIN(NAME)\
+#define TEST_SUITE_BEGIN \
 DIAGNOSTICS_NAMESPACE_BEGIN; \
 void set_initial_loggers(::std::vector<Logger *> & loggers) \
 { \
@@ -110,8 +113,9 @@ int main(int argc,char ** argv) \
 try \
    { \
    ::diagnostics::Logging_Config::init(); \
-   TEST_INTERNAL_BUILD_TEST_SYSTEM(NAME)
-
+   TEST_INTERNAL_BUILD_TEST_SYSTEM(TEST_INTERNAL_TO_STRING(TEST_COMPONENT_NAME)); \
+   using namespace :: TEST_COMPONENT_NAMESPACE :: TEST_NAMESPACE; \
+   using namespace :: TEST_COMPONENT_NAMESPACE :: TEST_NAMESPACE :: TEST_COMPONENT_TEST_NAMESPACE
 
 DIAGNOSTICS_NAMESPACE_BEGIN; 
 UNITTEST_NAMESPACE_BEGIN;
@@ -165,12 +169,12 @@ DIAGNOSTICS_NAMESPACE_END;
  * @param LEVEL the lowest build @ref Level_t which this @ref Test_Case is valid for
  */
 // braces around FUNC lead to a parse error of gcc-2.95 in the context of templated objects
-#define NORMAL_TEST_CASE(FUNC,LEVEL)  \
-    ::diagnostics::unittest::internal::fct_test_case_add(FUNC,(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,(LEVEL),normal_test_suite)
+#define TEST_NORMAL_CASE(FUNC,LEVEL)  \
+    ::diagnostics::unittest::internal::fct_test_case_add(FUNC,(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,::diagnostics::LEVEL,normal_test_suite)
 
-#define NORMAL_TEST_CASE1(FUNC,LEVEL,TIMEOUT,RERUNABLE)  \
+#define TEST_NORMAL_CASE1(FUNC,LEVEL,TIMEOUT,RERUNABLE)  \
     ::diagnostics::unittest::internal::fct_test_case_add(FUNC,(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),\
-                                                         TIMEOUT,RERUNABLE,(LEVEL),normal_test_suite)
+                                                         TIMEOUT,RERUNABLE,::diagnostics::LEVEL,normal_test_suite)
 
 
 /**
@@ -183,8 +187,8 @@ DIAGNOSTICS_NAMESPACE_END;
  * @param FUNC a procedure or object with the signature void operator()(@ref Test_Data & test_data) const
  * @param LEVEL the lowest build @ref Level_t which this @ref Test_Case is valid for
  */
-#define ABNORMAL_TEST_CASE(FUNC,LEVEL) \
-  ::diagnostics::unittest::internal::fct_test_case_add(FUNC,(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,(LEVEL),abnormal_test_suite)
+#define TEST_ABNORMAL_CASE(FUNC,LEVEL) \
+  ::diagnostics::unittest::internal::fct_test_case_add(FUNC,(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,::diagnostics::LEVEL,abnormal_test_suite)
 
 /**
  * @brief Adds a @ref Test_Case which test nonfunctional properties 
@@ -196,7 +200,7 @@ DIAGNOSTICS_NAMESPACE_END;
  * @param FUNC a procedure or object with the signature void operator()(@ref Test_Data & test_data) const
  * @param TIMEOUT the timeout of the @ref Test_Case in seconds
  */
-#define NONFCT_TEST_CASE(FUNC,TIMEOUT) \
+#define TEST_NONFCT_CASE(FUNC,TIMEOUT) \
   ::diagnostics::unittest::internal::nonfct_test_case_add((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),(TIMEOUT),true,nonfct_test_suite)
 
 /**

@@ -2,7 +2,7 @@
  * @file executables/unittest/unittest/test_case_cstr.t.cpp
  * @brief [LEVEL: alpha] testing test_case_cstr.hpp
  *
- * $Id: test_case_cstr.t.cpp,v 1.2 2003/04/23 20:58:14 christian Exp $
+ * $Id: test_case_cstr.t.cpp,v 1.3 2003/04/25 23:01:32 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -11,10 +11,14 @@
 
 #include "executables/util/dump_test_suite.hpp"
 
-TESTING_NAMESPACE_BEGIN;
-using namespace diagnostics;
-using namespace unittest;
 
+#define TEST_COMPONENT_NAME Test_Case_Cstr
+#define TEST_COMPONENT_NAMESPACE diagnostics::unittest
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
+TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 
 class Test_Function_Object
 {
@@ -44,13 +48,13 @@ void normal_composition(Test_Data & test_data)
 {
     // a test_suite with all variations which are offered by the macros of test_case_cstr.hpp
     TEST_INTERNAL_BUILD_TEST_SYSTEM("test_suite");
-    NORMAL_TEST_CASE(Test_Function_Object(0),LEVEL_PROD);
-    NORMAL_TEST_CASE(Test_Function_Object(1),LEVEL_DEBUG);
-    NORMAL_TEST_CASE(Test_Function_Object(2),LEVEL_AUDIT);
-    ABNORMAL_TEST_CASE(Test_Function_Object(3),LEVEL_PROD);
-    ABNORMAL_TEST_CASE(Test_Function_Object(4),LEVEL_DEBUG);
-    ABNORMAL_TEST_CASE(Test_Function_Object(5),LEVEL_AUDIT);
-    NONFCT_TEST_CASE(Test_Function_Object(6),10);
+    TEST_NORMAL_CASE(Test_Function_Object(0),LEVEL_PROD);
+    TEST_NORMAL_CASE(Test_Function_Object(1),LEVEL_DEBUG);
+    TEST_NORMAL_CASE(Test_Function_Object(2),LEVEL_AUDIT);
+    TEST_ABNORMAL_CASE(Test_Function_Object(3),LEVEL_PROD);
+    TEST_ABNORMAL_CASE(Test_Function_Object(4),LEVEL_DEBUG);
+    TEST_ABNORMAL_CASE(Test_Function_Object(5),LEVEL_AUDIT);
+    TEST_NONFCT_CASE(Test_Function_Object(6),10);
 
     // all debug levels with all matching mask
     TEST_ASSERT(Test_Exception,test_data.compare("list_all",dump_test_suite(test_suite,"/*",LEVEL_TEST)));
@@ -71,9 +75,9 @@ void normal_composition(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,test_data.compare("list_nonfct_deb",dump_test_suite(test_suite,"/*/nonfct/*",LEVEL_DEBUG)));
 
     // adding same test twice -- but in different suites is not very sensible, but allowed.
-    ABNORMAL_TEST_CASE(Test_Function_Object(0),LEVEL_PROD);
-    NONFCT_TEST_CASE(Test_Function_Object(3),0);
-    NORMAL_TEST_CASE(Test_Function_Object(6),LEVEL_DEBUG);
+    TEST_ABNORMAL_CASE(Test_Function_Object(0),LEVEL_PROD);
+    TEST_NONFCT_CASE(Test_Function_Object(3),0);
+    TEST_NORMAL_CASE(Test_Function_Object(6),LEVEL_DEBUG);
 
     // listing all again
     TEST_ASSERT(Test_Exception,test_data.compare("list_all_expanded",dump_test_suite(test_suite,"/*",LEVEL_TEST)));
@@ -87,35 +91,35 @@ void erronous_composition_attempts(Test_Data & test_data)
     // a test_suite with all variations which are offered by the macros of test_case_cstr.hpp
     // same as in normal_composition.
     TEST_INTERNAL_BUILD_TEST_SYSTEM("test_suite");
-    NORMAL_TEST_CASE(Test_Function_Object(0),LEVEL_PROD);
-    NORMAL_TEST_CASE(Test_Function_Object(1),LEVEL_DEBUG);
-    NORMAL_TEST_CASE(Test_Function_Object(2),LEVEL_AUDIT);
-    ABNORMAL_TEST_CASE(Test_Function_Object(3),LEVEL_PROD);
-    ABNORMAL_TEST_CASE(Test_Function_Object(4),LEVEL_DEBUG);
-    ABNORMAL_TEST_CASE(Test_Function_Object(5),LEVEL_AUDIT);
-    NONFCT_TEST_CASE(Test_Function_Object(6),10);
+    TEST_NORMAL_CASE(Test_Function_Object(0),LEVEL_PROD);
+    TEST_NORMAL_CASE(Test_Function_Object(1),LEVEL_DEBUG);
+    TEST_NORMAL_CASE(Test_Function_Object(2),LEVEL_AUDIT);
+    TEST_ABNORMAL_CASE(Test_Function_Object(3),LEVEL_PROD);
+    TEST_ABNORMAL_CASE(Test_Function_Object(4),LEVEL_DEBUG);
+    TEST_ABNORMAL_CASE(Test_Function_Object(5),LEVEL_AUDIT);
+    TEST_NONFCT_CASE(Test_Function_Object(6),10);
 
     // all debug levels with all matching mask
     TEST_ASSERT(Test_Exception,test_data.compare("list_all",dump_test_suite(test_suite,"/*",LEVEL_TEST)));
 
     // adding into normal again
     TEST_THROWING_BLOCK_ENTER;
-    NORMAL_TEST_CASE(Test_Function_Object(0),LEVEL_PROD);
+    TEST_NORMAL_CASE(Test_Function_Object(0),LEVEL_PROD);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
     // adding into abnormal again
     TEST_THROWING_BLOCK_ENTER;
-    ABNORMAL_TEST_CASE(Test_Function_Object(3),LEVEL_PROD);
+    TEST_ABNORMAL_CASE(Test_Function_Object(3),LEVEL_PROD);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
     // adding into nonfct again
     TEST_THROWING_BLOCK_ENTER;
-    NONFCT_TEST_CASE(Test_Function_Object(6),10);
+    TEST_NONFCT_CASE(Test_Function_Object(6),10);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
     // adding with negative timeout
     TEST_THROWING_BLOCK_ENTER;
-    NONFCT_TEST_CASE(Test_Function_Object(6),-1);
+    TEST_NONFCT_CASE(Test_Function_Object(6),-1);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
     // all debug levels with all matching mask -- same string -- id
@@ -123,11 +127,12 @@ void erronous_composition_attempts(Test_Data & test_data)
 }
 
 
-TESTING_NAMESPACE_END;
+TEST_COMPONENT_TEST_NAMESPACE_END;
+TEST_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
 
-
-TEST_SUITE_BEGIN("Test_Case_Cstr");
-using namespace testing;
-NORMAL_TEST_CASE(&normal_composition,LEVEL_PROD);
-ABNORMAL_TEST_CASE(&erronous_composition_attempts,LEVEL_PROD);
+TEST_SUITE_BEGIN;
+TEST_NORMAL_CASE(&normal_composition,LEVEL_PROD);
+TEST_ABNORMAL_CASE(&erronous_composition_attempts,LEVEL_PROD);
 TEST_SUITE_END;

@@ -2,7 +2,7 @@
  * @file executables/unittest/frame/logging_config.t.cpp
  * @brief [LEVEL: alpha] testing @ref Logging_Config
  *
- * $Id: logging_config.t.cpp,v 1.5 2003/04/24 01:17:27 christian Exp $
+ * $Id: logging_config.t.cpp,v 1.6 2003/04/25 23:01:31 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -19,10 +19,14 @@
 
 #include <vector>
 
-static ::testing::Test_Logger * static_test_logger=NULL;
+#define TEST_COMPONENT_NAME Logging_Config
+#define TEST_COMPONENT_NAMESPACE diagnostics
 
-TESTING_NAMESPACE_BEGIN;
-using namespace diagnostics;
+static ::diagnostics::testing::Test_Logger * static_test_logger=NULL;
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
+TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 using namespace unittest;
 
 /**
@@ -30,7 +34,7 @@ using namespace unittest;
  */
 void register_unregister(Test_Data & test_data)
 {
-    ::testing::Test_Logger * test_logger(new ::testing::Test_Logger);
+    Test_Logger * test_logger(new Test_Logger);
     TEST_ASSERT(Test_Exception,test_logger->is_closed()==0);
     TEST_ASSERT(Test_Exception,test_logger->records().size()==0);
 
@@ -55,7 +59,7 @@ void register_unregister(Test_Data & test_data)
  */
 void invalid_register_unregister(Test_Data & test_data)
 {
-    ::testing::Test_Logger * test_logger(new ::testing::Test_Logger);
+    Test_Logger * test_logger(new Test_Logger);
     TEST_ASSERT(Test_Exception,test_logger->is_closed()==0);
     TEST_ASSERT(Test_Exception,test_logger->records().size()==0);
 
@@ -102,13 +106,13 @@ void invalid_register_unregister(Test_Data & test_data)
 }
 
 /**
- * @brief checking for the registering a ::testing::Test_Logger with @ref
+ * @brief checking for the registering a Test_Logger with @ref
  * Logging_Config::init
  *
  * @note The converse cannot be checked. Even if we would have an
  * explicit shut-down method, we could not shutdown, since we would
  * kick out the ::diagnostics::unittest::Test_Logger (not the
- * ::testing::Test_Logger) -- it has to receive close(), which will
+ * Test_Logger) -- it has to receive close(), which will
  * cause it to drop the Test_Case at hand. 
  */
 void static_init(Test_Data & test_data)
@@ -125,15 +129,16 @@ void static_init(Test_Data & test_data)
 }
 
 
-
-TESTING_NAMESPACE_END;
+TEST_COMPONENT_TEST_NAMESPACE_END;
+TEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
 
 
 DIAGNOSTICS_NAMESPACE_BEGIN; 
 void set_initial_loggers(::std::vector<Logger *> & loggers) 
 { 
   loggers.push_back(new File_Logger(".diagnostic.log")); 
-  loggers.push_back(static_test_logger=new ::testing::Test_Logger); 
+  loggers.push_back(static_test_logger=new ::diagnostics::testing::Test_Logger); 
 } 
 DIAGNOSTICS_NAMESPACE_END;
 
@@ -148,12 +153,12 @@ DIAGNOSTICS_NAMESPACE_END;
 int main(int argc,char ** argv) 
 try 
 {
-    using namespace testing;
+    using namespace ::TEST_COMPONENT_NAMESPACE :: TEST_NAMESPACE :: TEST_COMPONENT_TEST_NAMESPACE;
 
     TEST_INTERNAL_BUILD_TEST_SYSTEM("Logging_Config") ;
     // must be first
-    NORMAL_TEST_CASE1(&static_init,LEVEL_PROD,3,false);
+    TEST_NORMAL_CASE1(&static_init,LEVEL_PROD,3,false);
     
-    NORMAL_TEST_CASE(&register_unregister,LEVEL_PROD);
-    ABNORMAL_TEST_CASE(&invalid_register_unregister,LEVEL_PROD);
+    TEST_NORMAL_CASE(&register_unregister,LEVEL_PROD);
+    TEST_ABNORMAL_CASE(&invalid_register_unregister,LEVEL_PROD);
 TEST_SUITE_END;

@@ -10,7 +10,9 @@
 #include <sstream>
 #include <string>
 
-TESTING_NAMESPACE_BEGIN;
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
 
 ::std::string dump_test_suite(::diagnostics::unittest::Test_Suite * test_suite,
 			      ::std::string const & mask, 
@@ -27,7 +29,9 @@ TESTING_NAMESPACE_BEGIN;
     return stream.str();
 }
 
-TESTING_NAMESPACE_END;
+TEST_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
 
 #endif
 

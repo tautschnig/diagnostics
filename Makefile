@@ -51,6 +51,8 @@ CONFIG_EXTERNAL_LIBS=ace-dynamic
 
 CONFIG_MODULES=cc link doxy emacstags listing sizes cvs
 
+DOXY_MACRO_PREDEFINED=DEBUG__LEVEL__=2  #DIAGNOSTICS_USE_ACE=1
+
 ################################################################################
 #
 # INTENRAL SOURCE

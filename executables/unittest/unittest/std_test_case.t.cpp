@@ -2,7 +2,7 @@
  * @file executables/unittest/unittest/std_test_case.t.cpp
  * @brief [LEVEL: alpha] testing @ref Std_Test_Case
  *
- * $Id: std_test_case.t.cpp,v 1.3 2003/04/25 19:54:47 christian Exp $
+ * $Id: std_test_case.t.cpp,v 1.4 2003/04/25 23:01:32 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -14,10 +14,14 @@
 
 #include "executables/util/test_test_case.hpp"
 
+#define TEST_COMPONENT_NAME Std_Test_Case
+#define TEST_COMPONENT_NAMESPACE diagnostics::unittest
 
-TESTING_NAMESPACE_BEGIN;
-using namespace diagnostics;
-using namespace unittest;
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
+TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
+
 
 /**
  * @brief [PRO] fct/normal: constructor testing -- timeout == 0
@@ -145,17 +149,19 @@ void is_testable_at_LEVEL_TEST(Test_Data & test_data)
 }
 
 
-TESTING_NAMESPACE_END;
+TEST_COMPONENT_TEST_NAMESPACE_END;
+TEST_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
 
 
-TEST_SUITE_BEGIN("Std_Test_Case");
-using namespace testing;
-NORMAL_TEST_CASE(&timeout_eq_0,LEVEL_PROD);
-NORMAL_TEST_CASE(&timeout_gt_0,LEVEL_PROD);
-NORMAL_TEST_CASE(&all_is_testable_at_combinations,LEVEL_PROD);
-ABNORMAL_TEST_CASE(&case_seperator,LEVEL_PROD);
-ABNORMAL_TEST_CASE(&empty_name,LEVEL_PROD);
-ABNORMAL_TEST_CASE(&data_seperator,LEVEL_PROD);
-ABNORMAL_TEST_CASE(&timeout_lt_0,LEVEL_PROD);
-ABNORMAL_TEST_CASE(&is_testable_at_LEVEL_TEST,LEVEL_PROD);
+TEST_SUITE_BEGIN;
+TEST_NORMAL_CASE(&timeout_eq_0,LEVEL_PROD);
+TEST_NORMAL_CASE(&timeout_gt_0,LEVEL_PROD);
+TEST_NORMAL_CASE(&all_is_testable_at_combinations,LEVEL_PROD);
+TEST_ABNORMAL_CASE(&case_seperator,LEVEL_PROD);
+TEST_ABNORMAL_CASE(&empty_name,LEVEL_PROD);
+TEST_ABNORMAL_CASE(&data_seperator,LEVEL_PROD);
+TEST_ABNORMAL_CASE(&timeout_lt_0,LEVEL_PROD);
+TEST_ABNORMAL_CASE(&is_testable_at_LEVEL_TEST,LEVEL_PROD);
 TEST_SUITE_END;

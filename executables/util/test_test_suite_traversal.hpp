@@ -6,7 +6,9 @@
 
 #include <iostream>
 
-TESTING_NAMESPACE_BEGIN;
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
 
 class Test_Test_Suite_Traversal :
     public ::diagnostics::unittest::Test_Suite_Traversal
@@ -82,7 +84,9 @@ private:
 
 
 
-TESTING_NAMESPACE_END;
+TEST_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif

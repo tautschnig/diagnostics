@@ -8,7 +8,9 @@
 
 #include "library/source/util/to_string.hpp"
 
-TESTING_NAMESPACE_BEGIN;
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
 
 ::diagnostics::unittest::Test_Suite * simple_test_suite()
 {
@@ -70,7 +72,9 @@ TESTING_NAMESPACE_BEGIN;
     return s1;
 }
 
-TESTING_NAMESPACE_END;
+TEST_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
