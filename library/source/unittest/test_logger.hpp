@@ -34,4 +34,3 @@ DIAGNOSTICS_NAMESPACE_END;
 
 #endif
 
-#include <diagnostics/unittest/test_controller.hpp>
