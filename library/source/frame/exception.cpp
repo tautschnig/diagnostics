@@ -1,5 +1,5 @@
 
-#include <diagnostics/frame/excpetion.hpp>
+#include <diagnostics/exception.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
