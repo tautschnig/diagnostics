@@ -2,7 +2,7 @@
  * @file "library/interface/frame/logging_facility.t.cpp"
  * @brief [LEVEL: alpha] testing @ref Logging_Facility
  *
- * $Id: logging_facility.t.cpp,v 1.3 2003/04/27 13:23:15 christian Exp $
+ * $Id: logging_facility.t.cpp,v 1.4 2003/05/07 11:57:03 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -84,10 +84,19 @@ void register_send_unregister(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,test_logger->records().size()==4);
 }
 
+
+void log_a_lot(Test_Data & data)
+{
+    for(int i=0;i<1024*1024;++i)
+	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_TRACE,"xxx","YY");
+}
+
+
 TEST_COMPONENT_TEST_NAMESPACE_END;
 TEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 TEST_SUITE_BEGIN;
 TEST_NORMAL_CASE(&register_send_unregister,LEVEL_PROD);
+TEST_NONFCT_CASE(&log_a_lot,30);
 TEST_SUITE_END;
