@@ -39,6 +39,7 @@ void Simple_Test_Logger::log(Record const & record) throw()
 		else 
 		    m_stream << "SUCCEEDED\n" << ::std::endl;
 		break;
+	    case type_missing_exception:
 	    case type_failed_assertion:
 		m_stream << "FAILED ASSERTION: "
 			 << record.name() << " " 

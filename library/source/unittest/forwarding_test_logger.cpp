@@ -33,6 +33,7 @@ void Forwarding_Test_Logger::log(Record const & record) throw()
 	    case type_failed_assertion:
 	    case type_unexpected_exception:
 	    case type_wrong_exception:
+	    case type_missing_exception:
 		m_failure=1;
 		break;
 	    case type_block_enter:
