@@ -14,11 +14,11 @@ UNNAMED_NAMESPACE_BEGIN;
 char const * block_name(bool const log,bool const check)
 {
     if(log) 
-	return "Memory_Logging";
+	return "type=\"Memory_Logging\"";
     else if(check)
-	return "Memory_Balance";
+	return "type=\"Memory_Balance\"";
     else 
-	return "Memory_Analysis";
+	return "type=\"Memory_Analysis\"";
 }
 
 UNNAMED_NAMESPACE_END;
@@ -44,10 +44,10 @@ Allocation_Balance_Guard_Base::Allocation_Balance_Guard_Base(char const * const 
 
     // log the block entry
     Logging_Facility::log
-	(level,
+	(::diagnostics::LEVEL_AUDIT,
 	 TYPE_BLOCK_ENTER,
+	 0,
 	 block_name(log,check),
-	 "",
 	 m_base_file_name,
 	 m_file_name,
 	 line);
@@ -68,10 +68,10 @@ void Allocation_Balance_Guard_Base::close(Level_t const level,
 
     // log the block exit
     Logging_Facility::log
-	(level,
+	(::diagnostics::LEVEL_AUDIT,
 	 TYPE_BLOCK_EXIT,
+	 0,
 	 block_name(log,check),
-	 "",
 	 m_base_file_name,
 	 m_file_name,
 	 line);
@@ -82,10 +82,6 @@ void Allocation_Balance_Guard_Base::close(Level_t const level,
 void Allocation_Balance_Guard_Base::assert_balance(Level_t const level,int const line,int const base_line)
 {
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER;
-    ::std::string context;
-    if(base_line!=line)
-	context=" (wrt. the block starting at line " + to_string(base_line)+")";
-    
     ::std::size_t size;
     Tick_t number;
     Allocation_Database::balance(m_creation_tick,size,number);
@@ -93,9 +89,9 @@ void Allocation_Balance_Guard_Base::assert_balance(Level_t const level,int const
 	Logging_Facility::log
 	    (level,
 	     TYPE_FAILED_ASSERTION,
-	     "Memory_Leak",
-	     to_string(size) + " bytes in " + to_string(number) + " blocks not deallocated"
-	     +context,
+	     0,
+	     "error.name=\"Memory_Leak\" leaked.bytes="+
+	     to_string(size) + " leaked.blocks=" + to_string(number),
 	     m_base_file_name,
 	     m_file_name,
 	     line);
@@ -113,10 +109,10 @@ void Allocation_Balance_Guard_Base::assert_balance(Level_t const level,int const
 	Logging_Facility::log
 	    (level,
 	     TYPE_FAILED_ASSERTION,
-	     "Memory_Unowned_Block_Deallocation",
-	     to_string(m_entering_total_size-total_size) + " bytes in " 
-	     + to_string(m_entering_total_number-total_number) + " unowned blocks deallocated"
-	     + context,
+	     0,
+	     "error.name=\"Memory_Antileak\" antileak.bytes="
+	     + to_string(m_entering_total_size-total_size) + " antileak.blocks=" 
+	     + to_string(m_entering_total_number-total_number),
 	     m_base_file_name,
 	     m_file_name,
 	     line);
@@ -133,10 +129,10 @@ void Allocation_Balance_Guard_Base::log_balance(Level_t const level,int const li
     Logging_Facility::log
 	(level,
 	 TYPE_TRACE,
-	 "Memory_Balance",
-	 to_string(size) + " bytes in " 
-	 + to_string(number) + " blocks currently allocated " 
-	 "(wrt. the block starting at line " + to_string(base_line)+")" ,
+	 0,
+	 "type=\"Memory_Balance\" state.bytes="
+	 + to_string(size) + " state.blocks=" 
+	 + to_string(number),
 	 m_base_file_name,
 	 m_file_name,
 	 line);
@@ -152,10 +148,10 @@ void Allocation_Balance_Guard_Base::log_total_balance(Level_t const level,int co
     Logging_Facility::log
 	(level,
 	 TYPE_TRACE,
-	 "Memory_Total Balance",
-	 to_string(size) + " bytes in " 
-	 + to_string(number) + " blocks currently allocated "
-	 "(wrt. the block starting at line " + to_string(base_line)+")" ,
+	 0,
+	 "type=\"Memory_Total_Balance\" state.bytes="
+	 + to_string(size) + " state.blocks=" 
+	 + to_string(number),
 	 m_base_file_name,
 	 m_file_name,
 	 line);

@@ -28,10 +28,11 @@ public:
     /**
      * @brief switch on analysis -- the register calls are ignored
      * until the analysis is switched on. Afterwards, all calls are
-     * registered. @a logging indicates whether the
-     * allocations/deallocations should be reflected in the
-     * log. Multiple calls to analysis_on are allowed, a corresponding
-     * counter is increased.
+     * registered. 
+     *
+     * @a logging indicates whether the allocations/deallocations
+     * should be reflected in the log. Multiple calls to analysis_on
+     * are allowed, a corresponding counter is increased.
      */
     static void analysis_on(bool const logging);
 

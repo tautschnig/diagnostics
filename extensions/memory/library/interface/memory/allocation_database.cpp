@@ -17,8 +17,8 @@ MEMORY_NAMESAPCE_BEGIN;
 
 using ::diagnostics::memory::internal::to_string;
 
-#define MEMORY_LOG(TYPE,NAME,WHAT) Logging_Facility::log(LEVEL_AUDIT,TYPE,NAME,WHAT,"","",0)
-#define MEMORY_LOG_SYS(TYPE,NAME,WHAT) Logging_Facility::log(LEVEL_SYSTEM,TYPE,NAME,WHAT,"","",0)
+#define MEMORY_LOG(TYPE,STR_WHAT) Logging_Facility::log(LEVEL_AUDIT,TYPE,0,STR_WHAT,"","",0)
+#define MEMORY_LOG_SYS(TYPE,STR_WHAT) Logging_Facility::log(LEVEL_SYSTEM,TYPE,0,STR_WHAT,"","",0)
 
 class Allocation_Database_Implementation
 {
@@ -56,25 +56,25 @@ public:
 	m_size+=len;
 	if(m_log_nesting!=0)
 	    MEMORY_LOG(TYPE_TRACE,
-		       "Memory_Allocation",
-		       "Block:" + to_string(p)
-		       + " Size: " + to_string(len)
-		       + " Tick:" + to_string(m_creation_tick));
+		       "type=\"Memory_Allocation\" "
+		       "block.address=" + to_string(p)
+		       + " block.size=" + to_string(len)
+		       + " block.tick=" + to_string(m_creation_tick));
     }
     inline void register_deallocation(void * const p) 
     {
 	Allocations_t::iterator const pos(m_allocations.find(p));
 	if(pos==m_allocations.end()) 
 	    MEMORY_LOG(TYPE_FAILED_ASSERTION,
-		      "Memory_Unknown_Block_Deallocation",
-		      "Block:" + to_string(p));
+		      "error=\"Memory_Unknown_Block_Deallocation\" "
+		      "block.address=" + to_string(p));
 	else {
 	    m_size-=pos->second.m_len;
 	    if(m_log_nesting!=0)
-		MEMORY_LOG(TYPE_TRACE,"Memory_Deallocation",
-			   "Block:" + to_string(p)
-			   + " Size: " + to_string(pos->second.m_len)
-			   + " Tick:" + to_string(pos->second.m_creation_tick));
+		MEMORY_LOG(TYPE_TRACE,"type=\"Memory_Deallocation\" "
+			   "block.address=" + to_string(p)
+			   + " block.size=" + to_string(pos->second.m_len)
+			   + " block.tick=" + to_string(pos->second.m_creation_tick));
 	    m_allocations.erase(pos);
 	}
     }
@@ -104,11 +104,11 @@ public:
 
     inline void reset()
     {
-	MEMORY_LOG_SYS(TYPE_TRACE,
-		       "Memory_Reset",
-		       "old tick: "+to_string(m_creation_tick)
-		       +" number of blocks: "+to_string(m_allocations.size())
-		       +" total size: "+to_string(m_size));
+	MEMORY_LOG(TYPE_TRACE,
+		   "type=\"Memory_Reset\""
+		   " state.tick="+to_string(m_creation_tick)
+		   +" state.number="+to_string(m_allocations.size())
+		   +" state.size="+to_string(m_size));
 	m_allocations=Allocations_t();
 	m_creation_tick=0;
 	m_size=0;
