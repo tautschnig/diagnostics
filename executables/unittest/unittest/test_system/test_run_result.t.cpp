@@ -2,7 +2,7 @@
  * @file executables/unittest/unittest/test_system/test_run_result.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Run_Result
  *
- * $Id: test_run_result.t.cpp,v 1.3 2003/04/24 16:09:43 christian Exp $
+ * $Id: test_run_result.t.cpp,v 1.4 2003/04/24 16:35:11 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -114,35 +114,35 @@ void cstr_copy_assign_compare_with_records(Test_Data & test_data)
     typedef Test_Run_Result::Records_t Records_t;
 
     // Test_Run_Result(level,records)
-    Test_Run_Result r0(LEVEL_PROD,Empty_Trace_1sec_1usec_No_Carry::records());
+    Test_Run_Result r0(LEVEL_PROD,Empty_Trace_1sec_1usec_No_Carry().records());
     TEST_ASSERT(Test_Exception,r0.level()==LEVEL_PROD);
-    Empty_Trace_1sec_1usec_No_Carry::check(r0);
+    Empty_Trace_1sec_1usec_No_Carry().check(r0);
     TEST_ASSERT(Test_Exception,test_data.compare("r0",to_string(r0)));
     // self cmp and assign
     TEST_ASSERT(Test_Exception,r0==r0);
     r0=r0;
     TEST_ASSERT(Test_Exception,r0.level()==LEVEL_PROD);
-    Empty_Trace_1sec_1usec_No_Carry::check(r0);
+    Empty_Trace_1sec_1usec_No_Carry().check(r0);
     TEST_ASSERT(Test_Exception,test_data.compare("r0",to_string(r0)));
 
     
     // Test_Run_Result(level,records)
-    Test_Run_Result r1(LEVEL_DEBUG,Empty_Trace_0sec_0usec::records());
+    Test_Run_Result r1(LEVEL_DEBUG,Empty_Trace_0sec_0usec().records());
     TEST_ASSERT(Test_Exception,r1.level()==LEVEL_DEBUG);
-    Empty_Trace_0sec_0usec::check(r1);
+    Empty_Trace_0sec_0usec().check(r1);
     TEST_ASSERT(Test_Exception,test_data.compare("r1",to_string(r1)));
     // self cmp and assign
     TEST_ASSERT(Test_Exception,r1==r1);
     r1=r1;
     TEST_ASSERT(Test_Exception,r1.level()==LEVEL_DEBUG);
-    Empty_Trace_0sec_0usec::check(r1);
+    Empty_Trace_0sec_0usec().check(r1);
     TEST_ASSERT(Test_Exception,test_data.compare("r1",to_string(r1)));
 
 
     // copy constr
     Test_Run_Result r2(r1);
     TEST_ASSERT(Test_Exception,r2.level()==LEVEL_DEBUG);
-    Empty_Trace_0sec_0usec::check(r2);
+    Empty_Trace_0sec_0usec().check(r2);
     TEST_ASSERT(Test_Exception,test_data.compare("r1",to_string(r2)));
     TEST_ASSERT(Test_Exception,r2==r2);
 
@@ -151,7 +151,7 @@ void cstr_copy_assign_compare_with_records(Test_Data & test_data)
     Test_Run_Result r3;
     r3=r2;
     TEST_ASSERT(Test_Exception,r2==r3);
-    Empty_Trace_0sec_0usec::check(r3);
+    Empty_Trace_0sec_0usec().check(r3);
     TEST_ASSERT(Test_Exception,test_data.compare("r1",to_string(r3)));
     r3.level(LEVEL_AUDIT);
 
@@ -179,31 +179,47 @@ void cstr_copy_assign_compare_with_records(Test_Data & test_data)
     // equal...
     TEST_ASSERT(Test_Exception,r0==r3);
     TEST_ASSERT(Test_Exception,test_data.compare("r0",to_string(r3)));
-    Empty_Trace_1sec_1usec_No_Carry::check(r3);
+    Empty_Trace_1sec_1usec_No_Carry().check(r3);
 }
 
 
 /**
  * @brief [PRO] fct/normal: correct traces and their evaluation 
  *
- * Copies the vector of Records S::records() as a whole and pice by
- * pice.  Checks in both cases operator<<, whether the right set of
- * Records has been copied, whether the final result is correct
- * (S::check), and whether it is impossible to prolong the sequence
- * after the closing of the Test_Case.
+ * Copies the vector of Records m_record_vector->records() as a whole
+ * and pice by pice.  Checks in both cases operator<<, whether the
+ * right set of Records has been copied, whether the final result is
+ * correct (m_record_vector->check), and whether it is impossible to
+ * prolong the sequence after the closing of the Test_Case.
  *
  * Checks again the copy cstr and assignment. 
  */
-template<typename S>
-struct Correct_Trace_Processing
+class Correct_Trace_Processing
 {
+    Record_Vector * const m_record_vector;
+public:
     typedef Test_Run_Result::Records_t Records_t;
     typedef Records_t::const_iterator Const_Iterator_t;
 
+    Correct_Trace_Processing(Record_Vector * const r)
+	: m_record_vector(r)
+    {
+    }
+
+    Correct_Trace_Processing(Correct_Trace_Processing const & other)
+	: m_record_vector(other.m_record_vector->clone())
+    {
+    }
+    
+    ~Correct_Trace_Processing()
+    {
+	delete m_record_vector;
+    }
+    
 
     void operator()(Test_Data & test_data) const
     {
-	Records_t const records(S::records());
+	Records_t const records(m_record_vector->records());
 	copy_as_whole(records,test_data);
 	manual_copy(records,test_data);
     }
@@ -253,7 +269,7 @@ private:
 	    // check incomplete state
 	    TEST_ASSERT(Test_Exception,result.abstract_state()==Test_Run_Result::STATE_INCOMPLETE); 
 	}
-	// add last (check for completion (if complete) is in cmp_records_and_completion... by S::check)
+	// add last (check for completion (if complete) is in cmp_records_and_completion... by m_record_vector->check)
 	result.add_record(*cur);
 
 	// check operator<<
@@ -271,7 +287,7 @@ private:
 	// check the records iteself
 	cmp_records(orig,result.records());
 	// check the derived variables
-	S::check(result); 
+	m_record_vector->check(result); 
 	
 	// check whether TYPE_LOG_OPEN and TYPE_LOG_CLOSE are really ignored 
 	result.add_record(CSTR_RECORD("ignored",LEVEL_PROD,TYPE_LOG_OPEN));
@@ -317,7 +333,7 @@ private:
 	// check the records again
 	cmp_records(orig,result.records());
 	// check the derived variables
-	S::check(result); 
+	m_record_vector->check(result); 
     }
 
 
@@ -341,25 +357,41 @@ private:
 /**
  * @brief [PRO] fct/abnormal: incorrect traces and their evaluation 
  *
- * Copies the vector of Records S::records() as a whole and pice by
+ * Copies the vector of Records m_record_vector->records() as a whole and pice by
  * pice. When copied as whole, it is only checked that
  * Test_System_Exception is thrown. 
  *
  * When copied pice by pice, all records but the last must be
  * successfully copied. The last one must cause an error.  Then, it is
- * checked that the final result is correct (S::check), and that the
+ * checked that the final result is correct (m_record_vector->check), and that the
  * right set of records has been copied.
  */
-template<typename S>
-struct Incorrect_Trace_Processing 
+class Incorrect_Trace_Processing 
 {
+    Record_Vector * const m_record_vector;
+public:
     typedef Test_Run_Result::Records_t Records_t;
     typedef Records_t::const_iterator Const_Iterator_t;
+
+    Incorrect_Trace_Processing(Record_Vector * const r)
+	: m_record_vector(r)
+    {
+    }
+    
+    Incorrect_Trace_Processing(Incorrect_Trace_Processing const & other)
+	: m_record_vector(other.m_record_vector->clone())
+    {
+    }
+
+    ~Incorrect_Trace_Processing()
+    {
+	delete m_record_vector;
+    }
 
 
     void operator()(Test_Data & test_data) const
     {
-	Records_t const records(S::records());
+	Records_t const records(m_record_vector->records());
 	copy_as_whole(records,test_data);
 	manual_copy(records,test_data);
     }
@@ -422,7 +454,7 @@ private:
 	    TEST_ASSERT(Test_Exception,*cur==*cur2++);
 	}
 	TEST_ASSERT(Test_Exception,cur2==end2);
-	S::check(result);
+	m_record_vector->check(result);
     }
 
 };
@@ -435,16 +467,16 @@ TEST_SUITE_BEGIN("Test_Run_Result");
 using namespace testing;
 NORMAL_TEST_CASE(&cstr_copy_assign_compare_recordless,LEVEL_PROD);
 NORMAL_TEST_CASE(&cstr_copy_assign_compare_with_records,LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing<Empty_Trace_0sec_0usec>(),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing<Empty_Trace_1sec_1usec_No_Carry>(),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing<Empty_Trace_1sec_1usec_With_Carry>(),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_One_Failure>(),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_One_Invalidation>(),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_One_Failed_Check>(),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_All_Level_Type_Combinations>(),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_All_Level_Type_Combinations_Times_2>(),LEVEL_PROD);
-ABNORMAL_TEST_CASE(Incorrect_Trace_Processing<Trace_With_Two_Test_Case_Enter_Msgs>(),LEVEL_PROD);
-ABNORMAL_TEST_CASE(Incorrect_Trace_Processing<Trace_With_No_Test_Case_Enter>(),LEVEL_PROD);
-ABNORMAL_TEST_CASE(Incorrect_Trace_Processing<Trace_With_Two_Test_Case_Exits>(),LEVEL_PROD);
+NORMAL_TEST_CASE(Correct_Trace_Processing(new Empty_Trace_0sec_0usec()),LEVEL_PROD);
+NORMAL_TEST_CASE(Correct_Trace_Processing(new Empty_Trace_1sec_1usec_No_Carry()),LEVEL_PROD);
+NORMAL_TEST_CASE(Correct_Trace_Processing(new Empty_Trace_1sec_1usec_With_Carry()),LEVEL_PROD);
+NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_One_Failure()),LEVEL_PROD);
+NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_One_Invalidation()),LEVEL_PROD);
+NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_One_Failed_Check()),LEVEL_PROD);
+NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_All_Level_Type_Combinations()),LEVEL_PROD);
+NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_All_Level_Type_Combinations_Times_2()),LEVEL_PROD);
+ABNORMAL_TEST_CASE(Incorrect_Trace_Processing(new Trace_With_Two_Test_Case_Enter_Msgs()),LEVEL_PROD);
+ABNORMAL_TEST_CASE(Incorrect_Trace_Processing(new Trace_With_No_Test_Case_Enter()),LEVEL_PROD);
+ABNORMAL_TEST_CASE(Incorrect_Trace_Processing(new Trace_With_Two_Test_Case_Exits()),LEVEL_PROD);
 TEST_SUITE_END;
 

@@ -2,7 +2,7 @@
  * @file executables/unittest/unittest/test_system/test_logger.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Logger
  *
- * $Id: test_logger.t.cpp,v 1.2 2003/04/24 16:09:43 christian Exp $
+ * $Id: test_logger.t.cpp,v 1.3 2003/04/24 16:35:11 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -24,22 +24,38 @@ using namespace unittest;
  * that this test is only checking with traces that contain a single
  * execution.
  *
- * Logs the Records of S::records() pice by pice. Checks, whether the
- * final result is correct (S::check), and whether the recrods after
+ * Logs the Records of m_record_vector->records() pice by
+ * pice. Checks, whether the final result is correct
+ * (m_record_vector->check), and whether the recrods after
  * TYPE_TESTCASE_EXIT are ignored, whether STATE_ACTIVE and
  * STATE_PASSIVE are switched in the right way.
  *
  */
-template<typename S>
-struct Correct_Trace_Processing
+class Correct_Trace_Processing
 {
+    Record_Vector * const m_record_vector;
+public:
     typedef Test_Run_Result::Records_t Records_t;
     typedef Records_t::const_iterator Const_Iterator_t;
 
+    Correct_Trace_Processing(Record_Vector * const r)
+	: m_record_vector(r)
+    {
+    }
+
+    Correct_Trace_Processing(Correct_Trace_Processing const & other)
+	: m_record_vector(other.m_record_vector->clone())
+    {
+    }
+    
+    ~Correct_Trace_Processing()
+    {
+	delete m_record_vector;
+    }
 
     void operator()(Test_Data & test_data) const
     {
-	Records_t const records(S::records());
+	Records_t const records(m_record_vector->records());
 	feed(records,test_data);
     }
 
@@ -60,14 +76,14 @@ private:
 	    // check incomplete state
 	    TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_ACTIVE); 
 	}
-	// add last (check for completion (if complete) is in cmp_records_and_completion... by S::check)
+	// add last (check for completion (if complete) is in cmp_records_and_completion... by m_record_vector->check)
 	logger.log(*cur);
 	TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE); 
 
 	// check the records iteself
 	cmp_records(orig,results[0].records());
 	// check the derived variables
-	S::check(results[0],true); 
+	m_record_vector->check(results[0],true); 
 	
 #define CHECK_PASSIVE_LOGGING(TYPE) \
 	logger.log(CSTR_RECORD("ignored",LEVEL_PROD,TYPE)); \
@@ -100,7 +116,7 @@ private:
 	// check the records again
 	cmp_records(orig,results[0].records());
 	// check the derived variables
-	S::check(results[0],true); 
+	m_record_vector->check(results[0],true); 
 
 	// close and check whether the one result is there
 	logger.close();
@@ -135,14 +151,14 @@ TESTING_NAMESPACE_END;
 
 TEST_SUITE_BEGIN("Test_Logger");
 using namespace testing;
-NORMAL_TEST_CASE(Correct_Trace_Processing<Empty_Trace_0sec_0usec>(),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing<Empty_Trace_1sec_1usec_No_Carry>(),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing<Empty_Trace_1sec_1usec_With_Carry>(),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_One_Failure>(),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_One_Invalidation>(),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_One_Failed_Check>(),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_All_Level_Type_Combinations>(),LEVEL_PROD);
-NORMAL_TEST_CASE(Correct_Trace_Processing<Trace_With_All_Level_Type_Combinations_Times_2>(),LEVEL_PROD);
+NORMAL_TEST_CASE(Correct_Trace_Processing(new Empty_Trace_0sec_0usec()),LEVEL_PROD);
+NORMAL_TEST_CASE(Correct_Trace_Processing(new Empty_Trace_1sec_1usec_No_Carry()),LEVEL_PROD);
+NORMAL_TEST_CASE(Correct_Trace_Processing(new Empty_Trace_1sec_1usec_With_Carry()),LEVEL_PROD);
+NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_One_Failure()),LEVEL_PROD);
+NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_One_Invalidation()),LEVEL_PROD);
+NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_One_Failed_Check()),LEVEL_PROD);
+NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_All_Level_Type_Combinations()),LEVEL_PROD);
+NORMAL_TEST_CASE(Correct_Trace_Processing(new Trace_With_All_Level_Type_Combinations_Times_2()),LEVEL_PROD);
 
 //NORMAL_TEST_CASE(&dump_simple_test_suite,LEVEL_PROD);
 //ABNORMAL_TEST_CASE(Incorrect_Trace_Processing<Trace_With_Two_Test_Case_Enter_Msgs>(),LEVEL_PROD);

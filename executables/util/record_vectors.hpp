@@ -9,6 +9,17 @@
 
 TESTING_NAMESPACE_BEGIN;
 
+struct Record_Vector
+{
+    virtual ::std::vector< ::diagnostics::Record> records()=0;
+    virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
+		       bool const logging=false)=0;
+    virtual ~Record_Vector() {}
+
+    virtual Record_Vector* clone() const=0;
+};
+
+
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 #  define CSTR_RECORD(NAME,LEVEL,TYPE) \
 	  Record(LEVEL, \
@@ -26,9 +37,15 @@ TESTING_NAMESPACE_BEGIN;
 
 #define PUSH_RECORD(NAME,LEVEL,TYPE) result.push_back(CSTR_RECORD(NAME,LEVEL,TYPE))
 
-struct Empty_Trace_0sec_0usec
+struct Empty_Trace_0sec_0usec 
+    : public Record_Vector
 {
-    static ::std::vector< ::diagnostics::Record> records()
+    virtual Record_Vector* clone() const
+    {
+	return new Empty_Trace_0sec_0usec;
+    }
+
+    virtual ::std::vector< ::diagnostics::Record> records()
     {
 	using namespace diagnostics;
 
@@ -38,8 +55,8 @@ struct Empty_Trace_0sec_0usec
 	return result;
     }
 
-    static void check(::diagnostics::unittest::Test_Run_Result const & t,
-		      bool const logging=false)
+    virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
+		       bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -58,9 +75,15 @@ struct Empty_Trace_0sec_0usec
     
 ////////////////////////////////////////////////////////////////////////////////
 
-struct Empty_Trace_1sec_1usec_No_Carry
+struct Empty_Trace_1sec_1usec_No_Carry 
+    : public Record_Vector
 {
-    static ::std::vector< ::diagnostics::Record> records()
+    virtual Record_Vector* clone() const
+    {
+	return new Empty_Trace_1sec_1usec_No_Carry;
+    }
+
+    virtual ::std::vector< ::diagnostics::Record> records()
     {
 	using namespace diagnostics;
 
@@ -85,8 +108,8 @@ struct Empty_Trace_1sec_1usec_No_Carry
 	return result;
     }
 
-    static void check(::diagnostics::unittest::Test_Run_Result const & t,
-		      bool const logging=false)
+    virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
+		       bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -106,9 +129,15 @@ struct Empty_Trace_1sec_1usec_No_Carry
 
 ////////////////////////////////////////////////////////////////////////////////
 
-struct Empty_Trace_1sec_1usec_With_Carry
+struct Empty_Trace_1sec_1usec_With_Carry 
+    : public Record_Vector
 {
-    static ::std::vector< ::diagnostics::Record> records()
+    virtual Record_Vector* clone() const
+    {
+	return new Empty_Trace_1sec_1usec_With_Carry;
+    }
+
+    virtual ::std::vector< ::diagnostics::Record> records()
     {
 	using namespace diagnostics;
 
@@ -132,8 +161,8 @@ struct Empty_Trace_1sec_1usec_With_Carry
 	return result;
     }
     
-    static void check(::diagnostics::unittest::Test_Run_Result const & t,
-		      bool const logging=false)
+    virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
+		       bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -152,9 +181,15 @@ struct Empty_Trace_1sec_1usec_With_Carry
 
 ////////////////////////////////////////////////////////////////////////////////
 
-struct Trace_With_One_Failure
+struct Trace_With_One_Failure 
+    : public Record_Vector
 {
-    static ::std::vector< ::diagnostics::Record> records()
+    virtual Record_Vector* clone() const
+    {
+	return new Trace_With_One_Failure;
+    }
+
+    virtual ::std::vector< ::diagnostics::Record> records()
     {
 	using namespace diagnostics;
 	::std::vector<Record> result;
@@ -164,8 +199,8 @@ struct Trace_With_One_Failure
 	return result;
     }
     
-    static void check(::diagnostics::unittest::Test_Run_Result const & t,
-		      bool const logging=false)
+    virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
+		       bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -183,9 +218,15 @@ struct Trace_With_One_Failure
 
 ////////////////////////////////////////////////////////////////////////////////
 
-struct Trace_With_One_Invalidation
+struct Trace_With_One_Invalidation 
+    : public Record_Vector
 {
-    static ::std::vector< ::diagnostics::Record> records()
+    virtual Record_Vector* clone() const
+    {
+	return new Trace_With_One_Invalidation;
+    }
+
+    virtual ::std::vector< ::diagnostics::Record> records()
     {
 	using namespace diagnostics;
 
@@ -196,8 +237,8 @@ struct Trace_With_One_Invalidation
 	return result;
     }
     
-    static void check(::diagnostics::unittest::Test_Run_Result const & t,
-		      bool const logging=false)
+    virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
+		       bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -216,9 +257,15 @@ struct Trace_With_One_Invalidation
 
 ////////////////////////////////////////////////////////////////////////////////
 
-struct Trace_With_One_Failed_Check
+struct Trace_With_One_Failed_Check 
+    : public Record_Vector
 {
-    static ::std::vector< ::diagnostics::Record> records()
+    virtual Record_Vector* clone() const
+    {
+	return new Trace_With_One_Failed_Check;
+    }
+
+    virtual ::std::vector< ::diagnostics::Record> records()
     {
 	using namespace diagnostics;
 
@@ -229,8 +276,8 @@ struct Trace_With_One_Failed_Check
 	return result;
     }
     
-    static void check(::diagnostics::unittest::Test_Run_Result const & t,
-		      bool const logging=false)
+    virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
+		       bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -248,11 +295,17 @@ struct Trace_With_One_Failed_Check
 
 ////////////////////////////////////////////////////////////////////////////////
 
-struct Trace_With_All_Level_Type_Combinations
+struct Trace_With_All_Level_Type_Combinations 
+    : public Record_Vector
 {
+    virtual Record_Vector* clone() const
+    {
+	return new Trace_With_All_Level_Type_Combinations;
+    }
+
     static void inner_records(::std::vector< ::diagnostics::Record> & result);
     
-    static ::std::vector< ::diagnostics::Record> records()
+    virtual ::std::vector< ::diagnostics::Record> records()
     {
 	using namespace diagnostics;
 
@@ -263,8 +316,8 @@ struct Trace_With_All_Level_Type_Combinations
 	return result;
     }
     
-    static void check(::diagnostics::unittest::Test_Run_Result const & t,
-		      bool const logging=false)
+    virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
+		       bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -370,9 +423,15 @@ void Trace_With_All_Level_Type_Combinations::inner_records(::std::vector< ::diag
 
 
 
-struct Trace_With_All_Level_Type_Combinations_Times_2
+struct Trace_With_All_Level_Type_Combinations_Times_2 
+    : public Record_Vector
 {
-    static ::std::vector< ::diagnostics::Record> records()
+    virtual Record_Vector* clone() const
+    {
+	return new Trace_With_All_Level_Type_Combinations_Times_2;
+    }
+
+    virtual ::std::vector< ::diagnostics::Record> records()
     {
 	using namespace diagnostics;
 
@@ -385,8 +444,8 @@ struct Trace_With_All_Level_Type_Combinations_Times_2
 	return result;
     }
     
-    static void check(::diagnostics::unittest::Test_Run_Result const & t,
-		      bool const logging=false)
+    virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
+		       bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -403,9 +462,15 @@ struct Trace_With_All_Level_Type_Combinations_Times_2
 };
 
 
-struct Trace_With_Two_Test_Case_Enter_Msgs
+struct Trace_With_Two_Test_Case_Enter_Msgs 
+    : public Record_Vector
 {
-    static ::std::vector< ::diagnostics::Record> records()
+    virtual Record_Vector* clone() const
+    {
+	return new Trace_With_Two_Test_Case_Enter_Msgs;
+    }
+
+    virtual ::std::vector< ::diagnostics::Record> records()
     {
 	using namespace diagnostics;
 
@@ -416,8 +481,8 @@ struct Trace_With_Two_Test_Case_Enter_Msgs
 	return result;
     }
     
-    static void check(::diagnostics::unittest::Test_Run_Result const & t,
-		      bool const logging=false)
+    virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
+		       bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -431,9 +496,15 @@ struct Trace_With_Two_Test_Case_Enter_Msgs
 
 ////////////////////////////////////////////////////////////////////////////////
 
-struct Trace_With_No_Test_Case_Enter
+struct Trace_With_No_Test_Case_Enter 
+    : public Record_Vector
 {
-    static ::std::vector< ::diagnostics::Record> records()
+    virtual Record_Vector* clone() const
+    {
+	return new Trace_With_No_Test_Case_Enter;
+    }
+
+    virtual ::std::vector< ::diagnostics::Record> records()
     {
 	using namespace diagnostics;
 
@@ -442,8 +513,8 @@ struct Trace_With_No_Test_Case_Enter
 	return result;
     }
     
-    static void check(::diagnostics::unittest::Test_Run_Result const & t,
-		      bool const logging=false)
+    virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
+		       bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
@@ -457,9 +528,15 @@ struct Trace_With_No_Test_Case_Enter
 
 ////////////////////////////////////////////////////////////////////////////////
 
-struct Trace_With_Two_Test_Case_Exits
+struct Trace_With_Two_Test_Case_Exits 
+    : public Record_Vector
 {
-    static ::std::vector< ::diagnostics::Record> records()
+    virtual Record_Vector* clone() const
+    {
+	return new Trace_With_Two_Test_Case_Exits;
+    }
+
+    virtual ::std::vector< ::diagnostics::Record> records()
     {
 	using namespace diagnostics;
 
@@ -471,8 +548,8 @@ struct Trace_With_Two_Test_Case_Exits
 	return result;
     }
     
-    static void check(::diagnostics::unittest::Test_Run_Result const & t,
-		      bool const logging=false)
+    virtual void check(::diagnostics::unittest::Test_Run_Result const & t,
+		       bool const logging=false)
     {
 	using namespace diagnostics;
 	using namespace unittest;
