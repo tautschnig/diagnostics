@@ -8,15 +8,13 @@
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
-class Excpetion
+class Exception
 {
-protected:
-    Excpetion();
 public:
-    virtual ~Excpetion();
+    virtual ~Exception();
 
-    virtual ::std::string const & what() const =0;
-    virtual ::std::string const & name() const =0;
+    virtual ::std::string const & what() const throw() =0;
+    virtual char const * name() const throw() =0;
 };
 
 
