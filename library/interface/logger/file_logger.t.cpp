@@ -2,7 +2,7 @@
  * @file "library/interface/logger/file_logger.t.cpp"
  * @brief [LEVEL: alpha] testing @ref File_Logger
  *
- * $Id: file_logger.t.cpp,v 1.1 2003/05/08 13:46:26 christian Exp $
+ * $Id: file_logger.t.cpp,v 1.2 2003/05/08 14:20:54 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -12,6 +12,7 @@
 
 // used components
 #include <diagnostics/frame/record.hpp>
+#include <diagnostics/frame/logging_config_exception.hpp>
 
 // test support
 #include "library/source/util/to_string.hpp"
@@ -127,6 +128,14 @@ void all_methods(Test_Data & data)
 
 }
 
+
+void file_does_not_exist(Test_Data & data)
+{
+    TEST_THROWING_BLOCK_ENTER;
+    File_Logger logger("nonextisting_directory/so_this_file_does_not_exist");
+    TEST_THROWING_BLOCK_EXIT(Logging_Config_Exception);
+}
+
 void log_1024_1024(Test_Data & data)
 {
     RECORD_1;
@@ -150,6 +159,7 @@ DIAGNOSTICS_NAMESPACE_END;
 
 TEST_SUITE_BEGIN;
 TEST_NORMAL_CASE(&all_methods,LEVEL_PROD);
+TEST_NORMAL_CASE(&file_does_not_exist,LEVEL_PROD);
 TEST_NONFCT_CASE(&log_1024_1024,30);
 TEST_SUITE_END;
 
