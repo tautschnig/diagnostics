@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/run_test_suite_traversal.cpp
  * @brief [LEVEL: pre-alpha] Implementation @ref Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.cpp,v 1.11 2003/05/21 11:37:40 christian Exp $
+ * $Id: run_test_suite_traversal.cpp,v 1.12 2003/05/22 18:52:36 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -96,33 +96,35 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
     internal::Current_Test_Logger::set_logger(&logger);
     Logging_Config::register_logger(&logger);
 
-    Logging_Facility::log(LEVEL_TEST,TYPE_TESTCASE_ENTER,test_case_path,"","","",1);
+    DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_ENTER,test_case_path,"");
     try {
 	test_case.run(test_data);
     }
     catch(Test_System_Exception & e){
-	Logging_Facility::log(LEVEL_TEST,TYPE_TESTCASE_EXIT,test_case_path,"","","",1);
+	DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_EXIT,test_case_path,"");
 	Logging_Config::unregister_logger(&logger);
 	internal::Current_Test_Logger::set_logger(NULL);
-	throw; // ok, that's our problem.
+	throw; // ok, that's our problem -- handled at a higher level
     }
     catch(Exception & e) {
 	// It is an error to end a test case with an exception. 
 	// We know the type, we report.
-	Logging_Facility::log(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,
-			      "At the end of: '" 
+	DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,
+			      "At the end of Test_Case '" 
 			      +test_case_path
-			      + "': '"
-			      + e.name()
-			      + "'",
-			      e.what(),"","",1);
+			      + "': "
+			      + e.name(),
+			      e.what());
     }
     catch(...){
 	// It is an error to end a test case with an exception.
 	// However, it some custom exception, we do not know about.
-	Logging_Facility::log(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,"At the end of: '" + test_case_path + "'","","","",1);
+	DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,
+			     "At the end of Test_Case '" 
+			     + test_case_path 
+			     + "': Unknown Exception","");
     }
-    Logging_Facility::log(LEVEL_TEST,TYPE_TESTCASE_EXIT,test_case_path,"","","",1);
+    DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_EXIT,test_case_path,"");
     Logging_Config::unregister_logger(&logger);
     internal::Current_Test_Logger::set_logger(NULL);
 }
