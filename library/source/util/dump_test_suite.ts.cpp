@@ -22,7 +22,10 @@ TEST_NAMESPACE_BEGIN;
     Results_t::const_iterator cur(results.begin());
     Results_t::const_iterator const end(results.end());
     ::std::ostringstream stream;
-    for(;cur!=end;++cur) stream << *cur << '\n';
+    for(;cur!=end;++cur) {
+	stream << **cur << '\n';
+	delete *cur;
+    }
     return stream.str();
 }
 

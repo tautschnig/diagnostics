@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/list_test_suite_traversal.hpp
  * @brief [LEVEL: alpha] @ref List_Test_Suite_Traversal class
  *
- * $Id: list_test_suite_traversal.hpp,v 1.8 2003/04/27 23:51:08 christian Exp $
+ * $Id: list_test_suite_traversal.hpp,v 1.9 2003/05/16 00:19:05 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -52,7 +52,7 @@ class List_Test_Suite_Traversal :
      * @{
      */
 public:
-    typedef ::std::vector<Test_List_Result> Test_List_Results_t;
+    typedef ::std::vector<Test_List_Result*> Test_List_Results_t;
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////

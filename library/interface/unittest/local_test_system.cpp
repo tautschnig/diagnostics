@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref Local_Test_System Class
  *
- * $Id: local_test_system.cpp,v 1.9 2003/05/10 19:26:14 christian Exp $
+ * $Id: local_test_system.cpp,v 1.10 2003/05/16 00:19:03 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -132,7 +132,6 @@ void Local_Test_System_Implementation::run(::std::string const & mask,
 					   bool const duplicate_cout)
 {
     typedef Run_Test_Suite_Traversal::Test_Run_Results_t Results_t;
-    typedef ::std::vector<Record> Records_t;
     Results_t results;
 
 
@@ -159,11 +158,11 @@ void Local_Test_System_Implementation::run(::std::string const & mask,
     Results_t::const_iterator current(results.begin());
     Results_t::const_iterator const end(results.end());
     for(;current!=end;++current){
-	m_result_log_stream << *current;
-	if(duplicate_cout) ::std::cout << *current;
-	if(current->invalidation_count()!=0) ++invalid_test_case_count;
-	else if(current->failure_count()!=0) ++failed_test_case_count;
-
+	m_result_log_stream << **current;
+	if(duplicate_cout) ::std::cout << **current;
+	if((*current)->invalidation_count()!=0) ++invalid_test_case_count;
+	else if((*current)->failure_count()!=0) ++failed_test_case_count;
+	delete *current;
     } 
 
     
@@ -211,7 +210,11 @@ void Local_Test_System_Implementation::list(::std::string const & mask,
     
     Results_t::const_iterator current(results.begin());
     Results_t::const_iterator const end(results.end());
-    for(;current!=end;++current) stream << *current << '\n';
+    for(;current!=end;++current) {
+	stream << **current << '\n';
+	delete *current;
+    }
+    
     
     stream << "--------------------------------------------------------------------------------\n" 
 	   << "TOTAL         " << results.size() 

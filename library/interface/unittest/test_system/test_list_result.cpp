@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_list_result.cpp
  * @brief [LEVEL: alpha] Implementation of @ref Test_List_Result class
  *
- * $Id: test_list_result.cpp,v 1.3 2003/05/06 12:02:48 christian Exp $
+ * $Id: test_list_result.cpp,v 1.4 2003/05/16 00:19:08 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -36,16 +36,6 @@ Test_List_Result::Test_List_Result(::std::string const & path,
 	throw Test_System_Exception("timeout < 0");
 }
 
-
-
-
-Test_List_Result::Test_List_Result() 
-    : m_test_case_path(""),
-      m_timeout(0),
-      m_is_rerunable(false),
-      m_levels(0)
-{
-}
 
 Test_List_Result::Test_List_Result(Self const & other)
     : m_test_case_path(other.m_test_case_path),

@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/list_test_suite_traversal.t.cpp
  * @brief [LEVEL: alpha] testing @ref List_Test_Suite_Traversal
  *
- * $Id: list_test_suite_traversal.t.cpp,v 1.6 2003/05/11 17:07:00 christian Exp $
+ * $Id: list_test_suite_traversal.t.cpp,v 1.7 2003/05/16 00:19:06 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -90,7 +90,11 @@ void dump_and_traverse_simple_test_suite_twice(Test_Data & test_data)
     Results_t::const_iterator cur(results.begin());
     Results_t::const_iterator const end(results.end());
     ::std::ostringstream stream;
-    for(;cur!=end;++cur) stream << *cur << '\n';
+    for(;cur!=end;++cur) {
+	stream << **cur << '\n';
+	delete *cur;
+    }
+    
 
     TEST_ASSERT(Test_Exception,test_data.compare("twice",stream.str()));
 

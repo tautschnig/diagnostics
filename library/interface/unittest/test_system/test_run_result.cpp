@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_run_result.cpp
  * @brief [LEVEL: alpha] Implementation of @ref Test_Run_Result class
  *
- * $Id: test_run_result.cpp,v 1.4 2003/05/15 17:20:43 christian Exp $
+ * $Id: test_run_result.cpp,v 1.5 2003/05/16 00:19:14 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -41,26 +41,15 @@ Test_Run_Result::Test_Run_Result(Level_t const build_level,
     if(m_target_level==LEVEL_TEST) 
 	throw Test_System_Exception("LEVEL_TEST is not a valid target level");
 
+    if(m_target_level>m_build_level)
+	throw Test_System_Exception("Build_Level must greater or equal than the target_level");
+
     Records_t::const_iterator cur(records.begin());
     Records_t::const_iterator const end(records.end());
     for(;cur!=end;++cur) add_record(*cur);
 }
 
 
-Test_Run_Result::Test_Run_Result() 
-    : m_abstract_state(STATE_EMPTY), 
-      m_failure_count(0),
-      m_invalidation_count(0),
-      m_build_level(LEVEL_TEST),
-      m_target_level(LEVEL_TEST),
-      m_records()
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-      ,
-      m_sec(0),
-      m_usec(0)
-#endif
-{
-}
 
 Test_Run_Result::Test_Run_Result(Level_t const build_level,
 				 Level_t const target_level) 
@@ -81,6 +70,9 @@ Test_Run_Result::Test_Run_Result(Level_t const build_level,
 
     if(m_target_level==LEVEL_TEST) 
 	throw Test_System_Exception("LEVEL_TEST is not a valid target level");
+
+    if(m_target_level>m_build_level)
+	throw Test_System_Exception("Build_Level must greater or equal than the target_level");
 }
 
 
@@ -97,20 +89,6 @@ Test_Run_Result::Test_Run_Result(Self const & other)
       m_usec(other.m_usec)
 #endif
 {
-}
-
-void Test_Run_Result::build_level(Level_t const build_level) 
-{ 
-    if(build_level==LEVEL_TEST) 
-	throw Test_System_Exception("LEVEL_TEST is not a valid build level");
-    m_build_level=build_level; 
-}
-
-void Test_Run_Result::target_level(Level_t const target_level) 
-{ 
-    if(target_level==LEVEL_TEST) 
-	throw Test_System_Exception("LEVEL_TEST is not a valid target level");
-    m_target_level=target_level; 
 }
 
 
@@ -238,8 +216,9 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
     if(r.abstract_state()==Test_Run_Result::STATE_EMPTY) 
-	return stream << "Test_Run_Result: STATE_EMPTY (" << level_to_string(r.build_level()) << ")\n";
-    
+	return stream << "Test_Run_Result: STATE_EMPTY (build: " << level_to_string(r.build_level())
+		      << " target: " << level_to_string(r.target_level()) << ")\n";
+
     typedef Test_Run_Result::Records_t Records_t;
     Records_t const & records(r.records());
     Records_t::const_iterator cur_rec(records.begin());

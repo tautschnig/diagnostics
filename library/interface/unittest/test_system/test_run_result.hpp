@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_run_result.hpp
  * @brief [LEVEL: alpha] @ref Test_Run_Result class
  *
- * $Id: test_run_result.hpp,v 1.13 2003/05/15 17:20:44 christian Exp $
+ * $Id: test_run_result.hpp,v 1.14 2003/05/16 00:19:15 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -77,25 +77,19 @@ public:
 
     ////////////////////////////////////////////////////////////////////////////////
     /**
+     * @name Disabled Creation
+     * @{
+     */
+private:
+    Test_Run_Result();
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
      * @name Creation
      * @{
      */
 public:
-    /**
-     * @brief This Cstr is only here to support stl-container (DO NOT USE DIRECTLY).
-     *
-     * @attention DO NOT USE this cstr directly but use
-     * Test_Run_Result(Level_t const build_level) -- @ref build_level() is set to
-     * @ref LEVEL_TEST which is an invalid setting -- there is no
-     * valid guess. Same for target_level.
-     *
-     * @post build_level() == @ref LEVEL_TEST
-     * @post target_level() == @ref LEVEL_TEST
-     * @post abstract_state() == @ref STATE_EMPTY
-     * @throw never
-     */
-    Test_Run_Result();
-
     /**
      * @brief Cstr starting with @ref STATE_EMPTY
      *
@@ -103,6 +97,7 @@ public:
      *
      * @pre @a build_level != @ref LEVEL_TEST 
      * @pre @a target_level != @ref LEVEL_TEST 
+     * @pre @a target_level <= build_level
      *
      * @post build_level() == @a build_level
      * @post target_level() == @a target_level
@@ -119,6 +114,7 @@ public:
      *
      * @pre @a build_level != @ref LEVEL_TEST 
      * @pre @a target_level != @ref LEVEL_TEST
+     * @pre @a target_level <= build_level
      * @pre @a records is valid the sense that copying record by
      * record from the beginning to end with add_record succeeds.
      *
@@ -269,26 +265,6 @@ public:
      *           PRE.failure_count()+1 == POST.failure_count()
      */
     void add_record(Record const & record);
-
-    /**
-     * @brief sets the build level of the executed @ref Test_Case
-     *
-     * @throw Test_System_Exception if the preconditions are not met
-     *
-     * @pre @a build_level != @ref LEVEL_TEST
-     * @post POST.build_level() == @a build_level
-     */
-    void build_level(Level_t const build_level);
-
-    /**
-     * @brief sets the target level of the executed @ref Test_Case
-     *
-     * @throw Test_System_Exception if the preconditions are not met
-     *
-     * @pre @a target_level != @ref LEVEL_TEST
-     * @post POST.target_level() == @a target_level
-     */
-    void target_level(Level_t const target_level);
     // @}
 
 

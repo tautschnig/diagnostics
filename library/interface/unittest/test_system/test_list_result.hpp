@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_list_result.hpp
  * @brief [LEVEL: alpha] @ref Test_List_Result class
  *
- * $Id: test_list_result.hpp,v 1.9 2003/04/27 13:23:23 christian Exp $
+ * $Id: test_list_result.hpp,v 1.10 2003/05/16 00:19:09 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -48,22 +48,19 @@ private:
 
     ////////////////////////////////////////////////////////////////////////////////
     /**
+     * @name Disabled Creation
+     * @{
+     */
+private:
+    Test_List_Result();
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
      * @name Creation
      * @{
      */
 public:
-    /**
-     * @brief default cstr -- mainly for stl-container
-     *
-     * @post test_case_path()=="" [note: you cannot use such a path with the assembly-cstr]
-     * @post timeout()==0
-     * @post is_rerunable()==false
-     * @post is_testable_at(XYZ)==false
-     *
-     * @throw never
-     */
-    Test_List_Result();
-
     /**
      * @brief assembly-cstr
      *

@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/run_test_suite_traversal.hpp
  * @brief [LEVEL: pre-alpha] @ref Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.hpp,v 1.7 2003/05/15 17:20:39 christian Exp $
+ * $Id: run_test_suite_traversal.hpp,v 1.8 2003/05/16 00:19:07 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -37,7 +37,7 @@ class Run_Test_Suite_Traversal :
 {
     typedef Test_Suite_Traversal Super;
 public:
-    typedef ::std::vector<Test_Run_Result> Test_Run_Results_t;
+    typedef ::std::vector<Test_Run_Result*> Test_Run_Results_t;
 
     virtual ~Run_Test_Suite_Traversal();
     Run_Test_Suite_Traversal(Level_t const build_level,

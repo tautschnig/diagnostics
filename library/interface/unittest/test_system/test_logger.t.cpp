@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_logger.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Logger
  *
- * $Id: test_logger.t.cpp,v 1.3 2003/05/15 17:20:42 christian Exp $
+ * $Id: test_logger.t.cpp,v 1.4 2003/05/16 00:19:13 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -129,7 +129,7 @@ void record_sequence_double_enter(Test_Data & test_data)
     // one result?
     TEST_ASSERT(Test_Exception,results.size()==1);
     // get if for later comparison
-    Test_Run_Result const result(results[0]);
+    Test_Run_Result const result(*(results[0]));
     // result incomplete?
     TEST_ASSERT(Test_Exception,result.abstract_state()==Test_Run_Result::STATE_INCOMPLETE);
     
@@ -141,7 +141,7 @@ void record_sequence_double_enter(Test_Data & test_data)
     // one result?
     TEST_ASSERT(Test_Exception,results.size()==1);
     // no change in the Test_Run_Result?
-    TEST_ASSERT(Test_Exception,results[0]==result);
+    TEST_ASSERT(Test_Exception,*(results[0])==result);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -168,7 +168,7 @@ void record_sequence_enter_exit_enter(Test_Data & test_data)
     // one result?
     TEST_ASSERT(Test_Exception,results.size()==1);
     // result incomplete?
-    TEST_ASSERT(Test_Exception,results[0].abstract_state()==Test_Run_Result::STATE_INCOMPLETE);
+    TEST_ASSERT(Test_Exception,results[0]->abstract_state()==Test_Run_Result::STATE_INCOMPLETE);
 
     // TYPE_TESTCASE_EXIT
     logger.log(CSTR_RECORD("ok",LEVEL_TEST,TYPE_TESTCASE_EXIT));
@@ -178,9 +178,9 @@ void record_sequence_enter_exit_enter(Test_Data & test_data)
     // one result?
     TEST_ASSERT(Test_Exception,results.size()==1);
     // result complete?
-    TEST_ASSERT(Test_Exception,results[0].abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(Test_Exception,results[0]->abstract_state()==Test_Run_Result::STATE_COMPLETE);
 
-    Test_Run_Result const result(results[0]);
+    Test_Run_Result const result(*(results[0]));
 
     // TYPE_TESTCASE_ENTER
     logger.log(CSTR_RECORD("ok",LEVEL_TEST,TYPE_TESTCASE_ENTER));
@@ -190,9 +190,9 @@ void record_sequence_enter_exit_enter(Test_Data & test_data)
     // one result?
     TEST_ASSERT(Test_Exception,results.size()==2);
     // result incomplete?
-    TEST_ASSERT(Test_Exception,results[1].abstract_state()==Test_Run_Result::STATE_INCOMPLETE);
+    TEST_ASSERT(Test_Exception,results[1]->abstract_state()==Test_Run_Result::STATE_INCOMPLETE);
     // first result unchanged?
-    TEST_ASSERT(Test_Exception,results[0]==result);
+    TEST_ASSERT(Test_Exception,*(results[0])==result);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -377,20 +377,20 @@ void Correct_Trace_Processing::feed(Records_t const & orig,Test_Data & test_data
     
     // E checks the records in the result -- whether the right subset
     // has been logged or not.
-    cmp_records(orig,results[0].records(),target_level);
+    cmp_records(orig,results[0]->records(),target_level);
     // F checks the derived state of the @ref Test_Run_Result and for
     // LEVEL_AUDIT in the Test_Run_Result
-    m_record_vector->check(results[0],true,target_level);
-    TEST_ASSERT(Test_Exception,results[0].build_level()==LEVEL_AUDIT);
+    m_record_vector->check(*(results[0]),true,target_level);
+    TEST_ASSERT(Test_Exception,results[0]->build_level()==LEVEL_AUDIT);
     
     // B
     check_passive(logger);
     
     // E
-    cmp_records(orig,results[0].records(),target_level);
+    cmp_records(orig,results[0]->records(),target_level);
     // F
-    m_record_vector->check(results[0],true,target_level); 
-    TEST_ASSERT(Test_Exception,results[0].build_level()==LEVEL_AUDIT);
+    m_record_vector->check(*(results[0]),true,target_level); 
+    TEST_ASSERT(Test_Exception,results[0]->build_level()==LEVEL_AUDIT);
     
     // G check whether there is exactly one result
     TEST_ASSERT(Test_Exception,results.size()==1);
@@ -400,10 +400,10 @@ void Correct_Trace_Processing::feed(Records_t const & orig,Test_Data & test_data
     TEST_ASSERT(Test_Exception,results.size()==1);
     
     // E
-    cmp_records(orig,results[0].records(),target_level);
+    cmp_records(orig,results[0]->records(),target_level);
     // F
-    m_record_vector->check(results[0],true,target_level); 
-    TEST_ASSERT(Test_Exception,results[0].build_level()==LEVEL_AUDIT);
+    m_record_vector->check(*(results[0]),true,target_level); 
+    TEST_ASSERT(Test_Exception,results[0]->build_level()==LEVEL_AUDIT);
 }
 
 
@@ -547,11 +547,11 @@ void Multiple_Traces_Processing::feed(Test_Run_Results_t & results,
     
     // D checks the records in the result -- whether the right subset
     // has been logged or not.
-    cmp_records(orig,results[size].records(),target_level);
+    cmp_records(orig,results[size]->records(),target_level);
     // E checks the derived state of the @ref Test_Run_Result and for
     // build_level in the Test_Run_Result
-    orig_rv.check(results[size],true,target_level);
-    TEST_ASSERT(Test_Exception,results[size].build_level()==build_level);
+    orig_rv.check(*(results[size]),true,target_level);
+    TEST_ASSERT(Test_Exception,results[size]->build_level()==build_level);
 }
 
 /**

@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/list_test_suite_traversal.cpp
  * @brief [LEVEL: alpha] Implementation of @ref List_Test_Suite_Traversal class
  *
- * $Id: list_test_suite_traversal.cpp,v 1.3 2003/04/27 23:51:08 christian Exp $
+ * $Id: list_test_suite_traversal.cpp,v 1.4 2003/05/16 00:19:04 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -40,12 +40,12 @@ void List_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
     for(;current!=end;++current) test_case_path+= (*current) + DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR;
     test_case_path+=test_case.name();
 
-    m_results.push_back(Test_List_Result(test_case_path,
-					 test_case.timeout(),
-					 test_case.is_rerunable(),
-					 test_case.is_testable_at(LEVEL_PROD),
-					 test_case.is_testable_at(LEVEL_DEBUG),
-					 test_case.is_testable_at(LEVEL_AUDIT)));
+    m_results.push_back(new Test_List_Result(test_case_path,
+					     test_case.timeout(),
+					     test_case.is_rerunable(),
+					     test_case.is_testable_at(LEVEL_PROD),
+					     test_case.is_testable_at(LEVEL_DEBUG),
+					     test_case.is_testable_at(LEVEL_AUDIT)));
 }
 
 

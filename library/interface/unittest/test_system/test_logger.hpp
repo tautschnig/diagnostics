@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_logger.hpp
  * @brief [LEVEL: alpha] @ref Test_Logger Class 
  *
- * $Id: test_logger.hpp,v 1.5 2003/05/15 17:20:41 christian Exp $
+ * $Id: test_logger.hpp,v 1.6 2003/05/16 00:19:12 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -63,7 +63,7 @@ class Test_Logger :
      * @{
      */
 public:
-    typedef ::std::vector<Test_Run_Result> Test_Run_Results_t;
+    typedef ::std::vector<Test_Run_Result*> Test_Run_Results_t;
 
     /**
      * @brief Abstract State of this class. 

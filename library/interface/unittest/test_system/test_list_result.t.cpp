@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_list_result.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_List_Result
  *
- * $Id: test_list_result.t.cpp,v 1.3 2003/05/07 22:51:27 christian Exp $
+ * $Id: test_list_result.t.cpp,v 1.4 2003/05/16 00:19:10 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -21,22 +21,6 @@ UNITTEST_NAMESPACE_BEGIN;
 TEST_NAMESPACE_BEGIN;
 TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 
-/**
- * @brief [PRO] fct/normal: default cstr
- */
-void default_cstr(Test_Data & test_data)
-{
-    using ::diagnostics::internal::to_string;
-    // cstr
-    Test_List_Result t;
-    TEST_ASSERT(Test_Exception,t.test_case_path()=="");
-    TEST_ASSERT(Test_Exception,t.timeout()==0);
-    TEST_ASSERT(Test_Exception,t.is_rerunable()==false);
-    TEST_ASSERT(Test_Exception,t.is_testable_at(LEVEL_PROD)==false);
-    TEST_ASSERT(Test_Exception,t.is_testable_at(LEVEL_AUDIT)==false);
-    TEST_ASSERT(Test_Exception,t.is_testable_at(LEVEL_DEBUG)==false);
-    TEST_ASSERT(Test_Exception,test_data.compare("t",to_string(t)));
-}
 
 
 /**
@@ -110,7 +94,7 @@ void cstr_copy_assign_compare(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,test_data.compare("t2",to_string(t2)));    
 
     // default cstr
-    Test_List_Result t3;
+    Test_List_Result t3("/path1",0,false,true,false,true);
     TEST_ASSERT(Test_Exception,test_data.compare("t3",to_string(t3)));
     // self cmp and assign
     TEST_ASSERT(Test_Exception,t3==t3);
@@ -156,7 +140,6 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 TEST_SUITE_BEGIN;
-TEST_NORMAL_CASE(&default_cstr,LEVEL_PROD);
 TEST_NORMAL_CASE(&cstr_copy_assign_compare,LEVEL_PROD);
 TEST_NORMAL_CASE(&all_combinations,LEVEL_PROD);
 TEST_ABNORMAL_CASE(&is_testable_at,LEVEL_PROD);

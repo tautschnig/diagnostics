@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_logger.cpp
  * @brief [LEVEL: alpha] Implementation of @ref Test_Logger Class 
  *
- * $Id: test_logger.cpp,v 1.3 2003/05/15 17:20:40 christian Exp $
+ * $Id: test_logger.cpp,v 1.4 2003/05/16 00:19:11 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -39,7 +39,7 @@ Test_Logger::~Test_Logger()
 Test_Logger::Abstract_State_t Test_Logger::abstract_state() const
 {
     if(m_test_run_results.size()==0) return STATE_PASSIVE;
-    return (m_test_run_results.back().abstract_state()==Test_Run_Result::STATE_INCOMPLETE) 
+    return (m_test_run_results.back()->abstract_state()==Test_Run_Result::STATE_INCOMPLETE) 
 	? STATE_ACTIVE
 	: STATE_PASSIVE;
 }
@@ -49,19 +49,19 @@ void Test_Logger::log(Record const & record)
 {
     if(m_test_run_results.size()==0) {
 	if(record.type()==TYPE_TESTCASE_ENTER) {
-	    m_test_run_results.push_back(Test_Run_Result(m_build_level,m_target_level));
-	    m_test_run_results.back().add_record(record);
+	    m_test_run_results.push_back(new Test_Run_Result(m_build_level,m_target_level));
+	    m_test_run_results.back()->add_record(record);
 	}
 	else if(record.type()==TYPE_TESTCASE_EXIT)
 	    DIAGNOSTICS_PANIC_LOG("TYPE_TESTCASE_EXIT without TYPE_TESTCASE_ENTER",internal::to_string(record));
 	return;
     }
 
-    switch(m_test_run_results.back().abstract_state()){
+    switch(m_test_run_results.back()->abstract_state()){
 	case Test_Run_Result::STATE_COMPLETE:
 	    if(record.type()==TYPE_TESTCASE_ENTER) {
-		m_test_run_results.push_back(Test_Run_Result(m_build_level,m_target_level));
-		m_test_run_results.back().add_record(record);
+		m_test_run_results.push_back(new Test_Run_Result(m_build_level,m_target_level));
+		m_test_run_results.back()->add_record(record);
 	    }
 	    else if(record.type()==TYPE_TESTCASE_EXIT)
 		DIAGNOSTICS_PANIC_LOG("TYPE_TESTCASE_EXIT without TYPE_TESTCASE_ENTER",internal::to_string(record));
@@ -72,7 +72,7 @@ void Test_Logger::log(Record const & record)
 	       || (record.type()==TYPE_FAILED_CHECK && record.level()>m_target_level)) 
 		{
 		try{
-		    m_test_run_results.back().add_record(record);
+		    m_test_run_results.back()->add_record(record);
 		}
 		catch(Test_System_Exception & e){
 		    DIAGNOSTICS_PANIC_LOG(e.name(),e.what());
