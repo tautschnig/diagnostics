@@ -2,11 +2,9 @@
  * @file diagnostics/unittest/test_system/test_data_source.ts.hpp
  * @brief [LEVEL: alpha] compliance test for @ref Test_Data_Source
  *
- * $Id: test_data_source.ts.hpp,v 1.1 2003/04/27 13:23:23 christian Exp $
+ * $Id: test_data_source.ts.hpp,v 1.2 2003/05/07 22:09:28 christian Exp $
  * 
  * @author Christian Schallhart
- * 
- * @todo add cases
  */
 
 #include <diagnostics/frame/namespace.hpp>
@@ -21,8 +19,38 @@ UNITTEST_NAMESPACE_BEGIN;
 // diagnostics/unittest/test_system/test_data_source.hpp
 class Test_Data_Source;
 
+// used in the interface by reference
+// diagnostics/unittest/test_data.hpp
+class Test_Data;
+
 TEST_NAMESPACE_BEGIN;
 
+/**
+ * @brief Compliance test for @ref Test_Data_Source 
+ */
+class Test_Data_Source_Compliance
+{
+private:
+    typedef Test_Data_Source_Compliance Self;
+public:
+    /**
+     * @brief does not take ownership of @a source
+     *
+     * @pre @a source.is_initialized()==false
+     * @pre @a source_init.is_initialized()==true
+     * @pre forall A @a source_init.exists_entry(A)==false
+     */
+    Test_Data_Source_Compliance(Test_Data_Source * const source_init,
+				Test_Data_Source * const source);
+
+    Test_Data_Source_Compliance(Self const &);
+    Self & operator=(Self const &);
+
+    void operator()(Test_Data & test_data) const;
+private:
+    Test_Data_Source * m_source_init;
+    Test_Data_Source * m_source;
+};
 
 
 TEST_NAMESPACE_END;

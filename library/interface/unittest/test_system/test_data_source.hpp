@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_data_source.hpp
  * @brief [LEVEL: alpha] @ref Test_Data_Source interface
  *
- * $Id: test_data_source.hpp,v 1.8 2003/04/30 12:58:47 christian Exp $
+ * $Id: test_data_source.hpp,v 1.9 2003/05/07 22:09:28 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -50,21 +50,34 @@ public:
      */
 public:
     /**
+     * @brief returns true if the contained set of entries is in a
+     * defined state. 
+     *
+     * is_initialized() is a precondition to @ref save
+     * and the methods of the @ref Test_Data_Source interface
+     *
+     * @throw never
+     */
+    virtual bool is_initialized() const=0;
+
+    /**
      * @brief true iff an entry with @a id exists.
      *
-     * @throw Test_System_Exception if the underlying implementation
-     * is unable to serve the request, e.g., it is not initialized
-     * properly.
+     * @pre is_initialized()==true
+     *
+     * @throw Test_System_Exception if is_initialized()==false
      */
     virtual bool exists_entry(::std::string const & id) const =0;
 
     /**
      * @brief retuns the entry with @a id 
      *
-     * @throw Test_System_Exception if the underlying implementation
-     * is unable to server the request, e.g., it is not initialized
-     * properly.
-     * @throw Test_System_Exception if no entry with @a id exists.
+     * @pre is_initialized()==true
+     * @pre exists_entry(@a id)==true
+     *
+     * @throw Test_System_Exception if a precondition is not met OR
+     * the implementation is not able to serve the request for
+     * whatever implementation-dependent reason (such as disk full)
      */
     virtual ::std::string const & get_entry(::std::string const & id) const =0;
     // @}
@@ -78,9 +91,11 @@ public:
     /**
      * @brief sets the string with @a id to @a value
      *
-     * @throw Test_System_Exception  if the underlying implementation
-     * is unable to server the request, e.g., it is not initialized
-     * properly or it is read-only.
+     * @pre is_initialized()==true
+     *
+     * @throw Test_System_Exception if the precondition is not met OR
+     * the implementation is not able to serve the request for whatever
+     * implementation-dependent reason (such as disk full)
      */
     virtual void set_entry(::std::string const & id, ::std::string const & value) =0;
     //@}

@@ -17,6 +17,7 @@ class Dummy_Test_Data_Source
 public:
     Dummy_Test_Data_Source();
 
+    virtual bool is_initialized() const;
     virtual bool exists_entry(::std::string const & id) const;
     virtual ::std::string const & get_entry(::std::string const & id) const;
     virtual void set_entry(::std::string const & id, ::std::string const & data);

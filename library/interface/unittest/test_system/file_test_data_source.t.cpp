@@ -2,16 +2,17 @@
  * @file library/interface/unittest/test_system/file_test_data_source.t.cpp
  * @brief [LEVEL: alpha] testing @ref File_Test_Data_Source
  *
- * $Id: file_test_data_source.t.cpp,v 1.1 2003/05/07 11:06:02 christian Exp $
+ * $Id: file_test_data_source.t.cpp,v 1.2 2003/05/07 22:09:28 christian Exp $
  *
  * @author Christian Schallhart
  */
 #include <diagnostics/unittest.hpp>
 
+// tested component
 #include <diagnostics/unittest/test_system/file_test_data_source.hpp>
 
 // test support
-#include "library/source/util/dummy_test_data.ts.hpp"
+#include <diagnostics/unittest/test_system/test_data_source.ts.hpp>
 
 #define NONEXISTINGTESTFILENAME "test/file_test_data_source.nonexisting.testfile"
 #define TESTFILENAME "test/file_test_data_source.testfile"
@@ -82,13 +83,13 @@ void init(Test_Data & data)
 
 /**
  * @brief [PRO] fct/normal: the methods of @ref Test_Data_Source
- * interface. 
+ * interface -- together with the is_modified()
  *
  * @attention: One property can only be tested in the conext of
  * save/load, namely the the interplay between set_entry and
  * is_modified in the context of an already loaded database.
  */
-void exists_set_get(Test_Data & data)
+void exists_set_get_modified(Test_Data & data)
 {
     File_Test_Data_Source s;
     s.init(NONEXISTINGTESTFILENAME);
@@ -202,7 +203,11 @@ DIAGNOSTICS_NAMESPACE_END;
 TEST_SUITE_BEGIN;
 TEST_NORMAL_CASE(&creation,LEVEL_PROD);
 TEST_NORMAL_CASE(&init,LEVEL_PROD);
-TEST_NORMAL_CASE(&exists_set_get,LEVEL_PROD);
+TEST_NORMAL_CASE(&exists_set_get_modified,LEVEL_PROD);
 TEST_NORMAL_CASE(&save_load,LEVEL_PROD);
+
+File_Test_Data_Source* source(new File_Test_Data_Source);
+source->init(NONEXISTINGTESTFILENAME);
+TEST_NORMAL_CASE(Test_Data_Source_Compliance(source, new File_Test_Data_Source),LEVEL_PROD);
 TEST_SUITE_END;
 

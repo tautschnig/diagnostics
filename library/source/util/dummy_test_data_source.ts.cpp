@@ -7,6 +7,12 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 TEST_NAMESPACE_BEGIN;
 
+bool Dummy_Test_Data_Source::is_initialized() const
+{
+    return true;
+}
+
+
 Dummy_Test_Data_Source::Dummy_Test_Data_Source()
 {
     // be aware: Test_Cases depend on exactly this content...
