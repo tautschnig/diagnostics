@@ -1,4 +1,22 @@
 
+
+OK:
+
+  -- provide the remaining tests/documentation for the interface classes
+  -- provide documentation for the macros and provide an exmaple (per-lib macros)
+
+  -- complete walk through -- every file in library/interface
+  -- first stable version reached
+
+  -- use it
+
+  -- clean up logging frame (hide ACE calls better)
+
+  -- clean up Local_Test_System_Implementation or provide a better implementation
+
+
+********************************************************************************
+
 GUIDELINES:
 
 * no use of annotations in library/interface -- thus the

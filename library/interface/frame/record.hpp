@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] The @ref Record class
  *
- * $Id: record.hpp,v 1.10 2003/04/23 23:19:20 christian Exp $
+ * $Id: record.hpp,v 1.11 2003/05/07 22:23:39 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -33,10 +33,10 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
  * @class Record diagnostics/frame/record.hpp
  *
  * @brief A Record is constructed for each invocation of @ref
- * Logging_Facility::log. If @ref DIAGNOSTICS_USE_ACE == 1 then, in
- * addition to the arguments of the log-method, a Record has further
- * fields, which contain the hostname, the process id, the thread id
- * and a time stamp.
+ * Logging_Facility::log. If @ref DIAGNOSTICS_SYSTEM_CALLS_ENABLED ==
+ * 1 then, in addition to the arguments of the log-method, a Record
+ * has further fields, which contain the hostname, the process id, the
+ * thread id and a time stamp.
  *
  * This class is intentionally kept flat, so for example no printing
  * capabilities are added to it. It is a pure data-carrier. 

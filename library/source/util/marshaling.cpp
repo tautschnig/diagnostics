@@ -2,8 +2,6 @@
 
 #include "library/source/util/marshaling.hpp"
 
-#include <boost/scoped_ptr.hpp>
-
 DIAGNOSTICS_NAMESPACE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;
 
@@ -34,17 +32,21 @@ void write(::std::ostream & stream, unsigned long source)
 
 bool read(::std::istream & stream, ::std::string & target)
 {
+    // read length
     unsigned long length;
     if(!read(stream,length)) return false;
 
-    /**
-     * @todo remove dependency on boost
-     */
-    ::boost::scoped_ptr<char>  target_buffer(new char[length]);
-    stream.read(target_buffer.get(),length);
-    if(!stream.good()) return false;
+    // read data
+    char * const target_buffer(new char[length]);
+    stream.read(target_buffer,length);
+    if(!stream.good()) {
+	delete target_buffer;
+	return false;
+    }
     
-    target= ::std::string(target_buffer.get(),length);
+    // convert
+    target= ::std::string(target_buffer,length);
+    delete target_buffer;
     return true;
 }
 
