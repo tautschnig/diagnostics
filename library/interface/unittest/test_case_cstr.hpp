@@ -1,6 +1,6 @@
 /**
  * @file 
- * $Id: test_case_cstr.hpp,v 1.2 2003/04/20 13:32:48 christian Exp $
+ * $Id: test_case_cstr.hpp,v 1.3 2003/04/20 13:45:14 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -81,6 +81,7 @@ void Logging_Config::set_initial_logger(::std::vector<Logger *> & loggers) \
 DIAGNOSTICS_NAMESPACE_END;\
 \
 int main(int argc,char ** argv) \
+try \
    { \
    ::diagnostics::Logging_Config::init(); \
    ::diagnostics::unittest::Test_Suite* fct_test_suite=     new ::diagnostics::unittest::Test_Suite("fct"); \
@@ -140,8 +141,17 @@ int main(int argc,char ** argv) \
    test_system.add(test_suite); \
    test_system.run(); \
    return 0; \
-   }
-
+   } \
+catch(::diagnostics::unittest::Test_System_Exception & e) \
+{ \
+   ::std::cerr << "An Error occurred -- caught Test_System_Exception with what '" \
+               << e.what() \
+               << "'" << ::std::endl; \
+}\
+catch(...) \
+{ \
+   ::std::cerr << "An Error occurred -- caught an unknown exception" << ::std::endl; \
+}
 
 
 #endif
