@@ -7,6 +7,9 @@ GUIDELINES:
 
 
 STEP I -- UNITTEST:
+  * Test_Logger returns the Test_Run_Results... and can be switched
+     to different levels, i.e., to log prod, debug and audit messages. 
+     by an additional block statement: type_critical_block_enter/exit
   * Test_Run_Results contains records
   * Test_System_Core returns Test_Run_Results and Test_List_Results
       and takes a Test_Suite and a Test_Data object  
