@@ -1,9 +1,9 @@
 /**
  * @file diagnostics/logger/file_logger.hpp
  *
- * @brief [LEVEL: pre-alpha] The @ref File_Logger class
+ * @brief [LEVEL: alpha] The @ref File_Logger class
  *
- * $Id: file_logger.hpp,v 1.7 2003/04/23 20:58:22 christian Exp $
+ * $Id: file_logger.hpp,v 1.8 2003/05/08 13:46:32 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -23,24 +23,72 @@
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
+/**
+ * @class File_Logger diagnostics/logger/file_logger.hpp
+ *
+ * @brief logs each @ref Record into a file by using the standard
+ * operator<< of @ref Record (this is a functionality of @ref
+ * Stream_Logger).
+ *
+ * @test library/interface/logger/file_logger.t.cpp
+ *
+ * @nosubgrouping
+ */
 class File_Logger :
     public Stream_Logger
 {
-    typedef Stream_Logger Super;
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Creation
+     * @{
+     */
 public:
     /** 
+     * @brief noop 
+     *
      * @throw never
      */
     virtual ~File_Logger();
     
+    /**
+     * @brief constructs a logger which opens @a file_name and APPENDS
+     * its records into it.
+     *
+     * @throw Logging_Config_Exception if the file cannot be opened successfully.
+     */
     File_Logger(::std::string const & file_Name);
 
     /**
+     * @brief constructs a logger which opens @a file_name with mode
+     * @a mode and writes its records into it.
+     *
+     * @throw Logging_Config_Exception if the file cannot be opened successfully.
+     */
+    File_Logger(::std::string const & file_Name, ::std::ofstream::openmode const mode);
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Overriding of the Implementation of @ref Stream_Logger (@ref Logger Interface)
+     * @{
+     */
+public:
+    /**
+     * @brief closes the file.
+     *
      * @throw never
      */
     virtual void close();
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Encapsulated State
+     * @{
+     */
 private:
     ::std::ofstream m_file_stream;
+    // @}
 };
 
 
