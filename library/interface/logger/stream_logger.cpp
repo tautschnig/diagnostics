@@ -3,21 +3,25 @@
  *
  * @brief [LEVEL: alpha] Implementation of the @ref Stream_Logger class
  *
- * $Id: stream_logger.cpp,v 1.3 2003/05/08 14:08:49 christian Exp $
+ * $Id: stream_logger.cpp,v 1.4 2003/05/12 09:39:48 christian Exp $
  *
  * @author Christian Schallhart
  */
 
 #include <diagnostics/logger/stream_logger.hpp>
 
+#include <diagnostics/macros/panic_log.hpp>
 #include <diagnostics/frame/record.hpp>
+
+#include <diagnostics/frame/logging_config_exception.hpp>
+
+#include "library/source/util/to_string.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 Stream_Logger::~Stream_Logger()
 {
 }
-
 
 Stream_Logger::Stream_Logger(::std::ostream & stream) 
     : m_stream(stream)
@@ -26,7 +30,10 @@ Stream_Logger::Stream_Logger(::std::ostream & stream)
 
 void Stream_Logger::log(Record const & record)
 {
+    using ::diagnostics::internal::to_string;
     m_stream << record << ::std::endl;
+    if(!m_stream.good()) 
+	DIAGNOSTICS_PANIC_LOG("Stream Logger is unable to write record",to_string(record));
 }
 
 void Stream_Logger::close()

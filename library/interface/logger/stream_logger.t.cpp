@@ -2,7 +2,7 @@
  * @file "library/interface/logger/stream_logger.t.cpp"
  * @brief [LEVEL: alpha] testing @ref Stream_Logger
  *
- * $Id: stream_logger.t.cpp,v 1.1 2003/05/08 13:12:19 christian Exp $
+ * $Id: stream_logger.t.cpp,v 1.2 2003/05/12 09:39:48 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -12,11 +12,13 @@
 
 // used components
 #include <diagnostics/frame/record.hpp>
+#include <diagnostics/frame/logging_config_exception.hpp>
 
 // test support
 #include "library/source/util/to_string.hpp"
 
 #include <sstream>
+#include <fstream>
 
 #define TEST_COMPONENT_NAME Stream_Logger
 #define TEST_COMPONENT_NAMESPACE diagnostics
@@ -67,6 +69,12 @@ void all_methods(Test_Data & data)
     // close and check the stream
     logger.close();
     TEST_ASSERT(Test_Exception,sr1r2==stream.str());
+
+    // should generate a PANIC LOG
+    ::std::ofstream bugg_stream("this_directory)does)not)exist/and_thus_this_file_cannot_be_opened");
+    TEST_ASSERT(Test_Exception,!bugg_stream.good());
+    Stream_Logger buggy_logger(bugg_stream);
+    buggy_logger.log(r1);
 }
 
 void log_1024_1024(Test_Data & data)

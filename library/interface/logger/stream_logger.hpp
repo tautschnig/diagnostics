@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: pre-alpha] The @ref Stream_Logger class
  *
- * $Id: stream_logger.hpp,v 1.8 2003/05/08 14:08:50 christian Exp $
+ * $Id: stream_logger.hpp,v 1.9 2003/05/12 09:39:48 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -61,7 +61,9 @@ public:
      */
 public:
     /**
-     * @brief write @a record onto the internal stream by using operator<<
+     * @brief write @a record onto the internal stream by using
+     * operator<<, in case of an error @ref DIAGNOSTICS_PANIC_LOG is
+     * invoked.
      *
      * @throw never
      */
