@@ -7,7 +7,7 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 typedef enum {
-    level_production=0,
+    level_prod=0,
     level_debug=1,
     level_audit=2,
     level_test=3

@@ -19,13 +19,14 @@ typedef enum {
     type_trace_binary=7,
 
     type_failed_assertion=8,
+    type_failed_check=9,
 
-    type_unexpected_exception=9,
-    type_wrong_exception=10,
-    type_missing_exception=11,
+    type_unexpected_exception=10,
+    type_wrong_exception=11,
+    type_missing_exception=12,
 
-    type_testcase_enter=12,
-    type_testcase_exit=13
+    type_testcase_enter=13,
+    type_testcase_exit=14
 } Type_t;
 
 
@@ -45,6 +46,7 @@ inline char const * type_to_string(Type_t const type)
 	  "trace_binary",
 				
 	  "failed_assertion",
+	  "failed_check",
 				
 	  "unexpected_exception",
 	  "wrong_exception",
