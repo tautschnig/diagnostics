@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/list_test_suite_traversal.t.cpp
  * @brief [LEVEL: alpha] testing @ref List_Test_Suite_Traversal
  *
- * $Id: list_test_suite_traversal.t.cpp,v 1.5 2003/05/07 22:51:27 christian Exp $
+ * $Id: list_test_suite_traversal.t.cpp,v 1.6 2003/05/11 17:07:00 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -15,7 +15,7 @@
 
 // test support
 #include "library/source/util/dump_test_suite.ts.hpp"
-#include "library/source/util/test_test_suite_traversal.ts.hpp"
+#include "library/source/util/dummy_test_suite_traversal.ts.hpp"
 #include "library/source/util/test_suites.ts.hpp"
 
 

@@ -1,16 +1,16 @@
 
-#include "library/source/util/test_test_case.ts.hpp"
+#include "library/source/util/dummy_test_case.ts.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 TEST_NAMESPACE_BEGIN;
 
-Test_Test_Case::Test_Test_Case(::std::string const & name,
-			       int const timeout,
-			       bool const is_rerunable,
-			       bool const testable_at_prod,
-			       bool const testable_at_debug,
-			       bool const testable_at_audit) 
+Dummy_Test_Case::Dummy_Test_Case(::std::string const & name,
+				 int const timeout,
+				 bool const is_rerunable,
+				 bool const testable_at_prod,
+				 bool const testable_at_debug,
+				 bool const testable_at_audit) 
     : Super(name,
 	    timeout,
 	    is_rerunable,
@@ -21,7 +21,7 @@ Test_Test_Case::Test_Test_Case(::std::string const & name,
 }
 
 
-void Test_Test_Case::run(::diagnostics::unittest::Test_Data & test_data) const 
+void Dummy_Test_Case::run(::diagnostics::unittest::Test_Data & test_data) const 
 {
 }
 

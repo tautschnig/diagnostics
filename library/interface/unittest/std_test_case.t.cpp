@@ -2,7 +2,7 @@
  * @file "library/interface/unittest/std_test_case.t.cpp"
  * @brief [LEVEL: alpha] testing @ref Std_Test_Case
  *
- * $Id: std_test_case.t.cpp,v 1.4 2003/05/07 22:51:23 christian Exp $
+ * $Id: std_test_case.t.cpp,v 1.5 2003/05/11 17:06:55 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -16,7 +16,7 @@
 #include "library/source/util/to_string.hpp"
 
 // test support
-#include "library/source/util/test_test_case.ts.hpp"
+#include "library/source/util/dummy_test_case.ts.hpp"
 
 #define TEST_COMPONENT_NAME Std_Test_Case
 #define TEST_COMPONENT_NAMESPACE diagnostics::unittest
@@ -32,7 +32,7 @@ TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
  */
 void timeout_eq_0(Test_Data & test_data) 
 {
-    Test_Test_Case t("name",0,false,false,false,false);
+    Dummy_Test_Case t("name",0,false,false,false,false);
     TEST_ASSERT(Test_Exception,t.name()=="name");
     TEST_ASSERT(Test_Exception,t.timeout()==0);
     TEST_ASSERT(Test_Exception,t.is_rerunable()==false);
@@ -46,7 +46,7 @@ void timeout_eq_0(Test_Data & test_data)
  */
 void timeout_gt_0(Test_Data & test_data) 
 {
-    Test_Test_Case t("name1",2,true,true,false,false);
+    Dummy_Test_Case t("name1",2,true,true,false,false);
     TEST_ASSERT(Test_Exception,t.name()=="name1");
     TEST_ASSERT(Test_Exception,t.timeout()==2);
     TEST_ASSERT(Test_Exception,t.is_rerunable()==true);
@@ -62,7 +62,7 @@ void all_is_testable_at_combinations(Test_Data & test_data)
 {
     int i;
     for(i=0;i<8;++i) {
-	Test_Test_Case t("name1",2,true,i&(1<<LEVEL_PROD),i&(1<<LEVEL_DEBUG),i&(1<<LEVEL_AUDIT));
+	Dummy_Test_Case t("name1",2,true,i&(1<<LEVEL_PROD),i&(1<<LEVEL_DEBUG),i&(1<<LEVEL_AUDIT));
 	TEST_ASSERT(Test_Exception,t.is_testable_at(LEVEL_PROD)==static_cast<bool>(i&(1<<LEVEL_PROD)));
 	TEST_ASSERT(Test_Exception,t.is_testable_at(LEVEL_DEBUG)==static_cast<bool>(i&(1<<LEVEL_DEBUG)));
 	TEST_ASSERT(Test_Exception,t.is_testable_at(LEVEL_AUDIT)==static_cast<bool>(i&(1<<LEVEL_AUDIT)));
@@ -76,22 +76,22 @@ void case_seperator(Test_Data & test_data)
 {
     // at the end
     TEST_THROWING_BLOCK_ENTER;
-    Test_Test_Case t("name1" DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR,2,true,true,true,true);
+    Dummy_Test_Case t("name1" DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR,2,true,true,true,true);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
     
     // at the beginning
     TEST_THROWING_BLOCK_ENTER;
-    Test_Test_Case t(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "name1",2,true,true,true,true);
+    Dummy_Test_Case t(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "name1",2,true,true,true,true);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
     
     // in the middle
     TEST_THROWING_BLOCK_ENTER;
-    Test_Test_Case t("name" DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "name1",2,true,true,true,true);
+    Dummy_Test_Case t("name" DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "name1",2,true,true,true,true);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
     
     // solely the separator
     TEST_THROWING_BLOCK_ENTER;
-    Test_Test_Case t(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "name1",2,true,true,true,true);
+    Dummy_Test_Case t(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR "name1",2,true,true,true,true);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 }
 
@@ -102,22 +102,22 @@ void data_seperator(Test_Data & test_data)
 {
     // at the end
     TEST_THROWING_BLOCK_ENTER;
-    Test_Test_Case t("name1" DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR,2,true,true,true,true);
+    Dummy_Test_Case t("name1" DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR,2,true,true,true,true);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
     
     // at the beginning
     TEST_THROWING_BLOCK_ENTER;
-    Test_Test_Case t(DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR "name1",2,true,true,true,true);
+    Dummy_Test_Case t(DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR "name1",2,true,true,true,true);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
     
     // in the middle
     TEST_THROWING_BLOCK_ENTER;
-    Test_Test_Case t("name" DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR "name1",2,true,true,true,true);
+    Dummy_Test_Case t("name" DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR "name1",2,true,true,true,true);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
     
     // solely the separator
     TEST_THROWING_BLOCK_ENTER;
-    Test_Test_Case t(DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR "name1",2,true,true,true,true);
+    Dummy_Test_Case t(DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR "name1",2,true,true,true,true);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 }
 
@@ -127,7 +127,7 @@ void data_seperator(Test_Data & test_data)
 void timeout_lt_0(Test_Data & test_data) 	
 {
     TEST_THROWING_BLOCK_ENTER;
-    Test_Test_Case t("name1",-1,true,true,true,true);
+    Dummy_Test_Case t("name1",-1,true,true,true,true);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 }
 
@@ -137,7 +137,7 @@ void timeout_lt_0(Test_Data & test_data)
 void empty_name(Test_Data & test_data) 	
 {
     TEST_THROWING_BLOCK_ENTER;
-    Test_Test_Case t("",0,true,true,true,true);
+    Dummy_Test_Case t("",0,true,true,true,true);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 }
 
@@ -146,7 +146,7 @@ void empty_name(Test_Data & test_data)
  */
 void is_testable_at_LEVEL_TEST(Test_Data & test_data) 	
 {
-    Test_Test_Case t("name1",2,true,true,false,false);
+    Dummy_Test_Case t("name1",2,true,true,false,false);
     TEST_THROWING_BLOCK_ENTER;
     t.is_testable_at(LEVEL_TEST);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);

@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_suite.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Suite
  *
- * $Id: test_suite.t.cpp,v 1.4 2003/05/07 22:51:23 christian Exp $
+ * $Id: test_suite.t.cpp,v 1.5 2003/05/11 17:06:55 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -15,7 +15,7 @@
 #include "library/source/util/to_string.hpp"
 
 // test support
-#include "library/source/util/test_test_case.ts.hpp"
+#include "library/source/util/dummy_test_case.ts.hpp"
 
 #define TEST_COMPONENT_NAMESPACE diagnostics::unittest
 #define TEST_COMPONENT_NAME Test_Suite

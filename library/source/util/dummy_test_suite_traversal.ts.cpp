@@ -1,37 +1,37 @@
 
-#include "library/source/util/test_test_suite_traversal.ts.hpp"
+#include "library/source/util/dummy_test_suite_traversal.ts.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 TEST_NAMESPACE_BEGIN;
 
-Test_Test_Suite_Traversal::Test_Test_Suite_Traversal(::std::ostream & stream) 
+Dummy_Test_Suite_Traversal::Dummy_Test_Suite_Traversal(::std::ostream & stream) 
     : m_stream(stream)
 {
 }
 
-void Test_Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
-					 ::std::string mask,
-					 Level_t const level)
+void Dummy_Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
+					  ::std::string mask,
+					  Level_t const level)
 {
     m_indent=0;
     Super::traverse(test_suite,mask,level);
 }
     
 
-void Test_Test_Suite_Traversal::enter_hook(Test_Suite const & test_suite,
-					   ::std::string const & mask,
-					   Level_t const level)
+void Dummy_Test_Suite_Traversal::enter_hook(Test_Suite const & test_suite,
+					    ::std::string const & mask,
+					    Level_t const level)
 {
     m_stream << "ENTER: " << mask << " " 
 	     << level_to_string(level)
 	     << ::std::endl;
 }
 
-void Test_Test_Suite_Traversal::exit_hook(Test_Suite const & test_suite,
-					  ::std::string const & mask,
-					  Level_t const level,
-					  bool const exception_going_through)
+void Dummy_Test_Suite_Traversal::exit_hook(Test_Suite const & test_suite,
+					   ::std::string const & mask,
+					   Level_t const level,
+					   bool const exception_going_through)
 {
     m_stream << "EXIT: " << mask << " " 
 	     << level_to_string(level) 
@@ -40,9 +40,9 @@ void Test_Test_Suite_Traversal::exit_hook(Test_Suite const & test_suite,
 }
 
 
-void Test_Test_Suite_Traversal::visit_hook(Test_Suite const & test_suite,
-					   Path_t const & path,
-					   Level_t const level)
+void Dummy_Test_Suite_Traversal::visit_hook(Test_Suite const & test_suite,
+					    Path_t const & path,
+					    Level_t const level)
 {
     m_stream << level_to_string(level) << ' ';
     for(int i=0;i<m_indent*2;++i) m_stream << ' ';
@@ -55,9 +55,9 @@ void Test_Test_Suite_Traversal::visit_hook(Test_Suite const & test_suite,
 }
 
 
-void Test_Test_Suite_Traversal::leave_hook(Test_Suite const & test_suite,
-					   Path_t const & path,
-					   Level_t const level)
+void Dummy_Test_Suite_Traversal::leave_hook(Test_Suite const & test_suite,
+					    Path_t const & path,
+					    Level_t const level)
 {
     m_indent-=1;
     m_stream << level_to_string(level) << ' ';
@@ -70,9 +70,9 @@ void Test_Test_Suite_Traversal::leave_hook(Test_Suite const & test_suite,
 }
 
 
-void Test_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
-					   Path_t const & path,
-					   Level_t const level)
+void Dummy_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
+					    Path_t const & path,
+					    Level_t const level)
 {
     m_stream << level_to_string(level) << ' ';
     for(int i=0;i<m_indent*2;++i) m_stream << ' ';

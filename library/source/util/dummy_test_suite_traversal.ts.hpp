@@ -1,5 +1,5 @@
-#ifndef DIAGNOSTICS__LIBRARY__SOURCE__UTIL__TEST_TEST_SUITE_TS_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__LIBRARY__SOURCE__UTIL__TEST_TEST_SUITE_TS_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__LIBRARY__SOURCE__UTIL__DUMMY_TEST_SUITE_TS_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__LIBRARY__SOURCE__UTIL__DUMMY_TEST_SUITE_TS_HPP__INCLUDE_GUARD
 
 #include <diagnostics/unittest.hpp>
 
@@ -11,7 +11,7 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 TEST_NAMESPACE_BEGIN;
 
-class Test_Test_Suite_Traversal :
+class Dummy_Test_Suite_Traversal :
     public ::diagnostics::unittest::Test_Suite_Traversal
 {
     typedef ::diagnostics::unittest::Test_Suite_Traversal Super;
@@ -20,7 +20,7 @@ class Test_Test_Suite_Traversal :
     typedef ::diagnostics::unittest::Test_Case Test_Case;
     typedef ::diagnostics::Level_t Level_t;
 public:
-    Test_Test_Suite_Traversal(::std::ostream & stream);
+    Dummy_Test_Suite_Traversal(::std::ostream & stream);
     
     void traverse(Test_Suite const & test_suite,
 		  ::std::string mask,
@@ -33,7 +33,7 @@ protected:
 
     virtual void exit_hook(Test_Suite const & test_suite,
 			   ::std::string const & mask,
-			    Level_t const level,
+			   Level_t const level,
 			   bool const exception_going_through);
 
     virtual void visit_hook(Test_Suite const & test_suite,

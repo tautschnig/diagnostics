@@ -4,7 +4,7 @@
 #include <diagnostics/unittest.hpp>
 
 #include <diagnostics/unittest/test_suite.hpp>
-#include "library/source/util/test_test_case.ts.hpp"
+#include "library/source/util/dummy_test_case.ts.hpp"
 
 #include "library/source/util/to_string.hpp"
 
@@ -63,9 +63,9 @@ TEST_NAMESPACE_BEGIN;
     
     int i;
     for(i=0;i<8;++i) {
-	s1->add(new Test_Test_Case("name"+to_string(i),1,true,i&(1<<LEVEL_PROD),i&(1<<LEVEL_DEBUG),i&(1<<LEVEL_AUDIT)));
-	s2->add(new Test_Test_Case("name"+to_string(i),2,false,i&(1<<LEVEL_PROD),i&(1<<LEVEL_DEBUG),i&(1<<LEVEL_AUDIT)));
-	s3->add(new Test_Test_Case("name"+to_string(i),3,true,i&(1<<LEVEL_PROD),i&(1<<LEVEL_DEBUG),i&(1<<LEVEL_AUDIT)));
+	s1->add(new Dummy_Test_Case("name"+to_string(i),1,true,i&(1<<LEVEL_PROD),i&(1<<LEVEL_DEBUG),i&(1<<LEVEL_AUDIT)));
+	s2->add(new Dummy_Test_Case("name"+to_string(i),2,false,i&(1<<LEVEL_PROD),i&(1<<LEVEL_DEBUG),i&(1<<LEVEL_AUDIT)));
+	s3->add(new Dummy_Test_Case("name"+to_string(i),3,true,i&(1<<LEVEL_PROD),i&(1<<LEVEL_DEBUG),i&(1<<LEVEL_AUDIT)));
     }
 
 

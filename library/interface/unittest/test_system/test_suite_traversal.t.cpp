@@ -2,7 +2,7 @@
  * @file library/interface/unittest/test_system/test_suite_traversal.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Suite_Traversal
  *
- * $Id: test_suite_traversal.t.cpp,v 1.6 2003/05/10 19:26:20 christian Exp $
+ * $Id: test_suite_traversal.t.cpp,v 1.7 2003/05/11 17:07:00 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -14,7 +14,7 @@
 #include <diagnostics/unittest/name_separators.hpp>
 
 // test support
-#include "library/source/util/test_test_suite_traversal.ts.hpp"
+#include "library/source/util/dummy_test_suite_traversal.ts.hpp"
 #include "library/source/util/test_suites.ts.hpp"
 
 #include <sstream>
@@ -33,7 +33,7 @@ void check_visit(Test_Data & test_data,
 		 Level_t const level)
 {
     ::std::ostringstream stream;
-    Test_Test_Suite_Traversal traversal(stream);    
+    Dummy_Test_Suite_Traversal traversal(stream);    
     traversal.traverse(suite,mask,level);
     ::std::string::size_type const npos(::std::string::npos);
     ::std::string::size_type f;
@@ -125,7 +125,7 @@ void dump_test_suite_all_test_case_variations(Test_Data & test_data)
 void empty_suite(Test_Data & test_data)
 {
     ::std::ostringstream stream;
-    Test_Test_Suite_Traversal traversal(stream);    
+    Dummy_Test_Suite_Traversal traversal(stream);    
     Test_Suite s1("S1");
 
     check_visit(test_data,s1,"/*",LEVEL_TEST);
@@ -196,7 +196,7 @@ void throwing_test_suite_traversal(Test_Data & test_data)
 void incorrect_masks(Test_Data & test_data)
 {
     ::std::ostringstream stream;
-    Test_Test_Suite_Traversal traversal(stream);    
+    Dummy_Test_Suite_Traversal traversal(stream);    
     Test_Suite suite("S1");
 
     TEST_THROWING_BLOCK_ENTER;
