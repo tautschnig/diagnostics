@@ -1,6 +1,6 @@
 /**
  * @file 
- * $Id: func_test_case.hpp,v 1.4 2003/04/20 17:03:13 christian Exp $
+ * $Id: func_test_case.hpp,v 1.5 2003/04/21 01:14:26 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -77,8 +77,7 @@ public:
 			  bool const is_rerunable,
 			  bool const testable_at_prod,
 			  bool const testable_at_debug,
-			  bool const testable_at_audit,
-			  Level_t const build_level);
+			  bool const testable_at_audit);
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////
@@ -103,15 +102,13 @@ Func_Test_Case<FUNC>::Func_Test_Case(FUNC const & func,
 				     bool const is_rerunable,
 				     bool const testable_at_prod,
 				     bool const testable_at_debug,
-				     bool const testable_at_audit,
-				     Level_t const build_level)
+				     bool const testable_at_audit)
     : Super(name,
 	    timeout,
 	    is_rerunable,
 	    testable_at_prod,
 	    testable_at_debug,
-	    testable_at_audit,
-	    build_level),
+	    testable_at_audit),
       m_func(func)
 {
 }
@@ -133,8 +130,7 @@ Test_Case * create_func_test_case(FUNC const & func,
 				  bool const is_rerunable,
 				  bool const testable_at_prod,
 				  bool const testable_at_debug,
-				  bool const testable_at_audit,
-				  Level_t const build_level)
+				  bool const testable_at_audit)
 {
     return new Func_Test_Case<FUNC>(func,
 				    name,
@@ -142,8 +138,7 @@ Test_Case * create_func_test_case(FUNC const & func,
 				    is_rerunable,
 				    testable_at_prod,
 				    testable_at_debug,
-				    testable_at_audit,
-				    build_level);
+				    testable_at_audit);
 }
 
 

@@ -40,7 +40,7 @@ public:
     ::std::string const & test_case_name() const { return m_test_case_name; }
     int timeout() const { return m_timeout; }
     bool is_rerunable() const { return m_is_rerunable; }
-    bool is_testable_at(Level_t const level) const { return (1<<level && m_levels); }
+    bool is_testable_at(Level_t const level) const { return (1<<level)&m_levels; }
 private:
     ::std::string m_test_case_name;
     int m_timeout;

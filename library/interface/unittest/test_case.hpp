@@ -1,6 +1,6 @@
 /**
  * @file 
- * $Id: test_case.hpp,v 1.12 2003/04/20 17:03:13 christian Exp $
+ * $Id: test_case.hpp,v 1.13 2003/04/21 01:14:26 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -29,7 +29,7 @@ UNITTEST_NAMESPACE_BEGIN;
  * @arg its name,
  * @arg its timeout in seconds (0 means no timeout at all)
  * @arg whether it is rerunable
- * @arg and the debug level at which it is testable
+ * @arg and the build levels which it is testable at
  * Finally, the Test_Case comes with the @ref run method which is
  * called to run the Test_Case at hand.
  */
@@ -73,13 +73,6 @@ public:
      * @throw never
      */
     virtual bool is_testable_at(Level_t const level) const=0;
-
-    /**
-     * @brief the build level of the concrete instance at hand
-     *
-     * @throw never
-     */
-    virtual Level_t build_level() const=0;
 
     /**
      * @brief the name of the Test_Case

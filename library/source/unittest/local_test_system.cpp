@@ -158,7 +158,7 @@ void Local_Test_System_Implementation::list(::std::string const & mask,
 
     Results_t::const_iterator current(results.begin());
     Results_t::const_iterator const end(results.end());
-    for(;current!=end;++current) m_result_log_stream << *current;
+    for(;current!=end;++current) m_result_log_stream << *current << '\n';
     
     m_result_log_stream << "--------------------------------------------------------------------------------\n" 
 			<< "TOTAL         " << results.size() 

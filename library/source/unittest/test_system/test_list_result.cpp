@@ -12,11 +12,11 @@ Test_List_Result::Test_List_Result(::std::string const & name,
 				   bool const is_testable_at_audit)
     : m_test_case_name(name),
       m_timeout(timeout),
-      m_is_rerunable(is_rerunable)
+      m_is_rerunable(is_rerunable),
+      m_levels((is_testable_at_prod ? (1<<level_prod) : 0)
+	       |(is_testable_at_debug ? (1<<level_debug) : 0)
+	       |(is_testable_at_audit ? (1<<level_audit) : 0))
 {
-    m_levels=(is_testable_at_prod ? (1<<level_prod) : 0)
-	+(is_testable_at_debug ? (1<<level_debug) : 0)
-	+(is_testable_at_audit ? (1<<level_audit) : 0);
 }
 
 
@@ -55,13 +55,11 @@ DIAGNOSTICS_NAMESPACE_END;
 {
     using namespace diagnostics;
     
-    stream << r.test_case_name() 
-	   << " timeout: " << r.timeout() 
-	   << (r.is_rerunable() ? " is_rerunable: true" : " is_rerunable: false")
-	   << " testable at: " 
+    stream << ::std::setw(4) << r.timeout() 
+	   << (r.is_rerunable() ? " REPEAT " : " SINGLE ")
 	   << (r.is_testable_at(level_audit) ? "AUD " : "    ")
 	   << (r.is_testable_at(level_debug) ? "DEB " : "    ")
 	   << (r.is_testable_at(level_prod)  ? "PRO " : "    ")
-	   << '\n';
+	   << r.test_case_name();
     return stream;
 }

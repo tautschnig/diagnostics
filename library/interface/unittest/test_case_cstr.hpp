@@ -1,6 +1,6 @@
 /**
  * @file 
- * $Id: test_case_cstr.hpp,v 1.4 2003/04/20 17:03:13 christian Exp $
+ * $Id: test_case_cstr.hpp,v 1.5 2003/04/21 01:14:26 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -119,7 +119,7 @@ try \
  */
 #define NORMAL_TEST_CASE(FUNC,LEVEL)  \
   normal_test_suite->add(::diagnostics::unittest::create_func_test_case((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,\
-  (LEVEL)==level_prod,(LEVEL)!=level_audit,true,static_cast<Level_t>(DEBUG__LEVEL__)))
+  (LEVEL)==level_prod,(LEVEL)!=level_audit,true))
 
 /**
  * @brief Adds a @ref Test_Case which tests for invalid usage 
@@ -133,7 +133,7 @@ try \
  */
 #define ABNORMAL_TEST_CASE(FUNC,LEVEL) \
   abnormal_test_suite->add(::diagnostics::unittest::create_func_test_case((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,\
-  (LEVEL)==level_prod,(LEVEL)!=level_audit,true,static_cast<Level_t>(DEBUG__LEVEL__)))
+  (LEVEL)==level_prod,(LEVEL)!=level_audit,true))
 
 /**
  * @brief Adds a @ref Test_Case which test nonfunctional properties 
@@ -147,7 +147,7 @@ try \
  */
 #define NONFCT_TEST_CASE(FUNC,TIMEOUT) \
   nonfct_test_suite->add(::diagnostics::unittest::create_func_test_case((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),(TIMEOUT),true,\
-  true,false,false,static_cast<Level_t>(DEBUG__LEVEL__)))
+  true,false,false))
 
 /**
  * @brief Tail for @ref TEST_SUITE_BEGIN.

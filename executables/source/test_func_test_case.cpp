@@ -33,8 +33,7 @@ void composition_from_function(Test_Data & test_data)
 				       true,
 				       true,
 				       true,
-				       true,
-				       static_cast<Level_t>(DEBUG__LEVEL__)));
+				       true));
     TEST_THROWING_BLOCK_ENTER;
     t->run(test_data);
     TEST_THROWING_BLOCK_EXIT(Test_Exception);
@@ -49,8 +48,7 @@ void composition_from_object(Test_Data & test_data)
 				       true,
 				       true,
 				       true,
-				       true,
-				       static_cast<Level_t>(DEBUG__LEVEL__)));
+				       true));
     TEST_THROWING_BLOCK_ENTER;
     t->run(test_data);
     TEST_THROWING_BLOCK_EXIT(Test_Exception);

@@ -23,8 +23,7 @@ public:
 		is_rerunable,
 		testable_at_prod,
 		testable_at_debug,
-		testable_at_audit,
-		static_cast< ::diagnostics::Level_t>(DEBUG__LEVEL__))
+		testable_at_audit)
     {
     }
     

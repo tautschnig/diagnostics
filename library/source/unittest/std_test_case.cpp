@@ -13,15 +13,13 @@ Std_Test_Case::Std_Test_Case(::std::string const & name,
 			     bool const is_rerunable,
 			     bool const testable_at_prod,
 			     bool const testable_at_debug,
-			     bool const testable_at_audit,
-			     Level_t const build_level) 
+			     bool const testable_at_audit) 
     : m_name(name),
       m_timeout(timeout),
       m_is_rerunable(is_rerunable),
       m_testable_at((testable_at_prod   ? (1 << level_prod)  : 0)
 		    |(testable_at_debug ? (1 << level_debug) : 0)
-		    |(testable_at_audit ? (1 << level_audit) : 0)),
-      m_build_level(build_level)
+		    |(testable_at_audit ? (1 << level_audit) : 0))
 {
     if(m_timeout<0) throw Test_System_Exception("Negative timeout value");
 
@@ -40,11 +38,6 @@ Std_Test_Case::Std_Test_Case(::std::string const & name,
 bool Std_Test_Case::is_testable_at(Level_t const level) const 
 { 
     return (m_testable_at&(1<<level)); 
-}
-
-Level_t Std_Test_Case::build_level() const 
-{
-    return m_build_level;
 }
 
  ::std::string const & Std_Test_Case::name() const 
