@@ -4,7 +4,7 @@
  * @brief [LEVEL: pre-alpha] Implementation @ref
  * diagnostics::unittest::Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.cpp,v 1.16 2003/07/28 19:28:57 christian Exp $
+ * $Id: run_test_suite_traversal.cpp,v 1.17 2003/09/23 13:06:13 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -26,6 +26,8 @@
 #include <diagnostics/unittest/test_system/mutexed_test_data.hpp>
 
 #include "library/source/unittest/test_system/current_test_logger.hpp"
+
+#include <exception>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
@@ -114,6 +116,15 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
 	DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
 			     "case=\"" + test_case_path
 			     + " excep.name=\"" + e.name()
+			     + " excep.what=\"" + e.what()
+			     + "\"");
+    }
+    catch(::std::exception & e) {
+	// It is an error to end a test case with an exception. 
+	// We know the type, we report.
+	DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
+			     "case=\"" + test_case_path
+			     + " ::std::exception"
 			     + " excep.what=\"" + e.what()
 			     + "\"");
     }
