@@ -1,5 +1,5 @@
 
-#include "library/source/unittest/forwarding_test_logger.hpp"
+#include "library/source/unittest/test_logging/forwarding_test_logger.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;

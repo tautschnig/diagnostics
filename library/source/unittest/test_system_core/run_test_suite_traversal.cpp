@@ -1,9 +1,9 @@
 
-#include "library/source/unittest/run_test_suite_traversal.hpp"
+#include "library/source/unittest/test_system_core/run_test_suite_traversal.hpp"
 
 #include <diagnostics/macros/test_front_end.hpp>
 
-#include "library/source/unittest/filter_test_data.hpp"
+#include "library/source/unittest/test_data_handling/filter_test_data.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;

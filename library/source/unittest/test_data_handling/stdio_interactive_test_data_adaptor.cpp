@@ -1,5 +1,5 @@
 
-#include "library/source/unittest/stdio_interactive_test_data_adaptor.hpp"
+#include "library/source/unittest/test_data_handling/stdio_interactive_test_data_adaptor.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;

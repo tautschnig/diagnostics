@@ -1,25 +1,25 @@
-#ifndef DIAGNOSTICS__UNITTEST__SIMPLE_TEST_LOGGER_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__UNITTEST__SIMPLE_TEST_LOGGER_HPP__INCLUDE_GUARD
+
+#ifndef DIAGNOSTICS__UNITTEST__TEST_LOGGING__FORWARDING_TEST_LOGGER_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UNITTEST__TEST_LOGGING__FORWARDING_TEST_LOGGER_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
 #include <diagnostics/unittest/namespace.hpp>
 #include <diagnostics/unittest/test_exception.hpp>
 
-#include "library/source/unittest/test_logger.hpp"
-
-#include <iostream>
+#include "library/source/unittest/test_logging/test_logger.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
-class Simple_Test_Logger :
+class Forwarding_Test_Logger :
     public Test_Logger
 {
 public:
-    Simple_Test_Logger(::std::ostream & stream) 
+    Forwarding_Test_Logger(Logger * const result_logger,
+			   bool const take_ownership) 
 	throw(Test_System_Exception);
     
-    ~Simple_Test_Logger();
+    ~Forwarding_Test_Logger();
     virtual void log(Record const & record) throw();
 
     virtual int test_case_count() const throw();
@@ -32,10 +32,10 @@ private:
     int m_test_case_count;
     int m_failed_test_case_count;
     int m_invalid_test_case_count;
-    int m_failures;
-    int m_invalidations;
-    int m_indentation;
-    ::std::ostream & m_stream;
+    int m_failure;
+    int m_invalidation;
+    Logger * const m_result_logger;
+    bool const m_take_ownership;
 };
 
 

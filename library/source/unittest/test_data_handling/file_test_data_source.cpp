@@ -1,5 +1,6 @@
-#include "library/source/unittest/file_test_data_source.hpp"
+#include "library/source/unittest/test_data_handling/file_test_data_source.hpp"
 
+#include <boost/scoped_ptr.hpp>
 
 UNNAMED_NAMESPACE_BEGIN;
 

@@ -1,8 +1,8 @@
-#ifndef DIAGNOSTICS__UNITTEST__TEST_DATA_ADAPTOR_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__UNITTEST__TEST_DATA_ADAPTOR_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__UNITTEST__TEST_DATA_HANDLING__TEST_DATA_ADAPTOR_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UNITTEST__TEST_DATA_HANDLING__TEST_DATA_ADAPTOR_HPP__INCLUDE_GUARD
 
 #include <diagnostics/unittest/test_data.hpp>
-#include "library/source/unittest/test_data_source.hpp"
+#include "library/source/unittest/test_data_handling/test_data_source.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;

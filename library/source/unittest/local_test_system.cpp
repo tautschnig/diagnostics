@@ -4,13 +4,13 @@
 
 #include <diagnostics/configuration.hpp>
 
-#include "library/source/unittest/forwarding_test_logger.hpp"
-#include "library/source/unittest/simple_test_logger.hpp"
+#include "library/source/unittest/test_logging/forwarding_test_logger.hpp"
+#include "library/source/unittest/test_logging/simple_test_logger.hpp"
 #include "library/source/unittest/name_separators.hpp"
-#include "library/source/unittest/file_test_data_source.hpp"
-#include "library/source/unittest/read_only_test_data_adaptor.hpp"
-#include "library/source/unittest/stdio_interactive_test_data_adaptor.hpp"
-#include "library/source/unittest/run_test_suite_traversal.hpp"
+#include "library/source/unittest/test_data_handling/file_test_data_source.hpp"
+#include "library/source/unittest/test_data_handling/read_only_test_data_adaptor.hpp"
+#include "library/source/unittest/test_data_handling/stdio_interactive_test_data_adaptor.hpp"
+#include "library/source/unittest/test_system_core/run_test_suite_traversal.hpp"
 
 #include <fstream>
 

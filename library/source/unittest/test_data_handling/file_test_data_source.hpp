@@ -1,11 +1,9 @@
-#ifndef DIAGNOSTICS__UNITTEST__FILE_TEST_DATA_SOURCE_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__UNITTEST__FILE_TEST_DATA_SOURCE_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__UNITTEST__TEST_DATA_HANDLING__FILE_TEST_DATA_SOURCE_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UNITTEST__TEST_DATA_HANDLING__FILE_TEST_DATA_SOURCE_HPP__INCLUDE_GUARD
 
 #include <diagnostics/unittest/test_data.hpp>
 
-#include "library/source/unittest/test_data_source.hpp"
-
-#include <boost/scoped_ptr.hpp>
+#include "library/source/unittest/test_data_handling/test_data_source.hpp"
 
 #include <map>
 #include <fstream>
