@@ -1,8 +1,42 @@
 /**
  * @file diagnostics/unittest/test_system/internal_code_guard.hpp
- * @brief [LEVEL: pre-alpha] class @ref Internal_Code_Guard
+ * @brief [LEVEL: pre-alpha] the macros @ref
+ * DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER, @ref
+ * DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT, @ref
+ * DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_ENTER, @ref
+ * DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_EXIT and @ref
+ * DIAGNOSTICS_UNITTEST_INTERNAL_CODE_IS_NESTED.
  *
- * $Id: internal_code_guard.hpp,v 1.6 2003/05/22 13:36:03 christian Exp $
+ * The macros @ref DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER and @ref
+ * DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT allow to designate a
+ * portion of code as internal to the test-system. They are
+ * thread-safe, i.e., one thread might be in an internal-code, another
+ * might be in a client code. 
+ *
+ * The macro @ref DIAGNOSTICS_UNITTEST_INTERNAL_CODE_IS_NESTED returns
+ * a bool which is true iff the current thread is already in an
+ * internal code segment.
+ * 
+ * Finally, the macros @ref
+ * DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_ENTER and @ref
+ * DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_EXIT allow to
+ * designate code which should only be entered, iff @ref
+ * DIAGNOSTICS_UNITTEST_INTERNAL_CODE_IS_NESTED returns false and which
+ * is internal. These macros exist for efficiency. 
+ *
+ * DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_ENTER;
+ * ...
+ * DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_EXIT;
+ *
+ * is equivalent to 
+ *
+ * if(!DIAGNOSTICS_UNITTEST_INTERNAL_CODE_IS_NESTED) {
+ *   DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER;
+ *   ...
+ *   DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
+ * }
+ *
+ * $Id: internal_code_guard.hpp,v 1.7 2003/05/22 14:21:08 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -21,6 +55,7 @@
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
+INTERNAL_NAMESPACE_BEGIN;
 
 /**
  * @class Internal_Code_Guard
@@ -45,8 +80,8 @@ UNITTEST_NAMESPACE_BEGIN;
  * logging/test-environment. 
  */
 
-
 #if DIAGNOSTICS_USE_ACE == 1
+
 
 struct Internal_Code_Guard 
     :  private ACE_Singleton<ACE_TSS<int>,ACE_Thread_Mutex>
@@ -65,7 +100,38 @@ struct Internal_Code_Guard
     {
 	return **instance()!=0;
     }
+
+    static inline int & nesting_level()
+    {
+	return **instance();
+    }
 };
+
+class Decrease_Internal_Code_Guard_Nesting
+{
+    int & m_nesting;
+public:
+    inline explicit Decrease_Internal_Code_Guard_Nesting(int & nesting) 
+	: m_nesting(nesting)
+    {
+    }
+
+    inline ~Decrease_Internal_Code_Guard_Nesting()
+    {
+	--m_nesting;
+    }
+};
+
+
+#define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_ENTER \
+   do { \
+     int & internal_code_guard_nesting(::diagnostics::unittest::internal::Internal_Code_Guard::nesting_level()); \
+     if(internal_code_guard_nesting==0) { \
+       ++internal_code_guard_nesting; \
+       ::diagnostics::unittest::internal::Decrease_Internal_Code_Guard_Nesting \
+                    decrease_internal_code_guard_nesting(internal_code_guard_nesting); { \
+         ((void)0)
+#define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_EXIT } } } while(false)
 
 #else 
 
@@ -85,16 +151,30 @@ struct Internal_Code_Guard
     {
 	return m_nesting_level!=0;
     }
+
 private:
     static int m_nesting_level;
 };
 
+#define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_ENTER \
+   do { \
+      if(!::diagnostics::unittest::Internal_Code_Guard::internal::is_in_internal_code()) {\
+        ::diagnostics::unittest::internal::Internal_Code_Guard internal_code_guard; { \
+         ((void)0)
+#define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_EXIT } } } while(false)
+
+
 #endif
 
+
+INTERNAL_NAMESPACE_END;
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
-#define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER do { ::diagnostics::unittest::Internal_Code_Guard internal_code_guard; { ((void)0)
+#define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER \
+  do { ::diagnostics::unittest::internal::Internal_Code_Guard internal_code_guard; { ((void)0)
 #define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT } } while(false)
+
+#define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_IS_NESTED (::diagnostics::unittest::internal::Internal_Code_Guard::is_in_internal_code())
 
 #endif
