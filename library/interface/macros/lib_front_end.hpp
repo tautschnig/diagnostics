@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/lib_front_end.hpp
  *
- * $Id: lib_front_end.hpp,v 1.10 2003/07/14 13:19:04 christian Exp $
+ * $Id: lib_front_end.hpp,v 1.11 2003/07/26 13:30:14 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -117,7 +117,7 @@
                                  ::std::string("mehtod=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 #  define XXX_AUDIT_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #  define XXX_AUDIT_METHOD_GUARD(STR_WHAT) \
-    DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_AUDIT, \
+    DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_AUDIT, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,XXX_NR_WHAT_DEFAULT, \
                                  ::std::string("method=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
@@ -243,7 +243,7 @@
                                  ::std::string("mehtod=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 #  define XXX_DEBUG_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #  define XXX_DEBUG_METHOD_GUARD(STR_WHAT) \
-    DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_DEBUG, \
+    DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,XXX_NR_WHAT_DEFAULT, \
                                  ::std::string("method=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
@@ -375,7 +375,7 @@
                                  ::std::string("mehtod=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 #define XXX_PROD_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #define XXX_PROD_METHOD_GUARD(STR_WHAT) \
-    DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_PROD, \
+    DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,XXX_NR_WHAT_DEFAULT, \
                                  ::std::string("method=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
