@@ -3,7 +3,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref Local_Test_System Class
  *
- * $Id: local_test_system.cpp,v 1.6 2003/04/30 13:45:03 christian Exp $
+ * $Id: local_test_system.cpp,v 1.7 2003/05/06 18:30:46 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -54,9 +54,11 @@ private:
     void interactive_loop();
 
     void run(::std::string const & mask,
-	     Level_t const level);
+	     Level_t const level,
+	     bool const duplicate_cout);
     void list(::std::string const & mask,
-	      Level_t const level);
+	      Level_t const level,
+	      ::std::ostream & stream);
 
 private:
     Level_t m_build_level;
@@ -125,21 +127,27 @@ void Local_Test_System_Implementation::add(Test_Case * const test_case)
 
 
 void Local_Test_System_Implementation::run(::std::string const & mask,
-					   Level_t const level)
+					   Level_t const level,
+					   bool const duplicate_cout)
 {
     typedef Run_Test_Suite_Traversal::Test_Run_Results_t Results_t;
     typedef ::std::vector<Record> Records_t;
     Results_t results;
 
-    
-    m_result_log_stream << "********************************************************************************" << ::std::endl
-			<< "Starting run with mask " 
-			<< mask 
-			<< " and level "
-			<< level_to_string(level) 
-			<< ::std::endl
-			<< "--------------------------------------------------------------------------------" << ::std::endl;
-    
+
+#   define PRINT_HEADER(STREAM) \
+    STREAM << "********************************************************************************" << ::std::endl \
+	   << "Starting run with mask "  \
+	   << mask  \
+	   << " and level " \
+	   << level_to_string(level)  \
+	   << ::std::endl \
+	   << "--------------------------------------------------------------------------------" << ::std::endl
+       
+    PRINT_HEADER(m_result_log_stream);
+    if(duplicate_cout) PRINT_HEADER(::std::cout);
+#   undef PRINT_HEADER
+
 
     Run_Test_Suite_Traversal traversal(m_build_level,m_interactive_test_data,results);
     traversal.traverse(m_test_suite,mask,level);
@@ -151,6 +159,7 @@ void Local_Test_System_Implementation::run(::std::string const & mask,
     Results_t::const_iterator const end(results.end());
     for(;current!=end;++current){
 	m_result_log_stream << *current;
+	if(duplicate_cout) ::std::cout << *current;
 	if(current->invalidation_count()!=0) ++invalid_test_case_count;
 	else if(current->failure_count()!=0) ++failed_test_case_count;
 
@@ -163,44 +172,49 @@ void Local_Test_System_Implementation::run(::std::string const & mask,
 
 #   define PRINT_FRACTION(F) ::std::setw(3) << (F) << " (" << ::std::setw(3) \
                              << static_cast<int>((total!=0 ? ((100*(F))/total) : 0)) << "%)" 
+#   define PRINT_FOOTER(STREAM) \
+    STREAM << "--------------------------------------------------------------------------------\n" \
+           << "Finished run with mask " \
+           << mask \
+	   << " and level " \
+	   << level_to_string(level) \
+	   << "\nSUCCESS       " << PRINT_FRACTION(success) \
+	   << "\nFAILURES      " << PRINT_FRACTION(failed_test_case_count) \
+	   << "\nINVALIDATIONS " << PRINT_FRACTION(invalid_test_case_count) \
+	   << "\nTOTAL         " << ::std::setw(3) << total \
+	   << "\n********************************************************************************\n" << ::std::endl
 
-    m_result_log_stream << "--------------------------------------------------------------------------------\n" 
-			<< "Finished run with mask " 
-			<< mask 
-			<< " and level "
-			<< level_to_string(level) 
-			<< "\nSUCCESS       " << PRINT_FRACTION(success)
-			<< "\nFAILURES      " << PRINT_FRACTION(failed_test_case_count)
-			<< "\nINVALIDATIONS " << PRINT_FRACTION(invalid_test_case_count)
-			<< "\nTOTAL         " << ::std::setw(3) << total
-			<< "\n********************************************************************************\n" << ::std::endl;
+    PRINT_FOOTER(m_result_log_stream);
+    if(duplicate_cout) PRINT_FOOTER(::std::cout);
 
+#   undef PRINT_FOOTER
 #   undef PRINT_FRACTION
 }
 
 void Local_Test_System_Implementation::list(::std::string const & mask,
-					   Level_t const level)
+					    Level_t const level,
+					    ::std::ostream & stream)
 {
     typedef List_Test_Suite_Traversal::Test_List_Results_t Results_t;
     Results_t results;
 
-    m_result_log_stream << "\n********************************************************************************\n" 
-			<< "List with mask " 
-			<< mask 
-			<< " and level "
-			<< level_to_string(level) 
-			<< "\n--------------------------------------------------------------------------------\n";
-
+    stream << "\n********************************************************************************\n" 
+	   << "List with mask " 
+	   << mask 
+	   << " and level "
+	   << level_to_string(level) 
+	   << "\n--------------------------------------------------------------------------------\n";
+    
     List_Test_Suite_Traversal traversal(results);
     traversal.traverse(m_test_suite,mask,level);
-
+    
     Results_t::const_iterator current(results.begin());
     Results_t::const_iterator const end(results.end());
-    for(;current!=end;++current) m_result_log_stream << *current << '\n';
+    for(;current!=end;++current) stream << *current << '\n';
     
-    m_result_log_stream << "--------------------------------------------------------------------------------\n" 
-			<< "TOTAL         " << results.size() 
-			<< "\n********************************************************************************" << ::std::endl;
+    stream << "--------------------------------------------------------------------------------\n" 
+	   << "TOTAL         " << results.size() 
+	   << "\n********************************************************************************" << ::std::endl;
 }
 
 
@@ -214,13 +228,13 @@ void Local_Test_System_Implementation::loop()
 	// argc>1
 	if(!::std::strcmp(m_argv[1],"list")){
 	    if(m_argc==4) 
-		list(m_argv[2],static_cast<Level_t>(from_string<int>(m_argv[3])));
+		list(m_argv[2],static_cast<Level_t>(from_string<int>(m_argv[3])),m_result_log_stream);
 	    else 
 		throw Test_System_Exception("list requires <mask> <level>");
 	}
 	else if(!::std::strcmp(m_argv[1],"run")){
 	    if(m_argc==3)
-		run(m_argv[2],m_build_level);
+		run(m_argv[2],m_build_level,false);
 	    else 
 		throw Test_System_Exception("run requires <mask>");
 	}
@@ -231,7 +245,7 @@ void Local_Test_System_Implementation::loop()
 void Local_Test_System_Implementation::interactive_loop()
 {
     ::std::cout << "Test Data is taken from: " << m_test_data_file_name 
-		<< "Results are written to: " <<  m_result_log_file_name
+		<< "\nResults are written to: " <<  m_result_log_file_name
 		<< ::std::endl;
 
     for(;;) {
@@ -243,12 +257,13 @@ void Local_Test_System_Implementation::interactive_loop()
 	
 	if(command=="run") {
 	    ::std::cin >> mask;
-	    run(mask,m_build_level);
+	    run(mask,m_build_level,true);
 	}
 	else if(command=="list") {
 	    ::std::cin >> mask;
 	    ::std::cin >> level;
-	    list(mask,static_cast<Level_t>(level));
+	    list(mask,static_cast<Level_t>(level),m_result_log_stream);
+	    list(mask,static_cast<Level_t>(level), ::std::cout);
 	}
 	else if(command=="quit")
 	    break;
