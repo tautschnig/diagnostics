@@ -1,6 +1,6 @@
 /**
  * @file 
- * $Id: test_case_cstr.hpp,v 1.5 2003/04/21 01:14:26 christian Exp $
+ * $Id: test_case_cstr.hpp,v 1.6 2003/04/21 13:34:22 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -107,6 +107,48 @@ try \
    ::diagnostics::Logging_Config::init(); \
    TEST_INTERNAL_BUILD_TEST_SYSTEM(NAME)
 
+
+DIAGNOSTICS_NAMESPACE_BEGIN; 
+UNITTEST_NAMESPACE_BEGIN;
+INTERNAL_NAMESPACE_BEGIN;
+
+/**
+ * @name Helper Functions for the adding macros
+ *
+ * The reason for introducing them is to enforce correct typing... 
+ * @{
+ */
+template<typename FUNC>
+inline void fct_test_case_add(FUNC const & func, 
+			      ::std::string const & name,
+			      int const timeout, 
+			      bool const rerunable,
+			      Level_t const min_level, 
+			      Test_Suite * suite)
+{
+    suite->add(create_func_test_case<FUNC>(func,name,timeout,rerunable,
+					   min_level==level_prod,
+					   min_level!=level_audit,
+					   true));
+}
+
+template<typename FUNC>
+inline void nonfct_test_case_add(FUNC const & func, 
+				 ::std::string const & name,
+				 int const timeout, 
+				 bool const rerunable,
+				 Test_Suite * suite)
+{
+    suite->add(create_func_test_case<FUNC>(func,name,timeout,rerunable,
+					   true,
+					   false,
+					   false));
+}
+// @}
+INTERNAL_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+
 /**
  * @brief Adds a @ref Test_Case which tests for normal usage 
  *
@@ -118,8 +160,7 @@ try \
  * @param LEVEL the lowest build @ref Level_t which this @ref Test_Case is valid for
  */
 #define NORMAL_TEST_CASE(FUNC,LEVEL)  \
-  normal_test_suite->add(::diagnostics::unittest::create_func_test_case((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,\
-  (LEVEL)==level_prod,(LEVEL)!=level_audit,true))
+    ::diagnostics::unittest::internal::fct_test_case_add((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,(LEVEL),normal_test_suite)
 
 /**
  * @brief Adds a @ref Test_Case which tests for invalid usage 
@@ -132,8 +173,7 @@ try \
  * @param LEVEL the lowest build @ref Level_t which this @ref Test_Case is valid for
  */
 #define ABNORMAL_TEST_CASE(FUNC,LEVEL) \
-  abnormal_test_suite->add(::diagnostics::unittest::create_func_test_case((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,\
-  (LEVEL)==level_prod,(LEVEL)!=level_audit,true))
+  ::diagnostics::unittest::internal::fct_test_case_add((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,(LEVEL),abnormal_test_suite)
 
 /**
  * @brief Adds a @ref Test_Case which test nonfunctional properties 
@@ -146,8 +186,7 @@ try \
  * @param TIMEOUT the timeout of the @ref Test_Case in seconds
  */
 #define NONFCT_TEST_CASE(FUNC,TIMEOUT) \
-  nonfct_test_suite->add(::diagnostics::unittest::create_func_test_case((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),(TIMEOUT),true,\
-  true,false,false))
+  ::diagnostics::unittest::internal::nonfct_test_case_add((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),(TIMEOUT),true,nonfct_test_suite)
 
 /**
  * @brief Tail for @ref TEST_SUITE_BEGIN.
