@@ -21,6 +21,8 @@ include Makefile.config.package
 DEPS_DIR=.deps/gcc32
 BUILD_PATH=$(ENV_LIB_ROOT)/../build/gcc32
 
+# no ACE with gcc-3.2
+CONFIG_EXTERNAL_LIBS=
 
 ################################################################################
 #
