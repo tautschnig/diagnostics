@@ -1,10 +1,55 @@
 /**
  * @file 
- * $Id: test_case_cstr.hpp,v 1.1 2003/04/20 11:15:59 christian Exp $
+ * $Id: test_case_cstr.hpp,v 1.2 2003/04/20 13:32:48 christian Exp $
  * 
  * @author Christian Schallhart
  *
- * @brief Macros to construct Test_Cases
+ * @brief Macros to construct Test_Suites. 
+ *
+ * This files contains the macros to construct a standard @ref
+ * Test_Suite of name NAME. Such a Test_Suite consists of
+ *
+ * @arg NAME/fct/normal Test_Suite which contains those Test_Cases
+ * which test for the indented usage. A @ref Test_Case is added to
+ * this suite with the macro @ref NORMAL_TEST_CASE.
+ *
+ * @arg NAME/fct/abnormal Test_Suite which contains those
+ * Test_Cases which test for invalid usage. A @ref Test_Case is added
+ * to this suite with the macro @ref ABNORMAL_TEST_CASE.
+ *
+ * @arg NAME/nonfct Test_Suite which contains non-functional test
+ * such as performance evaluations. A @ref Test_Case is added to this
+ * suite with the macro @ref NONFCT_TEST_CASE.
+ *
+ * Test_Cases in NAME/fct/ can be placed at @ref level_prod, @ref
+ * level_debug or @ref level_audit. A test which is placed at
+ * level_prod is also placed at the two other levels. A test at
+ * level_debug is also placed level_audit. A Test_Case in NAME/nonfct/
+ * will be only placed in level_prod.
+ *
+ * Please read the documentation of @ref Level_t for a description of
+ * the different build-levels.
+ *
+ * A test suite is consists of a definition of test code in terms
+ * procedure with the signature void ()(Test_Data &) or classes with a
+ * corresponding void operator()(Test_Data &) const. These procedures
+ * and and the instances of these classes are placed in the Test_Suite
+ * with one of the macros NORMAL_TEST_CASE, ABNORMAL_TEST_CASE,
+ * NONFCT_TEST_CASE. 
+ *
+ * The beginning of the main function is provided by TEST_SUITE_BEGIN
+ * and the matching tail of the main function is provided by
+ * TEST_SUITE_END. If these two macros are used, a @ref File_Logger is
+ * set up, which writes into .diagnostic.log and a @ref
+ * Local_Test_System is instiated with the default parameters test.dat
+ * and result.log. Controll is finally given to Local_Test_System.run().
+ *
+ * The following is a brief example for a Test_Suite constructed with
+ * these macros.
+ * @include test_case_cstr_example.cpp
+ *
+ * @attention There can only one Test_Suite constructed this way per
+ * executable.
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__TEST_CASE_CSTR_HPP__INCLUDE_GUARD
@@ -15,6 +60,18 @@
 #include <diagnostics/unittest/test_suite.hpp>
 #include <diagnostics/unittest/local_test_system.hpp>
 
+/**
+ * @brief Opening a Test_Suite.
+ *
+ * Provides @ref Logging_Config::set_initial_logger and begins a main
+ * function which sets up the @ref Test_Suite @a /NAME/fct, @a
+ * /NAME/fct/normal, @a /NAME/fct/abnormal and @a /NAME/nonfct and
+ * submits it into a @ref Local_Test_System. The corresponding tail
+ * @ref TEST_SUITE_END will pass controll to @ref
+ * Local_Test_System::run.
+ *
+ * @param NAME the name of the root Test_Suite
+ */
 #define TEST_SUITE_BEGIN(NAME)\
 DIAGNOSTICS_NAMESPACE_BEGIN; \
 void Logging_Config::set_initial_logger(::std::vector<Logger *> & loggers) \
@@ -32,23 +89,54 @@ int main(int argc,char ** argv) \
    ::diagnostics::unittest::Test_Suite* nonfct_test_suite=  new ::diagnostics::unittest::Test_Suite("nonfct"); \
    ::diagnostics::unittest::Test_Suite* test_suite=         new ::diagnostics::unittest::Test_Suite(NAME);
 
-
+/**
+ * @brief Adds a @ref Test_Case which tests for normal usage 
+ *
+ * The name of Test_Case is set to #FUNC, and its timeout is set to 3 seconds. 
+ * It is added to the @ref Test_Suite NAME/fct/normal.
+ *
+ * @param FUNC a procedure or object with the signature void operator()(@ref Test_Data & test_data) const
+ * @param LEVEL the lowest build @ref Level_t which this @ref Test_Case is valid for
+ */
 #define NORMAL_TEST_CASE(FUNC,LEVEL)  \
   normal_test_suite->add(::diagnostics::unittest::create_func_test_case(&(FUNC),#FUNC,3,true,\
   (LEVEL)==level_prod,(LEVEL)!=level_audit,true))
+
+/**
+ * @brief Adds a @ref Test_Case which tests for invalid usage 
+ *
+ * The name of Test_Case is set to #FUNC, and its timeout is set to 3 seconds. 
+ * It is added to the @ref Test_Suite NAME/fct/abnormal.
+ *
+ * @param FUNC a procedure or object with the signature void operator()(@ref Test_Data & test_data) const
+ * @param LEVEL the lowest build @ref Level_t which this @ref Test_Case is valid for
+ */
 #define ABNORMAL_TEST_CASE(FUNC,LEVEL) \
   abnormal_test_suite->add(::diagnostics::unittest::create_func_test_case(&(FUNC),#FUNC,3,true,\
   (LEVEL)==level_prod,(LEVEL)!=level_audit,true))
+
+/**
+ * @brief Adds a @ref Test_Case which test nonfunctional properties 
+ *
+ * The name of Test_Case is set to #FUNC, and it is only placed into @ref level_prod. 
+ * It is added to the @ref Test_Suite NAME/nonfct.
+ *
+ * @param FUNC a procedure or object with the signature void operator()(@ref Test_Data & test_data) const
+ * @param TIMEOUT the timeout of the @ref Test_Case in seconds
+ */
 #define NONFCT_TEST_CASE(FUNC,TIMEOUT) \
   nonfct_test_suite->add(::diagnostics::unittest::create_func_test_case(&(FUNC),#FUNC,(TIMEOUT),true,\
   true,false,false))
 
+/**
+ * @brief Tail for @ref TEST_SUITE_BEGIN.
+ */
 #define TEST_SUITE_END \
    fct_test_suite->add(normal_test_suite); \
    fct_test_suite->add(abnormal_test_suite); \
    test_suite->add(fct_test_suite); \
    test_suite->add(nonfct_test_suite);\
-   ::diagnostics::unittest::Local_Test_System test_system(argc,argv,"test_data","result.log"); \
+   ::diagnostics::unittest::Local_Test_System test_system(argc,argv,"test.dat","result.log"); \
    test_system.add(test_suite); \
    test_system.run(); \
    return 0; \
