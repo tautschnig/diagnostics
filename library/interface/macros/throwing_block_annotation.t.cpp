@@ -4,7 +4,7 @@
  * DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT
  *
- * $Id: throwing_block_annotation.t.cpp,v 1.6 2003/06/15 01:33:47 christian Exp $
+ * $Id: throwing_block_annotation.t.cpp,v 1.7 2003/07/13 22:10:47 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -35,9 +35,9 @@ TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 using namespace unittest;
 using ::diagnostics::unittest::internal::Current_Test_Logger;
 
-#define STR_WHAT(e) ("excep.name=\"" + e.name() + "excep.what=\"" + e.what() +"\"")
+#define STR_WHAT(e) (::std::string("excep.name=\"") + e.name() + "\" excep.what=\"" + e.what() +"\"")
 
-#define STR_WHAT_INT(e) ("excep.name=\"int\" excep.what=\"" + ::diagnostics::internal::to_string(e)+"\"")
+#define STR_WHAT_INT(e) (::std::string("excep.name=\"int\" excep.what=\"") + ::diagnostics::internal::to_string(e)+"\"")
 
 #define PRED true
 #define EMTPY(e) ""
@@ -167,18 +167,21 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
     TEST_CHECK(Test_Exception,current->type()==TYPE_LOG_OPEN);  \
     ++current; \
  \
-    TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_MISSING_EXCEPTION,"int",""); \
+    TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_MISSING_EXCEPTION,20,"expected.name=\"int\" expected.predicate=\"true\""); \
     ++current; \
-    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_WRONG_EXCEPTION,"Unknown Exception [expected int]",""); \
+    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_WRONG_EXCEPTION,30,"expected.name=\"int\" expected.predicate=\"true\""); \
     ++current; \
-    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,"Test_Exception [expected int]","what"); \
+    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,40,"expected.name=\"int\" expected.predicate=\"true\" " \
+			"excep.name=\"Test_Exception\" excep.what=\"what\""); \
     ++current; \
     if(EXPLICIT_TE==1) \
-      TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,"Test_Exception [expected int]","huhu"); \
+      TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,50,"expected.name=\"int\" expected.predicate=\"true\" " \
+			  "excep.name=\"Test_Exception\" excep.what=\"huhu\""); \
     else  \
-      TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,"Unknown Exception [expected int]",""); \
+      TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,50,"expected.name=\"int\" expected.predicate=\"true\""); \
     ++current; \
-    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,"Test_Exception","what [does not satisfy (e.what()==\"other\") ]"); \
+    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,60,"expected.name=\"Test_Exception\" " \
+			"expected.predicate=\"(e.what()==\"other\")\" excep.name=\"Test_Exception\" excep.what=\"what\""); \
     ++current; \
  \
     TEST_CHECK(Test_Exception,current->type()==TYPE_LOG_CLOSE); \

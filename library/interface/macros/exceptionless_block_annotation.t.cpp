@@ -4,7 +4,7 @@
  * DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT
  *
- * $Id: exceptionless_block_annotation.t.cpp,v 1.7 2003/06/15 01:33:41 christian Exp $
+ * $Id: exceptionless_block_annotation.t.cpp,v 1.8 2003/07/13 22:10:43 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -35,9 +35,9 @@ TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 using namespace unittest;
 using ::diagnostics::unittest::internal::Current_Test_Logger;
 
-#define STR_WHAT(e) ("excep.name=\"" + e.name() + "excep.what=\"" + e.what() +"\"")
+#define STR_WHAT(e) (::std::string("excep.name=\"") + e.name() + "\" excep.what=\"" + e.what() +"\"")
 
-#define STR_WHAT_INT(e) ("excep.name=\"int\" excep.what=\"" + ::diagnostics::internal::to_string(e)+"\"")
+#define STR_WHAT_INT(e) (::std::string("excep.name=\"int\" excep.what=\"") + ::diagnostics::internal::to_string(e)+"\"")
 
 #define TEST_CASE(EXPLICIT_TE) \
 { \
@@ -96,7 +96,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	TEST_NO_IMPLICIT_LOGGING_ENTER; \
 	DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER; \
 	throw Test_Exception("what"); \
-	DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL_PROD,10,rethrow,EXPLICIT_TE, ::diagnostics::Exception,STR_WHAT); \
+	DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL_PROD,20,rethrow,EXPLICIT_TE, ::diagnostics::Exception,STR_WHAT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT;	 \
 	TEST_EXCEPTIONLESS_BLOCK_EXIT; \
  \
@@ -104,7 +104,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	TEST_NO_IMPLICIT_LOGGING_ENTER; \
 	DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER; \
 	throw 5; \
-	DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL_DEBUG,20,rethrow,EXPLICIT_TE, ::diagnostics::Exception,STR_WHAT); \
+	DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL_DEBUG,30,rethrow,EXPLICIT_TE, ::diagnostics::Exception,STR_WHAT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT;	 \
 	TEST_EXCEPTIONLESS_BLOCK_EXIT; \
  \
@@ -112,7 +112,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	TEST_NO_IMPLICIT_LOGGING_ENTER; \
 	DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER; \
 	throw 5; \
-	DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL_AUDIT,30,rethrow,EXPLICIT_TE,int,STR_WHAT_INT); \
+	DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL_AUDIT,40,rethrow,EXPLICIT_TE,int,STR_WHAT_INT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT;	 \
 	TEST_EXCEPTIONLESS_BLOCK_EXIT; \
 	 \
@@ -120,7 +120,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	TEST_NO_IMPLICIT_LOGGING_ENTER; \
 	DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER; \
 	throw Test_Exception("what1"); \
-	DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL_TEST,40,rethrow,EXPLICIT_TE,int,STR_WHAT_INT); \
+	DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL_TEST,50,rethrow,EXPLICIT_TE,int,STR_WHAT_INT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT;	 \
 	TEST_EXCEPTIONLESS_BLOCK_EXIT; \
     } \
@@ -130,16 +130,16 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
     TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN); \
     ++current; \
      \
-    TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,"Test_Exception","what"); \
+    TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,20,"excep.name=\"Test_Exception\" excep.what=\"what\""); \
     ++current; \
-    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_UNEXPECTED_EXCEPTION,"Unknown Exception",""); \
+    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_UNEXPECTED_EXCEPTION,30,""); \
     ++current; \
-    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_UNEXPECTED_EXCEPTION,"int","5"); \
+    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_UNEXPECTED_EXCEPTION,40,"excep.name=\"int\" excep.what=\"5\""); \
     ++current; \
     if(EXPLICIT_TE==1) \
-	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,"Test_Exception","what1"); \
+	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,50,"excep.name=\"Test_Exception\" excep.what=\"what1\""); \
     else  \
-	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,"Unknown Exception",""); \
+	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,50,""); \
     ++current; \
  \
     TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE); \

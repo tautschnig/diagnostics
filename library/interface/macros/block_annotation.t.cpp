@@ -3,7 +3,7 @@
  * [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_BLOCK_EXIT
  *
- * $Id: block_annotation.t.cpp,v 1.7 2003/06/15 01:33:38 christian Exp $
+ * $Id: block_annotation.t.cpp,v 1.8 2003/07/13 22:10:40 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -50,15 +50,15 @@ void block_guard(Test_Data & data)
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     using ::diagnostics::internal::Block_Guard;
     {
-	Block_Guard<TYPE_TRACE,TYPE_TRACE_BINARY,LEVEL_PROD,0,1> guard("name","what","base","file");
+	Block_Guard<TYPE_TRACE,TYPE_TRACE_BINARY,LEVEL_PROD,0,1> guard("what","base","file");
     }
     {
-	Block_Guard<TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,LEVEL_DEBUG,0,2> guard("name1","what1","base1","file1");
+	Block_Guard<TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,LEVEL_DEBUG,1,2> guard("what1","base1","file1");
     }
 
     {
-	Block_Guard<TYPE_TRACE,TYPE_TRACE_BINARY,LEVEL_PROD,0,1> guard("name","what","base","file");
-	Block_Guard<TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,LEVEL_DEBUG,0,2> guard1("name1","what1","base1","file1");
+	Block_Guard<TYPE_TRACE,TYPE_TRACE_BINARY,LEVEL_PROD,2,1> guard("what","base","file");
+	Block_Guard<TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,LEVEL_DEBUG,3,2> guard1("what1","base1","file1");
     }
     TEST_NO_IMPLICIT_LOGGING_EXIT;
 
@@ -69,23 +69,23 @@ void block_guard(Test_Data & data)
     TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN);
     ++current;
 
-    TEST_ASSERT_RECORD(LEVEL_PROD,TYPE_TRACE,"name","what","base","file",1);
+    TEST_ASSERT_RECORD(LEVEL_PROD,TYPE_TRACE,0,"what","base","file",1);
     ++current;
-    TEST_ASSERT_RECORD(LEVEL_PROD,TYPE_TRACE_BINARY,"name","what","base","file",1);
-    ++current;
-
-    TEST_ASSERT_RECORD(LEVEL_DEBUG,TYPE_BLOCK_ENTER,"name1","what1","base1","file1",2);
-    ++current;
-    TEST_ASSERT_RECORD(LEVEL_DEBUG,TYPE_BLOCK_EXIT,"name1","what1","base1","file1",2);
+    TEST_ASSERT_RECORD(LEVEL_PROD,TYPE_TRACE_BINARY,0,"what","base","file",1);
     ++current;
 
-    TEST_ASSERT_RECORD(LEVEL_PROD,TYPE_TRACE,"name","what","base","file",1);
+    TEST_ASSERT_RECORD(LEVEL_DEBUG,TYPE_BLOCK_ENTER,1,"what1","base1","file1",2);
     ++current;
-    TEST_ASSERT_RECORD(LEVEL_DEBUG,TYPE_BLOCK_ENTER,"name1","what1","base1","file1",2);
+    TEST_ASSERT_RECORD(LEVEL_DEBUG,TYPE_BLOCK_EXIT,1,"what1","base1","file1",2);
     ++current;
-    TEST_ASSERT_RECORD(LEVEL_DEBUG,TYPE_BLOCK_EXIT,"name1","what1","base1","file1",2);
+
+    TEST_ASSERT_RECORD(LEVEL_PROD,TYPE_TRACE,2,"what","base","file",1);
     ++current;
-    TEST_ASSERT_RECORD(LEVEL_PROD,TYPE_TRACE_BINARY,"name","what","base","file",1);
+    TEST_ASSERT_RECORD(LEVEL_DEBUG,TYPE_BLOCK_ENTER,3,"what1","base1","file1",2);
+    ++current;
+    TEST_ASSERT_RECORD(LEVEL_DEBUG,TYPE_BLOCK_EXIT,3,"what1","base1","file1",2);
+    ++current;
+    TEST_ASSERT_RECORD(LEVEL_PROD,TYPE_TRACE_BINARY,2,"what","base","file",1);
     ++current;
 
     TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE);
@@ -108,16 +108,16 @@ void block_guard_macro(Test_Data & data)
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     using ::diagnostics::internal::Block_Guard;
     {
-	DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_PROD,TYPE_TRACE,TYPE_TRACE_BINARY,10,"str_what");
+	DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_PROD,TYPE_TRACE,TYPE_TRACE_BINARY,10,"what");
     }
     {
-	DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_DEBUG,TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,1000,"str_what1");
+	DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_DEBUG,TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,1000,"what1");
     }
 
     {
-	DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_PROD,TYPE_TRACE,TYPE_TRACE_BINARY,10,"str_what"); 
+	DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_PROD,TYPE_TRACE,TYPE_TRACE_BINARY,10,"what"); 
 	{
-	    DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_DEBUG,TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,1000,"str_what1");
+	    DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_DEBUG,TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,1000,"what1");
 	}
     }
     TEST_NO_IMPLICIT_LOGGING_EXIT;
@@ -129,23 +129,23 @@ void block_guard_macro(Test_Data & data)
     TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN);
     ++current;
 
-    TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_TRACE,"name","what");
+    TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_TRACE,10,"what");
     ++current;
-    TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_TRACE_BINARY,"name","what");
-    ++current;
-
-    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_BLOCK_ENTER,"name1","what1");
-    ++current;
-    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_BLOCK_EXIT,"name1","what1");
+    TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_TRACE_BINARY,10,"what");
     ++current;
 
-    TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_TRACE,"name","what");
+    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_BLOCK_ENTER,1000,"what1");
     ++current;
-    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_BLOCK_ENTER,"name1","what1");
+    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_BLOCK_EXIT,1000,"what1");
     ++current;
-    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_BLOCK_EXIT,"name1","what1");
+
+    TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_TRACE,10,"what");
     ++current;
-    TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_TRACE_BINARY,"name","what");
+    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_BLOCK_ENTER,1000,"what1");
+    ++current;
+    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_BLOCK_EXIT,1000,"what1");
+    ++current;
+    TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_TRACE_BINARY,10,"what");
     ++current;
 
     TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE);
@@ -165,8 +165,8 @@ void block_enter_exit(Test_Data & data)
     Logging_Config::register_logger(logger);
 
     TEST_NO_IMPLICIT_LOGGING_ENTER;
-    DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_AUDIT,TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,10,"str_what");
-    DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_DEBUG,TYPE_METHOD_ENTER,TYPE_METHOD_EXIT,1000,"str_what1");
+    DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_AUDIT,TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,10,"what");
+    DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL_DEBUG,TYPE_METHOD_ENTER,TYPE_METHOD_EXIT,1000,"what1");
     DIAGNOSTICS_BASE_BLOCK_EXIT;
     DIAGNOSTICS_BASE_BLOCK_EXIT;
     TEST_NO_IMPLICIT_LOGGING_EXIT;
@@ -178,13 +178,13 @@ void block_enter_exit(Test_Data & data)
     TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN);
     ++current;
 
-    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_BLOCK_ENTER,"name","what");
+    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_BLOCK_ENTER,10,"what");
     ++current;
-    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_METHOD_ENTER,"name1","what1");
+    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_METHOD_ENTER,1000,"what1");
     ++current;
-    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_METHOD_EXIT,"name1","what1");
+    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_METHOD_EXIT,1000,"what1");
     ++current;
-    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_BLOCK_EXIT,"name","what");
+    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_BLOCK_EXIT,10,"what");
     ++current;
 
 

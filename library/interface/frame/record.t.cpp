@@ -2,7 +2,7 @@
  * @file "library/interface/frame/record.t.cpp"
  * @brief [LEVEL: alpha] testing @ref Record
  *
- * $Id: record.t.cpp,v 1.6 2003/06/09 23:21:18 christian Exp $
+ * $Id: record.t.cpp,v 1.7 2003/07/13 22:10:39 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -29,14 +29,14 @@ using namespace unittest;
  */
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
 #  define RECORD_1 \
-    Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"name","what","base","file",1,2,3,4,5,"host")
+    Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"what","base","file",1,2,3,4,5,"host")
 #  define RECORD_2 \
-    Record r2(LEVEL_AUDIT,TYPE_TESTCASE_EXIT,1,"name1","what1","base1","file1",2,3,4,5,6,"host1")
+    Record r2(LEVEL_AUDIT,TYPE_TESTCASE_EXIT,1,"what1","base1","file1",2,3,4,5,6,"host1")
 #else 
 #  define RECORD_1 \
-    Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"name","what","base","file",1)
+    Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"what","base","file",1)
 #  define RECORD_2 \
-    Record r2(LEVEL_AUDIT,TYPE_TESTCASE_EXIT,1,"name1","what1","base1","file1",2)
+    Record r2(LEVEL_AUDIT,TYPE_TESTCASE_EXIT,1,"what1","base1","file1",2)
 #endif
 
 /**
@@ -47,8 +47,8 @@ void assembly_cstr(Test_Data & test_data)
     RECORD_1;
     TEST_ASSERT(Test_Exception,r1.level()==LEVEL_TEST);
     TEST_ASSERT(Test_Exception,r1.type()==TYPE_TESTCASE_ENTER);
-    TEST_ASSERT(Test_Exception,r1.name()=="name");
-    TEST_ASSERT(Test_Exception,r1.what()=="what");
+    TEST_ASSERT(Test_Exception,r1.nr_what()==0);
+    TEST_ASSERT(Test_Exception,r1.str_what()=="what");
     TEST_ASSERT(Test_Exception,r1.base_file_name()=="base");
     TEST_ASSERT(Test_Exception,r1.file_name()=="file");
     TEST_ASSERT(Test_Exception,r1.line()==1);
@@ -65,8 +65,8 @@ void assembly_cstr(Test_Data & test_data)
     RECORD_2;
     TEST_ASSERT(Test_Exception,r2.level()==LEVEL_AUDIT);
     TEST_ASSERT(Test_Exception,r2.type()==TYPE_TESTCASE_EXIT);
-    TEST_ASSERT(Test_Exception,r2.name()=="name1");
-    TEST_ASSERT(Test_Exception,r2.what()=="what1");
+    TEST_ASSERT(Test_Exception,r2.nr_what()==1);
+    TEST_ASSERT(Test_Exception,r2.str_what()=="what1");
     TEST_ASSERT(Test_Exception,r2.base_file_name()=="base1");
     TEST_ASSERT(Test_Exception,r2.file_name()=="file1");
     TEST_ASSERT(Test_Exception,r2.line()==2);

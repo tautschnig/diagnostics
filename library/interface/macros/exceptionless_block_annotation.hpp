@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/exceptionless_block_annotation.hpp
  *
- * $Id: exceptionless_block_annotation.hpp,v 1.5 2003/06/15 01:33:40 christian Exp $
+ * $Id: exceptionless_block_annotation.hpp,v 1.6 2003/07/13 22:10:42 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -31,9 +31,9 @@
 #define DIAGNOSTICS_INTERNAL_EXCEPTIONLESS_HANDLE_TE1(LEVEL,RETHROW,NR_WHAT) \
     catch(::diagnostics::unittest::Test_Exception & e) { \
       DIAGNOSTICS_BASE_LOG(LEVEL,::diagnostics::TYPE_UNEXPECTED_EXCEPTION,(NR_WHAT), \
-			   ("execp.name=\"" \
+			   (::std::string("excep.name=\"") \
 			   + e.name() \
-			   + "\" execp.what=\"" \
+			   + "\" excep.what=\"" \
 			   + e.what() \
 			   + "\"")); \
       if(RETHROW) throw; \

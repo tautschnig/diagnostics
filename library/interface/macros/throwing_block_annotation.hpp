@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/throwing_block_annotation.hpp
  *
- * $Id: throwing_block_annotation.hpp,v 1.7 2003/06/15 02:12:07 christian Exp $
+ * $Id: throwing_block_annotation.hpp,v 1.8 2003/07/13 22:10:46 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -40,7 +40,7 @@
                            ::diagnostics::TYPE_WRONG_EXCEPTION, \
                            NR_WHAT, \
                            DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER(EXCEP,PRED,\
-                           (::std::string(e.name()) + "\" excep.what=\"" + e.what() + "\""))); \
+                           (::std::string("excep.name=\"") + e.name() + "\" excep.what=\"" + e.what() + "\""))); \
       if(RETHROW) throw; else internal__caught_exception=true;  \
     } 
 

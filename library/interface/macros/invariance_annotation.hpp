@@ -1,7 +1,7 @@
 /**
  * @file diagnostics/marcos/invariance_annotation.hpp
  *
- * $Id: invariance_annotation.hpp,v 1.6 2003/06/15 01:33:43 christian Exp $
+ * $Id: invariance_annotation.hpp,v 1.7 2003/07/13 22:10:44 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -91,13 +91,13 @@ DIAGNOSTICS_NAMESPACE_END;
 #define DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE1(LEVEL,NR_WHAT) \
 	      catch(::diagnostics::unittest::Test_Exception & e) { \
 		  DIAGNOSTICS_BASE_LOG(LEVEL, \
-				       ::diagnostics::TYPE_TRACE, \
-                                       NR_WHAT, \
-				       "type=\"dropping_exception\" reason=\"invariance_throws_during_destruction\" excep.name=\"" \
-				       + e.name() \
-				       + "\" execp.what=\"" \
-				       + e.what() \
-				       + "\""); \
+			    ::diagnostics::TYPE_TRACE, \
+                            NR_WHAT, \
+			    ::std::string("type=\"dropped invariance exception\" excep.name=\"") \
+			    + e.name() \
+			    + "\" excep.what=\"" \
+			    + e.what() \
+			    + "\""); \
 	      } 
 #define DIAGNOSTICS_INTERNAL_INVARIANCE_HANDLE_TE0(LEVEL,NR_WHAT) 
 
@@ -113,14 +113,14 @@ DIAGNOSTICS_NAMESPACE_END;
 		  DIAGNOSTICS_BASE_LOG((LEVEL), \
 				       ::diagnostics::TYPE_TRACE, \
                                        (NR_WHAT), \
-				       "type=\"dropping_exception\" reason=\"invariance_throws_during_destruction\" ") \
+				       ::std::string("type=\"dropped invariance exception\" ") \
                                        + STR_WHAT(e)); \
 	      } \
 	      catch(...){ \
 		  DIAGNOSTICS_BASE_LOG((LEVEL), \
 				       ::diagnostics::TYPE_TRACE, \
                                        (NR_WHAT), \
-				       "type=\"dropping_exception\" reason=\"invariance_throws_during_destruction\""); \
+				       "type=\"dropped invariance exception\""); \
 	      } \
 	      throw; \
 	  } \
