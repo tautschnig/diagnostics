@@ -1,3 +1,9 @@
+
+This log is indicating, that memory logging might require to use
+internally an independent memory management. Like in another case
+(exceptions), it might be advisable to use a statically preallocated
+pool.
+
 Current directory is /home/christian/Work/dev/systematic/build/gcc32/ITER-7/audit/combopt/event/library/interface/
 GNU gdb 2002-04-01-cvs
 Copyright 2002 Free Software Foundation, Inc.
