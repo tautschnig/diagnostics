@@ -2,7 +2,7 @@
  * @file executables/unittest/unittest/test_system/test_logger.t.cpp
  * @brief [LEVEL: alpha] testing @ref Test_Logger
  *
- * $Id: test_logger.t.cpp,v 1.3 2003/04/24 16:35:11 christian Exp $
+ * $Id: test_logger.t.cpp,v 1.4 2003/04/24 16:57:07 christian Exp $
  *
  * @author Christian Schallhart
  *
@@ -66,7 +66,7 @@ private:
 	Test_Logger logger(LEVEL_AUDIT,results);
 	
 	// passive?
-	TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE); 
+	check_passive(logger);
 	
 	// do a manual copy just leaving out the last record
 	Const_Iterator_t cur(orig.begin());
@@ -78,14 +78,56 @@ private:
 	}
 	// add last (check for completion (if complete) is in cmp_records_and_completion... by m_record_vector->check)
 	logger.log(*cur);
-	TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE); 
 
-	// check the records iteself
+	// check the records iteself, the derived variables and the build-level
 	cmp_records(orig,results[0].records());
-	// check the derived variables
+	m_record_vector->check(results[0],true);
+	TEST_ASSERT(Test_Exception,results[0].level()==LEVEL_AUDIT);
+
+	// passive again?
+	check_passive(logger);
+
+	// check the records iteself, the derived variables and the build-level again
+	cmp_records(orig,results[0].records());
 	m_record_vector->check(results[0],true); 
-	
-#define CHECK_PASSIVE_LOGGING(TYPE) \
+	TEST_ASSERT(Test_Exception,results[0].level()==LEVEL_AUDIT);
+
+	// close and check whether the one result is there
+	logger.close();
+	TEST_ASSERT(Test_Exception,results.size()==1);
+
+	// check the records iteself, the derived variables and the build-level again
+	cmp_records(orig,results[0].records());
+	m_record_vector->check(results[0],true); 
+	TEST_ASSERT(Test_Exception,results[0].level()==LEVEL_AUDIT);
+    }
+
+    void cmp_records(Records_t const & orig,
+		     Records_t const & copy) const;
+
+    void check_passive(Test_Logger & logger) const;
+    
+};
+
+void Correct_Trace_Processing::cmp_records(Records_t const & orig,
+					   Records_t const & copy) const
+{
+    Const_Iterator_t cur(orig.begin());
+    Const_Iterator_t const end(orig.end());
+    Const_Iterator_t cur2(copy.begin());
+    Const_Iterator_t const end2(copy.end());
+    for(;cur!=end;++cur) {
+	if(cur->type()==TYPE_LOG_OPEN) continue;
+	if(cur->type()==TYPE_LOG_CLOSE) continue;
+	if(cur->level()==LEVEL_TEST || cur->type()==TYPE_FAILED_ASSERTION) 
+	    TEST_ASSERT(Test_Exception,*cur==*cur2++);
+    }
+    TEST_ASSERT(Test_Exception,cur2==end2);
+}
+
+void Correct_Trace_Processing::check_passive(Test_Logger & logger) const
+{
+#define CHECK_PASSIVE_LOGGING_I(TYPE) \
 	logger.log(CSTR_RECORD("ignored",LEVEL_PROD,TYPE)); \
         TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE) \
 	logger.log(CSTR_RECORD("ignored",LEVEL_DEBUG,TYPE)); \
@@ -95,55 +137,33 @@ private:
 	logger.log(CSTR_RECORD("ignored",LEVEL_TEST,TYPE)); \
         TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE)
 
-        CHECK_PASSIVE_LOGGING(TYPE_BLOCK_ENTER);
-        CHECK_PASSIVE_LOGGING(TYPE_BLOCK_EXIT);
-        CHECK_PASSIVE_LOGGING(TYPE_PROCEDURE_ENTER);
-        CHECK_PASSIVE_LOGGING(TYPE_PROCEDURE_EXIT);
-        CHECK_PASSIVE_LOGGING(TYPE_METHOD_ENTER);
-        CHECK_PASSIVE_LOGGING(TYPE_METHOD_EXIT);
-        CHECK_PASSIVE_LOGGING(TYPE_TRACE);
-        CHECK_PASSIVE_LOGGING(TYPE_TRACE_BINARY);
-        CHECK_PASSIVE_LOGGING(TYPE_FAILED_CHECK);
-        CHECK_PASSIVE_LOGGING(TYPE_UNEXPECTED_EXCEPTION);
-        CHECK_PASSIVE_LOGGING(TYPE_WRONG_EXCEPTION);
-        CHECK_PASSIVE_LOGGING(TYPE_MISSING_EXCEPTION);
-        CHECK_PASSIVE_LOGGING(TYPE_LOG_OPEN);        
-	CHECK_PASSIVE_LOGGING(TYPE_LOG_CLOSE);
-        CHECK_PASSIVE_LOGGING(TYPE_TESTCASE_EXIT);
+#define CHECK_PASSIVE_LOGGING \
+        CHECK_PASSIVE_LOGGING_I(TYPE_BLOCK_ENTER); \
+        CHECK_PASSIVE_LOGGING_I(TYPE_BLOCK_EXIT); \
+        CHECK_PASSIVE_LOGGING_I(TYPE_PROCEDURE_ENTER); \
+        CHECK_PASSIVE_LOGGING_I(TYPE_PROCEDURE_EXIT); \
+        CHECK_PASSIVE_LOGGING_I(TYPE_METHOD_ENTER); \
+        CHECK_PASSIVE_LOGGING_I(TYPE_METHOD_EXIT); \
+        CHECK_PASSIVE_LOGGING_I(TYPE_TRACE); \
+        CHECK_PASSIVE_LOGGING_I(TYPE_TRACE_BINARY); \
+        CHECK_PASSIVE_LOGGING_I(TYPE_FAILED_CHECK); \
+        CHECK_PASSIVE_LOGGING_I(TYPE_UNEXPECTED_EXCEPTION); \
+        CHECK_PASSIVE_LOGGING_I(TYPE_WRONG_EXCEPTION); \
+        CHECK_PASSIVE_LOGGING_I(TYPE_MISSING_EXCEPTION); \
+        CHECK_PASSIVE_LOGGING_I(TYPE_LOG_OPEN); \
+	CHECK_PASSIVE_LOGGING_I(TYPE_LOG_CLOSE); \
+        CHECK_PASSIVE_LOGGING_I(TYPE_TESTCASE_EXIT);
 
-#undef CHECK_IMPOSSIBLE_ADDING
+    // passive?
+    TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE); 
+    // check the passive behavior
+    CHECK_PASSIVE_LOGGING;
+    // still passive?
+    TEST_ASSERT(Test_Exception,logger.abstract_state()==Test_Logger::STATE_PASSIVE);
 
-	// check the records again
-	cmp_records(orig,results[0].records());
-	// check the derived variables
-	m_record_vector->check(results[0],true); 
-
-	// close and check whether the one result is there
-	logger.close();
-	TEST_ASSERT(Test_Exception,results.size()==1);
-
-	// check whether the build level has been set correctly
-	TEST_ASSERT(Test_Exception,results[0].level()==LEVEL_AUDIT);
-    }
-
-
-    void cmp_records(Records_t const & orig,
-		     Records_t const & copy) const
-    {
-	Const_Iterator_t cur(orig.begin());
-	Const_Iterator_t const end(orig.end());
-	Const_Iterator_t cur2(copy.begin());
-	Const_Iterator_t const end2(copy.end());
-	for(;cur!=end;++cur) {
-	    if(cur->type()==TYPE_LOG_OPEN) continue;
-	    if(cur->type()==TYPE_LOG_CLOSE) continue;
-	    if(cur->level()==LEVEL_TEST || cur->type()==TYPE_FAILED_ASSERTION) 
-		TEST_ASSERT(Test_Exception,*cur==*cur2++);
-	}
-	TEST_ASSERT(Test_Exception,cur2==end2);
-    }
-};
-
+#undef CHECK_PASSIVE_LOGGING
+#undef CHECK_PASSIVE_LOGGING_I
+}
 
 
 TESTING_NAMESPACE_END;
