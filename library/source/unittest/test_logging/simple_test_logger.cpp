@@ -1,4 +1,4 @@
-
+/*
 #include "library/source/unittest/test_logging/simple_test_logger.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -171,3 +171,4 @@ int Simple_Test_Logger::invalid_test_case_count() const
 
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+*/

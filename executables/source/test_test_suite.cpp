@@ -31,7 +31,7 @@ class Interface_Test_Case :
     typedef Test_Case Super;
 public:
     Interface_Test_Case() 
-	: Super("Interface_Test_Case",
+	: Super("Interface",
 		0,
 		true,
 		true,

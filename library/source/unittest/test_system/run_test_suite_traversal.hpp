@@ -2,6 +2,7 @@
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__RUN_TEST_SUITE_TRAVERSAL_HPP__INCLUDE_GUARD
 
 #include <diagnostics/unittest/test_system/test_suite_traversal.hpp>
+#include <diagnostics/unittest/test_system/test_run_result.hpp>
 
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -10,22 +11,32 @@ UNITTEST_NAMESPACE_BEGIN;
 class Run_Test_Suite_Traversal :
     public Test_Suite_Traversal
 {
+    typedef Test_Suite_Traversal Super;
 public:
-    virtual ~Run_Test_Suite_Traversal();
-    Run_Test_Suite_Traversal(Test_Data * const test_data);
+    typedef ::std::vector<Test_Run_Result> Test_Run_Results_t;
 
+    virtual ~Run_Test_Suite_Traversal();
+    Run_Test_Suite_Traversal(Test_Data & test_data,
+			     Test_Run_Results_t & results);
+    /**
+     * @throw anything
+     */
+    virtual void traverse(Test_Suite const & test_suite,
+			  ::std::string mask,
+			  Level_t const level);
 protected:
-    virtual void visit_hook(Test_Suite const * const test_suite,
+    virtual void visit_hook(Test_Suite const & test_suite,
 			    ::std::vector< ::std::string> const & path,
 			    Level_t const level);
-    virtual void leave_hook(Test_Suite const * const test_suite,
+    virtual void leave_hook(Test_Suite const & test_suite,
 			    ::std::vector< ::std::string> const & path,
 			    Level_t const level);
-    virtual void visit_hook(Test_Case const * const test_case,
+    virtual void visit_hook(Test_Case const & test_case,
 			    ::std::vector< ::std::string> const & path,
 			    Level_t const level);
 private:
-    Test_Data * const m_test_data;
+    Test_Data & m_test_data;
+    Test_Run_Results_t & m_results;
 };
 
 

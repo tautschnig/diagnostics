@@ -23,40 +23,40 @@ public:
     /**
      * @throw anything
      */
-    void traverse(Test_Suite const * const test_suite,
-		  ::std::string mask,
-		  Level_t const level);
+    virtual void traverse(Test_Suite const & test_suite,
+			  ::std::string mask,
+			  Level_t const level);
 protected:
     /**
      * @throw anything
      */
-    virtual void visit_hook(Test_Suite const * const test_suite,
+    virtual void visit_hook(Test_Suite const & test_suite,
 			    ::std::vector< ::std::string> const & path,
 			    Level_t const level)=0;
     /**
      * @throw anything
      */
-    virtual void leave_hook(Test_Suite const * const test_suite,
+    virtual void leave_hook(Test_Suite const & test_suite,
 			    ::std::vector< ::std::string> const & path,
 			    Level_t const level)=0;
     /**
      * @throw anything
      */
-    virtual void visit_hook(Test_Case const * const test_case,
+    virtual void visit_hook(Test_Case const & test_case,
 			    ::std::vector< ::std::string> const & path,
 			    Level_t const level)=0;
 private:
     /**
      * @throw anything
      */
-    void traverse(Test_Suite const * const test_suite,
+    void traverse(Test_Suite const & test_suite,
 		  ::std::string mask,
 		  ::std::vector< ::std::string> & path,
 		  Level_t const level);
     /**
      * @throw anything
      */
-    void traverse(Test_Case const * const test_case,
+    void traverse(Test_Case const & test_case,
 		  ::std::string const & mask,
 		  ::std::vector< ::std::string> const & path,
 		  Level_t const level);

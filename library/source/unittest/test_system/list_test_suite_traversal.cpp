@@ -1,5 +1,6 @@
 
 #include "library/source/unittest/test_system/list_test_suite_traversal.hpp"
+#include "library/source/unittest/name_separators.hpp"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
@@ -8,40 +9,40 @@ List_Test_Suite_Traversal::~List_Test_Suite_Traversal()
 {
 }
 
-List_Test_Suite_Traversal::List_Test_Suite_Traversal(::std::ostream & stream)
-    : m_stream(stream),
-      m_indentation(0),
-      m_test_case_count(0)
+List_Test_Suite_Traversal::List_Test_Suite_Traversal(Test_List_Results_t & results)
+    : m_results(results)
 {
 }
 
-void List_Test_Suite_Traversal::visit_hook(Test_Suite const * const test_suite,
+void List_Test_Suite_Traversal::visit_hook(Test_Suite const & test_suite,
 					  ::std::vector< ::std::string> const & path,
 					  Level_t const level)
 {
-    for(int i=0;i<m_indentation;++i) m_stream << ' ';
-    m_stream << "Suite " << test_suite->name() << ::std::endl;
-    m_indentation+=2;
 }
 
-void List_Test_Suite_Traversal::leave_hook(Test_Suite const * const test_suite,
+void List_Test_Suite_Traversal::leave_hook(Test_Suite const & test_suite,
 					   ::std::vector< ::std::string> const & path,
 					   Level_t const level)
 {
-    m_indentation-=2;
 }
 
 
-void List_Test_Suite_Traversal::visit_hook(Test_Case const * const test_case,
+void List_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
 					  ::std::vector< ::std::string> const & path,
 					  Level_t const level)
 {
-    for(int i=0;i<m_indentation;++i) m_stream << ' ';
-    m_stream << "Case " << test_case->name() 
-	     << " (timeout: " << test_case->timeout() 
-	     << (test_case->is_rerunable() ? " is_rerunable: yes)" : " is_rerunable: no)") 
-	     << ::std::endl;
-    ++m_test_case_count;
+    ::std::string test_case_path;
+    ::std::vector< ::std::string>::const_iterator current(path.begin());
+    ::std::vector< ::std::string>::const_iterator const end(path.end());
+    for(;current!=end;++current) test_case_path+= (*current) + DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR;
+    test_case_path+=test_case.name();
+
+    m_results.push_back(Test_List_Result(test_case_path,
+					 test_case.timeout(),
+					 test_case.is_rerunable(),
+					 test_case.is_testable_at(level_prod),
+					 test_case.is_testable_at(level_debug),
+					 test_case.is_testable_at(level_audit)));
 }
 
 

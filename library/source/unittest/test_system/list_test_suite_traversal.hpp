@@ -2,8 +2,8 @@
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__LIST_TEST_SUITE_TRAVERSAL_HPP__INCLUDE_GUARD
 
 #include <diagnostics/unittest/test_system/test_suite_traversal.hpp>
+#include <diagnostics/unittest/test_system/test_list_result.hpp>
 
-#include <iostream>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
@@ -12,25 +12,23 @@ class List_Test_Suite_Traversal :
     public Test_Suite_Traversal
 {
 public:
-    virtual ~List_Test_Suite_Traversal();
-    List_Test_Suite_Traversal(::std::ostream & stream);
+    typedef ::std::vector<Test_List_Result> Test_List_Results_t;
 
-    inline int test_case_count() const throw() { return m_test_case_count; }
+    virtual ~List_Test_Suite_Traversal();
+    List_Test_Suite_Traversal(Test_List_Results_t & results);
 
 protected:
-    virtual void visit_hook(Test_Suite const * const test_suite,
+    virtual void visit_hook(Test_Suite const & test_suite,
 			    ::std::vector< ::std::string> const & path,
 			    Level_t const level);
-    virtual void leave_hook(Test_Suite const * const test_suite,
+    virtual void leave_hook(Test_Suite const & test_suite,
 			    ::std::vector< ::std::string> const & path,
 			    Level_t const level);
-    virtual void visit_hook(Test_Case const * const test_case,
+    virtual void visit_hook(Test_Case const & test_case,
 			    ::std::vector< ::std::string> const & path,
 			    Level_t const level);
 private:
-    ::std::ostream & m_stream;
-    int m_indentation;
-    int m_test_case_count;
+    Test_List_Results_t & m_results;
 };
 
 

@@ -37,7 +37,8 @@ Test_Suite::~Test_Suite()
 void Test_Suite::add(Test_Case* const test_case) 
 {
     if(test_case==NULL)	throw Test_System_Exception("test_case==NULL");
-    
+    if(test_case->name().size()==0) throw Test_System_Exception("tried to a add an unnamed test_case");    
+
     Test_Cases_t::const_iterator current(m_test_cases.begin());
     Test_Cases_t::const_iterator const end (m_test_cases.end());
     for(;current!=end;++current)
@@ -51,6 +52,7 @@ void Test_Suite::add(Test_Case* const test_case)
 void Test_Suite::add(Test_Suite* const test_suite) 
 {
     if(test_suite==NULL) throw Test_System_Exception("test_suite==NULL");
+    if(test_suite->name().size()==0) throw Test_System_Exception("tried to a add an unnamed test_suite");
 
     Test_Suites_t::const_iterator current(m_test_suites.begin());
     Test_Suites_t::const_iterator const end (m_test_suites.end());

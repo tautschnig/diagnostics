@@ -114,15 +114,12 @@ public:
     Test_Case1() :
 	Super("Test_Case1",
 	      0,
+	      true,
+	      false,
+	      false,
 	      true)
     {
     }
-
-    virtual bool is_testable_at(Level_t const level) const throw()
-    {
-	return level==level_audit;
-    }
-    
 
     virtual void run(Test_Data & test_data) const
     {
@@ -139,15 +136,13 @@ public:
     Test_Case0() :
 	Super("Test_Case0",
 	      0,
+	      true,
+	      false,
+	      false,
 	      true)
     {
     }
 
-    virtual bool is_testable_at(Level_t const level) const throw()
-    {
-	return level==level_audit;
-    }
-    
 
     virtual void run(Test_Data & test_data) const
     {
@@ -165,15 +160,13 @@ public:
     Test_Case2() :
 	Super("Test_Case2",
 	      0,
-	      true)
+	      true,
+	      true,
+	      false,
+	      false)
     {
     }
 
-    virtual bool is_testable_at(Level_t const level) const throw()
-    {
-	return level==level_prod;
-    }
-    
 
     virtual void run(Test_Data & test_data) const
     {

@@ -26,8 +26,8 @@ public:
     /**
      * @throw Test_System_Exception
      */
-    Test_System_Core(Test_Suite  * const test_suite,
-		     Test_Data   * const test_data);
+    Test_System_Core(Test_Suite  & test_suite,
+		     Test_Data   & test_data);
 
     /**
      * @throw never
@@ -49,8 +49,8 @@ public:
 	      Test_List_Results_t & results);
 
 private:
-    Test_Suite  * const m_test_suite;
-    Test_Data   * const m_test_data;
+    Test_Suite  & m_test_suite;
+    Test_Data   & m_test_data;
 };
 
 UNITTEST_NAMESPACE_END;

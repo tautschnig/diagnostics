@@ -29,7 +29,7 @@ public:
     }
     
 
-    virtual void run(Test_Data & test_data) const 
+    virtual void run(::diagnostics::unittest::Test_Data & test_data) const 
     {
     }
 };

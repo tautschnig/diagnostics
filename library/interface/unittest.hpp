@@ -6,4 +6,10 @@
 #include <diagnostics/unittest/local_test_system.hpp>
 #include <diagnostics/unittest/test_suite.hpp>
 
+#ifndef TESTING_NAMESPACE
+#  define TESTING_NAMESPACE testing
+#  define TESTING_NAMESPACE_BEGIN namespace TESTING_NAMESPACE {
+#  define TESTING_NAMESPACE_END }
+#endif
+
 #endif

@@ -1,3 +1,12 @@
+/**
+ * @file 
+ * $Id: test_suite.hpp,v 1.7 2003/04/19 20:40:38 christian Exp $
+ * 
+ * @author Christian Schallhart
+ *
+ * @brief Test_Suite class
+ */
+
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SUITE_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SUITE_HPP__INCLUDE_GUARD
 
@@ -12,38 +21,128 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
+/**
+ * @brief a Test_Suite is a container for Test_Cases and other Test_Suites
+ *
+ * The unittest system allows to arrange Test_Cases in a hierarchical
+ * manner, i.e., they can be grouped together into Test_Suites. A
+ * number of Test_Suites can be grouped together in another
+ * Test_Suite. In other words, Test_Suites can be arranged in a tree
+ * with nodes of unbounded degree where each leave if a @ref Test_Case
+ * or an empty Test_Suite.
+ *
+ * The associated module test is located in test_test_suite.cpp.
+ */
 class Test_Suite
 {
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Construction/Destruction
+     * @{
+     */
+private:
+    typedef Test_Suite Self;
+
+    /**
+     * @brief no default cstr
+     */
+    Test_Suite();
+    /**
+     * @brief no copy cstr
+     */
+    Test_Suite(Self const & other);
+
+    /**
+     * @brief no assignement
+     */
+    Self & operator=(Self const & other);
 public:
     /**
+     * @brief destroys all sub-Test_Suites and Test_Cases
+     *
      * @throw never
      */
     ~Test_Suite();
 
     /**
-     * @throw Test_System_Exception
+     * @brief the only way to construct a Test_Suite
+     *
+     * @throw Test_System_Exception if @a name does not match the
+     * naming convention, i.e., it contains a @ref 
+     * DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR or a @ref
+     * DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR
      */
     Test_Suite(::std::string const & name);
-    
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @throw Test_System_Exception
+     * @name Test_Suite Building
+     * @{
+     */
+
+    /**
+     * @brief add a Test_Case to the Test_Suite (transfers ownership)
+     *
+     * @throw Test_System_Exception if @arg @a test_case==NULL
+     * @arg @a test_case has an empty string as name
+     * @arg there is a already a Test_Case which has the same name as @a test_case 
      */
     void add(Test_Case* const test_case);
     
     /**
-     * @throw Test_System_Exception
+     * @brief add a Test_Suite to the Test_Suite (transfers ownership)
+     *
+     * @throw Test_System_Exception if @arg @a test_suite==NULL
+     * @arg @a test_suite has an empty string as name
+     * @arg there is a already a Test_Suite which has the same name as @a test_suite
      */
     void add(Test_Suite* const test_suite);
- 
+    // @}
+
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Test_Suite Access
+     * @{
+     */
     typedef ::std::vector<Test_Case*> Test_Cases_t;
     typedef ::std::vector<Test_Suite*> Test_Suites_t;
+
+    /**
+     * @brief the Test_Suites directly owned by the Test_Suite (i.e., excluding
+     * the Test_Suites which are owned by sub-Test_Suites).
+     * 
+     * @throw never
+     */
     Test_Suites_t const & test_suites() const { return m_test_suites; }
+
+    /**
+     * @brief the Test_Cases directly owned by the Test_Suite (i.e., excluding
+     * the Test_Cases which are owned by sub-Test_Suites).
+     * 
+     * @throw never
+     */
     Test_Cases_t  const & test_cases()  const { return m_test_cases; }
+
+    /**
+     * @brief the name of the Test_Suite
+     * 
+     * @throw never
+     */
     ::std::string const & name() const { return m_name; }
+    // @}
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /** 
+     * @name Internal State
+     * @{
+     */
 private:
     ::std::string const m_name;
     Test_Cases_t m_test_cases;
     Test_Suites_t m_test_suites;
+    // @}
 };
 
 UNITTEST_NAMESPACE_END;
