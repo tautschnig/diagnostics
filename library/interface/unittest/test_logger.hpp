@@ -4,6 +4,7 @@
 
 #include <diagnostics/frame/namespace.hpp>
 #include <diagnostics/unittest/namespace.hpp>
+#include <diagnostics/unittest/test_exception.hpp>
 
 #include <diagnostics/frame/logger.hpp>
 
@@ -14,7 +15,9 @@ class Test_Logger :
     public Logger
 {
 public:
-    Test_Logger(Logger * const result_logger);
+    Test_Logger(Logger * const result_logger) 
+	throw(Test_System_Exception);
+    
     ~Test_Logger();
     virtual void log(Record const & record) throw();
 

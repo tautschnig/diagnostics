@@ -4,6 +4,7 @@
 
 #include <diagnostics/frame/namespace.hpp>
 #include <diagnostics/unittest/namespace.hpp>
+#include <diagnostics/unittest/test_exception.hpp>
 #include <diagnostics/unittest/test_suite.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -14,8 +15,12 @@ class Test_System
 public:
     virtual ~Test_System();
     
-    virtual void add(Test_Suite * const test_suite)=0;
-    virtual void run()=0;
+    virtual void add(Test_Suite * const test_suite)
+	throw(Test_System_Exception)
+	=0;
+    virtual void run()
+	throw(Test_System_Exception)
+	=0;
 };
 
 UNITTEST_NAMESPACE_END;

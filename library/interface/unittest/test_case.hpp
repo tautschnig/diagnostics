@@ -3,11 +3,11 @@
 #define DIAGNOSTICS__UNITTEST__TEST_CASE_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
-#include <diagnostics/unittest/namespace.hpp>
 #include <diagnostics/frame/level.hpp>
+
+#include <diagnostics/unittest/namespace.hpp>
 #include <diagnostics/unittest/test_data.hpp>
-
-
+#include <diagnostics/unittest/test_exception.hpp>
 
 #include <string>
 
@@ -20,8 +20,8 @@ protected:
     Test_Case(::std::string const & name,
 	      int const timeout,
 	      Level_t const test_level,
-	      bool const is_rerunable);
-    
+	      bool const is_rerunable) 
+	throw(Test_System_Exception);
 public:
     virtual ~Test_Case();
 

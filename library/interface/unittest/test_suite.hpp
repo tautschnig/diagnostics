@@ -4,6 +4,7 @@
 #include <diagnostics/frame/namespace.hpp>
 #include <diagnostics/unittest/namespace.hpp>
 #include <diagnostics/unittest/test_case.hpp>
+#include <diagnostics/unittest/test_exception.hpp>
 
 #include <string>
 #include <vector>
@@ -15,10 +16,14 @@ class Test_Suite
 {
 public:
     ~Test_Suite();
-    Test_Suite(::std::string const & name);
+    Test_Suite(::std::string const & name) 
+	throw(Test_System_Exception);
 
-    void add(Test_Case* const test_case);
-    void add(Test_Suite* const test_suite);
+    void add(Test_Case* const test_case)
+	throw(Test_System_Exception);
+
+    void add(Test_Suite* const test_suite)
+	throw(Test_System_Exception);
  
     typedef ::std::vector<Test_Case*> Test_Cases_t;
     typedef ::std::vector<Test_Suite*> Test_Suites_t;

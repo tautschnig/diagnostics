@@ -4,6 +4,7 @@
 
 #include <diagnostics/frame/namespace.hpp>
 #include <diagnostics/unittest/namespace.hpp>
+#include <diagnostics/unittest/test_exception.hpp>
 
 #include <string>
 
@@ -15,8 +16,14 @@ class Test_Data
 public:
     virtual ~Test_Data();
 
-    virtual ::std::string const & get(::std::string const & id) const =0;
-    virtual bool compare(::std::string const & id,::std::string const & data)=0;
+    virtual ::std::string const & get(::std::string const & id) const 
+	throw(Test_Exception,
+	      Test_System_Exception) 
+	=0;
+    virtual bool compare(::std::string const & id,::std::string const & data) 
+	throw(Test_Exception,
+	      Test_System_Exception) 
+	=0;
 };
 
 UNITTEST_NAMESPACE_END;

@@ -4,6 +4,7 @@
 #include <diagnostics/frame/namespace.hpp>
 #include <diagnostics/unittest/namespace.hpp>
 #include <diagnostics/unittest/test_system.hpp>
+#include <diagnostics/unittest/test_exception.hpp>
 
 #include <string>
 
@@ -18,12 +19,17 @@ class Local_Test_System :
 public:
     Local_Test_System(int const argc,
 		      char const * const * argv,
-		      ::std::string const & default_test_data_file_name);
+		      ::std::string const & default_test_data_file_name,
+		      ::std::string const & default_result_log_file_name)
+	throw(Test_System_Exception);
     
     virtual ~Local_Test_System();
     
-    virtual void add(Test_Suite * const test_suite);
-    virtual void run();
+    virtual void add(Test_Suite * const test_suite) 
+	throw(Test_System_Exception);
+    
+    virtual void run()
+	throw(Test_System_Exception);
 private:
     Local_Test_System_Implementation * m_impl;
 };
