@@ -1,0 +1,29 @@
+
+#ifndef DIAGNOSTICS__STREAM_LOGGER_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__STREAM_LOGGER_HPP__INCLUDE_GUARD
+
+#include <diagnostics/config.hpp>
+#include <diagnostics/logger.hpp>
+
+#include <iostream>
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+
+class Stream_Logger :
+    public Logger
+{
+public:
+    Stream_Logger(::std::ostream & stream) 
+	throw();
+    
+    virtual void log(Record const & record) 
+	throw();
+
+private:
+    ostream & p_stream;
+};
+
+
+DIAGNOSTICS_NAMESPACE_END;
+
+#endif

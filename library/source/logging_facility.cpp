@@ -1,0 +1,243 @@
+
+#include <diagnostics/logging_facility.hpp>
+#include <diagnostics/logger.hpp>
+#include <diagnostics/record.hpp>
+
+#include <ace/OS.h>
+#include <ace/Synch.h>
+
+#include <vector>
+
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+
+INTERNAL_NAMESPACE_BEGIN;
+
+class Logging_Facility_Internal
+{
+private:
+    typedef Logging_Facility_Internal Self;
+    inline Logging_Facility_Internal()
+	throw();
+
+public:
+    inline void log(Record::Level_t const level,
+		    Record::Type_t const type,
+		    char const * const name,
+		    char const * const what,
+		    char const * const include_Root,
+		    char const * const file_Name,
+		    int const line)
+	throw();
+    inline void register_Logger(Logger * const logger) 
+	throw();
+    inline void unregister_Logger(Logger * const logger) 
+	throw();
+
+    inline static Self* instance() throw();
+private:
+    static Self * m_instance;
+    
+private:
+    typedef ::std::vector<Logger *> Loggers_t;
+    Loggers_t m_loggers;
+
+#if DIAGNOSTICS_USE_ACE == 1
+    Pid_t m_pid;
+    static int const m_hostname_max_len=500;
+    char m_hostname[m_hostname_max_len];
+#endif
+};
+
+
+Logging_Facility_Internal* Logging_Facility_Internal::m_instance=NULL;
+
+Logging_Facility_Internal* Logging_Facility_Internal::instance()
+    throw()
+{
+    if(m_instance!=NULL) return m_instance;
+    return m_instance=new Self;
+}
+
+#if DIAGNOSTICS_USE_ACE == 1
+
+Logging_Facility_Internal::Logging_Facility_Internal()
+    throw() :
+    m_pid(ACE_OS::getpid())
+{
+    ACE_OS::hostname(m_hostname,m_hostname_max_len);
+
+    Logging_Facility::set_Initial_Logger(m_loggers);
+}
+
+#else 
+
+Logging_Facility_Internal::Logging_Facility_Internal()
+    throw() 
+{
+    Logging_Facility::set_Initial_Logger(m_loggers);
+}
+
+#endif
+
+void Logging_Facility_Internal::log(Record::Level_t const level,
+				    Record::Type_t const type,
+				    char const * const name,
+				    char const * const what,
+				    char const * const include_Root,
+				    char const * const file_Name,
+				    int const line)
+    throw()
+{
+#if DIAGNOSTICS_USE_ACE == 1
+    ACE_Time_Value time(ACE_OS::gettimeofday());
+#endif    
+    Record record(level,type,name,what,include_Root,file_Name,line
+#if DIAGNOSTICS_USE_ACE ==1
+		  ,
+		  m_pid,
+		  ACE_OS::thr_self(),
+		  time.sec(),
+		  time.usec(),
+		  m_hostname
+#endif
+		  );
+    
+
+    Loggers_t::iterator current(m_loggers.begin());
+    Loggers_t::iterator const end(m_loggers.end());
+    
+    for(;current!=end;++current)
+	(*current)->log(record);
+}
+
+void Logging_Facility_Internal::register_Logger(Logger * const logger) 
+    throw()
+{
+    Loggers_t::iterator current(m_loggers.begin());
+    Loggers_t::iterator const end(m_loggers.end());
+
+    for(;current!=end;++current) {
+	if(*current==logger) return;
+    }
+    m_loggers.push_back(logger);
+}
+
+void Logging_Facility_Internal::unregister_Logger(Logger * const logger) 
+    throw()
+{
+    Loggers_t::iterator current(m_loggers.begin());
+    Loggers_t::iterator const end(m_loggers.end());
+
+    for(;current!=end;++current) {
+	if(*current==logger) {
+	    m_loggers.erase(current);
+	    return;
+	}
+    }
+    return;
+}
+
+#if DIAGNOSTICS_USE_ACE == 1
+class Lock_Guard
+{
+private:
+    typedef ACE_Recursive_Thread_Mutex Mutex_t;
+    static Mutex_t *m_mutex;
+    
+public:
+    Lock_Guard() 
+	throw()
+    {
+	if(m_mutex==NULL) 
+	    m_mutex=new Mutex_t();
+
+	m_mutex->acquire();
+    }
+    ~Lock_Guard()
+	throw()
+    {
+	m_mutex->release();
+    }
+
+    bool nesting() 
+	throw()
+    {
+	return m_mutex->get_nesting_level()!=1;
+    }
+    
+};
+
+Lock_Guard::Mutex_t* Lock_Guard::m_mutex=NULL;
+#endif
+
+INTERNAL_NAMESPACE_END;
+
+
+
+
+
+
+
+void Logging_Facility::log(Record::Level_t const level,
+			   Record::Type_t const type,
+			   char const * const name,
+			   char const * const what,
+			   char const * const include_Root,
+			   char const * const file_Name,
+			   int const line) 
+    throw()
+{
+#if DIAGNOSTICS_USE_ACE == 1
+    INTERNAL_NAMESPACE::Lock_Guard lock_guard;
+    
+    if(lock_guard.nesting()) {
+	return;
+    }
+#endif
+    INTERNAL_NAMESPACE::Logging_Facility_Internal::instance()->log
+	(level,type,name,what,include_Root,file_Name,line);
+}
+
+void Logging_Facility::register_Logger(Logger * const logger)
+    throw()
+{
+#if DIAGNOSTICS_USE_ACE == 1
+    INTERNAL_NAMESPACE::Lock_Guard lock_guard;
+    
+    if(lock_guard.nesting()) {
+	    return;
+    }
+#endif
+    INTERNAL_NAMESPACE::Logging_Facility_Internal::instance()->register_Logger(logger);
+}
+
+void Logging_Facility::unregister_Logger(Logger * const logger)
+    throw()
+{
+#if DIAGNOSTICS_USE_ACE == 1
+    INTERNAL_NAMESPACE::Lock_Guard lock_guard;
+    if(lock_guard.nesting()) {
+	return;
+	}
+#endif
+    INTERNAL_NAMESPACE::Logging_Facility_Internal::instance()->unregister_Logger(logger);
+}
+
+
+void Logging_Facility::init()
+    throw()
+{
+#if DIAGNOSTICS_USE_ACE == 1
+    INTERNAL_NAMESPACE::Lock_Guard lock_guard;
+    if(lock_guard.nesting()) {
+	return;
+    }
+#endif
+    INTERNAL_NAMESPACE::Logging_Facility_Internal::instance();
+}
+
+    
+
+
+DIAGNOSTICS_NAMESPACE_END;

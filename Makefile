@@ -1,0 +1,83 @@
+
+################################################################################
+#
+# BUILD ENVIRONMENT CONFIGURATION
+#
+################################################################################
+
+ENV_LIB_ROOT=../../env
+
+include $(ENV_LIB_ROOT)/makefiles/framework/Makefile.preludium
+
+################################################################################
+#
+# BUILD MANAGEMENT
+#
+################################################################################
+
+# BUILD_PATH=$(ENV_LIB_ROOT)/../build
+# BUILD_SOURCE=stable
+# BUILD_TARGET=exp
+
+################################################################################
+#
+# PROJECT MANAGEMENT
+#
+################################################################################
+
+LIB_NAME=diagnostics
+PROJECT_NAME=diagnostics
+PROJECT_INTERFACE_ROOT=diagnostics
+
+################################################################################
+#
+# EXTERNAL SOURCES
+#
+################################################################################
+
+# libs which are third party provided
+# LIB_PATH=
+# LIBS=
+CONFIG_EXTERNAL_LIBS=ace-dynamic
+
+# libs which are built by ourselves 
+# CONFIG_OWN_LIBS=
+
+################################################################################
+#
+# MAKEFILE MODUELS
+#
+################################################################################
+
+CONFIG_MODULES=cc link doxy emacstags listing
+
+################################################################################
+#
+# INTENRAL SOURCE
+#
+################################################################################
+
+# DOC_DIR=doc
+
+# LIB_INTERFACE_DIR=library/interface
+# LIB_SOURCE_DIR=library/source
+
+# EXEC_DIR=executables
+
+# DEPS_DIR=.deps
+
+# DOXY_TAG_FILES=
+
+################################################################################
+#
+# BUILD ENVIRONMENT LOADING
+#
+################################################################################
+
+include $(ENV_LIB_ROOT)/makefiles/framework/Makefile.postludium
+
+
+
+# Local Variables:
+# mode:makefile
+# End:
