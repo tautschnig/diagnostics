@@ -4,7 +4,7 @@
  * DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT
  *
- * $Id: throwing_block_annotation.t.cpp,v 1.2 2003/05/17 23:36:50 christian Exp $
+ * $Id: throwing_block_annotation.t.cpp,v 1.3 2003/05/18 15:20:59 christian Exp $
  *
  * @author Christian Schallhart
  */
@@ -40,113 +40,195 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 #define NAME_INT(e) ("int") 
 #define WHAT_INT(e) (::diagnostics::internal::to_string(e))
 
+#define PRED true
+#define EMTPY(e) ""
+#define EMPTY(e) ""
 
-void throwing_block(Test_Data & data)
-{
-    // never mind the leak 
-    Dummy_Logger * logger=new Dummy_Logger;
-    Dummy_Logger::Records_t & records(logger->records());
-    typedef Dummy_Logger::Records_t::iterator Iter_t;
+#define PRED_WHAT(WHAT) (e.what()==WHAT)
 
-    Logging_Config::register_logger(logger);
-
-    int caught(0);
-
-    TEST_NO_IMPLICIT_LOGGING_ENTER;
-    DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; //0
-    throw 5;
-    DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_PROD,int,false,0, ::diagnostics::Exception,NAME,WHAT);
-
-    DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER;//1
-    throw 4.5;
-    DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_DEBUG,int,false,0, ::diagnostics::Exception,NAME,WHAT);
-
-    DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER;//2
-    throw Test_Exception("what");
-    DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,int,false,0, ::diagnostics::Exception,NAME,WHAT);
-
-    DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER;//3
-    DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_TEST,int,false,0, ::diagnostics::Exception,NAME,WHAT);
-
-    try {
-	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER;//4
-	throw 5;
-	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_PROD,int,true,0, ::diagnostics::Exception,NAME,WHAT);
-    }
-    catch(...) {
-	++caught;
-    }
-    
-    try {
-	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER;//5
-	throw 4.5;
-	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_DEBUG,int,true,0, ::diagnostics::Exception,NAME,WHAT);
-    }
-    catch(...) {
-	++caught;
-    }
-
-    try {
-	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER;//6
-	throw Test_Exception("what");
-	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,int,true,0, ::diagnostics::Exception,NAME,WHAT);
-    }
-    catch(...) {
-	++caught;
-    }
-
-    DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER;//7
-    DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_TEST,int,true,0, ::diagnostics::Exception,NAME,WHAT);
-
-    DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER;//8
-    throw Test_Exception("what");
-    DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,int,false,0, int,NAME_INT,WHAT_INT);
-
-    DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER;//9
-    throw Test_Exception("what");
-    DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_DEBUG,int,false,1, int,NAME_INT,WHAT_INT);
-    
-    TEST_NO_IMPLICIT_LOGGING_EXIT;
-
-    TEST_ASSERT(Test_Exception,caught==3);
-
-    Logging_Config::unregister_logger(logger);
-
-    // checking
-    Iter_t current(records.begin()+1); // skip LOG_OPEN
-
-
-    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_WRONG_EXCEPTION,"Unknown Exception [expected int]","");//1
-    ++current;
-    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,"Test_Exception [expected int]","what");//2
-    ++current;
-    TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_MISSING_EXCEPTION,"int","");//3
-    ++current;
-
-    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_WRONG_EXCEPTION,"Unknown Exception [expected int]","");//5
-    ++current;
-    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,"Test_Exception [expected int]","what");//6
-    ++current;
-    TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_MISSING_EXCEPTION,"int","");//7
-    ++current;
-    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,"Unknown Exception [expected int]","");//8
-    ++current;
-    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_WRONG_EXCEPTION,"Test_Exception [expected int]","what");//9
-    ++current;
-
-
-    TEST_ASSERT(Test_Exception,current+1==records.end()); // skip LOG_CLOSE
-    	    
-    delete logger;
-
+#define TEST_CASE(EXPLICIT_TE) \
+{ \
+    Dummy_Logger * logger=new Dummy_Logger; \
+    Dummy_Logger::Records_t & records(logger->records()); \
+    typedef Dummy_Logger::Records_t::iterator Iter_t; \
+ \
+    Logging_Config::register_logger(logger); \
+    Iter_t current; \
+ \
+    if(rethrow){ \
+	TEST_THROWING_BLOCK_ENTER; \
+	TEST_NO_IMPLICIT_LOGGING_ENTER; \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER;  \
+	throw 5; \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_PROD,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
+	TEST_NO_IMPLICIT_LOGGING_EXIT; \
+	TEST_THROWING_BLOCK_EXIT(int); \
+ \
+	current=records.begin();   \
+	TEST_CHECK(Test_Exception,current->type()==TYPE_LOG_OPEN);  \
+	++current;  \
+ \
+	TEST_NO_IMPLICIT_LOGGING_ENTER; \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_TEST,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
+	TEST_NO_IMPLICIT_LOGGING_EXIT; \
+ \
+	TEST_THROWING_BLOCK_ENTER; \
+	TEST_NO_IMPLICIT_LOGGING_ENTER; \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
+	throw 5.5f; \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_DEBUG,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
+	TEST_NO_IMPLICIT_LOGGING_EXIT; \
+	TEST_THROWING_BLOCK_EXIT(float); \
+ \
+	TEST_THROWING_BLOCK_ENTER; \
+	TEST_NO_IMPLICIT_LOGGING_ENTER;	 \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
+	throw Test_Exception("what"); \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
+	TEST_NO_IMPLICIT_LOGGING_EXIT; \
+	TEST_THROWING_BLOCK_EXIT1(Test_Exception,"what");	 \
+ \
+	TEST_THROWING_BLOCK_ENTER; \
+	TEST_NO_IMPLICIT_LOGGING_ENTER;	 \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
+	throw Test_Exception("huhu"); \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE,int,NAME_INT,WHAT_INT); \
+	TEST_NO_IMPLICIT_LOGGING_EXIT; \
+	TEST_THROWING_BLOCK_EXIT1(Test_Exception,"huhu"); \
+ \
+	TEST_THROWING_BLOCK_ENTER; \
+	TEST_NO_IMPLICIT_LOGGING_ENTER;	 \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
+	throw Test_Exception("what"); \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT, \
+                                             Test_Exception, \
+                                             PRED_WHAT("other"), \
+                                             NAME, \
+                                             WHAT,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
+	TEST_NO_IMPLICIT_LOGGING_EXIT; \
+	TEST_THROWING_BLOCK_EXIT1(Test_Exception,"what"); \
+    } \
+    else { \
+	TEST_EXCEPTIONLESS_BLOCK_ENTER; \
+	TEST_NO_IMPLICIT_LOGGING_ENTER; \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER;  \
+	throw 5; \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_PROD,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
+	TEST_NO_IMPLICIT_LOGGING_EXIT; \
+	TEST_EXCEPTIONLESS_BLOCK_EXIT; \
+ \
+	current=records.begin();   \
+	TEST_CHECK(Test_Exception,current->type()==TYPE_LOG_OPEN);  \
+	++current;  \
+ \
+	TEST_NO_IMPLICIT_LOGGING_ENTER; \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_TEST,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
+	TEST_NO_IMPLICIT_LOGGING_EXIT; \
+ \
+	TEST_EXCEPTIONLESS_BLOCK_ENTER; \
+	TEST_NO_IMPLICIT_LOGGING_ENTER; \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
+	throw "bla"; \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_DEBUG,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
+	TEST_NO_IMPLICIT_LOGGING_EXIT; \
+	TEST_EXCEPTIONLESS_BLOCK_EXIT; \
+ \
+	TEST_EXCEPTIONLESS_BLOCK_ENTER; \
+	TEST_NO_IMPLICIT_LOGGING_ENTER;	 \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
+	throw Test_Exception("what"); \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
+	TEST_NO_IMPLICIT_LOGGING_EXIT; \
+	TEST_EXCEPTIONLESS_BLOCK_EXIT; \
+ \
+	TEST_EXCEPTIONLESS_BLOCK_ENTER; \
+	TEST_NO_IMPLICIT_LOGGING_ENTER;	 \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
+	throw Test_Exception("huhu"); \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,int,PRED,EMPTY,EMPTY,rethrow,EXPLICIT_TE,int,NAME_INT,WHAT_INT); \
+	TEST_NO_IMPLICIT_LOGGING_EXIT; \
+	TEST_EXCEPTIONLESS_BLOCK_EXIT; \
+ \
+	TEST_EXCEPTIONLESS_BLOCK_ENTER; \
+	TEST_NO_IMPLICIT_LOGGING_ENTER;	 \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER; \
+	throw Test_Exception("what"); \
+	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT, \
+                                             Test_Exception, \
+                                             PRED_WHAT("other"), \
+                                             NAME, \
+                                             WHAT,rethrow,EXPLICIT_TE, ::diagnostics::Exception,NAME,WHAT); \
+	TEST_NO_IMPLICIT_LOGGING_EXIT; \
+	TEST_EXCEPTIONLESS_BLOCK_EXIT; \
+    } \
+     \
+    Logging_Config::unregister_logger(logger); \
+ \
+    current=records.begin();   \
+    TEST_CHECK(Test_Exception,current->type()==TYPE_LOG_OPEN);  \
+    ++current; \
+ \
+    TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_MISSING_EXCEPTION,"int",""); \
+    ++current; \
+    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_WRONG_EXCEPTION,"Unknown Exception [expected int]",""); \
+    ++current; \
+    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,"Test_Exception [expected int]","what"); \
+    ++current; \
+    if(EXPLICIT_TE==1) \
+      TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,"Test_Exception [expected int]","huhu"); \
+    else  \
+      TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,"Unknown Exception [expected int]",""); \
+    ++current; \
+    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,"Test_Exception","what [does not satisfy (e.what()==\"other\") ]"); \
+    ++current; \
+ \
+    TEST_CHECK(Test_Exception,current->type()==TYPE_LOG_CLOSE); \
+    TEST_CHECK(Test_Exception,current+1==records.end()); \
+    delete logger; \
+ \
 }
+
+
+void no_explicit_te(bool const rethrow)
+    TEST_CASE(0)
+
+void explicit_te(bool const rethrow)
+    TEST_CASE(1)
+
+
+void no_explicit_te_rethrow(Test_Data & data)
+{
+    no_explicit_te(true);
+}
+
+void no_explicit_te_nothrow(Test_Data & data)
+{
+    no_explicit_te(false);
+}
+
+
+void explicit_te_rethrow(Test_Data & data)
+{
+    explicit_te(true);
+}
+
+void explicit_te_nothrow(Test_Data & data)
+{
+    explicit_te(false);
+}
+
 
 TEST_COMPONENT_TEST_NAMESPACE_END;
 TEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 TEST_SUITE_BEGIN;
-TEST_NORMAL_CASE(&throwing_block,LEVEL_PROD);
+TEST_NORMAL_CASE(&no_explicit_te_rethrow,LEVEL_PROD);
+TEST_NORMAL_CASE(&no_explicit_te_nothrow,LEVEL_PROD);
+TEST_NORMAL_CASE(&explicit_te_rethrow,LEVEL_PROD);
+TEST_NORMAL_CASE(&explicit_te_nothrow,LEVEL_PROD);
 TEST_SUITE_END;
 
 TEST_SUITE_RUN;
