@@ -1,6 +1,8 @@
 
 #include "library/source/util/record_vectors.ts.hpp"
 
+#include <diagnostics/unittest/test_exception.hpp>
+
 #define PUSH_RECORD(NAME,LEVEL,TYPE) result.push_back(CSTR_RECORD(NAME,LEVEL,TYPE))
 
 DIAGNOSTICS_NAMESPACE_BEGIN;

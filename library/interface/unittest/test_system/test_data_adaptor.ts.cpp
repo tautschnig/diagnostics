@@ -2,7 +2,7 @@
  * @file diagnostics/unittest/test_system/test_data_adaptor.ts.cpp
  * @brief [LEVEL: alpha] Implementation of the compliance test for @ref Test_Data_Adaptor
  *
- * $Id: test_data_adaptor.ts.cpp,v 1.3 2003/04/30 15:24:14 christian Exp $
+ * $Id: test_data_adaptor.ts.cpp,v 1.4 2003/05/08 14:09:23 christian Exp $
  * 
  * @author Christian Schallhart
  */
@@ -11,6 +11,7 @@
 
 // used components
 #include <diagnostics/unittest/test_system/test_data_adaptor.hpp>
+#include <diagnostics/unittest/test_exception.hpp>
 
 // test support
 #include "library/source/util/dummy_test_data_source.ts.hpp"
