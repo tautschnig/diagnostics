@@ -27,7 +27,14 @@ public:
 
 void composition_from_function(Test_Data & test_data) 
 {
-    Test_Case *t(create_func_test_case(&test_function,"test_function",3,true,true,true,true));
+    Test_Case *t(create_func_test_case(&test_function,
+				       "test_function",
+				       3,
+				       true,
+				       true,
+				       true,
+				       true,
+				       static_cast<Level_t>(DEBUG__LEVEL__)));
     TEST_THROWING_BLOCK_ENTER;
     t->run(test_data);
     TEST_THROWING_BLOCK_EXIT(Test_Exception);
@@ -36,7 +43,14 @@ void composition_from_function(Test_Data & test_data)
 
 void composition_from_object(Test_Data & test_data) 
 {
-    Test_Case *t(create_func_test_case(Test_Function_Object(),"test_function",3,true,true,true,true));
+    Test_Case *t(create_func_test_case(Test_Function_Object(),
+				       "test_function",
+				       3,
+				       true,
+				       true,
+				       true,
+				       true,
+				       static_cast<Level_t>(DEBUG__LEVEL__)));
     TEST_THROWING_BLOCK_ENTER;
     t->run(test_data);
     TEST_THROWING_BLOCK_EXIT(Test_Exception);
@@ -49,6 +63,6 @@ TESTING_NAMESPACE_END;
 
 TEST_SUITE_BEGIN("Func_Test_Case");
 using namespace testing;
-NORMAL_TEST_CASE(composition_from_function,level_prod);
-NORMAL_TEST_CASE(composition_from_object,level_prod);
+NORMAL_TEST_CASE(&composition_from_function,level_prod);
+NORMAL_TEST_CASE(&composition_from_object,level_prod);
 TEST_SUITE_END;

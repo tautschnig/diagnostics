@@ -1,6 +1,6 @@
 /**
  * @file 
- * $Id: test_case_cstr.hpp,v 1.3 2003/04/20 13:45:14 christian Exp $
+ * $Id: test_case_cstr.hpp,v 1.4 2003/04/20 17:03:13 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -50,6 +50,8 @@
  *
  * @attention There can only one Test_Suite constructed this way per
  * executable.
+ *
+ * The associated module test is loacted in test_test_case_cstr.cpp
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__TEST_CASE_CSTR_HPP__INCLUDE_GUARD
@@ -59,6 +61,25 @@
 #include <diagnostics/unittest/func_test_case.hpp>
 #include <diagnostics/unittest/test_suite.hpp>
 #include <diagnostics/unittest/local_test_system.hpp>
+
+/**
+ * @brief Builds the @ref Test_Suite to be used. 
+ *
+ * This is an internal macro, used by @ref TEST_SUITE_BEGIN. However,
+ * it is used by the module test test_test_case_cstr.cpp. This test
+ * depends on the details of this macro. 
+ */
+#define TEST_INTERNAL_BUILD_TEST_SYSTEM(NAME) \
+   ::diagnostics::unittest::Test_Suite* fct_test_suite=     new ::diagnostics::unittest::Test_Suite("fct"); \
+   ::diagnostics::unittest::Test_Suite* normal_test_suite=  new ::diagnostics::unittest::Test_Suite("normal"); \
+   ::diagnostics::unittest::Test_Suite* abnormal_test_suite=new ::diagnostics::unittest::Test_Suite("abnormal"); \
+   ::diagnostics::unittest::Test_Suite* nonfct_test_suite=  new ::diagnostics::unittest::Test_Suite("nonfct"); \
+   ::diagnostics::unittest::Test_Suite* test_suite=         new ::diagnostics::unittest::Test_Suite(NAME); \
+   fct_test_suite->add(normal_test_suite); \
+   fct_test_suite->add(abnormal_test_suite); \
+   test_suite->add(fct_test_suite); \
+   test_suite->add(nonfct_test_suite);
+
 
 /**
  * @brief Opening a Test_Suite.
@@ -84,59 +105,54 @@ int main(int argc,char ** argv) \
 try \
    { \
    ::diagnostics::Logging_Config::init(); \
-   ::diagnostics::unittest::Test_Suite* fct_test_suite=     new ::diagnostics::unittest::Test_Suite("fct"); \
-   ::diagnostics::unittest::Test_Suite* normal_test_suite=  new ::diagnostics::unittest::Test_Suite("normal"); \
-   ::diagnostics::unittest::Test_Suite* abnormal_test_suite=new ::diagnostics::unittest::Test_Suite("abnormal"); \
-   ::diagnostics::unittest::Test_Suite* nonfct_test_suite=  new ::diagnostics::unittest::Test_Suite("nonfct"); \
-   ::diagnostics::unittest::Test_Suite* test_suite=         new ::diagnostics::unittest::Test_Suite(NAME);
+   TEST_INTERNAL_BUILD_TEST_SYSTEM(NAME)
 
 /**
  * @brief Adds a @ref Test_Case which tests for normal usage 
  *
- * The name of Test_Case is set to #FUNC, and its timeout is set to 3 seconds. 
- * It is added to the @ref Test_Suite NAME/fct/normal.
+ * The name of Test_Case is set to #FUNC (a leading '&' is removed),
+ * and its timeout is set to 3 seconds.  It is added to the @ref
+ * Test_Suite NAME/fct/normal.
  *
  * @param FUNC a procedure or object with the signature void operator()(@ref Test_Data & test_data) const
  * @param LEVEL the lowest build @ref Level_t which this @ref Test_Case is valid for
  */
 #define NORMAL_TEST_CASE(FUNC,LEVEL)  \
-  normal_test_suite->add(::diagnostics::unittest::create_func_test_case(&(FUNC),#FUNC,3,true,\
-  (LEVEL)==level_prod,(LEVEL)!=level_audit,true))
+  normal_test_suite->add(::diagnostics::unittest::create_func_test_case((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,\
+  (LEVEL)==level_prod,(LEVEL)!=level_audit,true,static_cast<Level_t>(DEBUG__LEVEL__)))
 
 /**
  * @brief Adds a @ref Test_Case which tests for invalid usage 
  *
- * The name of Test_Case is set to #FUNC, and its timeout is set to 3 seconds. 
- * It is added to the @ref Test_Suite NAME/fct/abnormal.
+ * The name of Test_Case is set to #FUNC (a leading '&' is removed),
+ * and its timeout is set to 3 seconds.  It is added to the @ref
+ * Test_Suite NAME/fct/abnormal.
  *
  * @param FUNC a procedure or object with the signature void operator()(@ref Test_Data & test_data) const
  * @param LEVEL the lowest build @ref Level_t which this @ref Test_Case is valid for
  */
 #define ABNORMAL_TEST_CASE(FUNC,LEVEL) \
-  abnormal_test_suite->add(::diagnostics::unittest::create_func_test_case(&(FUNC),#FUNC,3,true,\
-  (LEVEL)==level_prod,(LEVEL)!=level_audit,true))
+  abnormal_test_suite->add(::diagnostics::unittest::create_func_test_case((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,\
+  (LEVEL)==level_prod,(LEVEL)!=level_audit,true,static_cast<Level_t>(DEBUG__LEVEL__)))
 
 /**
  * @brief Adds a @ref Test_Case which test nonfunctional properties 
  *
- * The name of Test_Case is set to #FUNC, and it is only placed into @ref level_prod. 
- * It is added to the @ref Test_Suite NAME/nonfct.
+ * The name of Test_Case is set to #FUNC (a leading '&' is removed),
+ * and it is only placed into @ref level_prod.  It is added to the
+ * @ref Test_Suite NAME/nonfct.
  *
  * @param FUNC a procedure or object with the signature void operator()(@ref Test_Data & test_data) const
  * @param TIMEOUT the timeout of the @ref Test_Case in seconds
  */
 #define NONFCT_TEST_CASE(FUNC,TIMEOUT) \
-  nonfct_test_suite->add(::diagnostics::unittest::create_func_test_case(&(FUNC),#FUNC,(TIMEOUT),true,\
-  true,false,false))
+  nonfct_test_suite->add(::diagnostics::unittest::create_func_test_case((FUNC),(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),(TIMEOUT),true,\
+  true,false,false,static_cast<Level_t>(DEBUG__LEVEL__)))
 
 /**
  * @brief Tail for @ref TEST_SUITE_BEGIN.
  */
 #define TEST_SUITE_END \
-   fct_test_suite->add(normal_test_suite); \
-   fct_test_suite->add(abnormal_test_suite); \
-   test_suite->add(fct_test_suite); \
-   test_suite->add(nonfct_test_suite);\
    ::diagnostics::unittest::Local_Test_System test_system(argc,argv,"test.dat","result.log"); \
    test_system.add(test_suite); \
    test_system.run(); \

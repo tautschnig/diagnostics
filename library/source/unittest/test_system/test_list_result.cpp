@@ -50,3 +50,18 @@ Test_List_Result & Test_List_Result::operator=(Self const & other)
 
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+
+::std::ostream & operator<<(::std::ostream & stream, ::diagnostics::unittest::Test_List_Result const & r)
+{
+    using namespace diagnostics;
+    
+    stream << r.test_case_name() 
+	   << " timeout: " << r.timeout() 
+	   << (r.is_rerunable() ? " is_rerunable: true" : " is_rerunable: false")
+	   << " testable at: " 
+	   << (r.is_testable_at(level_audit) ? "AUD " : "    ")
+	   << (r.is_testable_at(level_debug) ? "DEB " : "    ")
+	   << (r.is_testable_at(level_prod)  ? "PRO " : "    ")
+	   << '\n';
+    return stream;
+}

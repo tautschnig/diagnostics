@@ -151,9 +151,9 @@ TESTING_NAMESPACE_END;
 
 TEST_SUITE_BEGIN("Test_Suite");
 using namespace testing;
-NORMAL_TEST_CASE(std_usage,level_prod);
-ABNORMAL_TEST_CASE(invalid_case_adds,level_prod);
-ABNORMAL_TEST_CASE(invalid_suite_adds,level_prod);
-ABNORMAL_TEST_CASE(case_seperator,level_prod);
-ABNORMAL_TEST_CASE(data_seperator,level_prod);
+NORMAL_TEST_CASE(&std_usage,level_prod);
+ABNORMAL_TEST_CASE(&invalid_case_adds,level_prod);
+ABNORMAL_TEST_CASE(&invalid_suite_adds,level_prod);
+ABNORMAL_TEST_CASE(&case_seperator,level_prod);
+ABNORMAL_TEST_CASE(&data_seperator,level_prod);
 TEST_SUITE_END;

@@ -124,130 +124,10 @@ void Local_Test_System_Implementation::run(::std::string const & mask,
     Results_t::const_iterator current(results.begin());
     Results_t::const_iterator const end(results.end());
     for(;current!=end;++current){
-	Records_t const & records(current->records());
-	Records_t::const_iterator cur_rec(records.begin());
-	Records_t::const_iterator const end_rec(records.end());
-
-	m_result_log_stream << cur_rec->name() 
-			    << " (" << level_to_string(current->level())
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
-			    << ") in " << (current->sec() + current->usec()/1000000.0)
-			    << " secs\n";
-#else
-			    << ")\n";
-#endif
-	int failures(0);
-	int invalidations(0);
-	int indentation(2);
-	for(++cur_rec;cur_rec!=end_rec;++cur_rec){
-	    switch(cur_rec->type()){
-		case type_testcase_enter:
-		    m_result_log_stream << "TESTCASE: " 
-					<< cur_rec->name() << " " 
-					<< cur_rec->what()
-					<< '\n';
-		    break;
-		case type_testcase_exit:
-		    if(invalidations!=0) {
-			m_result_log_stream << "INVALID: "
-					    << invalidations 
-					    << " invalidations counted (" 
-					    << failures << " failure(s) occured, too)\n\n";
-			++invalid_test_case_count;
-		    }
-		    else if(failures!=0) {
-			m_result_log_stream << "FAILED: "
-					    << failures 
-					    << " failure(s) counted.\n\n";
-			++failed_test_case_count;
-		    }
-		    else 
-			m_result_log_stream << "SUCCEEDED\n\n";
-		    break;
-		case type_failed_check:
-		    for(int i=0;i<indentation;++i) m_result_log_stream << ' ';
-		    m_result_log_stream << "FAILED CHECK: "
-					<< cur_rec->name() << " " 
-					<< cur_rec->what() << " ["
-					<< cur_rec->base_file_name() << " "
-					<< cur_rec->file_name() << " "
-					<< cur_rec->line() << "]\n";
-		    ++invalidations;
-		    break;
-		case type_failed_assertion:
-		    for(int i=0;i<indentation;++i) m_result_log_stream << ' ';
-		    m_result_log_stream << "FAILED ASSERTION: "
-					<< cur_rec->name() << " " 
-					<< cur_rec->what() << " ["
-					<< cur_rec->base_file_name() << " "
-					<< cur_rec->file_name() << " "
-					<< cur_rec->line() << "]\n";
-		    ++failures;
-		    break;
-		case type_unexpected_exception:
-		    for(int i=0;i<indentation;++i) m_result_log_stream << ' ';
-		    m_result_log_stream << "UNEXPECTED EXCEPTION: "
-					<< cur_rec->name() << " " 
-					<< cur_rec->what() << " ["
-					<< cur_rec->base_file_name() << " "
-					<< cur_rec->file_name() << " "
-					<< cur_rec->line() << "]\n";
-		    ++failures;
-		    break;
-		case type_wrong_exception:
-		    for(int i=0;i<indentation;++i) m_result_log_stream << ' ';
-		    m_result_log_stream << "WRONG EXCEPTION: "
-					<< cur_rec->name() << " " 
-					<< cur_rec->what() << " ["
-					<< cur_rec->base_file_name() << " "
-					<< cur_rec->file_name() << " "
-					<< cur_rec->line() << "]\n";
-		    ++failures;
-		    break;
-		case type_missing_exception:
-		    for(int i=0;i<indentation;++i) m_result_log_stream << ' ';
-		    m_result_log_stream << "MISSING EXCEPTION: "
-					<< cur_rec->name() << " ["
-					<< cur_rec->base_file_name() << " "
-					<< cur_rec->file_name() << " "
-					<< cur_rec->line() << "]\n";
-		    ++failures;
-		    break;
-		case type_trace_binary:
-		    for(int i=0;i<indentation;++i) m_result_log_stream << ' ';
-		    m_result_log_stream << "trace_binary: " 
-					<< cur_rec->name() << '\n';
-		    break;
-		case type_trace:
-		    for(int i=0;i<indentation;++i) m_result_log_stream << ' ';
-		    m_result_log_stream << "trace: "
-					<< cur_rec->name() << " " 
-					<< cur_rec->what() << '\n';
-		    break;
-		case type_method_enter:
-		case type_block_enter:
-		case type_procedure_enter:
-		    for(int i=0;i<indentation;++i) m_result_log_stream << ' ';
-		    m_result_log_stream << type_to_string(cur_rec->type()) << " : "
-					<< cur_rec->name() << " " 
-					<< cur_rec->what() << '\n';
-		    indentation+=2;
-		    break;
-		case type_procedure_exit:
-		case type_block_exit:
-		case type_method_exit:
-		    indentation-=2;
-		    for(int i=0;i<indentation;++i) m_result_log_stream << ' ';
-		    m_result_log_stream << type_to_string(cur_rec->type()) << " : "
-					<< cur_rec->name() << " " 
-					<< cur_rec->what() << '\n';
-		    break;
-		case type_log_open:
-		case type_log_close:
-		    break;
-	    } // swtich
-	} // records
-    } // testcases
+	m_result_log_stream << *current;
+	if(current->is_failure()) ++failed_test_case_count;
+	if(!current->is_valid()) ++invalid_test_case_count;
+    } 
 
     m_result_log_stream << "--------------------------------------------------------------------------------\n" 
 			<< "Finished run with mask " 
@@ -278,16 +158,7 @@ void Local_Test_System_Implementation::list(::std::string const & mask,
 
     Results_t::const_iterator current(results.begin());
     Results_t::const_iterator const end(results.end());
-    for(;current!=end;++current){
-	m_result_log_stream << current->test_case_name() 
-			    << " timeout: " << current->timeout() 
-			    << (current->is_rerunable() ? " is_rerunable: true" : " is_rerunable: false")
-			    << " testable at: " 
-			    << (current->is_testable_at(level_audit) ? "AUD " : "    ")
-			    << (current->is_testable_at(level_debug) ? "DEB " : "    ")
-			    << (current->is_testable_at(level_prod)  ? "PRO " : "    ")
-			    << '\n';
-    }
+    for(;current!=end;++current) m_result_log_stream << *current;
     
     m_result_log_stream << "--------------------------------------------------------------------------------\n" 
 			<< "TOTAL         " << results.size() 

@@ -111,11 +111,11 @@ TESTING_NAMESPACE_END;
 
 TEST_SUITE_BEGIN("Std_Test_Case");
 using namespace testing;
-NORMAL_TEST_CASE(timeout_eq_0,level_prod);
-NORMAL_TEST_CASE(timeout_gt_0,level_prod);
-NORMAL_TEST_CASE(all_is_testable_at_combinations,level_prod);
-ABNORMAL_TEST_CASE(case_seperator,level_prod);
-ABNORMAL_TEST_CASE(empty_name,level_prod);
-ABNORMAL_TEST_CASE(data_seperator,level_prod);
-ABNORMAL_TEST_CASE(timeout_lt_0,level_prod);
+NORMAL_TEST_CASE(&timeout_eq_0,level_prod);
+NORMAL_TEST_CASE(&timeout_gt_0,level_prod);
+NORMAL_TEST_CASE(&all_is_testable_at_combinations,level_prod);
+ABNORMAL_TEST_CASE(&case_seperator,level_prod);
+ABNORMAL_TEST_CASE(&empty_name,level_prod);
+ABNORMAL_TEST_CASE(&data_seperator,level_prod);
+ABNORMAL_TEST_CASE(&timeout_lt_0,level_prod);
 TEST_SUITE_END;

@@ -7,6 +7,7 @@
 #include <diagnostics/unittest/namespace.hpp>
 
 #include <string>
+#include <iostream>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
@@ -49,5 +50,8 @@ private:
 
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+
+::std::ostream & operator<<(::std::ostream & stream, ::diagnostics::unittest::Test_List_Result const & r);
+
 
 #endif

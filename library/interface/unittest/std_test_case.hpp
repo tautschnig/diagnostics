@@ -1,6 +1,6 @@
 /**
  * @file 
- * $Id: std_test_case.hpp,v 1.2 2003/04/20 13:58:02 christian Exp $
+ * $Id: std_test_case.hpp,v 1.3 2003/04/20 17:03:13 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -68,6 +68,7 @@ protected:
      * @param testable_at_prod is true iff the Test_Case is meant to succeed in a @ref level_prod build.
      * @param testable_at_debug symmetric to @a testable_at_prod
      * @param testable_at_audit symmetric to @a testable_at_prod
+     * @param build_level the current build-level
      *
      * @throw Test_System_Exception if 
      * @arg @a name does not match the naming convention, i.e.,
@@ -80,7 +81,8 @@ protected:
 		  bool const is_rerunable,
 		  bool const testable_at_prod,
 		  bool const testable_at_debug,
-		  bool const testable_at_audit);
+		  bool const testable_at_audit,
+		  Level_t const build_level);
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////
@@ -117,6 +119,14 @@ public:
     virtual bool is_testable_at(Level_t const level) const;
 
     /**
+     * @brief the build level of the concrete instance at hand
+     *
+     * @throw never
+     */
+    virtual Level_t build_level() const;
+
+
+    /**
      * @brief the name of the Test_Case
      *
      * @throw never
@@ -141,6 +151,7 @@ private:
     int const m_timeout;
     bool const m_is_rerunable;
     int m_testable_at;
+    Level_t const m_build_level;
     // @}
 };
 

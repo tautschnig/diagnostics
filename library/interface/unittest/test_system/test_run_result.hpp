@@ -49,8 +49,13 @@ public:
     Level_t level() const { return m_level; }
     void    level(Level_t const level)  { m_level=level; }
 
-    ::std::vector<Record> const & records() const { return m_records; }
-    ::std::vector<Record>       & records()       { return m_records; }
+    bool is_valid() const;
+    bool is_failure() const;
+
+    typedef ::std::vector<Record> Records_t;
+    
+    Records_t const & records() const { return m_records; }
+    Records_t       & records()       { return m_records; }
 
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
     Sec_t sec() const { return m_sec; }
@@ -61,7 +66,7 @@ public:
 #endif
 private:
     Level_t m_level;
-    ::std::vector<Record> m_records;
+    Records_t m_records;
 #if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
     Sec_t m_sec;
     Usec_t m_usec;
@@ -70,5 +75,7 @@ private:
 
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+
+::std::ostream & operator<<(::std::ostream & stream, ::diagnostics::unittest::Test_Run_Result const & r);
 
 #endif

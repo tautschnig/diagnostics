@@ -117,7 +117,8 @@ public:
 	      true,
 	      false,
 	      false,
-	      true)
+	      true,
+	      static_cast<Level_t>(DEBUG__LEVEL__))
     {
     }
 
@@ -139,7 +140,8 @@ public:
 	      true,
 	      false,
 	      false,
-	      true)
+	      true,
+	      static_cast<Level_t>(DEBUG__LEVEL__))
     {
     }
 
@@ -163,7 +165,8 @@ public:
 	      true,
 	      true,
 	      false,
-	      false)
+	      false,
+	      static_cast<Level_t>(DEBUG__LEVEL__))
     {
     }
 

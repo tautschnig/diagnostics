@@ -1,6 +1,6 @@
 /**
  * @file 
- * $Id: test_case.hpp,v 1.11 2003/04/20 11:20:15 christian Exp $
+ * $Id: test_case.hpp,v 1.12 2003/04/20 17:03:13 christian Exp $
  * 
  * @author Christian Schallhart
  *
@@ -73,6 +73,13 @@ public:
      * @throw never
      */
     virtual bool is_testable_at(Level_t const level) const=0;
+
+    /**
+     * @brief the build level of the concrete instance at hand
+     *
+     * @throw never
+     */
+    virtual Level_t build_level() const=0;
 
     /**
      * @brief the name of the Test_Case
