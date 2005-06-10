@@ -1,8 +1,16 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file library/interface/unittest/test_system/list_test_suite_traversal.t.cpp
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::List_Test_Suite_Traversal
  *
- * $Id: list_test_suite_traversal.t.cpp,v 1.9 2003/07/28 19:28:57 christian Exp $
+ * $Id: list_test_suite_traversal.t.cpp,v 1.10 2005/06/10 13:39:57 schallha Exp $
  *
  * @author Christian Schallhart
  */

@@ -1,8 +1,16 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file library/interface/macros/check_annotation.t.cpp
  * @brief [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_CHECK
  *
- * $Id: check_annotation.t.cpp,v 1.7 2003/07/13 22:10:41 christian Exp $
+ * $Id: check_annotation.t.cpp,v 1.8 2005/06/10 13:39:57 schallha Exp $
  *
  * @author Christian Schallhart
  */

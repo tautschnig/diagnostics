@@ -1,9 +1,17 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file library/interface/frame/logging_config.t.cpp
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Logging_Config
  *
- * $Id: logging_config.t.cpp,v 1.9 2003/07/28 19:28:48 christian Exp $
+ * $Id: logging_config.t.cpp,v 1.10 2005/06/10 13:39:58 schallha Exp $
  *
  * @author Christian Schallhart
  *

@@ -1,9 +1,17 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file diagnostics/logger/file_logger.hpp
  *
  * @brief [LEVEL: alpha] The @ref diagnostics::File_Logger class
  *
- * $Id: file_logger.hpp,v 1.10 2003/07/28 19:28:49 christian Exp $
+ * $Id: file_logger.hpp,v 1.11 2005/06/10 13:39:57 schallha Exp $
  *
  * @author Christian Schallhart
  */

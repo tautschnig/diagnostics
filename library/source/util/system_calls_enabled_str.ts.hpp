@@ -1,3 +1,11 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 #ifndef DIAGNOSTICS_UTIL_SYSTEM_CALLS_ENABLED_TS__INCLUDE_GUARD
 #define DIAGNOSTICS_UTIL_SYSTEM_CALLS_ENABLED_TS__INCLUDE_GUARD
 

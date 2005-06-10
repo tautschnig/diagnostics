@@ -1,10 +1,18 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file diagnostics/frame/type.hpp
  *
  * @brief [LEVEL:alpha] definition of the message and record types:
  * @ref diagnostics::Type_t
  *
- * $Id: type.hpp,v 1.11 2003/07/28 19:28:48 christian Exp $
+ * $Id: type.hpp,v 1.12 2005/06/10 13:39:57 schallha Exp $
  *
  * @author Christian Schallhart
  *

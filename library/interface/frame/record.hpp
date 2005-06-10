@@ -1,9 +1,17 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file diagnostics/frame/record.hpp
  *
  * @brief [LEVEL: alpha] The @ref diagnostics::Record class
  *
- * $Id: record.hpp,v 1.15 2003/07/28 19:28:48 christian Exp $
+ * $Id: record.hpp,v 1.16 2005/06/10 13:39:57 schallha Exp $
  *
  * @author Christian Schallhart
  */

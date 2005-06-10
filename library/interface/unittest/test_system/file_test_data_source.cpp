@@ -1,8 +1,16 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file diagnostics/interface/unittest/test_system/file_test_data_source.cpp
  * @brief [LEVEL: alpha] Implementation @ref diagnostics::unittest::File_Test_Data_Source class
  *
- * $Id: file_test_data_source.cpp,v 1.4 2003/07/28 19:28:56 christian Exp $
+ * $Id: file_test_data_source.cpp,v 1.5 2005/06/10 13:39:57 schallha Exp $
  * 
  * @author Christian Schallhart
  */

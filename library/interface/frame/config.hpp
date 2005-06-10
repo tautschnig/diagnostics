@@ -1,7 +1,15 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file diagnostics/frame/config.hpp
  *
- * $Id: config.hpp,v 1.8 2003/08/03 18:56:16 christian Exp $
+ * $Id: config.hpp,v 1.9 2005/06/10 13:39:58 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -21,7 +29,7 @@
  * and ::std::exception::~what() declared with throw()
  */
 #ifndef DIAGNOSTICS_EXCEPTIONS_THROW_DECL
-#  define DIAGNOSTICS_EXCEPTIONS_THROW_DECL 
+#  define DIAGNOSTICS_EXCEPTIONS_THROW_DECL throw()
 #endif
 
 /**
@@ -35,7 +43,8 @@
  * @brief set to 1 to check against nested logging
  */
 #ifndef DIAGNOSTICS_CHECK_FOR_NESTING
-#  define DIAGNOSTICS_CHECK_FOR_NESTING 1
+// currently broken: ACE does not return the correct nesting level
+#  define DIAGNOSTICS_CHECK_FOR_NESTING 0
 #endif
 
 #if DIAGNOSTICS_USE_ACE == 1

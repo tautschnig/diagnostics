@@ -1,8 +1,16 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file "library/interface/frame/type.t.cpp"
  * @brief [LEVEL: alpha] testing type.hpp
  *
- * $Id: type.t.cpp,v 1.6 2003/05/22 18:34:53 christian Exp $
+ * $Id: type.t.cpp,v 1.7 2005/06/10 13:39:57 schallha Exp $
  *
  * @author Christian Schallhart
  */

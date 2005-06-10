@@ -1,7 +1,15 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file library/source/frame/platform.hpp
  *
- * $Id: platform.hpp,v 1.4 2003/07/28 19:28:59 christian Exp $
+ * $Id: platform.hpp,v 1.5 2005/06/10 13:39:56 schallha Exp $
  *
  * @author Christian Schallhart
  *

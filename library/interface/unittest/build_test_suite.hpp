@@ -1,9 +1,17 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file diagnostics/unittest/build_test_suite.hpp
  *
  * @brief [LEVEL: alpha] Declaration of the @ref diagnostics::unittest::build_test_suite method.
  *
- * $Id: build_test_suite.hpp,v 1.2 2003/07/28 19:28:55 christian Exp $
+ * $Id: build_test_suite.hpp,v 1.3 2005/06/10 13:39:57 schallha Exp $
  * 
  * @author Christian Schallhart
  */

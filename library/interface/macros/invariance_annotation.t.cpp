@@ -1,10 +1,18 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file library/interface/macros/invariance_annotation.t.cpp
  * @brief [LEVEL: alpha] testing @ref
  * DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER and @ref
  * DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT
  *
- * $Id: invariance_annotation.t.cpp,v 1.9 2003/08/03 18:25:54 christian Exp $
+ * $Id: invariance_annotation.t.cpp,v 1.10 2005/06/10 13:39:57 schallha Exp $
  *
  * @author Christian Schallhart
  */

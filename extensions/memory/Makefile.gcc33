@@ -40,7 +40,7 @@ include $(ENV_LIB_ROOT)/makefiles/framework/Makefile.postludium
 
 include Makefile.config.modules
 
-CC_FLAGS=-DDIAGNOSTICS_USE_ACE=0
+CC_FLAGS=-DDIAGNOSTICS_USE_ACE=0 "-DDIAGNOSTICS_EXCEPTIONS_THROW_DECL=throw()"
 CC_COMPILER=g++-3.3
 LINKER=g++-3.3
 

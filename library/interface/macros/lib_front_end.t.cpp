@@ -1,8 +1,16 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file library/interface/macros/lib_front_end.t.cpp
  * @brief [LEVEL: alpha] testing lib_front_end.hpp
  *
- * $Id: lib_front_end.t.cpp,v 1.2 2003/07/28 19:49:30 christian Exp $
+ * $Id: lib_front_end.t.cpp,v 1.3 2005/06/10 13:39:57 schallha Exp $
  *
  * @author Christian Schallhart
  *

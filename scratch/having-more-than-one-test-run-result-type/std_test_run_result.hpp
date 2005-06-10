@@ -1,8 +1,16 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file diagnostics/unittest/test_system/std_test_run_result.hpp
  * @brief [LEVEL: alpha] Test_Run_Result class
  *
- * $Id: std_test_run_result.hpp,v 1.1 2003/04/24 14:32:50 christian Exp $
+ * $Id: std_test_run_result.hpp,v 1.2 2005/06/10 13:39:56 schallha Exp $
  * 
  * @author Christian Schallhart
  */

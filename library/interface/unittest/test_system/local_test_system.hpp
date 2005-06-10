@@ -1,8 +1,16 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file diagnostics/unittest/local_test_system.hpp
  * @brief [LEVEL: alpha] Local_Test_System Class
  *
- * $Id: local_test_system.hpp,v 1.2 2003/05/20 20:40:21 christian Exp $
+ * $Id: local_test_system.hpp,v 1.3 2005/06/10 13:39:57 schallha Exp $
  * 
  * @author Christian Schallhart
  */

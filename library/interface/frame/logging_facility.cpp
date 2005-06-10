@@ -1,7 +1,15 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file "library/interface/frame/logging_facility.cpp"
  *
- * $Id: logging_facility.cpp,v 1.5 2003/07/28 19:28:48 christian Exp $
+ * $Id: logging_facility.cpp,v 1.6 2005/06/10 13:39:57 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -40,11 +48,11 @@ void Logging_Facility::log(Level_t const level,
 {
     DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(guard);
     if(DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED(guard)) {
-	//DIAGNOSTICS_RECORD(level,type,nr_what,str_what,base_file_name,file_name,line);
-	DIAGNOSTICS_PANIC_LOG_INTERNAL(::std::string("Recursive Lock: Logging_Facility::log(")
-				       //+ internal::to_string(record)
-				       + ")");
-	return;
+		//DIAGNOSTICS_RECORD(level,type,nr_what,str_what,base_file_name,file_name,line);
+		DIAGNOSTICS_PANIC_LOG_INTERNAL(::std::string("Recursive Lock: Logging_Facility::log(")
+									   //+ internal::to_string(record)
+									   + ")");
+		return;
     }
 	
 

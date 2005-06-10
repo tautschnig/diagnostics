@@ -1,3 +1,11 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file diagnostics/unittest/test_system/internal_code_guard.hpp
  * @brief [LEVEL: pre-alpha] the macros @ref
@@ -36,7 +44,7 @@
  *   DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
  * }
  *
- * $Id: internal_code_guard.hpp,v 1.8 2003/05/22 14:39:56 christian Exp $
+ * $Id: internal_code_guard.hpp,v 1.9 2005/06/10 13:39:57 schallha Exp $
  * 
  * @author Christian Schallhart
  */

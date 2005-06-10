@@ -1,10 +1,18 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file diagnostics/unittest/test_system/test_logger_wrapper.hpp
  *
  * @brief [LEVEL: alpha] @ref
  * diagnostics::unittest::Test_Logger_Wrapper Class
  *
- * $Id: test_logger_wrapper.hpp,v 1.2 2003/07/28 19:28:57 christian Exp $
+ * $Id: test_logger_wrapper.hpp,v 1.3 2005/06/10 13:39:57 schallha Exp $
  * 
  * @author Christian Schallhart
  */

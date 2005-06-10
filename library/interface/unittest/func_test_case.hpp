@@ -1,10 +1,18 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file diagnostics/unittest/func_test_case.hpp 
  *
  * @brief [LEVEL: alpha] diagnostics::unittest::Func_Test_Case class and @ref
  * diagnostics::unittest::create_func_test_case builder.
  *
- * $Id: func_test_case.hpp,v 1.11 2003/07/28 19:28:55 christian Exp $
+ * $Id: func_test_case.hpp,v 1.12 2005/06/10 13:39:57 schallha Exp $
  * 
  * @author Christian Schallhart
  */

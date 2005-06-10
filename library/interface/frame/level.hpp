@@ -1,9 +1,17 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file diagnostics/frame/level.hpp
  *
  * @brief [LEVEL: alpha] definition of the diagnostic levels: @ref diagnostics::Level_t
  *
- * $Id: level.hpp,v 1.13 2003/07/28 19:28:48 christian Exp $
+ * $Id: level.hpp,v 1.14 2005/06/10 13:39:58 schallha Exp $
  *
  * @author Christian Schallhart
  *

@@ -1,8 +1,16 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file diagnostics/unittest/testing_namespaces.hpp
  * @brief [LEVEL: alpha] the namespaces for test code
  *
- * $Id: testing_namespaces.hpp,v 1.2 2003/04/27 13:23:20 christian Exp $
+ * $Id: testing_namespaces.hpp,v 1.3 2005/06/10 13:39:57 schallha Exp $
  * 
  * @author Christian Schallhart
  */

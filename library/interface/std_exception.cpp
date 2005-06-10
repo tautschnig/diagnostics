@@ -1,7 +1,15 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file "library/interface/std_exception.cpp"
  *
- * $Id: std_exception.cpp,v 1.4 2003/08/03 18:56:14 christian Exp $
+ * $Id: std_exception.cpp,v 1.5 2005/06/10 13:39:58 schallha Exp $
  *
  * @author Christian Schallhart
  *

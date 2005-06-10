@@ -1,3 +1,11 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 #ifndef DIAGNOSTICS__SOURCE__UTIL__RECORD_VECTORS_TS_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__SOURCE__UTIL__RECORD_VECTORS_TS_HPP__INCLUDE_GUARD
 

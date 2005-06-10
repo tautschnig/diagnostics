@@ -1,7 +1,15 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file diagnostics/marcos/exceptionless_block_annotation.hpp
  *
- * $Id: exceptionless_block_annotation.hpp,v 1.7 2003/07/28 19:28:50 christian Exp $
+ * $Id: exceptionless_block_annotation.hpp,v 1.8 2005/06/10 13:39:57 schallha Exp $
  *
  * @author Christian Schallhart
  *

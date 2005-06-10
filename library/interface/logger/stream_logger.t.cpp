@@ -1,9 +1,17 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file "library/interface/logger/stream_logger.t.cpp"
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Stream_Logger
  *
- * $Id: stream_logger.t.cpp,v 1.6 2003/07/28 19:28:49 christian Exp $
+ * $Id: stream_logger.t.cpp,v 1.7 2005/06/10 13:39:57 schallha Exp $
  *
  * @author Christian Schallhart
  */

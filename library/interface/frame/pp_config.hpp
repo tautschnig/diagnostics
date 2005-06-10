@@ -1,7 +1,15 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file diagnostics/frame/pp_config.hpp
  *
- * $Id: pp_config.hpp,v 1.1 2003/05/16 12:09:51 christian Exp $
+ * $Id: pp_config.hpp,v 1.2 2005/06/10 13:39:57 schallha Exp $
  *
  * @author Christian Schallhart
  *

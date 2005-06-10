@@ -1,3 +1,11 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 #ifndef DIAGNOSTICS__LIBRARY__SOURCE__UTIL__DUMP_TEST_SUITE_TS_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__LIBRARY__SOURCE__UTIL__DUMP_TEST_SUITE_TS_HPP__INCLUDE_GUARD
 

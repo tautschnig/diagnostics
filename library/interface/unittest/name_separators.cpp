@@ -1,3 +1,11 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file library/interface/unittest/name_separators.cpp 
  *
@@ -6,7 +14,7 @@
  * diagnostics::unittest::path_adheres_convention, and @ref
  * diagnostics::unittest::mask_adheres_convention
  *
- * $Id: name_separators.cpp,v 1.3 2003/07/28 19:28:55 christian Exp $
+ * $Id: name_separators.cpp,v 1.4 2005/06/10 13:39:57 schallha Exp $
  * 
  * @author Christian Schallhart
  */

@@ -1,10 +1,18 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
 /**
  * @file library/interface/unittest/test_system/mutexed_test_data.cpp
  *
  * @brief [LEVEL: alpha] implementation of @ref
  * diagnostics::unittest::Mutexed_Test_Data class
  *
- * $Id: mutexed_test_data.cpp,v 1.3 2003/07/28 19:28:57 christian Exp $
+ * $Id: mutexed_test_data.cpp,v 1.4 2005/06/10 13:39:57 schallha Exp $
  * 
  * @author Christian Schallhart
  */
