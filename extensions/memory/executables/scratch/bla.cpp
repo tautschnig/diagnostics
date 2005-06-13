@@ -13,6 +13,7 @@
 #include <diagnostics/macros/test_front_end.hpp>
 
 #include <iostream>
+#include <vector>
 
 #include "library/source/to_string.hpp"
 
@@ -113,6 +114,28 @@ int main()
     TEST_MEMORY_BALANCE_EXIT;
     TEST_MEMORY_LOG_EXIT;
 
+
+
+    TEST_MEMORY_LOG_ENTER;
+    TEST_MEMORY_BALANCE_ENTER;
+
+	::std::vector<int> v;
+	
+	for(int i=0;i<1000;++i)
+		v.push_back(i);
+	
+    TEST_MEMORY_BALANCE_EXIT;
+    TEST_MEMORY_LOG_EXIT;
+
+
+    TEST_MEMORY_BALANCE_ENTER;
+
+	::std::vector<int> v;
+	
+	for(int i=0;i<1000;++i)
+		v.push_back(i);
+	
+    TEST_MEMORY_BALANCE_EXIT;
 
 
     
