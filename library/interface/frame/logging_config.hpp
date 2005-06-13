@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] The @ref diagnostics::Logging_Config facade
  *
- * $Id: logging_config.hpp,v 1.11 2005/06/10 13:39:58 schallha Exp $
+ * $Id: logging_config.hpp,v 1.12 2005/06/13 13:10:58 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -67,6 +67,8 @@ public:
      * The @a logger receives a @ref TYPE_LOG_OPEN message
      * immediately. If an exception occurs, @a logger is not
      * registered. However, the message might be sent already.
+	 *
+	 * @todo missing pre/post clauses. What happens if already registered?
      *
      * @throw Logging_Config_Exception 
      * @arg if @a logger is already registered, 
@@ -88,6 +90,8 @@ public:
      * originates from final log message, then the @a logger is
      * already unregistered.
      *
+	 * @todo missing pre/post clauses. What happens if not already registered?
+	 *
      * @throw Logging_Config_Exception 
      * @arg if @a logger is not registered, 
      * @arg if @a logger equals NULL, 
