@@ -1,0 +1,52 @@
+
+---------------------------
+M1 get rid of old makefiles
+---------------------------
+
+M1-1 use Uwe's build environmet
+
+M1-2 merge interface and source trees
+
+M1-3 get ready: build and install
+
+
+
+----------------------------------
+M4 design framework for extensions
+----------------------------------
+
+M4-1 decide where to place extensions for diagnostics
+         - use stack analyzer and memory analyzer as guiding examples
+
+M4-2 each extension should be in its own build environment
+
+
+
+------------------------
+M3 check memory analyzer
+------------------------
+
+M3-1 add unittests for memory analysis
+     and replace the hacked code by something sane
+
+M3-2 integrate memory analyzer into the overall frame
+
+
+
+---------------------
+M2 add stack analyzer
+---------------------
+
+M2-1 add a logger which maintains a stack
+         - singleton
+         - must be registered manually (because that is the 
+             only way for set_initial_loggers and we do not 
+             wish to break the style)
+         - singleton -> provide access to internal stack
+                          (event-wise and as string)
+
+M2-2 provide macros for dumping the stack
+
+
+
+
