@@ -5,7 +5,7 @@
 #
 ################################################################################
 
-ENV_LIB_ROOT=../../../../env
+ENV_LIB_ROOT=../../../env
 
 include $(ENV_LIB_ROOT)/makefiles/framework/Makefile.preludium
 
