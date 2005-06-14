@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::unittest::Test_Suite_Traversal middle-class
  *
- * $Id: test_suite_traversal.cpp,v 1.7 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_suite_traversal.cpp,v 1.8 2005/06/14 18:59:51 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -36,8 +36,8 @@ Test_Suite_Traversal::~Test_Suite_Traversal()
 }
 
 void Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
-				    ::std::string const & mask,
-				    Level_t const level)
+									::std::string const & mask,
+									Level_t const level)
 {
     if(!mask_adheres_convention(mask))
 	throw Test_System_Exception("Invalid mask '" + mask + "'");
@@ -63,75 +63,75 @@ void Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
     Path_t path;
     enter_hook(test_suite,mask,level);
     try {
-	traverse(test_suite,mask,path,level);
+		p_traverse(test_suite,mask,path,level);
     } catch(...) {
-	exit_hook(test_suite,mask,level,true);
-	throw;
+		exit_hook(test_suite,mask,level,true);
+		throw;
     }
     exit_hook(test_suite,mask,level,false);
 }
 
 
-void Test_Suite_Traversal::traverse(Test_Suite const & test_suite,
-				    ::std::string mask,
-				    Path_t & path,
-				    Level_t const level)
+void Test_Suite_Traversal::p_traverse(Test_Suite const & test_suite,
+									  ::std::string mask,
+									  Path_t & path,
+									  Level_t const level)
 {
     if(test_suite.name().size()!=0) {
-	// test_suite has a name
-	if(mask.find(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
-		     DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK)==0) {
-	    // there is an asterisk for this level
-	    if(mask.size()!=sizeof(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
-				   DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK)-1) {
-		// asterisk is only for this level -- mask has to change
-		mask.erase(0,sizeof(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
-				    DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK)-1);
-	    }
-	}
-	else {
-	    // there is not asterisk for this level
-	    ::std::string const prefix(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR+test_suite.name());
-	    if(mask.find(prefix)==0) {
-		// the name of the suite is matched
-		mask.erase(0,prefix.size());
-	    }
-	    else return;
-	}
+		// test_suite has a name
+		if(mask.find(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
+					 DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK)==0) {
+			// there is an asterisk for this level
+			if(mask.size()!=sizeof(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
+								   DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK)-1) {
+				// asterisk is only for this level -- mask has to change
+				mask.erase(0,sizeof(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
+									DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK)-1);
+			}
+		}
+		else {
+			// there is not asterisk for this level
+			::std::string const prefix(DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR+test_suite.name());
+			if(mask.find(prefix)==0) {
+				// the name of the suite is matched
+				mask.erase(0,prefix.size());
+			}
+			else return;
+		}
     }
     
 
     visit_hook(test_suite,path,level);
     path.push_back(test_suite.name());
     {
-	Test_Suite::Test_Cases_t::const_iterator current(test_suite.test_cases().begin());
-	Test_Suite::Test_Cases_t::const_iterator const end(test_suite.test_cases().end());
-	for(;current!=end;++current) traverse(**current,mask,path,level);
+		Test_Suite::Test_Cases_t::const_iterator current(test_suite.test_cases().begin());
+		Test_Suite::Test_Cases_t::const_iterator const end(test_suite.test_cases().end());
+		for(;current!=end;++current) p_traverse(**current,mask,path,level);
     }
-
+	
     {
-	Test_Suite::Test_Suites_t::const_iterator current(test_suite.test_suites().begin());
-	Test_Suite::Test_Suites_t::const_iterator const end(test_suite.test_suites().end());
-	for(;current!=end;++current) traverse(**current,mask,path,level);
+		Test_Suite::Test_Suites_t::const_iterator current(test_suite.test_suites().begin());
+		Test_Suite::Test_Suites_t::const_iterator const end(test_suite.test_suites().end());
+		for(;current!=end;++current) p_traverse(**current,mask,path,level);
     }
     path.pop_back();
     leave_hook(test_suite,path,level);
 }
 
 
-void Test_Suite_Traversal::traverse(Test_Case const & test_case,
-				    ::std::string const & mask,
-				    Path_t const & path,
-				    Level_t const level)
+void Test_Suite_Traversal::p_traverse(Test_Case const & test_case,
+									  ::std::string const & mask,
+									  Path_t const & path,
+									  Level_t const level)
 {
     // order is essential in this test. is_testable_at(LEVEL_TEST) throws!
     if(level!=LEVEL_TEST && !test_case.is_testable_at(level)) return;
-
+	
     // asterisk or name matches
     if(mask==DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR 
-             DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK || 
+	   DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK || 
        mask==DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR+test_case.name())
-	visit_hook(test_case,path,level);
+		visit_hook(test_case,path,level);
 }
 
 
