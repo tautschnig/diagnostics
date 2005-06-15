@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Local_Test_System Class
  *
- * $Id: local_test_system.cpp,v 1.5 2005/06/10 13:39:57 schallha Exp $
+ * $Id: local_test_system.cpp,v 1.6 2005/06/15 21:47:24 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -44,10 +44,10 @@ class Local_Test_System_Implementation
 {
 public:
     Local_Test_System_Implementation(Level_t const build_level,
-				     int const argc,
-				     char const * const * argv,
-				     ::std::string const & default_test_data_file_name,
-				     ::std::string const & default_result_log_file_name);
+									 int const argc,
+									 char const * const * argv,
+									 ::std::string const & default_test_data_file_name,
+									 ::std::string const & default_result_log_file_name);
     
     
     ~Local_Test_System_Implementation();
@@ -63,11 +63,11 @@ private:
     void interactive_loop();
 
     void run(::std::string const & mask,
-	     Level_t const level,
-	     bool const duplicate_cout);
+			 Level_t const level,
+			 bool const duplicate_cout);
     void list(::std::string const & mask,
-	      Level_t const level,
-	      ::std::ostream & stream);
+			  Level_t const level,
+			  ::std::ostream & stream);
 
 private:
     Level_t m_build_level;
@@ -87,10 +87,10 @@ private:
 
 Local_Test_System_Implementation::
 Local_Test_System_Implementation(Level_t const build_level,
-				 int const argc,
-				 char const * const * argv,
-				 ::std::string const & default_test_data_file_name,
-				 ::std::string const & default_result_log_file_name)
+								 int const argc,
+								 char const * const * argv,
+								 ::std::string const & default_test_data_file_name,
+								 ::std::string const & default_result_log_file_name)
     : m_build_level(build_level),
       m_test_suite(""),
       m_test_data_file_name(default_test_data_file_name),
@@ -104,12 +104,12 @@ Local_Test_System_Implementation(Level_t const build_level,
     
     // loading test_data
     try {
-	m_test_data_source.load(m_test_data_file_name);
+		m_test_data_source.load(m_test_data_file_name);
     }
     catch(Test_System_Exception & e){
-	::std::ifstream s(m_test_data_file_name.c_str());
-	if(s.good()) throw;
-	m_test_data_source.init(m_test_data_file_name);
+		::std::ifstream s(m_test_data_file_name.c_str());
+		if(s.good()) throw;
+		m_test_data_source.init(m_test_data_file_name);
     }
     
 
@@ -136,8 +136,8 @@ void Local_Test_System_Implementation::add(Test_Case * const test_case)
 
 
 void Local_Test_System_Implementation::run(::std::string const & mask,
-					   Level_t const level,
-					   bool const duplicate_cout)
+										   Level_t const level,
+										   bool const duplicate_cout)
 {
     typedef Run_Test_Suite_Traversal::Test_Run_Results_t Results_t;
     Results_t results;
@@ -166,11 +166,11 @@ void Local_Test_System_Implementation::run(::std::string const & mask,
     Results_t::const_iterator current(results.begin());
     Results_t::const_iterator const end(results.end());
     for(;current!=end;++current){
-	m_result_log_stream << **current;
-	if(duplicate_cout) ::std::cout << **current;
-	if((*current)->invalidation_count()!=0) ++invalid_test_case_count;
-	else if((*current)->failure_count()!=0) ++failed_test_case_count;
-	delete *current;
+		m_result_log_stream << **current;
+		if(duplicate_cout) ::std::cout << **current;
+		if((*current)->invalidation_count()!=0) ++invalid_test_case_count;
+		else if((*current)->failure_count()!=0) ++failed_test_case_count;
+		delete *current;
     } 
 
     
@@ -200,18 +200,18 @@ void Local_Test_System_Implementation::run(::std::string const & mask,
 }
 
 void Local_Test_System_Implementation::list(::std::string const & mask,
-					    Level_t const level,
-					    ::std::ostream & stream)
+											Level_t const level,
+											::std::ostream & stream)
 {
     typedef List_Test_Suite_Traversal::Test_List_Results_t Results_t;
     Results_t results;
 
     stream << "\n********************************************************************************\n" 
-	   << "List with mask " 
-	   << mask 
-	   << " and level "
-	   << level_to_string(level) 
-	   << "\n--------------------------------------------------------------------------------\n";
+		   << "List with mask " 
+		   << mask 
+		   << " and level "
+		   << level_to_string(level) 
+		   << "\n--------------------------------------------------------------------------------\n";
     
     List_Test_Suite_Traversal traversal(results);
     traversal.traverse(m_test_suite,mask,level);
@@ -219,14 +219,14 @@ void Local_Test_System_Implementation::list(::std::string const & mask,
     Results_t::const_iterator current(results.begin());
     Results_t::const_iterator const end(results.end());
     for(;current!=end;++current) {
-	stream << **current << '\n';
-	delete *current;
+		stream << **current << '\n';
+		delete *current;
     }
     
     
     stream << "--------------------------------------------------------------------------------\n" 
-	   << "TOTAL         " << results.size() 
-	   << "\n********************************************************************************" << ::std::endl;
+		   << "TOTAL         " << results.size() 
+		   << "\n********************************************************************************" << ::std::endl;
 }
 
 
@@ -235,56 +235,57 @@ void Local_Test_System_Implementation::loop()
     using ::diagnostics::internal::from_string;
 
     if(m_argc==1) 
-	interactive_loop();
+		interactive_loop();
     else {
-	// argc>1
-	if(!::std::strcmp(m_argv[1],"list")){
-	    if(m_argc==4) 
-		list(m_argv[2],static_cast<Level_t>(from_string<int>(m_argv[3])),m_result_log_stream);
-	    else 
-		throw Test_System_Exception("list requires <mask> <level>");
-	}
-	else if(!::std::strcmp(m_argv[1],"run")){
-	    if(m_argc==3)
-		run(m_argv[2],m_build_level,false);
-	    else 
-		throw Test_System_Exception("run requires <mask>");
-	}
-	else throw Test_System_Exception(::std::string("unkown command: ")+m_argv[1]);
+		// argc>1
+		if(!::std::strcmp(m_argv[1],"list")){
+			if(m_argc==4) 
+				list(m_argv[2],static_cast<Level_t>(from_string<int>(m_argv[3])),m_result_log_stream);
+			else 
+				throw Test_System_Exception("list requires <mask> <level>");
+		}
+		else if(!::std::strcmp(m_argv[1],"run")){
+			if(m_argc==4)
+				run(m_argv[2],static_cast<Level_t>(from_string<int>(m_argv[3])),false);
+			else 
+				throw Test_System_Exception("run requires <mask> <level>");
+		}
+		else throw Test_System_Exception(::std::string("unkown command: ")+m_argv[1]);
     }
 }
 
 void Local_Test_System_Implementation::interactive_loop()
 {
     ::std::cout << "Test Data is taken from: " << m_test_data_file_name 
-		<< "\nResults are written to: " <<  m_result_log_file_name
-		<< ::std::endl;
+				<< "\nResults are written to: " <<  m_result_log_file_name
+				<< ::std::endl;
 
     for(;;) {
-	::std::string command;
-	::std::string mask;
-	int level;
-	::std::cout << "> ";
-	::std::cin >> command;
+		::std::string command;
+		::std::string mask;
+		int level;
+		::std::cout << "> ";
+		::std::cin >> command;
 	
-	if(command=="run") {
-	    ::std::cin >> mask;
-	    run(mask,m_build_level,true);
-	}
-	else if(command=="list") {
-	    ::std::cin >> mask;
-	    ::std::cin >> level;
-	    list(mask,static_cast<Level_t>(level),m_result_log_stream);
-	    list(mask,static_cast<Level_t>(level), ::std::cout);
-	}
-	else if(command=="quit")
-	    break;
-	else {
-	    ::std::cout << "Commands: " << ::std::endl 
-			<< "run <mask> <level>" << ::std::endl
-			<< "list <mask> <level>" << ::std::endl
-			<< "quit" << ::std::endl;
-	}
+		if(command=="run") {
+			::std::cin >> mask;
+			::std::cin >> level;
+			run(mask,static_cast<Level_t>(level),true);
+		}
+		else if(command=="list") {
+			::std::cin >> mask;
+			::std::cin >> level;
+			list(mask,static_cast<Level_t>(level),m_result_log_stream);
+			list(mask,static_cast<Level_t>(level), ::std::cout);
+		}
+		else if(command=="quit")
+			break;
+		else {
+			::std::cout << "Commands: " << ::std::endl 
+						<< "run <mask> <level>" << ::std::endl
+						<< "list <mask> <level>" << ::std::endl
+						<< "quit" << ::std::endl;
+		}
     }
 }
 
@@ -292,15 +293,15 @@ void Local_Test_System_Implementation::interactive_loop()
 ////////////////////////////////////////////////////////////////////////////////
 
 Local_Test_System::Local_Test_System(Level_t const build_level,
-				     int const argc,
-				     char const * const * argv,
-				     ::std::string const & default_test_data_file_name,
-				     ::std::string const & default_result_log_file_name) 
+									 int const argc,
+									 char const * const * argv,
+									 ::std::string const & default_test_data_file_name,
+									 ::std::string const & default_result_log_file_name) 
     : m_impl(new Local_Test_System_Implementation(build_level,
-						  argc,
-						  argv,
-						  default_test_data_file_name,
-						  default_result_log_file_name))
+												  argc,
+												  argv,
+												  default_test_data_file_name,
+												  default_result_log_file_name))
 {
 }
 
