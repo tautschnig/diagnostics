@@ -12,7 +12,7 @@
  * @brief [LEVEL: pre-alpha] Implementation @ref
  * diagnostics::unittest::Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.cpp,v 1.18 2005/06/10 13:39:57 schallha Exp $
+ * $Id: run_test_suite_traversal.cpp,v 1.19 2005/06/15 21:48:28 schallha Exp $
  * 
  * @author Christian Schallhart
  *
@@ -89,17 +89,17 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
     for(;current!=end;++current) test_case_path+= (*current) + DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR;
     test_case_path+=test_case.name();
     ::std::string const test_data_filter(test_case_path+DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR);
-
+	
     Filter_Test_Data filter_test_data;
     filter_test_data.attach(test_data_filter,&m_test_data);
     Mutexed_Test_Data test_data;
     test_data.attach(&filter_test_data);
-
+	
     // determining the target_level, i.e., the lowest testable level.
     Level_t target_level(LEVEL_AUDIT);
     if(test_case.is_testable_at(LEVEL_DEBUG)) target_level=LEVEL_DEBUG;
     if(test_case.is_testable_at(LEVEL_PROD)) target_level=LEVEL_PROD;
-
+	
     // creating the logger, storing it and placing it in the
     // Current_Test_Logger and registering it
     Test_Logger internal_logger(m_build_level,target_level,m_results);
@@ -107,40 +107,40 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
     logger.attach(&internal_logger);
     internal::Current_Test_Logger::set_logger(&logger);
     Logging_Config::register_logger(&logger);
-
+	
     DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"case=\""+test_case_path+"\"");
     try {
-	test_case.run(test_data);
+		test_case.run(test_data);
     }
     catch(Test_System_Exception & e){
-	DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_EXIT,0,"case=\""+test_case_path+"\"");
-	Logging_Config::unregister_logger(&logger);
-	internal::Current_Test_Logger::set_logger(NULL);
-	throw; // ok, that's our problem -- handled at a higher level
+		DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_EXIT,0,"case=\""+test_case_path+"\"");
+		Logging_Config::unregister_logger(&logger);
+		internal::Current_Test_Logger::set_logger(NULL);
+		throw; // ok, that's our problem -- handled at a higher level
     }
     catch(Exception & e) {
-	// It is an error to end a test case with an exception. 
-	// We know the type, we report.
-	DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
-			     "case=\"" + test_case_path
-			     + " excep.name=\"" + e.name()
-			     + " excep.what=\"" + e.what()
-			     + "\"");
+		// It is an error to end a test case with an exception. 
+		// We know the type, we report.
+		DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
+							 "case=\"" + test_case_path
+							 + " excep.name=\"" + e.name()
+							 + " excep.what=\"" + e.what()
+							 + "\"");
     }
     catch(::std::exception & e) {
-	// It is an error to end a test case with an exception. 
-	// We know the type, we report.
-	DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
-			     "case=\"" + test_case_path
-			     + " ::std::exception"
-			     + " excep.what=\"" + e.what()
-			     + "\"");
+		// It is an error to end a test case with an exception. 
+		// We know the type, we report.
+		DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
+							 "case=\"" + test_case_path
+							 + " ::std::exception"
+							 + " excep.what=\"" + e.what()
+							 + "\"");
     }
     catch(...){
-	// It is an error to end a test case with an exception.
-	// However, it some custom exception, we do not know about.
-	DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
-			     "case=\"" + test_case_path+"\"");
+		// It is an error to end a test case with an exception.
+		// However, it some custom exception, we do not know about.
+		DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
+							 "case=\"" + test_case_path+"\"");
     }
     DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_EXIT,0,test_case_path);
     Logging_Config::unregister_logger(&logger);
