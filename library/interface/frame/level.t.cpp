@@ -10,7 +10,7 @@
  * @file library/interface/frame/level.t.cpp
  * @brief [LEVEL: alpha] testing level.hpp
  *
- * $Id: level.t.cpp,v 1.7 2005/06/10 13:39:58 schallha Exp $
+ * $Id: level.t.cpp,v 1.8 2005/06/15 21:42:30 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -33,7 +33,7 @@ void test_level_to_string(Test_Data & test_data)
 {
     ::std::ostringstream stream;
     for(int i=0;i<=LEVEL_MAX+1;++i)
-	stream << level_to_string(static_cast<Level_t>(i)) << ::std::endl;
+		stream << level_to_string(static_cast<Level_t>(i)) << ::std::endl;
     TEST_ASSERT(Test_Exception,test_data.compare("all conversions",stream.str()));
 }
 
