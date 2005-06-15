@@ -10,7 +10,7 @@
  * @file "library/interface/logger/file_logger.t.cpp"
  * @brief [LEVEL: alpha] testing @ref diagnostics::File_Logger
  *
- * $Id: file_logger.t.cpp,v 1.8 2005/06/10 13:39:57 schallha Exp $
+ * $Id: file_logger.t.cpp,v 1.9 2005/06/15 21:43:17 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -64,73 +64,73 @@ void all_methods(Test_Data & data)
 
     // write 
     {
-	// construct with overwrite to ensure independence
-	File_Logger logger(TEST_FILENAME, ::std::ios::out);
+		// construct with overwrite to ensure independence
+		File_Logger logger(TEST_FILENAME, ::std::ios::out);
 	
-	// log two records
-	logger.log(r1);
-	logger.log(r2);
+		// log two records
+		logger.log(r1);
+		logger.log(r2);
 	
-	// close
-	logger.close();
+		// close
+		logger.close();
     }
     
     // read
     {
-	::std::ifstream logfile(TEST_FILENAME);
-	// the file exists
-	TEST_ASSERT(Test_Exception,logfile.good());
+		::std::ifstream logfile(TEST_FILENAME);
+		// the file exists
+		TEST_ASSERT(Test_Exception,logfile.good());
 	
-	// the first line is the first record
-	logfile.getline(buffer,BUFFER_SIZE);
-	TEST_ASSERT(Test_Exception,buffer==to_string(r1));
+		// the first line is the first record
+		logfile.getline(buffer,BUFFER_SIZE);
+		TEST_ASSERT(Test_Exception,buffer==to_string(r1));
 	
-	// the second line is the second record
-	logfile.getline(buffer,BUFFER_SIZE);
-	TEST_ASSERT(Test_Exception,buffer==to_string(r2));
+		// the second line is the second record
+		logfile.getline(buffer,BUFFER_SIZE);
+		TEST_ASSERT(Test_Exception,buffer==to_string(r2));
 
-	// check for eof
-	logfile.get();
-	TEST_ASSERT(Test_Exception,logfile.eof());
+		// check for eof
+		logfile.get();
+		TEST_ASSERT(Test_Exception,logfile.eof());
     }
     
     // append
     {
-	File_Logger logger(TEST_FILENAME);
+		File_Logger logger(TEST_FILENAME);
 	
-	// log two records
-	logger.log(r1);
-	logger.log(r2);
+		// log two records
+		logger.log(r1);
+		logger.log(r2);
 	
-	// close
-	logger.close();
+		// close
+		logger.close();
     }
 
     // read
     {
-	::std::ifstream logfile(TEST_FILENAME);
-	// the file exists
-	TEST_ASSERT(Test_Exception,logfile.good());
+		::std::ifstream logfile(TEST_FILENAME);
+		// the file exists
+		TEST_ASSERT(Test_Exception,logfile.good());
 	
-	// the first line is the first record
-	logfile.getline(buffer,BUFFER_SIZE);
-	TEST_ASSERT(Test_Exception,buffer==to_string(r1));
+		// the first line is the first record
+		logfile.getline(buffer,BUFFER_SIZE);
+		TEST_ASSERT(Test_Exception,buffer==to_string(r1));
 	
-	// the second line is the second record
-	logfile.getline(buffer,BUFFER_SIZE);
-	TEST_ASSERT(Test_Exception,buffer==to_string(r2));
+		// the second line is the second record
+		logfile.getline(buffer,BUFFER_SIZE);
+		TEST_ASSERT(Test_Exception,buffer==to_string(r2));
 
-	// the third line is the first record
-	logfile.getline(buffer,BUFFER_SIZE);
-	TEST_ASSERT(Test_Exception,buffer==to_string(r1));
+		// the third line is the first record
+		logfile.getline(buffer,BUFFER_SIZE);
+		TEST_ASSERT(Test_Exception,buffer==to_string(r1));
 	
-	// the fourth line is the second record
-	logfile.getline(buffer,BUFFER_SIZE);
-	TEST_ASSERT(Test_Exception,buffer==to_string(r2));
+		// the fourth line is the second record
+		logfile.getline(buffer,BUFFER_SIZE);
+		TEST_ASSERT(Test_Exception,buffer==to_string(r2));
 
-	// check for eof
-	logfile.get();
-	TEST_ASSERT(Test_Exception,logfile.eof());
+		// check for eof
+		logfile.get();
+		TEST_ASSERT(Test_Exception,logfile.eof());
     }
     
 
@@ -149,10 +149,10 @@ void log_1024_1024(Test_Data & data)
     RECORD_1;
     
     {
-	File_Logger logger(TEST_FILENAME, ::std::ios::out);
+		File_Logger logger(TEST_FILENAME, ::std::ios::out);
 	
-	for(int i=0;i<1024*1024;++i) logger.log(r1);
-	logger.close();
+		for(int i=0;i<1024*1024;++i) logger.log(r1);
+		logger.close();
     }
     // clean up
     File_Logger logger(TEST_FILENAME, ::std::ios::out);
