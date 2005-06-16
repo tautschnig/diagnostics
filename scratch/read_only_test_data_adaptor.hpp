@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Read_Only_Test_Data_Adaptor class
  *
- * $Id: read_only_test_data_adaptor.hpp,v 1.7 2005/06/10 13:39:57 schallha Exp $
+ * $Id: read_only_test_data_adaptor.hpp,v 1.1 2005/06/16 19:12:38 schallha Exp $
  * 
  * @author Christian Schallhart
  */

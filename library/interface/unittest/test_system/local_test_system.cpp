@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Local_Test_System Class
  *
- * $Id: local_test_system.cpp,v 1.8 2005/06/16 18:59:41 schallha Exp $
+ * $Id: local_test_system.cpp,v 1.9 2005/06/16 19:12:38 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -198,6 +198,7 @@ void Local_Test_System_Implementation::run()
     if(m_argc==1) 
 		interactive_run();
     else {
+		m_test_interface.interactive(false);
 		// argc>1
 		if(!::std::strcmp(m_argv[1],"list")){
 			if(m_argc==4) 
@@ -228,7 +229,12 @@ void Local_Test_System_Implementation::interactive_run()
 		::std::cout << "> ";
 		::std::cin >> command;
 	
-		if(command=="run") {
+		if(command=="interactive") {
+			bool value;
+			::std::cin >> value;
+			m_test_interface.interactive(value);
+		}
+		else if(command=="run") {
 			::std::cin >> mask;
 			::std::cin >> level;
 			p_run(mask,static_cast<Level_t>(level));
@@ -244,6 +250,7 @@ void Local_Test_System_Implementation::interactive_run()
 			::std::cout << "Commands: " << ::std::endl 
 						<< "run <mask> <level>" << ::std::endl
 						<< "list <mask> <level>" << ::std::endl
+						<< "interactive <bool>" << ::std::endl
 						<< "quit" << ::std::endl;
 		}
     }
