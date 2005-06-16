@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Local_Test_System_Backend
  *
- * $Id: local_test_system_backend.cpp,v 1.10 2005/06/10 13:39:57 schallha Exp $
+ * $Id: local_test_system_backend.cpp,v 1.11 2005/06/16 18:43:02 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -54,15 +54,15 @@ int Local_Test_System_Backend::main(int const argc,char const * const * const ar
 
 	} 
     catch(::diagnostics::Exception & e) { 
-	DIAGNOSTICS_PANIC_LOG(::std::string("excep.name=\"")+e.name()+"\" execp.what=\""+e.what()+"\"");
-	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,0,
-			     ::std::string("excep.name=\"")+e.name()+"\" execp.what=\""+e.what()+"\"");
-	result=-1;
+		DIAGNOSTICS_PANIC_LOG(::std::string("excep.name=\"")+e.name()+"\" execp.what=\""+e.what()+"\"");
+		DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,0,
+							 ::std::string("excep.name=\"")+e.name()+"\" execp.what=\""+e.what()+"\"");
+		result=-1;
     }
     catch(...) { 
-	DIAGNOSTICS_PANIC_LOG("Unknown Exception");
-	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,0,"");
-	result=-1;
+		DIAGNOSTICS_PANIC_LOG("Unknown Exception");
+		DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,0,"");
+		result=-1;
     }
     return result; 
 }
