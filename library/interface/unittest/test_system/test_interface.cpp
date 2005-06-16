@@ -1,0 +1,32 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
+/**
+ * @file library/interface/unittest/test_interface.cpp
+ *
+ * @brief [LEVEL: init] Implementation of @ref diagnostics::unittest::Test_Interface
+ *
+ * $Id: test_interface.cpp,v 1.1 2005/06/16 18:42:46 schallha Exp $
+ * 
+ * @author Christian Schallhart
+ */
+
+#include <diagnostics/unittest/test_system/test_interface.hpp>
+
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+
+Test_Interface::~Test_Interface()
+{
+}
+
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+
+

@@ -10,7 +10,7 @@
  * @file diagnostics/unittest/local_test_system.hpp
  * @brief [LEVEL: alpha] Local_Test_System Class
  *
- * $Id: local_test_system.hpp,v 1.3 2005/06/10 13:39:57 schallha Exp $
+ * $Id: local_test_system.hpp,v 1.4 2005/06/16 18:42:46 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -30,7 +30,7 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
-// used in the implementation by reference
+// used in the interface by reference
 class Local_Test_System_Implementation;
 
 /**
@@ -74,10 +74,10 @@ public:
      * @throw Test_System_Exception
      */
     Local_Test_System(Level_t const build_level,
-		      int const argc,
-		      char const * const * argv,
-		      ::std::string const & default_test_data_file_name,
-		      ::std::string const & default_result_log_file_name);
+					  int const argc,
+					  char const * const * argv,
+					  ::std::string const & default_test_data_file_name,
+					  ::std::string const & default_result_log_file_name);
     
     /**
      * @brief releases the files.... and writes them back
