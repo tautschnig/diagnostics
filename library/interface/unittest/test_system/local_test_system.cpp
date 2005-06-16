@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Local_Test_System Class
  *
- * $Id: local_test_system.cpp,v 1.11 2005/06/16 19:17:30 schallha Exp $
+ * $Id: local_test_system.cpp,v 1.12 2005/06/16 19:22:55 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -220,7 +220,7 @@ void Local_Test_System_Implementation::interactive_run()
 				<< "\nResults are written to: " <<  m_result_log_file_name
 				<< ::std::endl;
 
-    for(;;) {
+    for(;;) try {
 		::std::string command;
 		::std::string mask;
 		int level;
@@ -252,6 +252,9 @@ void Local_Test_System_Implementation::interactive_run()
 						<< "quit" << ::std::endl;
 		}
     }
+	catch(Test_System_Exception & e) {
+		::std::cout << "An Test_System_Exception occured: " << e.what() << '\n' << ::std::endl;
+	}
 }
 
 
