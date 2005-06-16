@@ -12,7 +12,7 @@
  * @brief [LEVEL: init] implementation of @ref
  * diagnostics::unittest::Stream_Test_Interface class
  *
- * $Id: stream_test_interface.cpp,v 1.1 2005/06/16 18:42:46 schallha Exp $
+ * $Id: stream_test_interface.cpp,v 1.2 2005/06/16 18:59:41 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -38,13 +38,27 @@ Stream_Test_Interface::Stream_Test_Interface(::std::istream & input,
 										   ::std::ostream & log) 
 	: m_input(input),
 	  m_output(output),
-	  m_log(log)
+	  m_log(log),
+	  m_interactive(true)
 {
 }
+
+bool Stream_Test_Interface::is_interactive() const
+{
+	return m_interactive;
+}
+
+void Stream_Test_Interface::interactive(bool const val)
+{
+	m_interactive=val;
+}
+
 
 bool Stream_Test_Interface::missing_test_data(::std::string const & id, 
 											 ::std::string & data)
 {
+	if(!m_interactive) return false;
+	
 	/// @todo something more sensible. Allow editing of data
 	m_output << "MISSING ENTRY: ID='" << id << "'" << "proceed ?\n"
 				<< data
@@ -58,6 +72,8 @@ bool Stream_Test_Interface::mismatching_test_data(::std::string const & id,
 									   ::std::string const & data,
 												 ::std::string & new_data)
 {
+	if(!m_interactive) return false;
+
 	m_output << "MISSMATCHING ENTRY: ID='" << id << "'" << "proceed ?\n"
 				<< data
 				<< "\n---------------------------------------------------------\n"

@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] @ref
  * diagnostics::unittest::Stdio_Interactive_Test_Data_Adaptor class
  *
- * $Id: stdio_interactive_test_data_adaptor.hpp,v 1.5 2005/06/10 13:39:57 schallha Exp $
+ * $Id: stdio_interactive_test_data_adaptor.hpp,v 1.1 2005/06/16 18:59:40 schallha Exp $
  * 
  * @author Christian Schallhart
  */

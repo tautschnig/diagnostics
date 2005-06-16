@@ -12,7 +12,7 @@
  * @brief [LEVEL: init] @ref
  * diagnostics::unittest::Stream_Test_Interface class
  *
- * $Id: stream_test_interface.hpp,v 1.1 2005/06/16 18:42:46 schallha Exp $
+ * $Id: stream_test_interface.hpp,v 1.2 2005/06/16 18:59:41 schallha Exp $
  *
  * @todo check file
  * 
@@ -72,7 +72,9 @@ public:
      * @brief @a input is used for user input, @a output is used for
      * reporting to the user, and @a log is used as additional log
      * stream.
-     *
+	 *
+	 * @post is_interactive()=true
+	 *
      * @throw never
      */
     Stream_Test_Interface(::std::istream & input,
@@ -87,6 +89,17 @@ public:
     virtual ~Stream_Test_Interface();
     // @}
 
+
+
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Interactive/Noninteractive mode
+     * @{
+     */
+public:
+	bool is_interactive() const;
+	void interactive(bool const val);
+	// @}
 
 	////////////////////////////////////////////////////////////////////////////////
     /**
@@ -114,6 +127,7 @@ private:
 	::std::istream & m_input;
 	::std::ostream & m_output;
 	::std::ostream & m_log;
+	bool m_interactive;
 	// @}
 };
 
