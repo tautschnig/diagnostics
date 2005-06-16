@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Local_Test_System Class
  *
- * $Id: local_test_system.cpp,v 1.9 2005/06/16 19:12:38 schallha Exp $
+ * $Id: local_test_system.cpp,v 1.10 2005/06/16 19:15:02 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -219,7 +219,7 @@ void Local_Test_System_Implementation::run()
 void Local_Test_System_Implementation::interactive_run()
 {
     ::std::cout << "Test Data is taken from: " << m_test_data_file_name 
-		  //<< "\nResults are written to: " <<  m_result_log_file_name
+				<< "\nResults are written to: " <<  m_result_log_file_name
 				<< ::std::endl;
 
     for(;;) {
