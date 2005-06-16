@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Logging_Config
  *
- * $Id: logging_config.t.cpp,v 1.11 2005/06/16 21:04:35 schallha Exp $
+ * $Id: logging_config.t.cpp,v 1.12 2005/06/16 21:21:00 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -28,7 +28,7 @@
 #include <diagnostics/frame/record.hpp>
 // furthermore used components -- it is circular -- however, the system is testing itself
 #include <diagnostics/logger/file_logger.hpp>
-#include <diagnostics/unittest/test_system/local_test_system.hpp>
+#include <diagnostics/unittest/test_system/stream_test_system.hpp>
 
 // test support
 #include "library/source/util/dummy_logger.ts.hpp"
@@ -180,8 +180,8 @@ DIAGNOSTICS_NAMESPACE_END;
 int main(int argc,char ** argv) 
 try 
    { 
-   ::diagnostics::unittest::Local_Test_System test_system(static_cast< ::diagnostics::Level_t>(DEBUG__LEVEL__), 
-                                                          argc,argv,"test/test.dat","test/result.log"); 
+   ::diagnostics::unittest::Stream_Test_System test_system(static_cast< ::diagnostics::Level_t>(DEBUG__LEVEL__), 
+														   argc,argv,"test/test.dat","test/result.log"); 
    test_system.add(::diagnostics::unittest::build_test_suite()); 
    test_system.run(); 
    return 0; 

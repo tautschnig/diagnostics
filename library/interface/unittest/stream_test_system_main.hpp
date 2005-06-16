@@ -7,7 +7,7 @@
  */
 
 /**
- * @file diagnostics/unittest/local_test_system_backend.hpp
+ * @file diagnostics/unittest/stream_test_system_main.hpp
  *
  * @brief [LEVEL: pre-alpha] Macro to start a @ref
  * diagnostics::unittest::Local_Test_System and to initialize the @ref
@@ -19,12 +19,12 @@
  * wrapers. If they do so, they can use another configuration for
  * their testing while providing complilte-time independence.
  *
- * $Id: local_test_system_backend.hpp,v 1.11 2005/06/16 21:04:35 schallha Exp $
+ * $Id: stream_test_system_main.hpp,v 1.1 2005/06/16 21:20:58 schallha Exp $
  * 
  * @author Christian Schallhart
  */
-#ifndef DIAGNOSTICS__UNITTEST__LOCAL_TEST_SYSTEM_BACKEND_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__UNITTEST__LOCAL_TEST_SYSTEM_BACKEND_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__UNITTEST__STREAM_TEST_SYSTEM_MAIN_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UNITTEST__STREAM_TEST_SYSTEM_MAIN_HPP__INCLUDE_GUARD
 
 #include <diagnostics/unittest/namespace.hpp>
 
@@ -35,7 +35,7 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
 /**
- * @class Local_Test_System_Backend
+ * @class Stream_Test_System_Main
  *
  * @brief This class provides two methods, one for setting an initial
  * logger (a @ref File_Logger on "test/diagnostics.log") and a main
@@ -45,7 +45,7 @@ UNITTEST_NAMESPACE_BEGIN;
  * any change in the interfaces of the file-logger or of the @ref
  * Local_Test_System should force us to recompile a client. 
  */
-struct Local_Test_System_Backend
+struct Stream_Test_System_Main
 {
     static void set_initial_loggers(::std::vector<Logger *> & loggers);
     static int main(int const argc,char const * const * const argv,int const build_level);
@@ -57,14 +57,14 @@ DIAGNOSTICS_NAMESPACE_END;
 
 /**
  * @brief starts a test environment using the methods of @ref
- * diagnostics::unittest::Local_Test_System_Backend
+ * diagnostics::unittest::Stream_Test_System_Main
  *
  */
-#define LOCAL_TEST_SYSTEM_BACKEND \
+#define STREAM_TEST_SYSTEM_MAIN \
 DIAGNOSTICS_NAMESPACE_BEGIN; \
 void set_initial_loggers(::std::vector<Logger *> & loggers) \
 { \
-   ::diagnostics::unittest::Local_Test_System_Backend::set_initial_loggers(loggers); \
+   ::diagnostics::unittest::Stream_Test_System_Main::set_initial_loggers(loggers); \
 } \
 DIAGNOSTICS_NAMESPACE_END;\
 \
@@ -73,7 +73,7 @@ int main(int argc,char ** argv) \
     int result; \
     DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_PROCEDURE_ENTER,0,\
 			 ::std::string("procedure=\"") + DIAGNOSTICS_FUNC_NAME + "\" argv[0]=\"" + argv[0]+"\""); \
-    result= ::diagnostics::unittest::Local_Test_System_Backend::main(argc,argv,DEBUG__LEVEL__); \
+    result= ::diagnostics::unittest::Stream_Test_System_Main::main(argc,argv,DEBUG__LEVEL__); \
     DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_PROCEDURE_EXIT,0,\
                          ::std::string("procedure=\"") + DIAGNOSTICS_FUNC_NAME + "\" argv[0]=\"" + argv[0]+"\""); \
     return result; \

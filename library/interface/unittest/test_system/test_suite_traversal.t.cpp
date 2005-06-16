@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] testing @ref
  * diagnostics::unittest::Test_Suite_Traversal
  *
- * $Id: test_suite_traversal.t.cpp,v 1.10 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_suite_traversal.t.cpp,v 1.11 2005/06/16 21:20:57 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -254,4 +254,4 @@ TEST_NORMAL_CASE(&throwing_test_suite_traversal,LEVEL_PROD);
 TEST_ABNORMAL_CASE(&incorrect_masks,LEVEL_PROD);
 TEST_SUITE_END;
 
-LOCAL_TEST_SYSTEM_BACKEND;
+STREAM_TEST_SYSTEM_MAIN;

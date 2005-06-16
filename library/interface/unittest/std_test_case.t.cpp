@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Std_Test_Case
  *
- * $Id: std_test_case.t.cpp,v 1.8 2005/06/10 13:39:57 schallha Exp $
+ * $Id: std_test_case.t.cpp,v 1.9 2005/06/16 21:20:58 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -179,4 +179,4 @@ TEST_ABNORMAL_CASE(&timeout_lt_0,LEVEL_PROD);
 TEST_ABNORMAL_CASE(&is_testable_at_LEVEL_TEST,LEVEL_PROD);
 TEST_SUITE_END;
 
-LOCAL_TEST_SYSTEM_BACKEND;
+STREAM_TEST_SYSTEM_MAIN;

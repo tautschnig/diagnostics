@@ -10,7 +10,7 @@
  * @file "library/interface/logger/file_logger.t.cpp"
  * @brief [LEVEL: alpha] testing @ref diagnostics::File_Logger
  *
- * $Id: file_logger.t.cpp,v 1.9 2005/06/15 21:43:17 schallha Exp $
+ * $Id: file_logger.t.cpp,v 1.10 2005/06/16 21:20:59 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -171,4 +171,4 @@ TEST_NORMAL_CASE(&file_does_not_exist,LEVEL_PROD);
 TEST_NONFCT_CASE(&log_1024_1024,30);
 TEST_SUITE_END;
 
-LOCAL_TEST_SYSTEM_BACKEND;
+STREAM_TEST_SYSTEM_MAIN;

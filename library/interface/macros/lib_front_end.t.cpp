@@ -10,7 +10,7 @@
  * @file library/interface/macros/lib_front_end.t.cpp
  * @brief [LEVEL: alpha] testing lib_front_end.hpp
  *
- * $Id: lib_front_end.t.cpp,v 1.3 2005/06/10 13:39:57 schallha Exp $
+ * $Id: lib_front_end.t.cpp,v 1.4 2005/06/16 21:20:59 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -56,5 +56,5 @@ TEST_SUITE_BEGIN;
 TEST_NORMAL_CASE(&bla,LEVEL_PROD);
 TEST_SUITE_END;
 
-LOCAL_TEST_SYSTEM_BACKEND;
+STREAM_TEST_SYSTEM_MAIN;
 

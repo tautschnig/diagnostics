@@ -10,7 +10,7 @@
  * @file library/interface/unittest/test_case_cstr.t.cpp
  * @brief [LEVEL: alpha] testing test_case_cstr.hpp
  *
- * $Id: test_case_cstr.t.cpp,v 1.7 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_case_cstr.t.cpp,v 1.8 2005/06/16 21:20:58 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -145,4 +145,4 @@ TEST_NORMAL_CASE(&normal_composition,LEVEL_PROD);
 TEST_ABNORMAL_CASE(&erronous_composition_attempts,LEVEL_PROD);
 TEST_SUITE_END;
 
-LOCAL_TEST_SYSTEM_BACKEND;
+STREAM_TEST_SYSTEM_MAIN;

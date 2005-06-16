@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Record
  *
- * $Id: record.t.cpp,v 1.9 2005/06/10 13:39:57 schallha Exp $
+ * $Id: record.t.cpp,v 1.10 2005/06/16 21:21:00 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -173,4 +173,4 @@ TEST_NORMAL_CASE(&stream_operator,LEVEL_PROD);
 TEST_NORMAL_CASE(&comparison,LEVEL_PROD);
 TEST_SUITE_END;
 
-LOCAL_TEST_SYSTEM_BACKEND;
+STREAM_TEST_SYSTEM_MAIN;

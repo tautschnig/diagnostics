@@ -11,7 +11,7 @@
  * [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_BLOCK_EXIT
  *
- * $Id: block_annotation.t.cpp,v 1.9 2005/06/10 13:39:57 schallha Exp $
+ * $Id: block_annotation.t.cpp,v 1.10 2005/06/16 21:20:59 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -213,5 +213,5 @@ TEST_NORMAL_CASE(&block_guard_macro,LEVEL_PROD);
 TEST_NORMAL_CASE(&block_enter_exit,LEVEL_PROD);
 TEST_SUITE_END;
 
-LOCAL_TEST_SYSTEM_BACKEND;
+STREAM_TEST_SYSTEM_MAIN;
 

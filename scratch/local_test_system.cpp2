@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Local_Test_System Class
  *
- * $Id: local_test_system.cpp,v 1.13 2005/06/16 21:04:34 schallha Exp $
+ * $Id: local_test_system.cpp2,v 1.1 2005/06/16 21:20:56 schallha Exp $
  * 
  * @author Christian Schallhart
  */

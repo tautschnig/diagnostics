@@ -10,7 +10,7 @@
  * @file library/interface/unittest/test_system/filter_test_data.t.cpp
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Filter_Test_Data
  *
- * $Id: filter_test_data.t.cpp,v 1.7 2005/06/10 13:39:57 schallha Exp $
+ * $Id: filter_test_data.t.cpp,v 1.8 2005/06/16 21:20:57 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -150,4 +150,4 @@ TEST_NORMAL_CASE(&zero_filtering,LEVEL_PROD);
 TEST_NORMAL_CASE(&filtering,LEVEL_PROD);
 TEST_SUITE_END;
 
-LOCAL_TEST_SYSTEM_BACKEND;
+STREAM_TEST_SYSTEM_MAIN;

@@ -10,7 +10,7 @@
  * @file "library/interface/frame/logging_facility.t.cpp"
  * @brief [LEVEL: alpha] testing @ref diagnostics::Logging_Facility
  *
- * $Id: logging_facility.t.cpp,v 1.13 2005/06/10 13:39:57 schallha Exp $
+ * $Id: logging_facility.t.cpp,v 1.14 2005/06/16 21:21:00 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -109,4 +109,4 @@ TEST_NORMAL_CASE(&register_send_unregister,LEVEL_PROD);
 TEST_NONFCT_CASE(&log_1024_1024,30);
 TEST_SUITE_END;
 
-LOCAL_TEST_SYSTEM_BACKEND;
+STREAM_TEST_SYSTEM_MAIN;

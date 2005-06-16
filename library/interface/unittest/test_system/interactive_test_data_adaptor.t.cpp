@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: init] testing @ref diagnostics::unittest::Interactive_Test_Data_Adaptor
  *
- * $Id: interactive_test_data_adaptor.t.cpp,v 1.1 2005/06/16 18:42:46 schallha Exp $
+ * $Id: interactive_test_data_adaptor.t.cpp,v 1.2 2005/06/16 21:20:57 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -104,4 +104,4 @@ TEST_NORMAL_CASE2(Test_Data_Adaptor_Compliance
 //TEST_NORMAL_CASE(&get_compare,LEVEL_PROD);
 TEST_SUITE_END;
 
-LOCAL_TEST_SYSTEM_BACKEND;
+STREAM_TEST_SYSTEM_MAIN;

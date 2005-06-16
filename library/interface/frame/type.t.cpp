@@ -10,7 +10,7 @@
  * @file "library/interface/frame/type.t.cpp"
  * @brief [LEVEL: alpha] testing type.hpp
  *
- * $Id: type.t.cpp,v 1.7 2005/06/10 13:39:57 schallha Exp $
+ * $Id: type.t.cpp,v 1.8 2005/06/16 21:21:00 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -44,4 +44,4 @@ TEST_SUITE_BEGIN;
 TEST_NORMAL_CASE(&test_type_to_string,LEVEL_PROD);
 TEST_SUITE_END;
 
-LOCAL_TEST_SYSTEM_BACKEND;
+STREAM_TEST_SYSTEM_MAIN;

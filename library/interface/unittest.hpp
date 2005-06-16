@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest.hpp
  *
- * $Id: unittest.hpp,v 1.10 2005/06/10 13:39:58 schallha Exp $
+ * $Id: unittest.hpp,v 1.11 2005/06/16 21:21:00 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -24,6 +24,6 @@
 #include <diagnostics/unittest/test_case_cstr.hpp>
 #include <diagnostics/unittest/test_data.hpp>
 #include <diagnostics/unittest/test_exception.hpp>
-#include <diagnostics/unittest/local_test_system_backend.hpp>
+#include <diagnostics/unittest/stream_test_system_main.hpp>
 
 #endif

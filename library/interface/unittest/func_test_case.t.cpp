@@ -10,7 +10,7 @@
  * @file library/interface/test/func_test_case.t.cpp
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Func_Test_Case
  *
- * $Id: func_test_case.t.cpp,v 1.7 2005/06/10 13:39:57 schallha Exp $
+ * $Id: func_test_case.t.cpp,v 1.8 2005/06/16 21:20:58 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -91,4 +91,4 @@ TEST_NORMAL_CASE(&composition_from_function,LEVEL_PROD);
 TEST_NORMAL_CASE(&composition_from_object,LEVEL_PROD);
 TEST_SUITE_END;
 
-LOCAL_TEST_SYSTEM_BACKEND;
+STREAM_TEST_SYSTEM_MAIN;

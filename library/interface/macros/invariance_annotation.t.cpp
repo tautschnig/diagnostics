@@ -12,7 +12,7 @@
  * DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER and @ref
  * DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT
  *
- * $Id: invariance_annotation.t.cpp,v 1.10 2005/06/10 13:39:57 schallha Exp $
+ * $Id: invariance_annotation.t.cpp,v 1.11 2005/06/16 21:20:59 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -422,5 +422,5 @@ TEST_NORMAL_CASE(&throw_with_explicit_te,LEVEL_PROD);
 TEST_NORMAL_CASE(&throw_with_implicit_te_int_as_base,LEVEL_PROD);
 TEST_SUITE_END;
 
-LOCAL_TEST_SYSTEM_BACKEND;
+STREAM_TEST_SYSTEM_MAIN;
 

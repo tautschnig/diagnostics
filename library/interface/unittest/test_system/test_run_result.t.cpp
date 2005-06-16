@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Test_Run_Result
  *
- * $Id: test_run_result.t.cpp,v 1.11 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_run_result.t.cpp,v 1.12 2005/06/16 21:20:57 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -656,4 +656,4 @@ TEST_ABNORMAL_CASE(Incorrect_Trace_Processing(new Trace_With_Two_Test_Case_Exits
 TEST_IMPL_CASE(&level_odering);
 TEST_SUITE_END;
 
-LOCAL_TEST_SYSTEM_BACKEND;
+STREAM_TEST_SYSTEM_MAIN;

@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Stream_Logger
  *
- * $Id: stream_logger.t.cpp,v 1.7 2005/06/10 13:39:57 schallha Exp $
+ * $Id: stream_logger.t.cpp,v 1.8 2005/06/16 21:20:59 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -109,4 +109,4 @@ TEST_NORMAL_CASE(&all_methods,LEVEL_PROD);
 TEST_NONFCT_CASE(&log_1024_1024,30);
 TEST_SUITE_END;
 
-LOCAL_TEST_SYSTEM_BACKEND;
+STREAM_TEST_SYSTEM_MAIN;

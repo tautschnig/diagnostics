@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Local_Test_System_Backend
  *
- * $Id: local_test_system_backend.cpp,v 1.12 2005/06/16 21:04:35 schallha Exp $
+ * $Id: local_test_system_backend.cpp,v 1.1 2005/06/16 21:20:56 schallha Exp $
  * 
  * @author Christian Schallhart
  */

@@ -12,7 +12,7 @@
  * DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT
  *
- * $Id: exceptionless_block_annotation.t.cpp,v 1.10 2005/06/10 13:39:57 schallha Exp $
+ * $Id: exceptionless_block_annotation.t.cpp,v 1.11 2005/06/16 21:20:59 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -194,5 +194,5 @@ TEST_NORMAL_CASE(&explicit_te_rethrow,LEVEL_PROD);
 TEST_NORMAL_CASE(&explicit_te_norethrow,LEVEL_PROD);
 TEST_SUITE_END;
 
-LOCAL_TEST_SYSTEM_BACKEND;
+STREAM_TEST_SYSTEM_MAIN;
 

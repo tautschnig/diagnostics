@@ -13,7 +13,7 @@
  * diagnostics::unittest::name_adheres_convention and @ref
  * diagnostics::unittest::path_adheres_convention
  *
- * $Id: name_separators.t.cpp,v 1.5 2005/06/10 13:39:57 schallha Exp $
+ * $Id: name_separators.t.cpp,v 1.6 2005/06/16 21:20:58 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -199,4 +199,4 @@ TEST_NORMAL_CASE(&test_mask_adheres_convention,LEVEL_PROD);
 TEST_IMPL_CASE(&case_seperator_twice_is_data_seperator);
 TEST_SUITE_END;
 
-LOCAL_TEST_SYSTEM_BACKEND;
+STREAM_TEST_SYSTEM_MAIN;
