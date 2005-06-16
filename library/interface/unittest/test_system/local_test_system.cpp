@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Local_Test_System Class
  *
- * $Id: local_test_system.cpp,v 1.10 2005/06/16 19:15:02 schallha Exp $
+ * $Id: local_test_system.cpp,v 1.11 2005/06/16 19:17:30 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -119,7 +119,7 @@ void Local_Test_System_Implementation::p_run(::std::string const & mask,
 	{
 		::std::ostringstream buffer;
 		buffer << "\n********************************************************************************\n" 
-			   << "RUN with mask " << mask << " and level " << level_to_string(level) << '\n'
+			   << "Started RUN with mask " << mask << " and level " << level_to_string(level) << '\n'
 			   << "--------------------------------------------------------------------------------\n";
 		::std::cout << buffer.str();
 		m_result_log_stream << buffer.str();
@@ -134,7 +134,7 @@ void Local_Test_System_Implementation::p_run(::std::string const & mask,
 	{
 		::std::ostringstream buffer;
 		buffer << "--------------------------------------------------------------------------------\n"
-			   << "Finished run with mask " << mask << " and level " << level_to_string(level)
+			   << "Finished RUN with mask " << mask << " and level " << level_to_string(level)
 			   << "\nSUCCESS       " << p_fraction_to_string(success,total)
 			   << "\nFAILURES      " << p_fraction_to_string(failed,total) 
 			   << "\nINVALIDATIONS " << p_fraction_to_string(invalid,total)
@@ -164,10 +164,7 @@ void Local_Test_System_Implementation::p_list(::std::string const & mask,
 		::std::ostringstream buffer;
 
 		buffer << "\n********************************************************************************\n" 
-			   << "LIST with mask " 
-			   << mask 
-			   << " and level "
-			   << level_to_string(level) 
+			   << "Started LIST with mask " << mask << " and level " << level_to_string(level) 
 			   << "\n--------------------------------------------------------------------------------\n";
 		
 		::std::cout << buffer.str() << ::std::endl;
@@ -181,7 +178,8 @@ void Local_Test_System_Implementation::p_list(::std::string const & mask,
 		::std::ostringstream buffer;
 
 		buffer << "--------------------------------------------------------------------------------\n" 
-			   << "TOTAL         " << count 
+			   << "Finished LIST with mask " << mask << " and level " << level_to_string(level)
+			   << "\nTOTAL         " << count 
 			   << "\n********************************************************************************" << ::std::endl;
 
 		::std::cout << buffer.str() << ::std::endl;
