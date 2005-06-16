@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Logging_Config
  *
- * $Id: logging_config.t.cpp,v 1.10 2005/06/10 13:39:58 schallha Exp $
+ * $Id: logging_config.t.cpp,v 1.11 2005/06/16 21:04:35 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -182,7 +182,7 @@ try
    { 
    ::diagnostics::unittest::Local_Test_System test_system(static_cast< ::diagnostics::Level_t>(DEBUG__LEVEL__), 
                                                           argc,argv,"test/test.dat","test/result.log"); 
-   test_system.add(build_test_suite()); 
+   test_system.add(::diagnostics::unittest::build_test_suite()); 
    test_system.run(); 
    return 0; 
    } 

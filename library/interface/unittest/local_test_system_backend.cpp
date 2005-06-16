@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Local_Test_System_Backend
  *
- * $Id: local_test_system_backend.cpp,v 1.11 2005/06/16 18:43:02 schallha Exp $
+ * $Id: local_test_system_backend.cpp,v 1.12 2005/06/16 21:04:35 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -24,6 +24,7 @@
 #include <diagnostics/logger/intending_file_logger.hpp>
 
 
+#include <diagnostics/unittest/build_test_suite.hpp>
 #include <diagnostics/unittest/test_exception.hpp>
 
 #include <diagnostics/unittest/test_system/local_test_system.hpp>
@@ -41,7 +42,7 @@ void Local_Test_System_Backend::set_initial_loggers(::std::vector<Logger *> & lo
 } 
 
 
-int Local_Test_System_Backend::main(int const argc,char const * const * const argv,int const debug_level,Test_Suite *const suite) 
+int Local_Test_System_Backend::main(int const argc,char const * const * const argv,int const debug_level) 
 {
     int result(0);
     try 
@@ -49,7 +50,7 @@ int Local_Test_System_Backend::main(int const argc,char const * const * const ar
 	    Logging_Config::init();
 	    Local_Test_System test_system(static_cast<Level_t>(debug_level), 
 					  argc,argv,"test/test.dat","test/result.log"); 
-	    test_system.add(suite); 
+	    test_system.add(build_test_suite()); 
 	    test_system.run(); 
 
 	} 

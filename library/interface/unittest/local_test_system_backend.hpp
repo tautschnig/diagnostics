@@ -19,17 +19,17 @@
  * wrapers. If they do so, they can use another configuration for
  * their testing while providing complilte-time independence.
  *
- * $Id: local_test_system_backend.hpp,v 1.10 2005/06/10 13:39:57 schallha Exp $
+ * $Id: local_test_system_backend.hpp,v 1.11 2005/06/16 21:04:35 schallha Exp $
  * 
  * @author Christian Schallhart
  */
 #ifndef DIAGNOSTICS__UNITTEST__LOCAL_TEST_SYSTEM_BACKEND_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__LOCAL_TEST_SYSTEM_BACKEND_HPP__INCLUDE_GUARD
 
+#include <diagnostics/unittest/namespace.hpp>
+
 #include <diagnostics/frame/set_initial_loggers.hpp>
 #include <diagnostics/frame/logging_facility.hpp>
-
-#include <diagnostics/unittest/build_test_suite.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
@@ -48,7 +48,7 @@ UNITTEST_NAMESPACE_BEGIN;
 struct Local_Test_System_Backend
 {
     static void set_initial_loggers(::std::vector<Logger *> & loggers);
-    static int main(int const argc,char const * const * const argv,int const build_level,Test_Suite *const suite);
+    static int main(int const argc,char const * const * const argv,int const build_level);
 };
 
 UNITTEST_NAMESPACE_END;
@@ -73,7 +73,7 @@ int main(int argc,char ** argv) \
     int result; \
     DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_PROCEDURE_ENTER,0,\
 			 ::std::string("procedure=\"") + DIAGNOSTICS_FUNC_NAME + "\" argv[0]=\"" + argv[0]+"\""); \
-    result= ::diagnostics::unittest::Local_Test_System_Backend::main(argc,argv,DEBUG__LEVEL__,build_test_suite()); \
+    result= ::diagnostics::unittest::Local_Test_System_Backend::main(argc,argv,DEBUG__LEVEL__); \
     DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_PROCEDURE_EXIT,0,\
                          ::std::string("procedure=\"") + DIAGNOSTICS_FUNC_NAME + "\" argv[0]=\"" + argv[0]+"\""); \
     return result; \

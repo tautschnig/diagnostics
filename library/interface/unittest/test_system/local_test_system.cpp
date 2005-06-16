@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Local_Test_System Class
  *
- * $Id: local_test_system.cpp,v 1.12 2005/06/16 19:22:55 schallha Exp $
+ * $Id: local_test_system.cpp,v 1.13 2005/06/16 21:04:34 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -255,6 +255,7 @@ void Local_Test_System_Implementation::interactive_run()
 	catch(Test_System_Exception & e) {
 		::std::cout << "An Test_System_Exception occured: " << e.what() << '\n' << ::std::endl;
 	}
+	/// @todo clarify
 }
 
 
