@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: pre-alpha] Macros to construct Test_Suites. 
  *
- * $Id: test_case_cstr.hpp,v 1.23 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_case_cstr.hpp,v 1.24 2005/06/16 18:00:04 schallha Exp $
  * 
  * @author Christian Schallhart
  *
@@ -180,6 +180,11 @@ DIAGNOSTICS_NAMESPACE_END;
 #define TEST_NORMAL_CASE1(FUNC,LEVEL,TIMEOUT,RERUNABLE)  \
     ::diagnostics::unittest::internal::fct_test_case_add(FUNC,(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),\
                                                          TIMEOUT,RERUNABLE,::diagnostics::LEVEL,normal_test_suite)
+
+#define TEST_NORMAL_CASE2(FUNC,LEVEL,TIMEOUT,RERUNABLE,NAME)  \
+    ::diagnostics::unittest::internal::fct_test_case_add(FUNC,NAME,\
+                                                         TIMEOUT,RERUNABLE,::diagnostics::LEVEL,normal_test_suite)
+
 
 
 /**
