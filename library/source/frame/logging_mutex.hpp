@@ -9,7 +9,7 @@
 /**
  * @file "library/source/frame/logging_mutex.hpp"
  *
- * $Id: logging_mutex.hpp,v 1.4 2005/06/10 13:39:56 schallha Exp $
+ * $Id: logging_mutex.hpp,v 1.5 2005/06/17 14:13:17 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -27,6 +27,16 @@
 #  include <diagnostics/frame/namespace.hpp>
 #  include <ace/Synch.h>
 
+#  define DIAGNOSTICS_RECURSIVE_MUTEX ACE_Recursive_Thread_Mutex
+#  define DIAGNOSTICS_MUTEX ACE_Thread_Mutex
+
+#  define DIAGNOSTICS_HAS_MUTEX 1
+#else
+#  define DIAGNOSTICS_HAS_MUTEX 0
+#endif
+
+#if DIAGNOSTICS_HAS_MUTEX == 1
+
 DIAGNOSTICS_NAMESPACE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;
 /**
@@ -39,40 +49,56 @@ INTERNAL_NAMESPACE_BEGIN;
  *
  * @todo Check for mutex mess-ups.
  */
+#  if DIAGNOSTICS_CHECK_FOR_NESTING == 1
 class Lock_Guard
 {
 private:
-#  if DIAGNOSTICS_CHECK_FOR_NESTING == 1
-    typedef ACE_Recursive_Thread_Mutex Mutex_t;
-#  else
-    typedef ACE_Thread_Mutex Mutex_t;
-#endif
+    typedef DIAGNOSTICS_RECURSIVE_MUTEX Mutex_t;
+    static Mutex_t *m_mutex;
+	static int m_nesting_count;
+    
+public:
+    inline Lock_Guard() {
+		if(m_mutex==NULL) {
+			m_mutex=new Mutex_t();
+			m_nesting_count=0;
+		}
+		m_mutex->acquire();
+		++m_nesting_count;
+    }
 
+
+    inline ~Lock_Guard() {
+		--m_nesting_count;
+		m_mutex->release();
+    }
+
+    inline bool nesting() {
+		return m_nesting_count!=1;
+	}
+};
+#    define DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED(NAME) (NAME.nesting())
+#  else
+
+class Lock_Guard
+{
+private:
+    typedef DIAGNOSTICS_MUTEX Mutex_t;
     static Mutex_t *m_mutex;
     
 public:
-    Lock_Guard() 
-    {
-	if(m_mutex==NULL) m_mutex=new Mutex_t();
-	m_mutex->acquire();
-    }
-    ~Lock_Guard()
-    {
-	m_mutex->release();
+    inline Lock_Guard() {
+		if(m_mutex==NULL) 
+			m_mutex=new Mutex_t();
+		m_mutex->acquire();
     }
 
-#  if DIAGNOSTICS_CHECK_FOR_NESTING == 1
-    inline bool nesting() 
-    {
-	return m_mutex->get_nesting_level()!=1;
+    inline ~Lock_Guard() {
+		m_mutex->release();
     }
-#  else
-    inline bool nesting() 
-    {
-	return false;
-    }
-#  endif    
 };
+#    define DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED(NAME) false
+#  endif    
 
 INTERNAL_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
@@ -83,16 +109,6 @@ DIAGNOSTICS_NAMESPACE_END;
  * @todo throw if the mutex is messed up
  */
 #  define DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(NAME) ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Lock_Guard NAME
-
-/**
- * @brief returns true if nesting occured
- */
-#  if DIAGNOSTICS_CHECK_FOR_NESTING == 1
-#    define DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED(NAME) (NAME.nesting())  
-#  else
-#    define DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED(NAME) false
-#  endif    
-
 
 #else 
 #  define DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(NAME)     ((void)0)
