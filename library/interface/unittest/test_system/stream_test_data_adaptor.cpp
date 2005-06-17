@@ -9,10 +9,10 @@
 /**
  * @file library/interface/unittest/test_system/stream_test_data_adaptor.cpp
  *
- * @brief [LEVEL: init] implementation of @ref
+ * @brief [LEVEL: alpha] implementation of @ref
  * diagnostics::unittest::Stream_Test_Data_Adaptor class
  *
- * $Id: stream_test_data_adaptor.cpp,v 1.2 2005/06/17 12:33:44 schallha Exp $
+ * $Id: stream_test_data_adaptor.cpp,v 1.3 2005/06/17 13:13:23 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -20,11 +20,6 @@
 #include <diagnostics/unittest/test_system/stream_test_data_adaptor.hpp>
 
 #include <diagnostics/unittest/test_exception.hpp>
-
-#include <diagnostics/unittest/test_system/test_run_result.hpp>
-#include <diagnostics/unittest/test_system/test_list_result.hpp>
-
-#include <iostream>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;

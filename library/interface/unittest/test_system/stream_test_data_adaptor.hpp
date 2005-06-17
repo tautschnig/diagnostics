@@ -10,13 +10,11 @@
 /**
  * @file diagnostics/unittest/test_system/stream_test_data_adaptor.hpp
  *
- * @brief [LEVEL: init] @ref
+ * @brief [LEVEL: alpha] @ref
  * diagnostics::unittest::Stream_Test_Data_Adaptor class
  *
- * $Id: stream_test_data_adaptor.hpp,v 1.2 2005/06/17 12:33:44 schallha Exp $
+ * $Id: stream_test_data_adaptor.hpp,v 1.3 2005/06/17 13:13:23 schallha Exp $
  *
- * @todo check file
- * 
  * @author Christian Schallhart
  */
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__STREAM_TEST_DATA_ADAPTOR_HPP__INCLUDE_GUARD

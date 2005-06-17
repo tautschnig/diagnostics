@@ -9,9 +9,9 @@
 /**
  * @file library/interface/unittest/test_system/interactive_test_data_adaptor.t.cpp
  *
- * @brief [LEVEL: init] testing @ref diagnostics::unittest::Interactive_Test_Data_Adaptor
+ * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Interactive_Test_Data_Adaptor
  *
- * $Id: stream_test_data_adaptor.t.cpp,v 1.2 2005/06/17 12:33:44 schallha Exp $
+ * $Id: stream_test_data_adaptor.t.cpp,v 1.3 2005/06/17 13:13:23 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -24,6 +24,8 @@
 #include "library/source/util/dummy_test_data_source.ts.hpp"
 #include <diagnostics/unittest/test_system/test_data_adaptor.ts.hpp>
 
+#include <sstream>
+
 #define TEST_COMPONENT_NAME Stream_Test_Data_Adaptor
 #define TEST_COMPONENT_NAMESPACE diagnostics::unittest
 
@@ -32,11 +34,41 @@ UNITTEST_NAMESPACE_BEGIN;
 TEST_NAMESPACE_BEGIN;
 TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 
+/**
+ * @brief Testing is_interactive and interactive
+ */ 
+void interactive(Test_Data & test_data)
+{
+    Stream_Test_Data_Adaptor adaptor(::std::cin, ::std::cout);
+	TEST_ASSERT(Test_Exception,adaptor.backend()==NULL);
 
-void get_compare(Test_Data & test_data)
+	TEST_ASSERT(Test_Exception,adaptor.is_interactive());
+
+	adaptor.interactive(true);
+	TEST_ASSERT(Test_Exception,adaptor.is_interactive());
+
+	adaptor.interactive(false);
+	TEST_ASSERT(Test_Exception,!adaptor.is_interactive());
+
+	adaptor.interactive(false);
+	TEST_ASSERT(Test_Exception,!adaptor.is_interactive());
+
+	adaptor.interactive(true);
+	TEST_ASSERT(Test_Exception,adaptor.is_interactive());
+}
+
+/**
+ * @brief Testing get and compare when is_interactive()==false
+ */ 
+void get_compare_non_interactive(Test_Data & test_data)
 {
     Dummy_Test_Data_Source source;
-    Stream_Test_Data_Adaptor adaptor(::std::cin,::std::cout);
+    Stream_Test_Data_Adaptor adaptor(::std::cin, ::std::cout);
+
+	// switch into non-interactive mode
+	TEST_ASSERT(Test_Exception,adaptor.is_interactive());
+	adaptor.interactive(false);
+	TEST_ASSERT(Test_Exception,!adaptor.is_interactive());
 
     // copy for later comparision
     Dummy_Test_Data_Source::Data_t const data(source.data());
@@ -85,6 +117,116 @@ void get_compare(Test_Data & test_data)
 
 
 
+/**
+ * @brief Testing get and compare when is_interactive()==true
+ */
+void get_compare_interactive(Test_Data & test_data)
+{
+	// used to control the Stream_Test_Data_Adaptor in the interactive
+	// mode. Each character represents a yes/no decision. The decision
+	// points are marked with in-feed below.
+	::std::istringstream in("nnnnyny");
+	::std::ostringstream out;
+
+    Dummy_Test_Data_Source source;
+    Stream_Test_Data_Adaptor adaptor(in,out);
+	TEST_ASSERT(Test_Exception,adaptor.is_interactive());
+
+    // copy for later comparision
+    Dummy_Test_Data_Source::Data_t data(source.data());
+    
+    // backend()==NULL after construction
+    TEST_ASSERT(Test_Exception,adaptor.backend()==NULL);
+
+    // get throws if backend()==NULL
+    TEST_THROWING_BLOCK_ENTER;
+    adaptor.get("1");
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+
+    // compare throws if backend()==NULL
+    TEST_THROWING_BLOCK_ENTER;
+    adaptor.compare("1","XX");
+    TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+
+    // attach and check backend()
+    adaptor.attach(&source);
+    TEST_ASSERT(Test_Exception,adaptor.backend()==&source);
+
+    // get of an existing entry
+    TEST_ASSERT(Test_Exception,adaptor.get("1")=="A");
+    TEST_ASSERT(Test_Exception,adaptor.get("2")=="B");
+
+	// in-feed 1: n
+    // get of an non-existing entry
+    TEST_THROWING_BLOCK_ENTER;
+    adaptor.get("DOES NOT EXIST");
+    TEST_THROWING_BLOCK_EXIT(Test_Exception);
+
+	// in-feed 2: n
+    // get of an non-existing entry
+    TEST_THROWING_BLOCK_ENTER;
+    adaptor.get("DOES NOT EXIST");
+    TEST_THROWING_BLOCK_EXIT(Test_Exception);
+
+    // compare of an existing entry
+    TEST_ASSERT(Test_Exception,adaptor.compare("1","A"));
+    TEST_ASSERT(Test_Exception,adaptor.compare("2","B"));
+
+	// in-feed 3: n
+    // compare of an non-existing entry
+    TEST_THROWING_BLOCK_ENTER;
+    adaptor.compare("DOES NOT EXIST","bla");
+    TEST_THROWING_BLOCK_EXIT(Test_Exception);
+
+	// in-feed 4: n
+    // compare of an mismatching entry
+    TEST_ASSERT(Test_Exception,!adaptor.compare("1","AA"));
+
+    // compare data of Test_Data_Source
+    TEST_ASSERT(Test_Exception,data==source.data());
+
+	// in-feed 5: y
+    // get of an non-existing entry
+	TEST_ASSERT(Test_Exception,adaptor.get("DOES NOT EXIST YET")=="");
+
+    // modify and compare data of Test_Data_Source
+	data["DOES NOT EXIST YET"]="";
+    TEST_ASSERT(Test_Exception,data==source.data());
+
+    // get of a now existing entry
+	TEST_ASSERT(Test_Exception,adaptor.get("DOES NOT EXIST YET")=="");
+
+	// in-feed 6: n
+    // compare of a mismatching entry
+    TEST_ASSERT(Test_Exception,!adaptor.compare("DOES NOT EXIST YET","bla"));
+
+    // get of a now existing entry
+	TEST_ASSERT(Test_Exception,adaptor.get("DOES NOT EXIST YET")=="");
+
+    // compare data of Test_Data_Source
+    TEST_ASSERT(Test_Exception,data==source.data());
+
+	// in-feed 7: y
+    // compare of a mismatching entry
+	TEST_ASSERT(Test_Exception,adaptor.compare("DOES NOT EXIST YET","bla"));
+
+    // modify and compare data of Test_Data_Source
+	data["DOES NOT EXIST YET"]="bla";
+    TEST_ASSERT(Test_Exception,data==source.data());
+
+    // get of a now existing entry
+	TEST_ASSERT(Test_Exception,adaptor.get("DOES NOT EXIST YET")=="bla");
+
+	// check end of input stream
+	char c;
+	in >> c;
+	TEST_ASSERT(Test_Exception,in.eof());
+
+	// check the output stream
+	TEST_ASSERT(Test_Exception,test_data.compare("output",out.str()));
+}
+
+
 TEST_COMPONENT_TEST_NAMESPACE_END;
 TEST_NAMESPACE_END;
 UNITTEST_NAMESPACE_END;
@@ -94,7 +236,9 @@ TEST_SUITE_BEGIN;
 TEST_NORMAL_CASE(Test_Data_Adaptor_Compliance
 				  (new Stream_Test_Data_Adaptor(::std::cin,::std::cout)),
 				  LEVEL_PROD);
-//TEST_NORMAL_CASE(&get_compare,LEVEL_PROD);
+TEST_NORMAL_CASE(&interactive,LEVEL_PROD);
+TEST_NORMAL_CASE(&get_compare_non_interactive,LEVEL_PROD);
+TEST_NORMAL_CASE(&get_compare_interactive,LEVEL_PROD);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
