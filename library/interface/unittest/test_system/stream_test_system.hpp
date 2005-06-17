@@ -10,7 +10,7 @@
  * @file diagnostics/unittest/stream_test_system.hpp
  * @brief [LEVEL: alpha] Stream_Test_System Class
  *
- * $Id: stream_test_system.hpp,v 1.1 2005/06/16 21:20:57 schallha Exp $
+ * $Id: stream_test_system.hpp,v 1.2 2005/06/17 13:40:52 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -40,14 +40,14 @@ class Stream_Test_System_Implementation;
  *
  * If started without arguments, it enters a command-loop, accepting
  * threee commands:
- * @arg run <mask> selects all Test_Cases which match the
- * <mask> and the current build-level  and executes them.
- * @arg list <mask> <level> selects all Test_Cases which match the
- * <mask> and <level> and lists them.
+ * @arg run 'mask' selects all Test_Cases which match the
+ * 'mask' and the current build-level  and executes them.
+ * @arg list 'mask' 'level' selects all Test_Cases which match the
+ * 'mask' and 'level' and lists them.
  * @arg quit terminates the session.
  *
- * If started with arguments, they have to match the format run <mask>
- * or list <mask> <level> with the same meaning as in an interactive
+ * If started with arguments, they have to match the format run 'mask'
+ * or list 'mask' 'level' with the same meaning as in an interactive
  * session.
  *
  * By default, as Test_Data_Source the file test.dat and as log file

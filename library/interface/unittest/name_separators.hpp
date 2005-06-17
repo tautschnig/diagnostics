@@ -14,7 +14,7 @@
  * diagnostics::unittest::path_adheres_convention, and @ref
  * diagnostics::unittest::mask_adheres_convention
  *
- * $Id: name_separators.hpp,v 1.5 2005/06/10 13:39:57 schallha Exp $
+ * $Id: name_separators.hpp,v 1.6 2005/06/17 13:40:52 schallha Exp $
  * 
  * @author Christian Schallhart
  *
@@ -83,7 +83,7 @@ bool path_adheres_convention(::std::string const & path);
  * @arg and contains no DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR directly following
  * each other.  
  * @arg Moreover, @a mask is not allowed to end with @ref DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR.
- * @arg Finally, @mask a @ref DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK is only allowed as suffix, or 
+ * @arg Finally, @a mask a @ref DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK is only allowed as suffix, or 
  * it must between two @ref DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR. 
  */
 bool mask_adheres_convention(::std::string const & mask);

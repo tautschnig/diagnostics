@@ -9,9 +9,9 @@
 /**
  * @file library/interface/logger/file_logger.hpp
  *
- * @brief [LEVEL: alpha] Implementation of the @ref File_Logger class
+ * @brief [LEVEL: alpha] Implementation of the @ref ::diagnostics::File_Logger class
  *
- * $Id: file_logger.cpp,v 1.5 2005/06/10 13:39:57 schallha Exp $
+ * $Id: file_logger.cpp,v 1.6 2005/06/17 13:40:53 schallha Exp $
  *
  * @author Christian Schallhart
  */

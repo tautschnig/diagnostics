@@ -9,9 +9,9 @@
 /**
  * @file library/interface/logger/intending_file_logger.hpp
  *
- * @brief [LEVEL: alpha] Implementation of the @ref Intending_File_Logger class
+ * @brief [LEVEL: alpha] Implementation of the @ref ::diagnostics::Intending_File_Logger class
  *
- * $Id: intending_file_logger.cpp,v 1.2 2005/06/10 13:39:57 schallha Exp $
+ * $Id: intending_file_logger.cpp,v 1.3 2005/06/17 13:40:53 schallha Exp $
  *
  * @author Christian Schallhart
  */

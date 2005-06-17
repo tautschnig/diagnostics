@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Logger Class 
  *
- * $Id: test_logger.hpp,v 1.9 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_logger.hpp,v 1.10 2005/06/17 13:40:52 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -54,8 +54,7 @@ class Test_Run_Result;
  *
  * In other words, once a @ref TYPE_TESTCASE_ENTER occurs, the logger
  * becomes active (@ref STATE_ACTIVE) until a @ref TYPE_TESTCASE_EXIT
- * occurs to bring the logger back into a passive state (@ref
- * STATE_PASSIVE).
+ * occurs to bring the logger back into a passive state (@ref STATE_PASSIVE).
  *
  * Each such @ref * Test_Run_Result is initialized with build-level of
  * the test-code * (which must be supplied to the logger in its

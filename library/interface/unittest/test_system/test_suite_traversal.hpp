@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] @ref
  * diagnostics::unittest::Test_Suite_Traversal middle-class
  *
- * $Id: test_suite_traversal.hpp,v 1.16 2005/06/14 18:59:51 schallha Exp $
+ * $Id: test_suite_traversal.hpp,v 1.17 2005/06/17 13:40:52 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -132,7 +132,7 @@ public:
      * @brief Traverse the @a test_suite and visit all Test_Suites and Test_Cases which
      * have a path that matches the @a mask and which are testable at @a level.
      *
-     * @pre @ref mask_adheres_convention(mask)==true
+     * @pre @ref ::diagnostics::mask_adheres_convention (mask)==true
      *
      * @throw anything (because of the called hooks)
      * @throw Test_System_Exception if the precondition is not met.

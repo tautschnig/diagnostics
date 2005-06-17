@@ -12,7 +12,7 @@
  * @brief [LEVEL: init] @ref
  * diagnostics::unittest::Interactive_Test_Data_Adaptor class
  *
- * $Id: interactive_test_data_adaptor.hpp,v 1.5 2005/06/17 11:50:14 schallha Exp $
+ * $Id: interactive_test_data_adaptor.hpp,v 1.6 2005/06/17 13:40:52 schallha Exp $
  *
  * @todo better testing.
  * 
@@ -95,11 +95,7 @@ public:
     virtual Test_Data_Source* backend() const;
 
     /**
-     * @brief checkes backend().exists_entry(@a id) -- if true it
-     * returns the get_entry(@a id), if not, missing_test_data of @ref
-     * Interactive_Test_Data_Adaptor_Interaction is called.
-     * 
-	 * if backend().exists_entry(@a id)==false, p_missing_test_data(@a
+     * @brief If backend().exists_entry(@a id)==false, p_missing_test_data(@a
 	 * id,data) with data="" is called. If it returns true, then a new
 	 * entry id,data (data possibly modified) is created.
 	 *
@@ -126,7 +122,7 @@ public:
 	 * If backend().exists_entry(@a id)==true but
 	 * backend().get_entry(@a id)!= @a data, p_missing_test_data(@a
 	 * id, backend().get_entry(@a id), @ data) is invoked. If it
-	 * returns true, then the entry is changed to @id, @a data (@a
+	 * returns true, then the entry is changed to @a id, @a data (@a
 	 * data possibly modified). Otherwise, Test_Exception is thrown.
 	 *
      * @pre backend()!=NULL

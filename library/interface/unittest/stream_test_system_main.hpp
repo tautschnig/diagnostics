@@ -19,7 +19,7 @@
  * wrapers. If they do so, they can use another configuration for
  * their testing while providing complilte-time independence.
  *
- * $Id: stream_test_system_main.hpp,v 1.2 2005/06/17 11:34:47 schallha Exp $
+ * $Id: stream_test_system_main.hpp,v 1.3 2005/06/17 13:40:52 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -41,11 +41,11 @@ UNITTEST_NAMESPACE_BEGIN;
  *
  * @brief This class provides two methods, one for setting an initial
  * logger (a @ref File_Logger on "test/diagnostics.log") and a main
- * function which starts a @ref Local_Test_System based on the
+ * function which starts a @ref Stream_Test_System based on the
  * command-line arguments, build-level of the client executable and
  * given test-suite. The main reason for this wrapper is insulation --
  * any change in the interfaces of the file-logger or of the @ref
- * Local_Test_System should force us to recompile a client. 
+ * Stream_Test_System should force us to recompile a client. 
  */
 struct Stream_Test_System_Main
 {
