@@ -1,4 +1,14 @@
 
+---------------------------
+M0 clean ups
+---------------------------
+
+M0-1 DONE fixed ACE_Recursive_Thread_Mutex
+
+M0-2 DONE clean up the Local_Test_System (bad name, btw)
+
+M0-2 support boost as portability layer
+
 
 ---------------------------
 M1 get rid of old makefiles
@@ -10,32 +20,34 @@ M1-2 merge interface and source trees
 
 M1-3 get ready: build and install
 
+M1-4 restructure the final built libraries
+       - facotr unittest if possible
 
 
 ----------------------------------
-M4 design framework for extensions
+M2 design framework for extensions
 ----------------------------------
 
 M4-1 decide where to place extensions for diagnostics
-         - use stack analyzer and memory analyzer as guiding examples
+         - use memory analyzer and planed stack analyzer as guiding examples
 
-M4-2 each extension should be in its own build environment
+M4-2 decide: each extension should be in its own build environment? 
 
 
 
-------------------------
-M3 check memory analyzer
-------------------------
+---------------------------
+M3 clean up memory analyzer
+---------------------------
 
-M3-1 add unittests for memory analysis
+M3-1 integrate memory analyzer into the overall frame
+
+M3-2 add unittests for memory analysis
      and replace the hacked code by something sane
-
-M3-2 integrate memory analyzer into the overall frame
-
-
+           - consider threading (might cause an interface change):
+             one allocation database per thread??             
 
 ---------------------
-M2 add stack analyzer
+M4 add stack analyzer
 ---------------------
 
 M2-1 add a logger which maintains a stack
@@ -49,5 +61,65 @@ M2-1 add a logger which maintains a stack
 M2-2 provide macros for dumping the stack
 
 
+-------------------------------------------------
+M5 provide nicer interface for Stream_Test_System
+-------------------------------------------------
+
+M5-1 provide a more verbose environment in Stream_Test_System's main loop
+          - dump overall run time
+          - output status (interactive, file names)
+          - output test database ? Selectively?
+          - dump current memory status
+
+M5-2 provide better analysis in Stream_Test_Data_Adaptor::mismatching_test_data
+
+--------------------
+M6 handle Segfaults
+--------------------
+
+M6-1 build s longjmp/segfault handler: 
+	     {
+				 Segfault_Guard;
+                 // <code>
+         }
+     If there is a segfault in <code>, then
+     an exception Segfault_Occured will be thrown.
+     Otherwise nothing will happen.
+
+M6-2 integrate Segfault_Guard in Run_Test_Suite_Traversal
 
 
+-------------------------------
+M7 Consider Distributed Systems
+-------------------------------
+
+M7-1 provide client/server model: clients running diagnostics
+     should be able to fed their events into a single server
+          - add Logging_Facility::log(Record &)
+          - an active Server-Object which uses Logging_Facility::log(Record &)
+          - add a Client_Logger which sends the Records to a server
+
+M7-2 consider distributed testing
+
+M7-3 consider distributed Loggers which communicate with each oter
+
+
+-------------------------
+M8 Logging Analysis Tools
+-------------------------
+
+M8-1 provide a Binary_Logger which writes into a file in binary
+
+M8-2 provide a Log_Stream interface which allows to access a stream of Records
+     
+M8-3 provide a Binary_Log_Stream interface which allows to access
+     a binary log stream
+
+M8-4 build a pipe-filter architecture for Log_Streams
+        - Filter_Log_Streams
+        - Merge_Log_Streams
+        - Search Interface for Log_Streams
+             (eg. looking for ASSERTION_VIOLATION, 
+              delivers only the stack to the event)
+        - Memory Analysis, i.e., find those events,
+              which causes a memory leak
