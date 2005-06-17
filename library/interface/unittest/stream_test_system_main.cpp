@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Stream_Test_System_Main
  *
- * $Id: stream_test_system_main.cpp,v 1.1 2005/06/16 21:20:58 schallha Exp $
+ * $Id: stream_test_system_main.cpp,v 1.2 2005/06/17 11:34:47 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -23,8 +23,6 @@
 #include <diagnostics/frame/logging_config_exception.hpp>
 #include <diagnostics/logger/intending_file_logger.hpp>
 
-
-#include <diagnostics/unittest/build_test_suite.hpp>
 #include <diagnostics/unittest/test_exception.hpp>
 
 #include <diagnostics/unittest/test_system/stream_test_system.hpp>
@@ -42,7 +40,8 @@ void Stream_Test_System_Main::set_initial_loggers(::std::vector<Logger *> & logg
 } 
 
 
-int Stream_Test_System_Main::main(int const argc,char const * const * const argv,int const debug_level) 
+int Stream_Test_System_Main::main(int const argc,char const * const * const argv,int const debug_level,
+								  Test_Suite* (*build_test_suite_ptr)()) 
 {
     int result(0);
     try 
@@ -50,7 +49,7 @@ int Stream_Test_System_Main::main(int const argc,char const * const * const argv
 	    Logging_Config::init();
 	    Stream_Test_System test_system(static_cast<Level_t>(debug_level), 
 					  argc,argv,"test/test.dat","test/result.log"); 
-	    test_system.add(build_test_suite()); 
+	    test_system.add((*build_test_suite_ptr)()); 
 	    test_system.run(); 
 
 	} 

@@ -19,7 +19,7 @@
  * wrapers. If they do so, they can use another configuration for
  * their testing while providing complilte-time independence.
  *
- * $Id: stream_test_system_main.hpp,v 1.1 2005/06/16 21:20:58 schallha Exp $
+ * $Id: stream_test_system_main.hpp,v 1.2 2005/06/17 11:34:47 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -30,6 +30,8 @@
 
 #include <diagnostics/frame/set_initial_loggers.hpp>
 #include <diagnostics/frame/logging_facility.hpp>
+
+#include <diagnostics/unittest/build_test_suite.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
@@ -48,7 +50,8 @@ UNITTEST_NAMESPACE_BEGIN;
 struct Stream_Test_System_Main
 {
     static void set_initial_loggers(::std::vector<Logger *> & loggers);
-    static int main(int const argc,char const * const * const argv,int const build_level);
+    static int main(int const argc,char const * const * const argv,int const build_level,
+					Test_Suite* (*build_test_suite_ptr)());
 };
 
 UNITTEST_NAMESPACE_END;
@@ -73,7 +76,8 @@ int main(int argc,char ** argv) \
     int result; \
     DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_PROCEDURE_ENTER,0,\
 			 ::std::string("procedure=\"") + DIAGNOSTICS_FUNC_NAME + "\" argv[0]=\"" + argv[0]+"\""); \
-    result= ::diagnostics::unittest::Stream_Test_System_Main::main(argc,argv,DEBUG__LEVEL__); \
+    result= ::diagnostics::unittest::Stream_Test_System_Main::main(argc,argv,DEBUG__LEVEL__, \
+                                                                   & ::diagnostics::unittest::build_test_suite); \
     DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_PROCEDURE_EXIT,0,\
                          ::std::string("procedure=\"") + DIAGNOSTICS_FUNC_NAME + "\" argv[0]=\"" + argv[0]+"\""); \
     return result; \
