@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Stream_Test_System Class
  *
- * $Id: stream_test_system.cpp,v 1.3 2005/06/17 11:16:48 schallha Exp $
+ * $Id: stream_test_system.cpp,v 1.4 2005/06/17 11:25:45 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -168,6 +168,18 @@ void Stream_Test_System_Implementation::p_run(::std::string const & mask,
 	int invalid(0);
 	int success(0);
 
+	// uses the List_Test_Suite_Traversal to iterate through the test
+	// cases AND the Run_Test_Suite_Traversal to execute these Test
+	// Cases by case by case (Run_Test_Suite_Traversal could execute
+	// them all in one traversal).
+	//
+	// However, if we would use Run_Test_Suite_Traversal to execute
+	// all test cases in a single traversal, we would get the
+	// Test_Run_Results when ALL test cases have been executed. To
+	// give a more immediate feedback (precisely: after the execution
+	// of each single test case), we use construction below.
+	//
+	// Performance at this level is not an issue. 
 
     typedef List_Test_Suite_Traversal::Test_List_Results_t List_Results_t;
     List_Results_t list_results;
