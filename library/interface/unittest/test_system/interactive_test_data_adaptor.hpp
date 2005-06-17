@@ -12,9 +12,9 @@
  * @brief [LEVEL: init] @ref
  * diagnostics::unittest::Interactive_Test_Data_Adaptor class
  *
- * $Id: interactive_test_data_adaptor.hpp,v 1.4 2005/06/17 11:49:23 schallha Exp $
+ * $Id: interactive_test_data_adaptor.hpp,v 1.5 2005/06/17 11:50:14 schallha Exp $
  *
- * @todo check file
+ * @todo better testing.
  * 
  * @author Christian Schallhart
  */
@@ -36,7 +36,7 @@ UNITTEST_NAMESPACE_BEGIN;
  * corresponding hook-method is called. 
  *
  *
- * @test library/source/unittest/test_system/interactive_test_data_adaptor.t.cpp
+ * @test none 
  *
  * @nosubgrouping
  */
