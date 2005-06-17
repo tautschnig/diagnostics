@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Stream_Test_System Class
  *
- * $Id: stream_test_system.cpp,v 1.2 2005/06/17 01:02:10 schallha Exp $
+ * $Id: stream_test_system.cpp,v 1.3 2005/06/17 11:16:48 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -22,9 +22,7 @@
 #include <diagnostics/unittest/test_suite.hpp>
 
 #include <diagnostics/unittest/test_system/file_test_data_source.hpp>
-#include <diagnostics/unittest/test_system/interactive_test_data_adaptor.hpp>
-
-#include <diagnostics/unittest/test_system/stream_test_data_interaction.hpp>
+#include <diagnostics/unittest/test_system/stream_test_data_adaptor.hpp>
 
 #include <diagnostics/unittest/test_system/test_run_result.hpp>
 #include <diagnostics/unittest/test_system/run_test_suite_traversal.hpp>
@@ -84,13 +82,13 @@ private:
 	::std::string m_test_data_file_name;
 	::std::string m_result_log_file_name;
 
-	Stream_Test_Data_Interaction m_interaction;
+	//Stream_Test_Data_Interaction m_interaction;
 	//Interactive_Test_Backend m_test_backend;
 
     Test_Suite m_test_suite;
 
     File_Test_Data_Source m_test_data_source;
-    Interactive_Test_Data_Adaptor m_interactive_test_data;
+    Stream_Test_Data_Adaptor m_interactive_test_data;
 };
 
 Stream_Test_System_Implementation::
@@ -104,11 +102,10 @@ Stream_Test_System_Implementation(Level_t const build_level,
 	  m_argv(argv),
 	  m_test_data_file_name(default_test_data_file_name),
 	  m_result_log_file_name(default_result_log_file_name),
-	  m_interaction(::std::cin,
-					::std::cout,
-					m_result_log_stream),
 	  m_test_suite(""),
-	  m_interactive_test_data(m_interaction)
+	  m_interactive_test_data(::std::cin,
+							  ::std::cout,
+							  m_result_log_stream)
 {
 	if(build_level>=LEVEL_TEST) 
 		throw Test_System_Exception(::std::string("Build_Level '") + 
@@ -283,7 +280,7 @@ void Stream_Test_System_Implementation::run()
     if(m_argc==1) 
 		interactive_run();
     else {
-		m_interaction.interactive(false);
+		m_interactive_test_data.interactive(false);
 		// argc>1
 		if(!::std::strcmp(m_argv[1],"list")){
 			if(m_argc==4) 
@@ -317,7 +314,7 @@ void Stream_Test_System_Implementation::interactive_run()
 		if(command=="interactive") {
 			bool value;
 			::std::cin >> value;
-			m_interaction.interactive(value);
+			m_interactive_test_data.interactive(value);
 		}
 		else if(command=="run") {
 			::std::cin >> mask;

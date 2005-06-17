@@ -7,17 +7,17 @@
  */
 
 /**
- * @file library/interface/unittest/test_system/stream_test_data_interaction.cpp
+ * @file library/interface/unittest/test_system/stream_test_data_adaptor.cpp
  *
  * @brief [LEVEL: init] implementation of @ref
- * diagnostics::unittest::Stream_Test_Data_Interaction class
+ * diagnostics::unittest::Stream_Test_Data_Adaptor class
  *
- * $Id: stream_test_data_interaction.cpp,v 1.1 2005/06/17 01:02:11 schallha Exp $
+ * $Id: stream_test_data_adaptor.cpp,v 1.1 2005/06/17 11:16:48 schallha Exp $
  * 
  * @author Christian Schallhart
  */
 
-#include <diagnostics/unittest/test_system/stream_test_data_interaction.hpp>
+#include <diagnostics/unittest/test_system/stream_test_data_adaptor.hpp>
 
 #include <diagnostics/unittest/test_exception.hpp>
 
@@ -29,13 +29,13 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
-Stream_Test_Data_Interaction::~Stream_Test_Data_Interaction()
+Stream_Test_Data_Adaptor::~Stream_Test_Data_Adaptor()
 {
 }
 
-Stream_Test_Data_Interaction::Stream_Test_Data_Interaction(::std::istream & input,
-														   ::std::ostream & output,
-														   ::std::ostream & log) 
+Stream_Test_Data_Adaptor::Stream_Test_Data_Adaptor(::std::istream & input,
+												   ::std::ostream & output,
+												   ::std::ostream & log) 
 	: m_input(input),
 	  m_output(output),
 	  m_log(log),
@@ -43,19 +43,19 @@ Stream_Test_Data_Interaction::Stream_Test_Data_Interaction(::std::istream & inpu
 {
 }
 
-bool Stream_Test_Data_Interaction::is_interactive() const
+bool Stream_Test_Data_Adaptor::is_interactive() const
 {
 	return m_interactive;
 }
 
-void Stream_Test_Data_Interaction::interactive(bool const val)
+void Stream_Test_Data_Adaptor::interactive(bool const val)
 {
 	m_interactive=val;
 }
 
 
-bool Stream_Test_Data_Interaction::missing_test_data(::std::string const & id, 
-													 ::std::string & data)
+bool Stream_Test_Data_Adaptor::p_missing_test_data(::std::string const & id, 
+												   ::std::string & data) const
 {
 	if(!m_interactive) return false;
 	
@@ -68,9 +68,9 @@ bool Stream_Test_Data_Interaction::missing_test_data(::std::string const & id,
 	return (c=='Y' || c=='y') ;
 }
 	
-bool Stream_Test_Data_Interaction::mismatching_test_data(::std::string const & id,
-														 ::std::string const & data,
-														 ::std::string & new_data)
+bool Stream_Test_Data_Adaptor::p_mismatching_test_data(::std::string const & id,
+													   ::std::string const & data,
+													   ::std::string & new_data) const
 {
 	if(!m_interactive) return false;
 

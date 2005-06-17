@@ -12,7 +12,7 @@
  * @brief [LEVEL: init] @ref
  * diagnostics::unittest::Interactive_Test_Data_Adaptor class
  *
- * $Id: interactive_test_data_adaptor.hpp,v 1.2 2005/06/17 01:02:11 schallha Exp $
+ * $Id: interactive_test_data_adaptor.hpp,v 1.3 2005/06/17 11:16:49 schallha Exp $
  *
  * @todo check file
  * 
@@ -26,9 +26,6 @@
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
-
-// forward declaration
-class Interactive_Test_Data_Adaptor_Interaction;
 
 // used in the interface by reference
 // <diagnostics/unittest/test_system/test_run_result.hpp>
@@ -82,7 +79,7 @@ public:
      *
      * @throw never
      */
-    explicit Interactive_Test_Data_Adaptor(Interactive_Test_Data_Adaptor_Interaction & interaction);
+	Interactive_Test_Data_Adaptor();
 
     /**
      * @brief noop
@@ -145,50 +142,7 @@ public:
      * @throw Test_Exception if backend().exists_entry(@a id)==false
      * and the user rejects to update backend()
      */    
-    virtual bool compare(::std::string const & id,::std::string const & data);
-    // @}
-
-    ////////////////////////////////////////////////////////////////////////////////
-    /**
-     * @name Encapsulated State
-     * @{
-     */    
-private:
-	Interactive_Test_Data_Adaptor_Interaction * m_interaction;
-    Test_Data_Source * m_test_data_source;
-    // @}
-};
-
-
-/**
- * @class Interactive_Test_Data_Adaptor_Interaction diagnostics/unittest/test_system/interactive_test_data_adaptor.hpp
- *
- * @brief The Interactive_Test_Data_Adaptor_Interaction 
- * encapsulates the user interactions which might occur during a test
- * run by attempted modification of the test database.  A concrete
- * @ref Interactive_Test_Data_Adaptor_Interaction might be used for
- * batch runs or interactive runs.
- *
- * @todo improve
- *
- * @test no testing
- *
- * @nosubgrouping
- */
-class Interactive_Test_Data_Adaptor_Interaction
-{
-    ////////////////////////////////////////////////////////////////////////////////
-    /**
-     * @name Creation
-     * @{
-     */
-public:
-    /**
-     * @brief do nothing
-     *
-     * @throw never
-     */
-	virtual ~Interactive_Test_Data_Adaptor_Interaction();
+    virtual bool compare(::std::string const & id,::std::string const & data) const;
     // @}
 
 
@@ -197,7 +151,7 @@ public:
      * @name Interaction Interface
      * @{
      */
-public:
+protected:
 	/**
      * @brief If an entry in the testdata database is missing, this
      * method is called. @a id is the id of the missing data while @a
@@ -208,8 +162,8 @@ public:
 	 *
 	 * @throw never
      */ 
-	virtual bool missing_test_data(::std::string const & id, 
-								   ::std::string & data)=0;
+	virtual bool p_missing_test_data(::std::string const & id, 
+									 ::std::string & data) const =0;
 
 	/**
      * @brief If an entry in the testdata database is not matched,
@@ -222,12 +176,21 @@ public:
 	 *
 	 * @throw never
      */ 
-	virtual bool mismatching_test_data(::std::string const & id,
-									   ::std::string const & data,
-									   ::std::string & new_data)=0;
+	virtual bool p_mismatching_test_data(::std::string const & id,
+										 ::std::string const & data,
+										 ::std::string & new_data) const =0;
 	// @}
-};
 
+
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Encapsulated State
+     * @{
+     */    
+private:
+    Test_Data_Source * m_test_data_source;
+    // @}
+};
 
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;

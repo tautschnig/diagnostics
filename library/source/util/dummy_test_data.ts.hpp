@@ -26,7 +26,7 @@ public:
     Dummy_Test_Data();
 
     virtual ::std::string const & get(::std::string const & id) const;
-    virtual bool compare(::std::string const & id,::std::string const & data);
+    virtual bool compare(::std::string const & id,::std::string const & data) const;
 
     typedef ::std::map< ::std::string, ::std::string> Data_t;
     inline Data_t & data() { return m_data; }

@@ -10,7 +10,7 @@
  * @file library/interface/unittest/test_system/filter_test_data.cpp
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Filter_Test_Data class
  *
- * $Id: filter_test_data.cpp,v 1.7 2005/06/10 13:39:57 schallha Exp $
+ * $Id: filter_test_data.cpp,v 1.8 2005/06/17 11:16:49 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -47,7 +47,7 @@ void Filter_Test_Data::attach(::std::string const & prefix, Test_Data * const te
     return m_backend->get(m_prefix+id);
 }
 
-bool Filter_Test_Data::compare(::std::string const & id,::std::string const & data) 
+bool Filter_Test_Data::compare(::std::string const & id,::std::string const & data) const
 {
     if(m_backend==NULL) throw Test_System_Exception("test_data_source==NULL");
     return m_backend->compare(m_prefix+id,data);

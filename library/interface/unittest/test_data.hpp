@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Data Interface
  *
- * $Id: test_data.hpp,v 1.13 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_data.hpp,v 1.14 2005/06/17 11:16:49 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -74,17 +74,8 @@ public:
      * @throw Test_System_Exception if an internal error occurs (not
      * caused by the testcase but by the test environment).
      */
-    virtual ::std::string const & get(::std::string const & id) const 
-	=0;
+    virtual ::std::string const & get(::std::string const & id) const =0;
 
-    // @}
-
-    ////////////////////////////////////////////////////////////////////////////////
-    /**
-     * @name Modifiers
-     * @{
-     */
-public:
     /**
      * @brief compares @a data with the string of @a id (returns
      * true in case of a match)
@@ -94,8 +85,7 @@ public:
      * @throw Test_System_Exception if an internal error occurs (not
      * caused by the testcase but by the test environment).
      */
-    virtual bool compare(::std::string const & id,::std::string const & data) 
-	=0;
+    virtual bool compare(::std::string const & id,::std::string const & data) const =0;
     // @}
 };
 

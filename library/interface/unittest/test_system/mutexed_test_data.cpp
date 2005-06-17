@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] implementation of @ref
  * diagnostics::unittest::Mutexed_Test_Data class
  *
- * $Id: mutexed_test_data.cpp,v 1.4 2005/06/10 13:39:57 schallha Exp $
+ * $Id: mutexed_test_data.cpp,v 1.5 2005/06/17 11:16:49 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -53,7 +53,7 @@ void Mutexed_Test_Data::attach(Test_Data * const backend)
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
 }
 
-bool Mutexed_Test_Data::compare(::std::string const & id,::std::string const & data) 
+bool Mutexed_Test_Data::compare(::std::string const & id,::std::string const & data) const
 {
     DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(lock_guard);
     DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER;

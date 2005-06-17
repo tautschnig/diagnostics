@@ -10,7 +10,7 @@
  * @file diagnostics/unittest/test_system/filter_test_data.hpp
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Filter_Test_Data class
  *
- * $Id: filter_test_data.hpp,v 1.7 2005/06/10 13:39:57 schallha Exp $
+ * $Id: filter_test_data.hpp,v 1.8 2005/06/17 11:16:49 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -116,7 +116,7 @@ public:
      * if @ref backend()==NULL
      * @throw Test_Exception if the underlying backend throws it
      */
-    virtual bool compare(::std::string const & id,::std::string const & data);
+    virtual bool compare(::std::string const & id,::std::string const & data) const;
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////

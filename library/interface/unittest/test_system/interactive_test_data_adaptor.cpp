@@ -12,7 +12,7 @@
  * @brief [LEVEL: init] implementation of @ref
  * diagnostics::unittest::Interactive_Test_Data_Adaptor class
  *
- * $Id: interactive_test_data_adaptor.cpp,v 1.2 2005/06/17 01:02:11 schallha Exp $
+ * $Id: interactive_test_data_adaptor.cpp,v 1.3 2005/06/17 11:16:49 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -32,9 +32,8 @@ Interactive_Test_Data_Adaptor::~Interactive_Test_Data_Adaptor()
 }
 
 
-Interactive_Test_Data_Adaptor::Interactive_Test_Data_Adaptor(Interactive_Test_Data_Adaptor_Interaction & interaction) 
-    : m_interaction(&interaction),
-	  m_test_data_source(NULL)
+Interactive_Test_Data_Adaptor::Interactive_Test_Data_Adaptor() 
+    : m_test_data_source(NULL)
 {
 }
 
@@ -60,7 +59,7 @@ void Interactive_Test_Data_Adaptor::attach(Test_Data_Source * const test_data_so
 		return m_test_data_source->get_entry(id);
 
 	::std::string initial;
-	if(m_interaction->missing_test_data(id,initial)){
+	if(p_missing_test_data(id,initial)){
 		m_test_data_source->set_entry(id,initial);
 		return m_test_data_source->get_entry(id);
 	}
@@ -68,14 +67,14 @@ void Interactive_Test_Data_Adaptor::attach(Test_Data_Source * const test_data_so
 	throw Test_Exception("Entry with ID: "+id+" does not exist");
 }
 
-bool Interactive_Test_Data_Adaptor::compare(::std::string const & id,::std::string const & data)
+bool Interactive_Test_Data_Adaptor::compare(::std::string const & id,::std::string const & data) const
 {
     if(m_test_data_source==NULL) throw Test_System_Exception("test_data_source==NULL");
 
 	::std::string new_data(data);
 
     if(!m_test_data_source->exists_entry(id)) {
-		if(m_interaction->missing_test_data(id,new_data)){
+		if(p_missing_test_data(id,new_data)){
 			m_test_data_source->set_entry(id,new_data);
 			return true;
 		}
@@ -86,7 +85,7 @@ bool Interactive_Test_Data_Adaptor::compare(::std::string const & id,::std::stri
 		if(original==data) 
 			return true;
 		else {
-			if(m_interaction->mismatching_test_data(id,original,new_data)){
+			if(p_mismatching_test_data(id,original,new_data)){
 				m_test_data_source->set_entry(id,new_data);
 				return true;
 			}
@@ -96,9 +95,6 @@ bool Interactive_Test_Data_Adaptor::compare(::std::string const & id,::std::stri
 }
 
 
-Interactive_Test_Data_Adaptor_Interaction::~Interactive_Test_Data_Adaptor_Interaction()
-{
-}
 
 
 UNITTEST_NAMESPACE_END;

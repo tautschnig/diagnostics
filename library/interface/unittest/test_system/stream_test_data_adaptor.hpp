@@ -8,19 +8,19 @@
  */
 
 /**
- * @file diagnostics/unittest/test_system/stream_test_data_interaction.hpp
+ * @file diagnostics/unittest/test_system/stream_test_data_adaptor.hpp
  *
  * @brief [LEVEL: init] @ref
- * diagnostics::unittest::Stream_Test_Data_Interaction class
+ * diagnostics::unittest::Stream_Test_Data_Adaptor class
  *
- * $Id: stream_test_data_interaction.hpp,v 1.1 2005/06/17 01:02:11 schallha Exp $
+ * $Id: stream_test_data_adaptor.hpp,v 1.1 2005/06/17 11:16:48 schallha Exp $
  *
  * @todo check file
  * 
  * @author Christian Schallhart
  */
-#ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__STREAM_TEST_DATA_INTERACTION_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__STREAM_TEST_DATA_INTERACTION_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__STREAM_TEST_DATA_ADAPTOR_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__STREAM_TEST_DATA_ADAPTOR_HPP__INCLUDE_GUARD
 
 // used as base class
 #include <diagnostics/unittest/test_system/interactive_test_data_adaptor.hpp>
@@ -32,7 +32,7 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
 /**
- * @class Stream_Test_Data_Interaction diagnostics/unittest/test_system/stream_test_data_interaction.hpp
+ * @class Stream_Test_Data_Adaptor diagnostics/unittest/test_system/stream_test_data_adaptor.hpp
  *
  * @brief Provides stream-based user interactions.
  *
@@ -40,8 +40,8 @@ UNITTEST_NAMESPACE_BEGIN;
  *
  * @nosubgrouping
  */
-class Stream_Test_Data_Interaction :
-    public Interactive_Test_Data_Adaptor_Interaction
+class Stream_Test_Data_Adaptor :
+    public Interactive_Test_Data_Adaptor
 {
     ////////////////////////////////////////////////////////////////////////////////
     /**
@@ -49,7 +49,7 @@ class Stream_Test_Data_Interaction :
      * @{
      */
 private:
-    typedef Stream_Test_Data_Interaction Self;
+    typedef Stream_Test_Data_Adaptor Self;
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////
@@ -58,7 +58,7 @@ private:
      * @{
      */
 private:
-    Stream_Test_Data_Interaction(Self const & other);
+    Stream_Test_Data_Adaptor(Self const & other);
     Self & operator=(Self const & other);
 
     // @}
@@ -78,16 +78,16 @@ public:
 	 *
      * @throw never
      */
-    Stream_Test_Data_Interaction(::std::istream & input,
-						 ::std::ostream & output,
-						 ::std::ostream & log);
+    Stream_Test_Data_Adaptor(::std::istream & input,
+							 ::std::ostream & output,
+							 ::std::ostream & log);
 
     /**
      * @brief noop
      *
      * @throw never
      */
-    virtual ~Stream_Test_Data_Interaction();
+    virtual ~Stream_Test_Data_Adaptor();
     // @}
 
 
@@ -104,16 +104,16 @@ public:
 
 	////////////////////////////////////////////////////////////////////////////////
     /**
-     * @name Interface of Test_Interface
+     * @name Interface of Interactive_Test_Data_Adaptor
      * @{
      */
-public:
-	virtual bool missing_test_data(::std::string const & id, 
-								   ::std::string & data);
+protected:
+	virtual bool p_missing_test_data(::std::string const & id, 
+									 ::std::string & data) const;
 	
-	virtual bool mismatching_test_data(::std::string const & id,
-									   ::std::string const & data,
-									   ::std::string & new_data);
+	virtual bool p_mismatching_test_data(::std::string const & id,
+										 ::std::string const & data,
+										 ::std::string & new_data) const;
 	// @}
 
 	////////////////////////////////////////////////////////////////////////////////

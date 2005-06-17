@@ -42,7 +42,7 @@ Dummy_Test_Data::Dummy_Test_Data()
     return iter->second;
 }
 
-bool Dummy_Test_Data::compare(::std::string const & id,::std::string const & data)
+bool Dummy_Test_Data::compare(::std::string const & id,::std::string const & data) const
 {
     Data_t::const_iterator iter(m_data.find(id));
     if(iter==m_data.end()) throw Test_Exception("could not find id '" + id + "'");

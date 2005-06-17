@@ -11,22 +11,20 @@
  *
  * @brief [LEVEL: init] testing @ref diagnostics::unittest::Interactive_Test_Data_Adaptor
  *
- * $Id: interactive_test_data_adaptor.t.cpp,v 1.3 2005/06/17 01:02:11 schallha Exp $
+ * $Id: stream_test_data_adaptor.t.cpp,v 1.1 2005/06/17 11:16:48 schallha Exp $
  *
  * @author Christian Schallhart
  *
  */
 #include <diagnostics/unittest.hpp>
 
-#include <diagnostics/unittest/test_system/interactive_test_data_adaptor.hpp>
-
-#include <diagnostics/unittest/test_system/stream_test_data_interaction.hpp>
+#include <diagnostics/unittest/test_system/stream_test_data_adaptor.hpp>
 
 // test support
 #include "library/source/util/dummy_test_data_source.ts.hpp"
 #include <diagnostics/unittest/test_system/test_data_adaptor.ts.hpp>
 
-#define TEST_COMPONENT_NAME Interactive_Test_Data_Adaptor
+#define TEST_COMPONENT_NAME Stream_Test_Data_Adaptor
 #define TEST_COMPONENT_NAMESPACE diagnostics::unittest
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -37,9 +35,8 @@ TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 
 void get_compare(Test_Data & test_data)
 {
-	Stream_Test_Data_Interaction stream_test_data_interaction(::std::cin,::std::cout,::std::cerr);
     Dummy_Test_Data_Source source;
-    Interactive_Test_Data_Adaptor adaptor(stream_test_data_interaction);
+    Stream_Test_Data_Adaptor adaptor(::std::cin,::std::cout,::std::cerr);
 
     // copy for later comparision
     Dummy_Test_Data_Source::Data_t const data(source.data());
@@ -94,12 +91,9 @@ UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 TEST_SUITE_BEGIN;
-// well, we will not clean up the Stream_Test_Data_Interaction at the end.
 TEST_NORMAL_CASE2(Test_Data_Adaptor_Compliance
-				  (new Interactive_Test_Data_Adaptor
-				   (*new Stream_Test_Data_Interaction(::std::cin,
-											  ::std::cout,
-											  ::std::cerr))),
+				  (new Stream_Test_Data_Adaptor
+				   (::std::cin,::std::cout,::std::cerr)),
 				  LEVEL_PROD,3,true,"Test_Data_Adaptor_Compliance");
 //TEST_NORMAL_CASE(&get_compare,LEVEL_PROD);
 TEST_SUITE_END;
