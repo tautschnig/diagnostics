@@ -1,7 +1,7 @@
 
----------------------------
-M0 clean ups
----------------------------
+---------------------------------
+M0 clean ups and small extensions
+---------------------------------
 
 M0-1 DONE fixed ACE_Recursive_Thread_Mutex
 
@@ -9,6 +9,8 @@ M0-2 DONE clean up the Local_Test_System (bad name, btw)
 
 M0-2 support boost as portability layer
 
+M0-3 change TYPE_UNEXPECTED_EXCEPTION to an level-independent error
+       (hits test_logger and test_run_result)
 
 ---------------------------
 M1 get rid of old makefiles
@@ -21,7 +23,7 @@ M1-2 merge interface and source trees
 M1-3 get ready: build and install
 
 M1-4 restructure the final built libraries
-       - facotr unittest if possible
+       - factor unittest if possible
 
 
 ----------------------------------
