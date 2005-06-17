@@ -9,7 +9,7 @@
 /**
  * @file library/source/frame/platform.hpp
  *
- * $Id: platform.hpp,v 1.6 2005/06/17 20:33:03 schallha Exp $
+ * $Id: platform.hpp,v 1.7 2005/06/17 22:03:16 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -21,7 +21,7 @@
 #ifndef DIAGNOSTICS__FRAME__PLATFORM_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__FRAME__PLATFORM_HPP__INCLUDE_GUARD
 
-#include <diagnostics/frame/config.hpp>
+#include <diagnostics/frame/platform_config.hpp>
 
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 
@@ -35,14 +35,14 @@ struct Platform
     inline static ACE_thread_t get_tid() { return ACE_OS::thr_self(); }
     inline static int get_time(Sec_t & sec, Usec_t & usec)
     {
-	ACE_Time_Value time(ACE_OS::gettimeofday());
-	sec=time.sec();
-	usec=time.usec();
-	return 0;
+		ACE_Time_Value time(ACE_OS::gettimeofday());
+		sec=time.sec();
+		usec=time.usec();
+		return 0;
     }
     inline static int get_hostname(char * const buffer, int const buffer_len)
     {
-	return ACE_OS::hostname(buffer,buffer_len);
+		return ACE_OS::hostname(buffer,buffer_len);
     }
     
 };

@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/exception.hpp
  *
- * $Id: exception.hpp,v 1.13 2005/06/10 13:39:58 schallha Exp $
+ * $Id: exception.hpp,v 1.14 2005/06/17 22:03:17 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -19,7 +19,15 @@
 #ifndef DIAGNOSTICS__EXCEPTION_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__EXCEPTION_HPP__INCLUDE_GUARD
 
-#include <diagnostics/frame/config.hpp>
+#include <diagnostics/frame/namespace.hpp>
+
+/**
+ * @brief set to throw() if you have ::std::exception::~exception()
+ * and ::std::exception::~what() declared with throw()
+ */
+#ifndef DIAGNOSTICS_EXCEPTIONS_THROW_DECL
+#  define DIAGNOSTICS_EXCEPTIONS_THROW_DECL throw()
+#endif
 
 // used in the interface by reference
 #include <string>

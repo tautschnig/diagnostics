@@ -44,7 +44,7 @@
  *   DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
  * }
  *
- * $Id: internal_code_guard.hpp,v 1.10 2005/06/17 20:33:04 schallha Exp $
+ * $Id: internal_code_guard.hpp,v 1.11 2005/06/17 22:03:16 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -54,7 +54,7 @@
 #include <diagnostics/frame/namespace.hpp>
 #include <diagnostics/unittest/namespace.hpp>
 
-#include <diagnostics/frame/config.hpp>
+#include <diagnostics/frame/platform_config.hpp>
 
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 #  if DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE == 1

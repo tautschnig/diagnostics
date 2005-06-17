@@ -9,7 +9,7 @@
 /**
  * @file "library/source/frame/logging_mutex.hpp"
  *
- * $Id: logging_mutex.hpp,v 1.7 2005/06/17 20:43:08 schallha Exp $
+ * $Id: logging_mutex.hpp,v 1.8 2005/06/17 22:03:16 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -21,8 +21,17 @@
 #ifndef DIAGNOSTICS__SOURCE__FRAME__LOGGING_MUTEX_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__SOURCE__FRAME__LOGGING_MUTEX_HPP__INCLUDE_GUARD
 
-#include <diagnostics/frame/config.hpp>
+#include <diagnostics/frame/platform_config.hpp>
 
+/**
+ * @brief set to 1 to check against nested logging, i.e., whehter
+ * there is a recursive call to @ref ::diagnostics::Logging_Facility::log. This
+ * feature requires a recursive mutex, if @ref
+ * DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED ==1.
+ */
+#ifndef DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING
+#  define DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING 0
+#endif
 
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 
@@ -104,6 +113,11 @@ DIAGNOSTICS_NAMESPACE_END;
 #  endif // DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE == 1
 #else 
 #  if DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING == 1
+#    include <diagnostics/frame/namespace.hpp>
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+INTERNAL_NAMESPACE_BEGIN;
+
 class Lock_Guard
 {
 private:
@@ -122,6 +136,9 @@ public:
 		return m_nesting_count!=1;
 	}
 };
+INTERNAL_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+
 #    define DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(NAME) ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Lock_Guard NAME
 #    define DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED(NAME) (NAME.nesting())
 #  else

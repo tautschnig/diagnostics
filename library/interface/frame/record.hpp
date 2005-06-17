@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] The @ref diagnostics::Record class
  *
- * $Id: record.hpp,v 1.17 2005/06/17 20:33:05 schallha Exp $
+ * $Id: record.hpp,v 1.18 2005/06/17 22:03:17 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -19,8 +19,8 @@
 #ifndef DIAGNOSTICS__FRAME__RECORD_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__FRAME__RECORD_HPP__INCLUDE_GUARD
 
-// used in the interface for compile time switching
-#include <diagnostics/frame/config.hpp>
+// used in the interface for system types and compile time switching
+#include <diagnostics/frame/platform_config.hpp>
 
 // used in the interface by value
 #include <diagnostics/frame/level.hpp>

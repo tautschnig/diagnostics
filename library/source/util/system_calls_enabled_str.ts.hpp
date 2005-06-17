@@ -9,7 +9,7 @@
 #ifndef DIAGNOSTICS_UTIL_SYSTEM_CALLS_ENABLED_TS__INCLUDE_GUARD
 #define DIAGNOSTICS_UTIL_SYSTEM_CALLS_ENABLED_TS__INCLUDE_GUARD
 
-#include <diagnostics/frame/config.hpp>
+#include <diagnostics/frame/platform_config.hpp>
 
 /**
  * @brief used to distinguish test data with/without syscalls
