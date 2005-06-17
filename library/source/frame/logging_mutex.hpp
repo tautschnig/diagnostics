@@ -9,7 +9,7 @@
 /**
  * @file "library/source/frame/logging_mutex.hpp"
  *
- * $Id: logging_mutex.hpp,v 1.6 2005/06/17 20:33:04 schallha Exp $
+ * $Id: logging_mutex.hpp,v 1.7 2005/06/17 20:43:08 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -38,7 +38,7 @@ INTERNAL_NAMESPACE_BEGIN;
 /**
  * @brief Simple Lock Guard with a method to check for nesting.
  *
- * If @ref DIAGNOSTICS_CHECK_FOR_NESTING != 1 @ref nesting always
+ * If @ref DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING != 1 nesting() always
  * returns false -- and a non recursive mutex is used. The @ref
  * m_mutex is created on the heap to allow usage even during static
  * initialization.

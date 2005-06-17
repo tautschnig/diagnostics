@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/frame/config.hpp
  *
- * $Id: config.hpp,v 1.10 2005/06/17 20:33:05 schallha Exp $
+ * $Id: config.hpp,v 1.11 2005/06/17 20:43:09 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -40,9 +40,9 @@
 
 /**
  * @brief set to 1 to check against nested logging, i.e., whehter
- * there is a recursive call to @ref Logging_Facility::log. This
+ * there is a recursive call to @ref ::diagnostics::Logging_Facility::log. This
  * feature requires a recursive mutex, if @ref
- * DIAGNOSTICS_SYSTEM_CALLS_ENABLED ==1.
+ * DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED ==1.
  */
 #ifndef DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING
 #  define DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING 0
