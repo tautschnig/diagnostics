@@ -12,7 +12,7 @@
  * @brief [LEVEL: init] @ref diagnostics::unittest::Interactive_Test_Backend
  * interface
  *
- * $Id: interactive_test_backend.hpp,v 1.1 2005/06/16 18:42:46 schallha Exp $
+ * $Id: interactive_test_backend.hpp,v 1.1 2005/06/17 01:02:10 schallha Exp $
  *
  * @todo check file
  * 

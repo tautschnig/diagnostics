@@ -7,26 +7,26 @@
  */
 
 /**
- * @file library/interface/unittest/test_system/test_backend.cpp
+ * @file library/interface/unittest/test_interface.cpp
  *
- * @brief [LEVEL: init] Implementation of @ref
- * diagnostics::unittest::Test_Backend interface
+ * @brief [LEVEL: init] Implementation of @ref diagnostics::unittest::Test_Interface
  *
- * $Id: test_backend.cpp,v 1.1 2005/06/16 18:42:46 schallha Exp $
+ * $Id: test_interface.cpp,v 1.1 2005/06/17 01:02:09 schallha Exp $
  * 
  * @author Christian Schallhart
  */
 
-#include <diagnostics/unittest/test_system/test_backend.hpp>
+#include <diagnostics/unittest/test_system/test_interface.hpp>
+
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
-Test_Backend::~Test_Backend()
+Test_Interface::~Test_Interface()
 {
 }
 
-
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+
 

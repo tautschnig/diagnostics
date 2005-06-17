@@ -12,7 +12,7 @@
  * @brief [LEVEL: init] @ref diagnostics::unittest::Test_Backend
  * interface
  *
- * $Id: test_backend.hpp,v 1.1 2005/06/16 18:42:46 schallha Exp $
+ * $Id: test_backend.hpp,v 1.1 2005/06/17 01:02:09 schallha Exp $
  * 
  * @author Christian Schallhart
  */

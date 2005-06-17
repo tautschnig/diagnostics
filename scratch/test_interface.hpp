@@ -12,7 +12,7 @@
  * @brief [LEVEL: init] @ref diagnostics::unittest::Test_Interface
  * interface
  *
- * $Id: test_interface.hpp,v 1.1 2005/06/16 18:42:46 schallha Exp $
+ * $Id: test_interface.hpp,v 1.1 2005/06/17 01:02:09 schallha Exp $
  * 
  * @todo check file
  *
@@ -43,8 +43,11 @@ class Test_List_Result;
  * @class Test_Interface diagnostics/unittest/test_interface.hpp
  *
  * @brief The Test_Interface is encapsulates the user interactions
- * which might occur during a test run. A concrete @ref Test_Interface
+ * which might occur during a test run by attempted modification of the test database.
+ * A concrete @ref Test_Interface
  * might be used for batch runs or interactive runs. 
+ *
+ * @todo improve
  *
  * @test no testing
  *
@@ -101,23 +104,7 @@ public:
 	virtual bool mismatching_test_data(::std::string const & id,
 									   ::std::string const & data,
 									   ::std::string & new_data)=0;
-	
-	/**
-     * @brief A new Test_Run_Result occured while running a set of
-     * Test_Cases. Log it.
-	 *
-	 * @throw never
-     */ 
-	virtual void log_test_run_result(Test_Run_Result const & result)=0;
-
-	/**
-     * @brief A new Test_List_Result occured while searching a set of
-     * Test_Cases. Log it.
-	 *
-	 * @throw never
-     */
-	virtual void log_test_list_result(Test_List_Result const & result)=0;
-    // @}
+	// @}
 };
 
 UNITTEST_NAMESPACE_END;

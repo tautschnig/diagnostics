@@ -11,15 +11,26 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Stream_Test_System Class
  *
- * $Id: stream_test_system.cpp,v 1.1 2005/06/16 21:20:57 schallha Exp $
+ * $Id: stream_test_system.cpp,v 1.2 2005/06/17 01:02:10 schallha Exp $
  * 
  * @author Christian Schallhart
  */
 
 #include <diagnostics/unittest/test_system/stream_test_system.hpp>
 
-#include <diagnostics/unittest/test_system/interactive_test_backend.hpp>
-#include <diagnostics/unittest/test_system/stream_test_interface.hpp>
+#include <diagnostics/unittest/name_separators.hpp>
+#include <diagnostics/unittest/test_suite.hpp>
+
+#include <diagnostics/unittest/test_system/file_test_data_source.hpp>
+#include <diagnostics/unittest/test_system/interactive_test_data_adaptor.hpp>
+
+#include <diagnostics/unittest/test_system/stream_test_data_interaction.hpp>
+
+#include <diagnostics/unittest/test_system/test_run_result.hpp>
+#include <diagnostics/unittest/test_system/run_test_suite_traversal.hpp>
+#include <diagnostics/unittest/test_system/test_list_result.hpp>
+#include <diagnostics/unittest/test_system/list_test_suite_traversal.hpp>
+
 
 #include <diagnostics/unittest/test_exception.hpp>
 
@@ -64,16 +75,22 @@ private:
 
 	::std::string p_fraction_to_string(int const value, int const total);
 
+
 	::std::ofstream m_result_log_stream;
 
-	Stream_Test_Interface m_test_interface;
-	Interactive_Test_Backend m_test_backend;
-
+    Level_t m_build_level;
 	int const m_argc;
 	char const * const * const m_argv;
-
 	::std::string m_test_data_file_name;
 	::std::string m_result_log_file_name;
+
+	Stream_Test_Data_Interaction m_interaction;
+	//Interactive_Test_Backend m_test_backend;
+
+    Test_Suite m_test_suite;
+
+    File_Test_Data_Source m_test_data_source;
+    Interactive_Test_Data_Adaptor m_interactive_test_data;
 };
 
 Stream_Test_System_Implementation::
@@ -82,40 +99,64 @@ Stream_Test_System_Implementation(Level_t const build_level,
 								 char const * const * argv,
 								 ::std::string const & default_test_data_file_name,
 								 ::std::string const & default_result_log_file_name)
-    : m_result_log_stream(default_result_log_file_name.c_str(),::std::ios::app),
-	  m_test_interface(::std::cin,
-					   ::std::cout,
-					   m_result_log_stream),
-	  m_test_backend(build_level,
-					 default_test_data_file_name,
-					 m_test_interface),
+    : m_build_level(build_level),
 	  m_argc(argc),
 	  m_argv(argv),
 	  m_test_data_file_name(default_test_data_file_name),
-	  m_result_log_file_name(default_result_log_file_name)
+	  m_result_log_file_name(default_result_log_file_name),
+	  m_interaction(::std::cin,
+					::std::cout,
+					m_result_log_stream),
+	  m_test_suite(""),
+	  m_interactive_test_data(m_interaction)
 {
+	if(build_level>=LEVEL_TEST) 
+		throw Test_System_Exception(::std::string("Build_Level '") + 
+									level_to_string(build_level) + 
+									"' failed to one of PRO,DEB, or AUD");
+
 	// opening the result log
+	m_result_log_stream.open(default_result_log_file_name.c_str(),::std::ios::app);
     if(!m_result_log_stream.good()) throw Test_System_Exception("Could not open " + m_result_log_file_name);
+
+	// loading test_data
+    try {
+		m_test_data_source.load(m_test_data_file_name);
+    }
+    catch(Test_System_Exception & e){
+		::std::ifstream s(m_test_data_file_name.c_str());
+		if(s.good()) throw;
+		m_test_data_source.init(m_test_data_file_name);
+    }
+    m_interactive_test_data.attach(&m_test_data_source);
+
 }
 
 Stream_Test_System_Implementation::~Stream_Test_System_Implementation()
-{
+{    
+	m_test_data_source.save(m_test_data_file_name);
 }
 
 void Stream_Test_System_Implementation::add(Test_Suite * const test_suite)
 {
-    m_test_backend.add(test_suite);
+	m_test_suite.add(test_suite);
 }
 
 void Stream_Test_System_Implementation::add(Test_Case * const test_case)
 {
-    m_test_backend.add(test_case);
+    m_test_suite.add(test_case);
 }
 
 
 void Stream_Test_System_Implementation::p_run(::std::string const & mask,
 											 Level_t const level)
 {
+	if(!mask_adheres_convention(mask))
+		throw Test_System_Exception("Invalid mask '" + mask + "'");
+	if(level>LEVEL_TEST)
+		throw Test_System_Exception(::std::string("Level '") + 
+									level_to_string(level) + "' failed to one of PRO,DEB,AUD, or TES");
+
 	{
 		::std::ostringstream buffer;
 		buffer << "\n********************************************************************************\n" 
@@ -129,7 +170,34 @@ void Stream_Test_System_Implementation::p_run(::std::string const & mask,
 	int failed(0);
 	int invalid(0);
 	int success(0);
-	int const total(m_test_backend.run(mask,level,failed,invalid,success));
+
+
+    typedef List_Test_Suite_Traversal::Test_List_Results_t List_Results_t;
+    List_Results_t list_results;
+	typedef Run_Test_Suite_Traversal::Test_Run_Results_t Run_Results_t;
+	Run_Results_t run_results;
+
+
+    List_Test_Suite_Traversal list_traversal(list_results);
+	Run_Test_Suite_Traversal run_traversal(m_build_level,m_interactive_test_data,run_results);
+    list_traversal.traverse(m_test_suite,mask,level);
+
+    List_Results_t::const_iterator current(list_results.begin());
+    List_Results_t::const_iterator const end(list_results.end());
+	for(;current!=end;++current){
+		run_traversal.traverse(m_test_suite,(*current)->test_case_path(),level);
+		::std::cout << *run_results[0] << '\n';
+		m_result_log_stream << *run_results[0] << '\n';
+		if(run_results[0]->invalidation_count()!=0) ++invalid;
+		else if(run_results[0]->failure_count()!=0) ++failed;
+		else ++success;
+		delete run_results[0];
+		delete *current;
+		run_results.clear();
+    } 
+
+
+	int const total(failed+invalid+success);
 	
 	{
 		::std::ostringstream buffer;
@@ -160,6 +228,13 @@ void Stream_Test_System_Implementation::p_run(::std::string const & mask,
 void Stream_Test_System_Implementation::p_list(::std::string const & mask,
 											  Level_t const level)
 {
+	if(!mask_adheres_convention(mask))
+		throw Test_System_Exception("Invalid mask '" + mask + "'");
+	if(level>LEVEL_TEST)
+		throw Test_System_Exception(::std::string("Level '") + 
+									level_to_string(level) + "' failed to one of PRO,DEB,AUD, or TES");
+
+
 	{
 		::std::ostringstream buffer;
 
@@ -171,15 +246,27 @@ void Stream_Test_System_Implementation::p_list(::std::string const & mask,
 		m_result_log_stream << buffer.str() << ::std::endl;
 	}
 	
+
+    typedef List_Test_Suite_Traversal::Test_List_Results_t Results_t;
+    Results_t results;
+
+    List_Test_Suite_Traversal traversal(results);
+    traversal.traverse(m_test_suite,mask,level);
     
-	int const count(m_test_backend.list(mask,level));
-    
+    Results_t::const_iterator current(results.begin());
+    Results_t::const_iterator const end(results.end());
+    for(;current!=end;++current) {
+		::std::cout << **current << '\n';
+		m_result_log_stream << **current << '\n';
+		delete *current;
+    }
+
     {
 		::std::ostringstream buffer;
 
 		buffer << "--------------------------------------------------------------------------------\n" 
 			   << "Finished LIST with mask " << mask << " and level " << level_to_string(level)
-			   << "\nTOTAL         " << count 
+			   << "\nTOTAL         " << results.size()
 			   << "\n********************************************************************************" << ::std::endl;
 
 		::std::cout << buffer.str() << ::std::endl;
@@ -196,7 +283,7 @@ void Stream_Test_System_Implementation::run()
     if(m_argc==1) 
 		interactive_run();
     else {
-		m_test_interface.interactive(false);
+		m_interaction.interactive(false);
 		// argc>1
 		if(!::std::strcmp(m_argv[1],"list")){
 			if(m_argc==4) 
@@ -230,7 +317,7 @@ void Stream_Test_System_Implementation::interactive_run()
 		if(command=="interactive") {
 			bool value;
 			::std::cin >> value;
-			m_test_interface.interactive(value);
+			m_interaction.interactive(value);
 		}
 		else if(command=="run") {
 			::std::cin >> mask;

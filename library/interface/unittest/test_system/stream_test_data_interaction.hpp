@@ -1,3 +1,4 @@
+
 /*
  * Diagnostics - A Framework for Program Monitoring and Diagnostics
  * Copyright (C) 2002-2005 Christian Schallhart
@@ -7,22 +8,22 @@
  */
 
 /**
- * @file diagnostics/unittest/test_system/stream_interactive_test_data_adaptor.hpp
+ * @file diagnostics/unittest/test_system/stream_test_data_interaction.hpp
  *
  * @brief [LEVEL: init] @ref
- * diagnostics::unittest::Stream_Test_Interface class
+ * diagnostics::unittest::Stream_Test_Data_Interaction class
  *
- * $Id: stream_test_interface.hpp,v 1.2 2005/06/16 18:59:41 schallha Exp $
+ * $Id: stream_test_data_interaction.hpp,v 1.1 2005/06/17 01:02:11 schallha Exp $
  *
  * @todo check file
  * 
  * @author Christian Schallhart
  */
-#ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__STREAM_TEST_INTERFACE_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__STREAM_TEST_INTERFACE_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__STREAM_TEST_DATA_INTERACTION_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__STREAM_TEST_DATA_INTERACTION_HPP__INCLUDE_GUARD
 
 // used as base class
-#include <diagnostics/unittest/test_system/test_interface.hpp>
+#include <diagnostics/unittest/test_system/interactive_test_data_adaptor.hpp>
 
 // used by value in the interface
 #include <iostream>
@@ -31,7 +32,7 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
 /**
- * @class Stream_Test_Interface diagnostics/unittest/test_system/stream_test_interface.hpp
+ * @class Stream_Test_Data_Interaction diagnostics/unittest/test_system/stream_test_data_interaction.hpp
  *
  * @brief Provides stream-based user interactions.
  *
@@ -39,8 +40,8 @@ UNITTEST_NAMESPACE_BEGIN;
  *
  * @nosubgrouping
  */
-class Stream_Test_Interface :
-    public Test_Interface
+class Stream_Test_Data_Interaction :
+    public Interactive_Test_Data_Adaptor_Interaction
 {
     ////////////////////////////////////////////////////////////////////////////////
     /**
@@ -48,7 +49,7 @@ class Stream_Test_Interface :
      * @{
      */
 private:
-    typedef Stream_Test_Interface Self;
+    typedef Stream_Test_Data_Interaction Self;
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////
@@ -57,7 +58,7 @@ private:
      * @{
      */
 private:
-    Stream_Test_Interface(Self const & other);
+    Stream_Test_Data_Interaction(Self const & other);
     Self & operator=(Self const & other);
 
     // @}
@@ -77,7 +78,7 @@ public:
 	 *
      * @throw never
      */
-    Stream_Test_Interface(::std::istream & input,
+    Stream_Test_Data_Interaction(::std::istream & input,
 						 ::std::ostream & output,
 						 ::std::ostream & log);
 
@@ -86,7 +87,7 @@ public:
      *
      * @throw never
      */
-    virtual ~Stream_Test_Interface();
+    virtual ~Stream_Test_Data_Interaction();
     // @}
 
 
@@ -113,9 +114,6 @@ public:
 	virtual bool mismatching_test_data(::std::string const & id,
 									   ::std::string const & data,
 									   ::std::string & new_data);
-	
-	virtual void log_test_run_result(Test_Run_Result const & result);
-	virtual void log_test_list_result(Test_List_Result const & result);
 	// @}
 
 	////////////////////////////////////////////////////////////////////////////////
