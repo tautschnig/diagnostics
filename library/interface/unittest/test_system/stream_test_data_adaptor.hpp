@@ -13,7 +13,7 @@
  * @brief [LEVEL: init] @ref
  * diagnostics::unittest::Stream_Test_Data_Adaptor class
  *
- * $Id: stream_test_data_adaptor.hpp,v 1.1 2005/06/17 11:16:48 schallha Exp $
+ * $Id: stream_test_data_adaptor.hpp,v 1.2 2005/06/17 12:33:44 schallha Exp $
  *
  * @todo check file
  * 
@@ -34,9 +34,14 @@ UNITTEST_NAMESPACE_BEGIN;
 /**
  * @class Stream_Test_Data_Adaptor diagnostics/unittest/test_system/stream_test_data_adaptor.hpp
  *
- * @brief Provides stream-based user interactions.
+ * @brief Adapts a @ref Test_Data_Source to a @ref Test_Data while
+ * using stream-based user-interaction to optionally update the
+ * testdata database in case of missing entries or mismachtes.
  *
- * @test library/source/unittest/test_system/stream_interactive_test_data_adaptor.t.cpp
+ * The user-interaction can be switched on/off using the calls
+ * is_interactive() and interactive(bool).
+ *
+ * @test library/source/unittest/test_system/stream_test_data_adaptor.t.cpp
  *
  * @nosubgrouping
  */
@@ -71,16 +76,14 @@ private:
 public:
     /**
      * @brief @a input is used for user input, @a output is used for
-     * reporting to the user, and @a log is used as additional log
-     * stream.
+     * reporting to the user.
 	 *
 	 * @post is_interactive()=true
 	 *
      * @throw never
      */
     Stream_Test_Data_Adaptor(::std::istream & input,
-							 ::std::ostream & output,
-							 ::std::ostream & log);
+							 ::std::ostream & output);
 
     /**
      * @brief noop
@@ -98,7 +101,20 @@ public:
      * @{
      */
 public:
+	/**
+     * @brief returns true iff this is currently in interactive mode.
+	 *
+	 * throw never
+     */ 
 	bool is_interactive() const;
+
+	/**
+     * @brief allows to switch the interactive mode on/off
+	 *
+	 * post is_interactive()==@a val
+	 *
+	 * throw never
+     */
 	void interactive(bool const val);
 	// @}
 
@@ -108,9 +124,22 @@ public:
      * @{
      */
 protected:
+	/**
+     * @brief if is_interactive()==false, it returns false. Otherwise,
+     * the user asked whether to accept @a id / @a data as new entry. 
+	 *
+	 * @throw never
+     */ 
 	virtual bool p_missing_test_data(::std::string const & id, 
 									 ::std::string & data) const;
 	
+	/**
+     * @brief if is_interactive()==false, it returns false. Otherwise,
+     * the user asked whether to accept @a new_data as new value for
+     * @a id instead of @a data. @a new_data can be modified too.
+	 *
+	 * @throw never
+     */
 	virtual bool p_mismatching_test_data(::std::string const & id,
 										 ::std::string const & data,
 										 ::std::string & new_data) const;
@@ -124,7 +153,6 @@ protected:
 private:
 	::std::istream & m_input;
 	::std::ostream & m_output;
-	::std::ostream & m_log;
 	bool m_interactive;
 	// @}
 };

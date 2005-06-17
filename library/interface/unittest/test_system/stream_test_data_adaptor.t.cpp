@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: init] testing @ref diagnostics::unittest::Interactive_Test_Data_Adaptor
  *
- * $Id: stream_test_data_adaptor.t.cpp,v 1.1 2005/06/17 11:16:48 schallha Exp $
+ * $Id: stream_test_data_adaptor.t.cpp,v 1.2 2005/06/17 12:33:44 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -36,7 +36,7 @@ TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 void get_compare(Test_Data & test_data)
 {
     Dummy_Test_Data_Source source;
-    Stream_Test_Data_Adaptor adaptor(::std::cin,::std::cout,::std::cerr);
+    Stream_Test_Data_Adaptor adaptor(::std::cin,::std::cout);
 
     // copy for later comparision
     Dummy_Test_Data_Source::Data_t const data(source.data());
@@ -91,10 +91,9 @@ UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 TEST_SUITE_BEGIN;
-TEST_NORMAL_CASE2(Test_Data_Adaptor_Compliance
-				  (new Stream_Test_Data_Adaptor
-				   (::std::cin,::std::cout,::std::cerr)),
-				  LEVEL_PROD,3,true,"Test_Data_Adaptor_Compliance");
+TEST_NORMAL_CASE(Test_Data_Adaptor_Compliance
+				  (new Stream_Test_Data_Adaptor(::std::cin,::std::cout)),
+				  LEVEL_PROD);
 //TEST_NORMAL_CASE(&get_compare,LEVEL_PROD);
 TEST_SUITE_END;
 

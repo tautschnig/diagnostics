@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Stream_Test_System Class
  *
- * $Id: stream_test_system.cpp,v 1.4 2005/06/17 11:25:45 schallha Exp $
+ * $Id: stream_test_system.cpp,v 1.5 2005/06/17 12:33:44 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -104,8 +104,7 @@ Stream_Test_System_Implementation(Level_t const build_level,
 	  m_result_log_file_name(default_result_log_file_name),
 	  m_test_suite(""),
 	  m_interactive_test_data(::std::cin,
-							  ::std::cout,
-							  m_result_log_stream)
+							  ::std::cout)
 {
 	if(build_level>=LEVEL_TEST) 
 		throw Test_System_Exception(::std::string("Build_Level '") + 

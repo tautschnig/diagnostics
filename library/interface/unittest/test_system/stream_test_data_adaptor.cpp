@@ -12,7 +12,7 @@
  * @brief [LEVEL: init] implementation of @ref
  * diagnostics::unittest::Stream_Test_Data_Adaptor class
  *
- * $Id: stream_test_data_adaptor.cpp,v 1.1 2005/06/17 11:16:48 schallha Exp $
+ * $Id: stream_test_data_adaptor.cpp,v 1.2 2005/06/17 12:33:44 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -34,11 +34,9 @@ Stream_Test_Data_Adaptor::~Stream_Test_Data_Adaptor()
 }
 
 Stream_Test_Data_Adaptor::Stream_Test_Data_Adaptor(::std::istream & input,
-												   ::std::ostream & output,
-												   ::std::ostream & log) 
+												   ::std::ostream & output) 
 	: m_input(input),
 	  m_output(output),
-	  m_log(log),
 	  m_interactive(true)
 {
 }
