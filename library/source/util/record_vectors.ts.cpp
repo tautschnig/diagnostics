@@ -19,7 +19,7 @@ TEST_NAMESPACE_BEGIN;
 
 #if 0
 
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 #  define CSTR_RECORD(STR_WHAT,LEVEL,TYPE) \
 	  Record(LEVEL, \
 		 TYPE, \
@@ -67,7 +67,7 @@ void Empty_Trace_0sec_0usec::check(::diagnostics::unittest::Test_Run_Result cons
     TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
     TEST_ASSERT(Test_Exception,t.failure_count()==0);
     TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     TEST_ASSERT(Test_Exception,t.sec()==0);
     TEST_ASSERT(Test_Exception,t.usec()==0);
 #endif
@@ -93,7 +93,7 @@ Record_Vector* Empty_Trace_1sec_1usec_No_Carry::clone() const
 			    TYPE_TESTCASE_ENTER,
 			    0,
 			    "empty_test_case_1sec_1usec_no_carry","base","file",1
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 			    ,10,100,1000,10000,"host"
 #endif
 			    ));
@@ -102,7 +102,7 @@ Record_Vector* Empty_Trace_1sec_1usec_No_Carry::clone() const
 			    TYPE_TESTCASE_EXIT,
 			    0,
 			    "empty_test_case_1sec_1usec_no_carry","base","file",1
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 			    ,10,100,1001,10001,
 			    "host"
 #endif
@@ -120,7 +120,7 @@ void Empty_Trace_1sec_1usec_No_Carry::check(::diagnostics::unittest::Test_Run_Re
     TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
     TEST_ASSERT(Test_Exception,t.failure_count()==0);
     TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     TEST_ASSERT(Test_Exception,t.sec()==1);
     TEST_ASSERT(Test_Exception,t.usec()==1);
 #endif
@@ -146,7 +146,7 @@ Record_Vector* Empty_Trace_1sec_1usec_With_Carry::clone() const
 			    TYPE_TESTCASE_ENTER,
 			    0,
 			    "empty_test_case_1sec_1usec_with_carry","base","file",1
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 			    ,10,100,1001,1000*1000-1,"host"
 #endif
 			    ));
@@ -155,7 +155,7 @@ Record_Vector* Empty_Trace_1sec_1usec_With_Carry::clone() const
 			    TYPE_TESTCASE_EXIT,
 			    0,
 			    "empty_test_case_1sec_1usec_with_carry","base","file",1
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 			    ,10,100,1003,0,"host"
 #endif
 			    ));
@@ -172,7 +172,7 @@ void Empty_Trace_1sec_1usec_With_Carry::check(::diagnostics::unittest::Test_Run_
     TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
     TEST_ASSERT(Test_Exception,t.failure_count()==0);
     TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     TEST_ASSERT(Test_Exception,t.sec()==1);
     TEST_ASSERT(Test_Exception,t.usec()==1);
 #endif
@@ -209,7 +209,7 @@ void Trace_With_One_Failure::check(::diagnostics::unittest::Test_Run_Result cons
     TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
     TEST_ASSERT(Test_Exception,t.failure_count()==1);
     TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     TEST_ASSERT(Test_Exception,t.sec()==0);
     TEST_ASSERT(Test_Exception,t.usec()==0);
 #endif
@@ -246,7 +246,7 @@ void Trace_With_One_Invalidation::check(::diagnostics::unittest::Test_Run_Result
     TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
     TEST_ASSERT(Test_Exception,t.failure_count()==0);
     TEST_ASSERT(Test_Exception,t.invalidation_count()==1);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     TEST_ASSERT(Test_Exception,t.sec()==0);
     TEST_ASSERT(Test_Exception,t.usec()==0);
 #endif
@@ -283,7 +283,7 @@ void Trace_With_One_Failed_Check::check(::diagnostics::unittest::Test_Run_Result
     TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
     TEST_ASSERT(Test_Exception,t.failure_count()==(target_level==LEVEL_AUDIT ? 0 : 1));
     TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     TEST_ASSERT(Test_Exception,t.sec()==0);
     TEST_ASSERT(Test_Exception,t.usec()==0);
 #endif
@@ -322,7 +322,7 @@ void Trace_With_All_Level_Type_Combinations::check(::diagnostics::unittest::Test
 						   ? 7
 						   : (target_level==LEVEL_DEBUG ? 8 : 9)));
     TEST_ASSERT(Test_Exception,t.invalidation_count()==1);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     TEST_ASSERT(Test_Exception,t.sec()==0);
     TEST_ASSERT(Test_Exception,t.usec()==0);
 #endif
@@ -454,7 +454,7 @@ void Trace_With_All_Level_Type_Combinations_Times_2::check(::diagnostics::unitte
 						   ? 7
 						   : (target_level==LEVEL_DEBUG ? 8 : 9))*2);
     TEST_ASSERT(Test_Exception,t.invalidation_count()==1*2);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     TEST_ASSERT(Test_Exception,t.sec()==0);
     TEST_ASSERT(Test_Exception,t.usec()==0);
 #endif
@@ -558,7 +558,7 @@ void Trace_With_Two_Test_Case_Exits::check(::diagnostics::unittest::Test_Run_Res
 						   ? 7
 						   : (target_level==LEVEL_DEBUG ? 8 : 9)));
     TEST_ASSERT(Test_Exception,t.invalidation_count()==1);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     TEST_ASSERT(Test_Exception,t.sec()==0);
     TEST_ASSERT(Test_Exception,t.usec()==0);
 #endif

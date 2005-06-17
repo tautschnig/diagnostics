@@ -44,7 +44,7 @@
  *   DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
  * }
  *
- * $Id: internal_code_guard.hpp,v 1.9 2005/06/10 13:39:57 schallha Exp $
+ * $Id: internal_code_guard.hpp,v 1.10 2005/06/17 20:33:04 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -56,10 +56,10 @@
 
 #include <diagnostics/frame/config.hpp>
 
-#if DIAGNOSTICS_USE_ACE == 1
-#  include <ace/Synch.h>
-#  include <ace/Singleton.h>
-#endif
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
+#  if DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE == 1
+#    include <ace/Synch.h>
+#    include <ace/Singleton.h>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
@@ -87,9 +87,6 @@ INTERNAL_NAMESPACE_BEGIN;
  * that only a single thread can enter the backend of the
  * logging/test-environment. 
  */
-
-#if DIAGNOSTICS_USE_ACE == 1
-
 
 struct Internal_Code_Guard 
     :  private ACE_Singleton<ACE_TSS<int>,ACE_Thread_Mutex>
@@ -130,8 +127,12 @@ public:
     }
 };
 
+INTERNAL_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
 
-#define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_ENTER \
+
+#    define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_ENTER \
    do { \
      int & internal_code_guard_nesting(::diagnostics::unittest::internal::Internal_Code_Guard::nesting_level()); \
      if(internal_code_guard_nesting==0) { \
@@ -139,9 +140,15 @@ public:
        ::diagnostics::unittest::internal::Decrease_Internal_Code_Guard_Nesting \
                     decrease_internal_code_guard_nesting(internal_code_guard_nesting); { \
          ((void)0)
-#define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_EXIT } } } while(false)
+#    define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_EXIT } } } while(false)
 
-#else 
+#  endif // DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE == 1
+
+#else // DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+INTERNAL_NAMESPACE_BEGIN;
 
 struct Internal_Code_Guard
 {
@@ -164,20 +171,19 @@ private:
     static int m_nesting_level;
 };
 
-#define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_ENTER \
+INTERNAL_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+
+#  define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_ENTER \
    do { \
       if(!::diagnostics::unittest::internal::Internal_Code_Guard::is_in_internal_code()) {\
         ::diagnostics::unittest::internal::Internal_Code_Guard internal_code_guard; { \
          ((void)0)
-#define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_EXIT } } } while(false)
+#  define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_NONNESTED_EXIT } } } while(false)
 
+#endif // DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1 
 
-#endif
-
-
-INTERNAL_NAMESPACE_END;
-UNITTEST_NAMESPACE_END;
-DIAGNOSTICS_NAMESPACE_END;
 
 #define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER \
   do { ::diagnostics::unittest::internal::Internal_Code_Guard internal_code_guard; { ((void)0)

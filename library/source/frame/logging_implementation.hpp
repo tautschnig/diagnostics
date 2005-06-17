@@ -10,7 +10,7 @@
 /**
  * @file "library/source/frame/logging_implementation.hpp"
  *
- * $Id: logging_implementation.hpp,v 1.9 2005/06/10 13:39:57 schallha Exp $
+ * $Id: logging_implementation.hpp,v 1.10 2005/06/17 20:33:04 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -30,11 +30,6 @@
 
 // used in the implementation by value
 #include <diagnostics/frame/record.hpp>
-
-#if DIAGNOSTICS_USE_ACE == 1
-#  include <ace/OS.h>
-#  include <ace/Synch.h>
-#endif
 
 #include <vector>
 
@@ -177,7 +172,7 @@ private:
      */
     Loggers_t m_loggers;
 
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     /*
      * @brief process id of the process
      */
@@ -207,7 +202,7 @@ Logging_Implementation* Logging_Implementation::instance()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 #  define DIAGNOSTICS_RECORD(level,type,nr_what,str_what,base_file_name,file_name,line) \
     Sec_t sec; \
     Usec_t usec; \

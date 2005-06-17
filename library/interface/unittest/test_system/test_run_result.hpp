@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Run_Result
  * class
  *
- * $Id: test_run_result.hpp,v 1.17 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_run_result.hpp,v 1.18 2005/06/17 20:33:04 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -223,7 +223,7 @@ public:
     inline Records_t const & records() const { return m_records; }
 
 
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     /**
      * @brief the runtime of the execution (seconds) -- only defined
      * if abstract_state() == @ref STATE_COMPLETE
@@ -296,7 +296,7 @@ private:
     Level_t m_build_level;
     Level_t m_target_level;
     Records_t m_records;
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     Sec_t m_sec;
     Usec_t m_usec;
 #endif

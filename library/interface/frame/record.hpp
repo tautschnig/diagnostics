@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] The @ref diagnostics::Record class
  *
- * $Id: record.hpp,v 1.16 2005/06/10 13:39:57 schallha Exp $
+ * $Id: record.hpp,v 1.17 2005/06/17 20:33:05 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -41,7 +41,7 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
  * @class Record diagnostics/frame/record.hpp
  *
  * @brief A Record is constructed for each invocation of @ref
- * Logging_Facility::log. If @ref DIAGNOSTICS_SYSTEM_CALLS_ENABLED ==
+ * Logging_Facility::log. If @ref DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED ==
  * 1 then, in addition to the arguments of the log-method, a Record
  * has further fields, which contain the hostname, the process id, the
  * thread id and a time stamp.
@@ -93,7 +93,7 @@ public:
 	   char const * const base_file_name,
 	   char const * const file_name,
 	   int const line
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 	   ,
 	   Pid_t const pid,
 	   Tid_t const tid,
@@ -143,7 +143,7 @@ public:
     inline int                   line()           const   { return m_line; }
     
 						
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     inline Pid_t                 pid()          const   { return m_pid; }
     inline Tid_t                 tid()          const   { return m_tid; }
     inline Sec_t                 sec()          const   { return m_sec; }
@@ -166,7 +166,7 @@ private:
     ::std::string m_file_name;
     int m_line;
 
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     Pid_t m_pid;
     Tid_t m_tid;
     Sec_t m_sec;

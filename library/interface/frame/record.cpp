@@ -9,7 +9,7 @@
 /**
  * @file "library/interface/frame/record.cpp"
  *
- * $Id: record.cpp,v 1.5 2005/06/10 13:39:57 schallha Exp $
+ * $Id: record.cpp,v 1.6 2005/06/17 20:33:05 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -27,7 +27,7 @@ Record::Record(Level_t const level,
 	       char const * const base_file_name,
 	       char const * const file_name,
 	       int const line
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 	       ,
 	       Pid_t const pid,
 	       Tid_t const tid,
@@ -43,7 +43,7 @@ Record::Record(Level_t const level,
       m_base_file_name(base_file_name),
       m_file_name(file_name),
       m_line(line)
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
       ,
       m_pid(pid),
       m_tid(tid),
@@ -62,7 +62,7 @@ Record::Record(Self const & other)
       m_base_file_name(other.m_base_file_name),
       m_file_name(other.m_file_name),
       m_line(other.m_line)
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
       ,
       m_pid(other.m_pid),
       m_tid(other.m_tid),
@@ -82,7 +82,7 @@ Record & Record::operator=(Self const & other)
     m_base_file_name=other.m_base_file_name;
     m_file_name=other.m_file_name;
     m_line=other.m_line;
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     m_pid=other.m_pid;
     m_tid=other.m_tid;
     m_sec=other.m_sec;
@@ -101,7 +101,7 @@ bool Record::operator==(Self const & other) const
 	&& m_base_file_name==other.m_base_file_name
 	&& m_file_name==other.m_file_name
 	&& m_line==other.m_line
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 	&& m_pid==other.m_pid
 	&& m_tid==other.m_tid
 	&& m_sec==other.m_sec
@@ -125,7 +125,7 @@ DIAGNOSTICS_NAMESPACE_END;
 	   << record.base_file_name() << " "
 	   << record.file_name() << " "
 	   << record.line() << "] "
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 	   << record.pid() << "/" 
 	   << record.tid() << "/"
 	   << record.sec() << "-"

@@ -12,7 +12,7 @@
  * @brief [LEVEL: pre-alpha] implementation of class @ref
  * diagnostics::unittest::internal::Internal_Code_Guard
  *
- * $Id: internal_code_guard.cpp,v 1.6 2005/06/10 13:39:57 schallha Exp $
+ * $Id: internal_code_guard.cpp,v 1.7 2005/06/17 20:33:04 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -23,7 +23,9 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;
 
-#if DIAGNOSTICS_USE_ACE == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
+#  if DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE == 1
+#  endif
 #else 
 int Internal_Code_Guard::m_nesting_level=0;
 #endif

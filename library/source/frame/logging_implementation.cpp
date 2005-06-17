@@ -9,7 +9,7 @@
 /**
  * @file "library/source/frame/logging_implementation.cpp"
  *
- * $Id: logging_implementation.cpp,v 1.8 2005/06/10 13:39:57 schallha Exp $
+ * $Id: logging_implementation.cpp,v 1.9 2005/06/17 20:33:04 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -37,11 +37,11 @@ INTERNAL_NAMESPACE_BEGIN;
 
 
 Logging_Implementation::Logging_Implementation()
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     : m_pid(Platform::get_pid())
 #endif
 {
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     Platform::get_time(m_startup_sec,m_startup_usec);
 
     if(Platform::get_hostname(m_hostname,m_HOSTNAME_MAX_LEN)) {
@@ -61,7 +61,7 @@ Logging_Implementation::Logging_Implementation()
 
     // sending initial message
     ::std::ostringstream what;
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     what << "diagnostics startup time " << m_startup_sec << "-" << m_startup_usec;
 #endif
     try {
@@ -130,7 +130,7 @@ void Logging_Implementation::register_logger(Logger * const logger)
     }
     // sending initial message
     ::std::ostringstream what;
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     what << "diagnostics startup time " << m_startup_sec << "-" << m_startup_usec;
 #endif
     DIAGNOSTICS_RECORD(LEVEL_SYSTEM,TYPE_LOG_OPEN,0,"Starting Logger "+what.str(),"","",0);

@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Stream_Logger
  *
- * $Id: stream_logger.t.cpp,v 1.8 2005/06/16 21:20:59 schallha Exp $
+ * $Id: stream_logger.t.cpp,v 1.9 2005/06/17 20:33:05 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -35,7 +35,7 @@
 /**
  * @brief two records to play with -- assembly_cstr
  */
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 #  define RECORD_1 \
     Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"what","base","file",1,2,3,4,5,"host")
 #  define RECORD_2 \

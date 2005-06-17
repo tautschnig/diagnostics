@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Record
  *
- * $Id: record.t.cpp,v 1.10 2005/06/16 21:21:00 schallha Exp $
+ * $Id: record.t.cpp,v 1.11 2005/06/17 20:33:05 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -36,7 +36,7 @@ using namespace unittest;
 /**
  * @brief two records to play with -- assembly_cstr
  */
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 #  define RECORD_1 \
     Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"what","base","file",1,2,3,4,5,"host")
 #  define RECORD_2 \
@@ -61,7 +61,7 @@ void assembly_cstr(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r1.base_file_name()=="base");
     TEST_ASSERT(Test_Exception,r1.file_name()=="file");
     TEST_ASSERT(Test_Exception,r1.line()==1);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     TEST_ASSERT(Test_Exception,r1.pid()==2);
     TEST_ASSERT(Test_Exception,r1.tid()==3);
     TEST_ASSERT(Test_Exception,r1.sec()==4);
@@ -79,7 +79,7 @@ void assembly_cstr(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r2.base_file_name()=="base1");
     TEST_ASSERT(Test_Exception,r2.file_name()=="file1");
     TEST_ASSERT(Test_Exception,r2.line()==2);
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     TEST_ASSERT(Test_Exception,r2.pid()==3);
     TEST_ASSERT(Test_Exception,r2.tid()==4);
     TEST_ASSERT(Test_Exception,r2.sec()==5);
@@ -98,11 +98,11 @@ void stream_operator(Test_Data & test_data)
     using ::diagnostics::internal::to_string;
     RECORD_1;
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
     
     RECORD_2;
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r2)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r2)));
 }
 
 
@@ -114,31 +114,31 @@ void copy_cstr_and_assignment(Test_Data & test_data)
     using ::diagnostics::internal::to_string;
     RECORD_1;
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
     
     RECORD_2;
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r2)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r2)));
 
     // copy r1->r3
     Record r3(r1);
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r3)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r3)));
 
     // copy r2->r4
     Record r4(r2);
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r4)));    
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r4)));    
 
     // assign r2->r3
     r3=r2;
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r3)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r3)));
 
     // assign r1->r4
     r3=r2;
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r4)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r4)));
 }
 
 /**

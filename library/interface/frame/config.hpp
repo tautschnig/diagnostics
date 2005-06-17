@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/frame/config.hpp
  *
- * $Id: config.hpp,v 1.9 2005/06/10 13:39:58 schallha Exp $
+ * $Id: config.hpp,v 1.10 2005/06/17 20:33:05 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -24,6 +24,51 @@
 
 #include <diagnostics/frame/namespace.hpp>
 
+////////////////////////////////////////////////////////////////////////////////
+/**
+ * @name Switches and Parameters
+ * @{
+ */
+
+/**
+ * @brief set to 1 for platform support, i.e. process/thread/timing
+ * information and thread safety.
+ */
+#ifndef DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED
+#  define DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED 1
+#endif
+
+/**
+ * @brief set to 1 to check against nested logging, i.e., whehter
+ * there is a recursive call to @ref Logging_Facility::log. This
+ * feature requires a recursive mutex, if @ref
+ * DIAGNOSTICS_SYSTEM_CALLS_ENABLED ==1.
+ */
+#ifndef DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING
+#  define DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING 0
+#endif
+// @}
+
+
+////////////////////////////////////////////////////////////////////////////////
+/**
+ * @name The system features
+ * @{
+ */
+/**
+ * @brief set to 1 to use ACE
+ */
+#ifndef DIAGNOSTICS_HAVE_ACE
+#  define DIAGNOSTICS_HAVE_ACE 1
+#endif
+// @}
+
+////////////////////////////////////////////////////////////////////////////////
+/**
+ * @name Derived Configuration
+ * @{
+ */
+
 /**
  * @brief set to throw() if you have ::std::exception::~exception()
  * and ::std::exception::~what() declared with throw()
@@ -31,30 +76,14 @@
 #ifndef DIAGNOSTICS_EXCEPTIONS_THROW_DECL
 #  define DIAGNOSTICS_EXCEPTIONS_THROW_DECL throw()
 #endif
+// @}
 
-/**
- * @brief set to 1 to use ACE
- */
-#ifndef DIAGNOSTICS_USE_ACE
-#  define DIAGNOSTICS_USE_ACE 1
-#endif
 
-/**
- * @brief set to 1 to check against nested logging
- */
-#ifndef DIAGNOSTICS_CHECK_FOR_NESTING
-// currently broken: ACE does not return the correct nesting level
-#  define DIAGNOSTICS_CHECK_FOR_NESTING 0
-#endif
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
+#  if DIAGNOSTICS_HAVE_ACE == 1
+#    define DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE 1
 
-#if DIAGNOSTICS_USE_ACE == 1
-
-#  include <ace/OS.h> // for pid_t and ACE_thread_t
-
-/**
- * @brief set to 1 if hostname, process id, thread id and timestamps are enabled
- */
-#  define DIAGNOSTICS_SYSTEM_CALLS_ENABLED 1
+#    include <ace/OS.h> // for pid_t and ACE_thread_t
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
@@ -64,13 +93,13 @@ typedef ACE_thread_t Tid_t;
 typedef long Sec_t;
 typedef long Usec_t;
 
-
 DIAGNOSTICS_NAMESPACE_END;
 
-#else
 
-#  define DIAGNOSTICS_SYSTEM_CALLS_ENABLED 0
-
+#  else
+#    define DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE 0
+#    error some portability library is necessary to support system calls!
+#  endif
 #endif
 
 

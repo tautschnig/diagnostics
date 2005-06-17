@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::unittest::Test_Run_Result class
  *
- * $Id: test_run_result.cpp,v 1.9 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_run_result.cpp,v 1.10 2005/06/17 20:33:04 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -64,7 +64,7 @@ Test_Run_Result::Test_Run_Result(Level_t const build_level,
       m_build_level(build_level),
       m_target_level(target_level),
       m_records()
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
       ,
       m_sec(0),
       m_usec(0)
@@ -87,7 +87,7 @@ Test_Run_Result::Test_Run_Result(Level_t const build_level,
       m_build_level(build_level),
       m_target_level(target_level),
       m_records()
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
       ,
       m_sec(0),
       m_usec(0)
@@ -104,7 +104,7 @@ Test_Run_Result::Test_Run_Result(Self const & other)
       m_build_level(other.m_build_level),
       m_target_level(other.m_target_level),
       m_records(other.m_records)
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
       ,
       m_sec(other.m_sec),
       m_usec(other.m_usec)
@@ -121,7 +121,7 @@ Test_Run_Result & Test_Run_Result::operator=(Self const & other)
     m_build_level=other.m_build_level;
     m_target_level=other.m_target_level;
     m_records=other.m_records;
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     m_sec=other.m_sec;
     m_usec=other.m_usec;
 #endif
@@ -155,7 +155,7 @@ void Test_Run_Result::add_record(Record const & record)
 	    if(m_abstract_state==STATE_INCOMPLETE) {
 		m_records.push_back(record);
 		m_abstract_state=STATE_COMPLETE;
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 		m_sec=record.sec();
 		m_usec=record.usec();
 		if(m_usec>=m_records[0].usec()) {
@@ -247,7 +247,7 @@ DIAGNOSTICS_NAMESPACE_END;
     Records_t::const_iterator cur_rec(records.begin());
     Records_t::const_iterator const end_rec(records.end());
 
-#if DIAGNOSTICS_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
     stream << "Test_Run_Result [" 
 	   << cur_rec->hostname() << " "
 	   << cur_rec->pid() << "/"

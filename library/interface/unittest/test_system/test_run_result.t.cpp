@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Test_Run_Result
  *
- * $Id: test_run_result.t.cpp,v 1.12 2005/06/16 21:20:57 schallha Exp $
+ * $Id: test_run_result.t.cpp,v 1.13 2005/06/17 20:33:04 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -141,7 +141,7 @@ void cstr_copy_assign_compare_recordless(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r1.invalidation_count()==0);
     TEST_ASSERT(Test_Exception,r1.records().size()==0);
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
     // self cmp and assign
     TEST_ASSERT(Test_Exception,r1==r1);
     r1=r1;
@@ -152,7 +152,7 @@ void cstr_copy_assign_compare_recordless(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r1.invalidation_count()==0);
     TEST_ASSERT(Test_Exception,r1.records().size()==0);
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
 
     // Test_Run_Result(Level_t,Level_t)
     Test_Run_Result r2(LEVEL_DEBUG,LEVEL_PROD);
@@ -163,7 +163,7 @@ void cstr_copy_assign_compare_recordless(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r2.invalidation_count()==0);
     TEST_ASSERT(Test_Exception,r2.records().size()==0);
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR  "r2",to_string(r2)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR  "r2",to_string(r2)));
     // self cmp and assign
     TEST_ASSERT(Test_Exception,r2==r2);
     r2=r2;
@@ -174,7 +174,7 @@ void cstr_copy_assign_compare_recordless(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r2.invalidation_count()==0);
     TEST_ASSERT(Test_Exception,r2.records().size()==0);
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r2)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r2)));
 
 
     TEST_ASSERT(Test_Exception,r1!=r2);
@@ -188,7 +188,7 @@ void cstr_copy_assign_compare_recordless(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r3.invalidation_count()==0);
     TEST_ASSERT(Test_Exception,r3.records().size()==0);
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r3",to_string(r3)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r3",to_string(r3)));
     // self cmp and assign
     TEST_ASSERT(Test_Exception,r3==r3);
     r3=r3;
@@ -199,7 +199,7 @@ void cstr_copy_assign_compare_recordless(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r3.invalidation_count()==0);
     TEST_ASSERT(Test_Exception,r3.records().size()==0);
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r3",to_string(r3)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r3",to_string(r3)));
 
 
     TEST_ASSERT(Test_Exception,r1!=r3);
@@ -215,14 +215,14 @@ void cstr_copy_assign_compare_recordless(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r4.records().size()==0);
     TEST_ASSERT(Test_Exception,r4==r3);
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r3",to_string(r4)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r3",to_string(r4)));
 
     // assign
     TEST_ASSERT(Test_Exception,r1!=r3);
     r1=r3;
     TEST_ASSERT(Test_Exception,r1==r3);
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r3",to_string(r1)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r3",to_string(r1)));
 }
 
 /**
@@ -240,7 +240,7 @@ void cstr_copy_assign_compare_with_records(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r0.target_level()==LEVEL_PROD);
     Empty_Trace_1sec_1usec_No_Carry().check(r0,false,LEVEL_PROD);
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r0",to_string(r0)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r0",to_string(r0)));
     // self cmp and assign
     TEST_ASSERT(Test_Exception,r0==r0);
     r0=r0;
@@ -248,7 +248,7 @@ void cstr_copy_assign_compare_with_records(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r0.target_level()==LEVEL_PROD);
     Empty_Trace_1sec_1usec_No_Carry().check(r0,false,LEVEL_PROD);
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r0",to_string(r0)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r0",to_string(r0)));
 
     
     // Test_Run_Result(level,records)
@@ -257,7 +257,7 @@ void cstr_copy_assign_compare_with_records(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r1.target_level()==LEVEL_DEBUG);
     Empty_Trace_0sec_0usec().check(r1,false,LEVEL_DEBUG);
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
     // self cmp and assign
     TEST_ASSERT(Test_Exception,r1==r1);
     r1=r1;
@@ -265,7 +265,7 @@ void cstr_copy_assign_compare_with_records(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r1.target_level()==LEVEL_DEBUG);
     Empty_Trace_0sec_0usec().check(r1,false,LEVEL_DEBUG);
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
 
 
     // copy constr
@@ -274,7 +274,7 @@ void cstr_copy_assign_compare_with_records(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r2.target_level()==LEVEL_DEBUG);
     Empty_Trace_0sec_0usec().check(r2,false,LEVEL_DEBUG);
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r2)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r2)));
     TEST_ASSERT(Test_Exception,r2==r2);
     TEST_ASSERT(Test_Exception,r1==r2);
 
@@ -286,7 +286,7 @@ void cstr_copy_assign_compare_with_records(Test_Data & test_data)
     TEST_ASSERT(Test_Exception,r2==r3);
     Empty_Trace_0sec_0usec().check(r3,false,LEVEL_DEBUG);
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r3)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r3)));
 
 
     // different level, different records...
@@ -298,7 +298,7 @@ void cstr_copy_assign_compare_with_records(Test_Data & test_data)
     r3=r0;
     TEST_ASSERT(Test_Exception,r0==r3);
     TEST_ASSERT(Test_Exception,test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r0",to_string(r3)));
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r0",to_string(r3)));
     Empty_Trace_1sec_1usec_No_Carry().check(r3,false,LEVEL_PROD);
 }
 
@@ -375,7 +375,7 @@ void Correct_Trace_Processing::copy_as_whole(Records_t const & orig,Test_Data & 
     // check the operator<<
     TEST_ASSERT(Test_Exception,
 		test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "result-" + ::std::string(level_to_string(target_level)),
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "result-" + ::std::string(level_to_string(target_level)),
 		 ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
 
     // check the records iteself
@@ -418,7 +418,7 @@ void Correct_Trace_Processing::manual_copy(Records_t const & orig,Test_Data & te
     // check operator<<
     TEST_ASSERT(Test_Exception,
 		test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "result-" + ::std::string(level_to_string(target_level)),
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "result-" + ::std::string(level_to_string(target_level)),
 		 ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
 
     // check the records itself 
@@ -597,7 +597,7 @@ void Incorrect_Trace_Processing::manual_copy(Records_t const & orig,Test_Data & 
     // check operator<<
     TEST_ASSERT(Test_Exception,
 		test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "result",
+		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "result",
 		 ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
     
     // check the records itself 

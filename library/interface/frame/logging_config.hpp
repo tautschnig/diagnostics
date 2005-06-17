@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] The @ref diagnostics::Logging_Config facade
  *
- * $Id: logging_config.hpp,v 1.12 2005/06/13 13:10:58 schallha Exp $
+ * $Id: logging_config.hpp,v 1.13 2005/06/17 20:33:05 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -37,7 +37,7 @@ class Logger;
  *
  * All calls to the Logging_Config and to @ref Logging_Facility::log
  * are mutexed. Nesting is not allowed, but is checked if @ref
- * DIAGNOSTICS_CHECK_FOR_NESTING is set to 1. Nesting could only
+ * DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING is set to 1. Nesting could only
  * occur, if a @ref Logger would attempt to call methods of
  * Logging_Config.
  *

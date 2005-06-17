@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] The @ref diagnostics::Logger Interface
  *
- * $Id: logger.hpp,v 1.9 2005/06/10 13:39:58 schallha Exp $
+ * $Id: logger.hpp,v 1.10 2005/06/17 20:33:05 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -47,9 +47,9 @@ class Record;
  *
  * @attention Loggers are not allowed to use the @ref
  * Logging_Facility::log call directly or indirectly. If @ref
- * DIAGNOSTICS_CHECK_FOR_NESTING is set to 1, then such nested logging
- * attempts are checked for and in case, a message is written to the
- * panic log (see @ref DIAGNOSTICS_PANIC_LOG).
+ * DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING is set to 1, then such nested
+ * logging attempts are checked for and in case, a message is written
+ * to the panic log (see @ref DIAGNOSTICS_PANIC_LOG).
  *
  * @note I think that no open method is necessary -- a logger should
  * be open after construction, at least before submitting it to the

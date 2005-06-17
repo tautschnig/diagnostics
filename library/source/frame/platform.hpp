@@ -9,7 +9,7 @@
 /**
  * @file library/source/frame/platform.hpp
  *
- * $Id: platform.hpp,v 1.5 2005/06/10 13:39:56 schallha Exp $
+ * $Id: platform.hpp,v 1.6 2005/06/17 20:33:03 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -23,7 +23,9 @@
 
 #include <diagnostics/frame/config.hpp>
 
-#if DIAGNOSTICS_USE_ACE == 1
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
+
+#  if DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE == 1
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
@@ -46,6 +48,8 @@ struct Platform
 };
 
 DIAGNOSTICS_NAMESPACE_END;
+
+#  endif
 
 #endif
 
