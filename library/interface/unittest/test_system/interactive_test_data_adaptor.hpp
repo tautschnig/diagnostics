@@ -12,7 +12,7 @@
  * @brief [LEVEL: init] @ref
  * diagnostics::unittest::Interactive_Test_Data_Adaptor class
  *
- * $Id: interactive_test_data_adaptor.hpp,v 1.3 2005/06/17 11:16:49 schallha Exp $
+ * $Id: interactive_test_data_adaptor.hpp,v 1.4 2005/06/17 11:49:23 schallha Exp $
  *
  * @todo check file
  * 
@@ -27,19 +27,14 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
-// used in the interface by reference
-// <diagnostics/unittest/test_system/test_run_result.hpp>
-class Test_Run_Result;
-
-// used in the interface by reference
-// <diagnostics/unittest/test_system/test_list_result.hpp>
-class Test_List_Result;
-
-
 /**
  * @class Interactive_Test_Data_Adaptor diagnostics/unittest/test_system/interactive_test_data_adaptor.hpp
  *
- * @todo document
+ * @brief The Interactive_Test_Data_Adaptor adapts a @ref
+ * Test_Data_Source to a @ref Test_Data such that in case of a mssing
+ * entry or a missmatching entry in the @ref Test_Data_Source a
+ * corresponding hook-method is called. 
+ *
  *
  * @test library/source/unittest/test_system/interactive_test_data_adaptor.t.cpp
  *
@@ -65,7 +60,6 @@ private:
 private:
     Interactive_Test_Data_Adaptor(Self const & other);
     Self & operator=(Self const & other);
-
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////
@@ -91,7 +85,8 @@ public:
 
     ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @name Implementation of the @ref Test_Data_Adaptor Interface (including the @ref Test_Data interface) 
+     * @name Implementation of the @ref Test_Data_Adaptor Interface
+     * (including the @ref Test_Data interface)
      *
      * @{
      */
@@ -104,43 +99,41 @@ public:
      * returns the get_entry(@a id), if not, missing_test_data of @ref
      * Interactive_Test_Data_Adaptor_Interaction is called.
      * 
-     * if backend().exists_entry(@a id)==false, the @ref Interactive_Test_Data_Adaptor_Interaction 
-	 * is asked whether a new entry should be added -- and if so, which 
-	 * string should be added. If the @ref Interactive_Test_Data_Adaptor_Interaction adds an entry, 
-	 * the underlying @ref Test_Data_Source is updated.
-     *
+	 * if backend().exists_entry(@a id)==false, p_missing_test_data(@a
+	 * id,data) with data="" is called. If it returns true, then a new
+	 * entry id,data (data possibly modified) is created.
+	 *
      * @pre backend()!=NULL
      *
      * @throw Test_System_Exception if backend()==NULL
-     * @throw Test_Exception if neither backend() nor @ref Interactive_Test_Data_Adaptor_Interaction are
-     * able/willing to supply a data-string for @a id
+     * @throw Test_Exception if the entry is missing and p_missing_test_data returns false
      */
     virtual ::std::string const & get(::std::string const & id) const;
     
     /**
-     * @brief checks backend().get_entry(@a id)== @a data -- if true, true is returned.
-     * If false or the entry does not exist, the @ref Interactive_Test_Data_Adaptor_Interaction is consulted.
+     * @brief checks backend().get_entry(@a id)== @a data -- if true,
+     * true is returned. If false or the entry does not exist,
+     * either p_missing_test_data or p_mismatching_test_data is called.
      *
      * If backend().exists_entry(@a id) and backend().get_entry(@a
      * id)==@a data, then true is returned.
      *
-     * if backend().exists_entry(@a id)==false, the @ref Interactive_Test_Data_Adaptor_Interaction 
-	 * is asked whether a new entry should be added -- and if so, which 
-	 * string should be added. If the @ref Interactive_Test_Data_Adaptor_Interaction adds an entry, 
-	 * the underlying @ref Test_Data_Source is updated.
-     *
-     * If there is a mismatch (backend().exists_entry(@a id)==true),
-     * the mismatching_test_data of @ref
-     * Interactive_Test_Data_Adaptor_Interaction is invoked.  * If the
-     * underlying @ref Interactive_Test_Data_Adaptor_Interaction
-     * indicates to change the sting, * backend() is updated
-     * accordingly.
-     *
+	 * If backend().exists_entry(@a id)==false, then
+	 * p_missing_test_data(@a id, @a data) is called. If it returns
+	 * true, then an entry @a id, @a data (@a data possibly modified) is created.
+	 * Otherwise, Test_Exception is thrown.
+	 *
+	 * If backend().exists_entry(@a id)==true but
+	 * backend().get_entry(@a id)!= @a data, p_missing_test_data(@a
+	 * id, backend().get_entry(@a id), @ data) is invoked. If it
+	 * returns true, then the entry is changed to @id, @a data (@a
+	 * data possibly modified). Otherwise, Test_Exception is thrown.
+	 *
      * @pre backend()!=NULL
      *
      * @throw Test_System_Exception if backend()==NULL
-     * @throw Test_Exception if backend().exists_entry(@a id)==false
-     * and the user rejects to update backend()
+     * @throw Test_Exception if there is missing/mismatching and
+     * uncorrected request (see above)
      */    
     virtual bool compare(::std::string const & id,::std::string const & data) const;
     // @}
