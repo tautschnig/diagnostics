@@ -19,6 +19,7 @@ M1 get rid of old makefiles
 M1-1 use Uwe's build environmet
 
 M1-2 merge interface and source trees
+         - check that doxygen can generate sane file documentation again
 
 M1-3 get ready: build and install
 
