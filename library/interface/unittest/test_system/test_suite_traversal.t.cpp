@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] testing @ref
  * diagnostics::unittest::Test_Suite_Traversal
  *
- * $Id: test_suite_traversal.t.cpp,v 1.11 2005/06/16 21:20:57 schallha Exp $
+ * $Id: test_suite_traversal.t.cpp,v 1.12 2005/06/18 12:28:33 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -49,7 +49,7 @@ void check_visit(Test_Data & test_data,
     ::std::string::size_type f;
     for(f=mask.find('/');f!=npos;f=mask.find('/')) mask[f]='-';
     for(f=mask.find('*');f!=npos;f=mask.find('*')) mask[f]='A';
-    TEST_ASSERT(Test_Exception,test_data.compare(::std::string(level_to_string(level))
+    TEST_ASSERT(test_data.compare(::std::string(level_to_string(level))
 						 + "::"
 						 + mask,stream.str()));
 }
@@ -188,17 +188,17 @@ void throwing_test_suite_traversal(Test_Data & test_data)
     Throwing_Test_Suite_Traversal traversal;    
     Test_Suite *s1(simple_unnamed_test_suite());
 
-    TEST_ASSERT(Test_Exception,traversal.exception_going_through()==false);
+    TEST_ASSERT(traversal.exception_going_through()==false);
     
     traversal.traverse(*s1,"/NOTHING",LEVEL_TEST);
     
-    TEST_ASSERT(Test_Exception,traversal.exception_going_through()==false);
+    TEST_ASSERT(traversal.exception_going_through()==false);
 
     TEST_THROWING_BLOCK_ENTER;
     traversal.traverse(*s1,"/*",LEVEL_TEST);
     TEST_THROWING_BLOCK_EXIT(int);
     
-    TEST_ASSERT(Test_Exception,traversal.exception_going_through()==true);
+    TEST_ASSERT(traversal.exception_going_through()==true);
 
 }
 

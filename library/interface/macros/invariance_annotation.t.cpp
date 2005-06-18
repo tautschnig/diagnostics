@@ -12,7 +12,7 @@
  * DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER and @ref
  * DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT
  *
- * $Id: invariance_annotation.t.cpp,v 1.11 2005/06/16 21:20:59 schallha Exp $
+ * $Id: invariance_annotation.t.cpp,v 1.12 2005/06/18 12:28:36 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -158,30 +158,30 @@ void guard(Test_Data & data)
     d.method_with_guard(false,false);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
     TEST_EXCEPTIONLESS_BLOCK_EXIT;
-    TEST_ASSERT(Test_Exception,d.class_invariance_called()==2);
+    TEST_ASSERT(d.class_invariance_called()==2);
     
     TEST_THROWING_BLOCK_ENTER;
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_guard(true,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
     TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing"));
-    TEST_ASSERT(Test_Exception,d.class_invariance_called()==1);
+    TEST_ASSERT(d.class_invariance_called()==1);
 
     TEST_THROWING_BLOCK_ENTER;
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_guard(false,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
     TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing"));
-    TEST_ASSERT(Test_Exception,d.class_invariance_called()==2);
+    TEST_ASSERT(d.class_invariance_called()==2);
 
     Logging_Config::unregister_logger(logger);	
 
     // checking for the trace of the dropped exception
     Iter_t current(records.begin()); // skip LOG_OPEN
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN); 
+    TEST_ASSERT(current->type()==TYPE_LOG_OPEN); 
     ++current;
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE); 
-    TEST_ASSERT(Test_Exception,current+1==records.end());  
+    TEST_ASSERT(current->type()==TYPE_LOG_CLOSE); 
+    TEST_ASSERT(current+1==records.end());  
     delete logger;
 }
 
@@ -198,30 +198,30 @@ void macros(Test_Data & data)
     Dummy_Class_With_Invariance d;
 
     d.method_with_macros(false,false);
-    TEST_ASSERT(Test_Exception,d.class_invariance_called()==2);
+    TEST_ASSERT(d.class_invariance_called()==2);
     
     TEST_THROWING_BLOCK_ENTER;
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_macros(true,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
     TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing"));
-    TEST_ASSERT(Test_Exception,d.class_invariance_called()==1);
+    TEST_ASSERT(d.class_invariance_called()==1);
 
     TEST_THROWING_BLOCK_ENTER;
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_macros(false,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
     TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing"));
-    TEST_ASSERT(Test_Exception,d.class_invariance_called()==2);
+    TEST_ASSERT(d.class_invariance_called()==2);
 
     Logging_Config::unregister_logger(logger);	
 
     // checking for the trace of the dropped exception
     Iter_t current(records.begin()); // skip LOG_OPEN
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN); 
+    TEST_ASSERT(current->type()==TYPE_LOG_OPEN); 
     ++current;
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE); 
-    TEST_ASSERT(Test_Exception,current+1==records.end());  
+    TEST_ASSERT(current->type()==TYPE_LOG_CLOSE); 
+    TEST_ASSERT(current+1==records.end());  
     delete logger;
 }
 
@@ -238,30 +238,30 @@ void returning(Test_Data & data)
     Dummy_Class_With_Invariance d;
 
     d.method_with_return(false,false);
-    TEST_ASSERT(Test_Exception,d.class_invariance_called()==2);
+    TEST_ASSERT(d.class_invariance_called()==2);
     
     TEST_THROWING_BLOCK_ENTER;
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_return(true,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
     TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing"));
-    TEST_ASSERT(Test_Exception,d.class_invariance_called()==1);
+    TEST_ASSERT(d.class_invariance_called()==1);
 
     TEST_THROWING_BLOCK_ENTER;
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_return(false,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
     TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing"));
-    TEST_ASSERT(Test_Exception,d.class_invariance_called()==2);
+    TEST_ASSERT(d.class_invariance_called()==2);
 
     Logging_Config::unregister_logger(logger);	
 
     // checking for the trace of the dropped exception
     Iter_t current(records.begin()); // skip LOG_OPEN
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN); 
+    TEST_ASSERT(current->type()==TYPE_LOG_OPEN); 
     ++current;
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE); 
-    TEST_ASSERT(Test_Exception,current+1==records.end());  
+    TEST_ASSERT(current->type()==TYPE_LOG_CLOSE); 
+    TEST_ASSERT(current+1==records.end());  
     delete logger;
 }
 
@@ -282,34 +282,34 @@ void throw_with_implicit_te(Test_Data & data)
     d.method_with_throw_implicit_te(false,false);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
     TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Method throwing"));
-    TEST_ASSERT(Test_Exception,d.class_invariance_called()==2);
+    TEST_ASSERT(d.class_invariance_called()==2);
     
     TEST_THROWING_BLOCK_ENTER;
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_throw_implicit_te(true,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
     TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing"));
-    TEST_ASSERT(Test_Exception,d.class_invariance_called()==1);
+    TEST_ASSERT(d.class_invariance_called()==1);
 
-    TEST_ASSERT(Test_Exception,records.size()==1);
+    TEST_ASSERT(records.size()==1);
 
     TEST_THROWING_BLOCK_ENTER;
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_throw_implicit_te(false,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
     TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Method throwing"));
-    TEST_ASSERT(Test_Exception,d.class_invariance_called()==2);
+    TEST_ASSERT(d.class_invariance_called()==2);
 
     Logging_Config::unregister_logger(logger);	
 
     Iter_t current(records.begin());
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN); 
+    TEST_ASSERT(current->type()==TYPE_LOG_OPEN); 
     ++current;
     TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_TRACE,30,"type=\"dropped invariance exception\" "
 			"excep.name=\"Test_Exception\" excep.what=\"Invariance throwing\"");
     ++current;
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE); 
-    TEST_ASSERT(Test_Exception,current+1==records.end());  
+    TEST_ASSERT(current->type()==TYPE_LOG_CLOSE); 
+    TEST_ASSERT(current+1==records.end());  
     delete logger;
 }
 
@@ -330,34 +330,34 @@ void throw_with_explicit_te(Test_Data & data)
     d.method_with_throw_explicit_te(false,false);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
     TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Method throwing"));
-    TEST_ASSERT(Test_Exception,d.class_invariance_called()==2);
+    TEST_ASSERT(d.class_invariance_called()==2);
     
     TEST_THROWING_BLOCK_ENTER;
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_throw_explicit_te(true,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
     TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing"));
-    TEST_ASSERT(Test_Exception,d.class_invariance_called()==1);
+    TEST_ASSERT(d.class_invariance_called()==1);
 
-    TEST_ASSERT(Test_Exception,records.size()==1);
+    TEST_ASSERT(records.size()==1);
 
     TEST_THROWING_BLOCK_ENTER;
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_throw_explicit_te(false,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
     TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Method throwing"));
-    TEST_ASSERT(Test_Exception,d.class_invariance_called()==2);
+    TEST_ASSERT(d.class_invariance_called()==2);
 
     Logging_Config::unregister_logger(logger);	
 
     Iter_t current(records.begin());
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN); 
+    TEST_ASSERT(current->type()==TYPE_LOG_OPEN); 
     ++current;
     TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_TRACE,40,"type=\"dropped invariance exception\" "
 			"excep.name=\"Test_Exception\" excep.what=\"Invariance throwing\"");
     ++current;
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE); 
-    TEST_ASSERT(Test_Exception,current+1==records.end());  
+    TEST_ASSERT(current->type()==TYPE_LOG_CLOSE); 
+    TEST_ASSERT(current+1==records.end());  
     delete logger;
 }
 
@@ -378,33 +378,33 @@ void throw_with_implicit_te_int_as_base(Test_Data & data)
     d.method_with_throw_implicit_te_int_as_base(false,false);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
     TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Method throwing"));
-    TEST_ASSERT(Test_Exception,d.class_invariance_called()==2);
+    TEST_ASSERT(d.class_invariance_called()==2);
     
     TEST_THROWING_BLOCK_ENTER;
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_throw_implicit_te_int_as_base(true,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
     TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing"));
-    TEST_ASSERT(Test_Exception,d.class_invariance_called()==1);
+    TEST_ASSERT(d.class_invariance_called()==1);
 
-    TEST_ASSERT(Test_Exception,records.size()==1);
+    TEST_ASSERT(records.size()==1);
 
     TEST_THROWING_BLOCK_ENTER;
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_throw_implicit_te_int_as_base(false,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
     TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Method throwing"));
-    TEST_ASSERT(Test_Exception,d.class_invariance_called()==2);
+    TEST_ASSERT(d.class_invariance_called()==2);
 
     Logging_Config::unregister_logger(logger);	
 
     Iter_t current(records.begin());
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN); 
+    TEST_ASSERT(current->type()==TYPE_LOG_OPEN); 
     ++current;
     TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_TRACE,50,"type=\"dropped invariance exception\"");
     ++current;
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE); 
-    TEST_ASSERT(Test_Exception,current+1==records.end());  
+    TEST_ASSERT(current->type()==TYPE_LOG_CLOSE); 
+    TEST_ASSERT(current+1==records.end());  
     delete logger;
 }
 

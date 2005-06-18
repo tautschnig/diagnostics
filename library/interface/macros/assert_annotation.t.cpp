@@ -10,7 +10,7 @@
  * @file library/interface/macros/assert_annotation.t.cpp
  * @brief [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_ASSERT
  *
- * $Id: assert_annotation.t.cpp,v 1.7 2005/06/16 21:20:59 schallha Exp $
+ * $Id: assert_annotation.t.cpp,v 1.8 2005/06/18 12:28:36 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -91,7 +91,7 @@ void use_assert_throw(bool const succeed,
     
     // checking
     Iter_t current(records.begin()); 
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN);
+    TEST_ASSERT(current->type()==TYPE_LOG_OPEN);
     ++current;
     if(!succeed) {
 	TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_FAILED_ASSERTION,0,what);
@@ -103,8 +103,8 @@ void use_assert_throw(bool const succeed,
 	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_FAILED_ASSERTION,3,what);
 	++current;
     }
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE);
-    TEST_ASSERT(Test_Exception,current+1==records.end()); 
+    TEST_ASSERT(current->type()==TYPE_LOG_CLOSE);
+    TEST_ASSERT(current+1==records.end()); 
     
     delete logger;
 }
@@ -130,7 +130,7 @@ void use_assert_nothrow(bool const succeed,
     
     // checking
     Iter_t current(records.begin()); 
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN);
+    TEST_ASSERT(current->type()==TYPE_LOG_OPEN);
     ++current;
     if(!succeed) {
 	TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_FAILED_ASSERTION,0,what);
@@ -142,8 +142,8 @@ void use_assert_nothrow(bool const succeed,
 	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_FAILED_ASSERTION,3,what);
 	++current;
     }
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE);
-    TEST_ASSERT(Test_Exception,current+1==records.end()); 
+    TEST_ASSERT(current->type()==TYPE_LOG_CLOSE);
+    TEST_ASSERT(current+1==records.end()); 
     
     delete logger;
 }

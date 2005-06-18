@@ -10,7 +10,7 @@
  * @file library/interface/unittest/test_system/filter_test_data.t.cpp
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Filter_Test_Data
  *
- * $Id: filter_test_data.t.cpp,v 1.8 2005/06/16 21:20:57 schallha Exp $
+ * $Id: filter_test_data.t.cpp,v 1.9 2005/06/18 12:28:34 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -34,8 +34,8 @@ void attaching(Test_Data & test_data)
     Dummy_Test_Data data;
     Filter_Test_Data filter;
 
-    TEST_ASSERT(Test_Exception,filter.backend()==NULL);
-    TEST_ASSERT(Test_Exception,filter.prefix()=="");
+    TEST_ASSERT(filter.backend()==NULL);
+    TEST_ASSERT(filter.prefix()=="");
 
     TEST_THROWING_BLOCK_ENTER;
     filter.get("");
@@ -48,20 +48,20 @@ void attaching(Test_Data & test_data)
     
     filter.attach("",&data);
 
-    TEST_ASSERT(Test_Exception,filter.backend()==&data);
-    TEST_ASSERT(Test_Exception,filter.prefix()=="");
+    TEST_ASSERT(filter.backend()==&data);
+    TEST_ASSERT(filter.prefix()=="");
 
     filter.attach("1",&data);
 
-    TEST_ASSERT(Test_Exception,filter.backend()==&data);
-    TEST_ASSERT(Test_Exception,filter.prefix()=="1");
+    TEST_ASSERT(filter.backend()==&data);
+    TEST_ASSERT(filter.prefix()=="1");
     
 
     TEST_THROWING_BLOCK_ENTER;
     filter.attach("",NULL);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
-    TEST_ASSERT(Test_Exception,filter.backend()==&data);
-    TEST_ASSERT(Test_Exception,filter.prefix()=="1");
+    TEST_ASSERT(filter.backend()==&data);
+    TEST_ASSERT(filter.prefix()=="1");
 }
 
 
@@ -76,8 +76,8 @@ void zero_filtering(Test_Data & test_data)
     Iter_t cur(data.data().begin());
     Iter_t const end(data.data().end());
     for(;cur!=end;++cur){
-	TEST_ASSERT(Test_Exception,data.get(cur->first)==cur->second);
-	TEST_ASSERT(Test_Exception,data.get(cur->first)==filter.get(cur->first));
+	TEST_ASSERT(data.get(cur->first)==cur->second);
+	TEST_ASSERT(data.get(cur->first)==filter.get(cur->first));
     }
 
     TEST_THROWING_BLOCK_ENTER;
@@ -114,19 +114,19 @@ void filtering1(::std::string const & prefix, Test_Data & test_data)
 	    if(cur->first.find(prefix)==0) {
 		::std::string suffix(cur->first);
 		suffix.erase(0,prefix.size());
-		TEST_ASSERT(Test_Exception,data.get(cur->first)==filter.get(suffix));
+		TEST_ASSERT(data.get(cur->first)==filter.get(suffix));
 		result+= filter.get(suffix) + "\n";
 	    }
 	}
 	else {
 	    ::std::string suffix(cur->first);
-	    TEST_ASSERT(Test_Exception,data.get(cur->first)==filter.get(suffix));
+	    TEST_ASSERT(data.get(cur->first)==filter.get(suffix));
 	    result+= filter.get(suffix) + "\n";
 	}
 	
     }
     // if Dummy_Test_Data changed somehow
-    TEST_ASSERT(Test_Exception,test_data.compare("Filter: '"+prefix+"'",result));
+    TEST_ASSERT(test_data.compare("Filter: '"+prefix+"'",result));
 }
 
 

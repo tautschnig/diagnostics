@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Logging_Config
  *
- * $Id: logging_config.t.cpp,v 1.12 2005/06/16 21:21:00 schallha Exp $
+ * $Id: logging_config.t.cpp,v 1.13 2005/06/18 12:28:37 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -51,24 +51,24 @@ using namespace unittest;
 void register_unregister(Test_Data & test_data)
 {
     Dummy_Logger * dummy_logger(new Dummy_Logger);
-    TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
-    TEST_ASSERT(Test_Exception,dummy_logger->records().size()==0);
+    TEST_ASSERT(dummy_logger->is_closed()==0);
+    TEST_ASSERT(dummy_logger->records().size()==0);
 
     Logging_Config::register_logger(dummy_logger);
-    TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
-    TEST_ASSERT(Test_Exception,dummy_logger->records().size()==1);
-    TEST_ASSERT(Test_Exception,dummy_logger->records()[0].type()==TYPE_LOG_OPEN);
-    TEST_ASSERT(Test_Exception,dummy_logger->records()[0].level()==LEVEL_SYSTEM);
+    TEST_ASSERT(dummy_logger->is_closed()==0);
+    TEST_ASSERT(dummy_logger->records().size()==1);
+    TEST_ASSERT(dummy_logger->records()[0].type()==TYPE_LOG_OPEN);
+    TEST_ASSERT(dummy_logger->records()[0].level()==LEVEL_SYSTEM);
     // line == 1 iff logger is an initial one 
-    TEST_ASSERT(Test_Exception,dummy_logger->records()[0].line()!=1);
+    TEST_ASSERT(dummy_logger->records()[0].line()!=1);
     
     Logging_Config::unregister_logger(dummy_logger);
-    TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
-    TEST_ASSERT(Test_Exception,dummy_logger->records().size()==2);
-    TEST_ASSERT(Test_Exception,dummy_logger->records()[1].type()==TYPE_LOG_CLOSE);
-    TEST_ASSERT(Test_Exception,dummy_logger->records()[1].level()==LEVEL_SYSTEM);
+    TEST_ASSERT(dummy_logger->is_closed()==0);
+    TEST_ASSERT(dummy_logger->records().size()==2);
+    TEST_ASSERT(dummy_logger->records()[1].type()==TYPE_LOG_CLOSE);
+    TEST_ASSERT(dummy_logger->records()[1].level()==LEVEL_SYSTEM);
     // line == 1 iff logger is an final one 
-    TEST_ASSERT(Test_Exception,dummy_logger->records()[0].line()!=1);
+    TEST_ASSERT(dummy_logger->records()[0].line()!=1);
 }
 
 /**
@@ -78,41 +78,41 @@ void register_unregister(Test_Data & test_data)
 void invalid_register_unregister(Test_Data & test_data)
 {
     Dummy_Logger * dummy_logger(new Dummy_Logger);
-    TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
-    TEST_ASSERT(Test_Exception,dummy_logger->records().size()==0);
+    TEST_ASSERT(dummy_logger->is_closed()==0);
+    TEST_ASSERT(dummy_logger->records().size()==0);
 
     Logging_Config::register_logger(dummy_logger);
-    TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
-    TEST_ASSERT(Test_Exception,dummy_logger->records().size()==1);
-    TEST_ASSERT(Test_Exception,dummy_logger->records()[0].type()==TYPE_LOG_OPEN);
-    TEST_ASSERT(Test_Exception,dummy_logger->records()[0].level()==LEVEL_SYSTEM);
+    TEST_ASSERT(dummy_logger->is_closed()==0);
+    TEST_ASSERT(dummy_logger->records().size()==1);
+    TEST_ASSERT(dummy_logger->records()[0].type()==TYPE_LOG_OPEN);
+    TEST_ASSERT(dummy_logger->records()[0].level()==LEVEL_SYSTEM);
     // line == 1 iff logger is an initial one 
-    TEST_ASSERT(Test_Exception,dummy_logger->records()[0].line()!=1);
+    TEST_ASSERT(dummy_logger->records()[0].line()!=1);
 
     // same logger registered twice
     TEST_THROWING_BLOCK_ENTER;
     Logging_Config::register_logger(dummy_logger);    
     TEST_THROWING_BLOCK_EXIT(Logging_Config_Exception);
     // logger unchanged
-    TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
-    TEST_ASSERT(Test_Exception,dummy_logger->records().size()==1);
+    TEST_ASSERT(dummy_logger->is_closed()==0);
+    TEST_ASSERT(dummy_logger->records().size()==1);
 
     // unregistering... ok
     Logging_Config::unregister_logger(dummy_logger);
-    TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
-    TEST_ASSERT(Test_Exception,dummy_logger->records().size()==2);
-    TEST_ASSERT(Test_Exception,dummy_logger->records()[1].type()==TYPE_LOG_CLOSE);
-    TEST_ASSERT(Test_Exception,dummy_logger->records()[1].level()==LEVEL_SYSTEM);
+    TEST_ASSERT(dummy_logger->is_closed()==0);
+    TEST_ASSERT(dummy_logger->records().size()==2);
+    TEST_ASSERT(dummy_logger->records()[1].type()==TYPE_LOG_CLOSE);
+    TEST_ASSERT(dummy_logger->records()[1].level()==LEVEL_SYSTEM);
     // line == 1 iff logger is an final one 
-    TEST_ASSERT(Test_Exception,dummy_logger->records()[0].line()!=1);
+    TEST_ASSERT(dummy_logger->records()[0].line()!=1);
 
     // unregistering a second time
     TEST_THROWING_BLOCK_ENTER;
     Logging_Config::unregister_logger(dummy_logger);    
     TEST_THROWING_BLOCK_EXIT(Logging_Config_Exception);
     // logger unchanged
-    TEST_ASSERT(Test_Exception,dummy_logger->is_closed()==0);
-    TEST_ASSERT(Test_Exception,dummy_logger->records().size()==2);
+    TEST_ASSERT(dummy_logger->is_closed()==0);
+    TEST_ASSERT(dummy_logger->records().size()==2);
 
     // registering a NULL pointer
     TEST_THROWING_BLOCK_ENTER;
@@ -137,17 +137,17 @@ void invalid_register_unregister(Test_Data & test_data)
  */
 void static_init(Test_Data & test_data)
 {
-    TEST_ASSERT(Test_Exception,static_dummy_logger->is_closed()==0);
-    TEST_ASSERT(Test_Exception,static_dummy_logger->records().size()==2);
+    TEST_ASSERT(static_dummy_logger->is_closed()==0);
+    TEST_ASSERT(static_dummy_logger->records().size()==2);
 
     // initial message
-    TEST_ASSERT(Test_Exception,static_dummy_logger->records()[0].type()==TYPE_LOG_OPEN);
-    TEST_ASSERT(Test_Exception,static_dummy_logger->records()[0].level()==LEVEL_SYSTEM);
+    TEST_ASSERT(static_dummy_logger->records()[0].type()==TYPE_LOG_OPEN);
+    TEST_ASSERT(static_dummy_logger->records()[0].level()==LEVEL_SYSTEM);
     // line == 1 iff logger is an initial one 
-    TEST_ASSERT(Test_Exception,static_dummy_logger->records()[0].line()==1);
+    TEST_ASSERT(static_dummy_logger->records()[0].line()==1);
     // testcase opens...
-    TEST_ASSERT(Test_Exception,static_dummy_logger->records()[1].type()==TYPE_TESTCASE_ENTER);
-    TEST_ASSERT(Test_Exception,static_dummy_logger->records()[1].level()==LEVEL_TEST);
+    TEST_ASSERT(static_dummy_logger->records()[1].type()==TYPE_TESTCASE_ENTER);
+    TEST_ASSERT(static_dummy_logger->records()[1].level()==LEVEL_TEST);
 }
 
 

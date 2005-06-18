@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Test_Run_Result
  *
- * $Id: test_run_result.t.cpp,v 1.13 2005/06/17 20:33:04 schallha Exp $
+ * $Id: test_run_result.t.cpp,v 1.14 2005/06/18 12:28:33 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -134,94 +134,94 @@ void cstr_copy_assign_compare_recordless(Test_Data & test_data)
     
     // Test_Run_Result(Level_t,Level_t)
     Test_Run_Result r1(LEVEL_PROD,LEVEL_PROD);
-    TEST_ASSERT(Test_Exception,r1.build_level()==LEVEL_PROD);
-    TEST_ASSERT(Test_Exception,r1.target_level()==LEVEL_PROD);
-    TEST_ASSERT(Test_Exception,r1.abstract_state()==Test_Run_Result::STATE_EMPTY);
-    TEST_ASSERT(Test_Exception,r1.failure_count()==0);
-    TEST_ASSERT(Test_Exception,r1.invalidation_count()==0);
-    TEST_ASSERT(Test_Exception,r1.records().size()==0);
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(r1.build_level()==LEVEL_PROD);
+    TEST_ASSERT(r1.target_level()==LEVEL_PROD);
+    TEST_ASSERT(r1.abstract_state()==Test_Run_Result::STATE_EMPTY);
+    TEST_ASSERT(r1.failure_count()==0);
+    TEST_ASSERT(r1.invalidation_count()==0);
+    TEST_ASSERT(r1.records().size()==0);
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
     // self cmp and assign
-    TEST_ASSERT(Test_Exception,r1==r1);
+    TEST_ASSERT(r1==r1);
     r1=r1;
-    TEST_ASSERT(Test_Exception,r1.build_level()==LEVEL_PROD);
-    TEST_ASSERT(Test_Exception,r1.target_level()==LEVEL_PROD);
-    TEST_ASSERT(Test_Exception,r1.abstract_state()==Test_Run_Result::STATE_EMPTY);
-    TEST_ASSERT(Test_Exception,r1.failure_count()==0);
-    TEST_ASSERT(Test_Exception,r1.invalidation_count()==0);
-    TEST_ASSERT(Test_Exception,r1.records().size()==0);
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(r1.build_level()==LEVEL_PROD);
+    TEST_ASSERT(r1.target_level()==LEVEL_PROD);
+    TEST_ASSERT(r1.abstract_state()==Test_Run_Result::STATE_EMPTY);
+    TEST_ASSERT(r1.failure_count()==0);
+    TEST_ASSERT(r1.invalidation_count()==0);
+    TEST_ASSERT(r1.records().size()==0);
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
 
     // Test_Run_Result(Level_t,Level_t)
     Test_Run_Result r2(LEVEL_DEBUG,LEVEL_PROD);
-    TEST_ASSERT(Test_Exception,r2.build_level()==LEVEL_DEBUG);
-    TEST_ASSERT(Test_Exception,r2.target_level()==LEVEL_PROD);
-    TEST_ASSERT(Test_Exception,r2.abstract_state()==Test_Run_Result::STATE_EMPTY);
-    TEST_ASSERT(Test_Exception,r2.failure_count()==0);
-    TEST_ASSERT(Test_Exception,r2.invalidation_count()==0);
-    TEST_ASSERT(Test_Exception,r2.records().size()==0);
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(r2.build_level()==LEVEL_DEBUG);
+    TEST_ASSERT(r2.target_level()==LEVEL_PROD);
+    TEST_ASSERT(r2.abstract_state()==Test_Run_Result::STATE_EMPTY);
+    TEST_ASSERT(r2.failure_count()==0);
+    TEST_ASSERT(r2.invalidation_count()==0);
+    TEST_ASSERT(r2.records().size()==0);
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR  "r2",to_string(r2)));
     // self cmp and assign
-    TEST_ASSERT(Test_Exception,r2==r2);
+    TEST_ASSERT(r2==r2);
     r2=r2;
-    TEST_ASSERT(Test_Exception,r2.build_level()==LEVEL_DEBUG);
-    TEST_ASSERT(Test_Exception,r2.target_level()==LEVEL_PROD);
-    TEST_ASSERT(Test_Exception,r2.abstract_state()==Test_Run_Result::STATE_EMPTY);
-    TEST_ASSERT(Test_Exception,r2.failure_count()==0);
-    TEST_ASSERT(Test_Exception,r2.invalidation_count()==0);
-    TEST_ASSERT(Test_Exception,r2.records().size()==0);
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(r2.build_level()==LEVEL_DEBUG);
+    TEST_ASSERT(r2.target_level()==LEVEL_PROD);
+    TEST_ASSERT(r2.abstract_state()==Test_Run_Result::STATE_EMPTY);
+    TEST_ASSERT(r2.failure_count()==0);
+    TEST_ASSERT(r2.invalidation_count()==0);
+    TEST_ASSERT(r2.records().size()==0);
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r2)));
 
 
-    TEST_ASSERT(Test_Exception,r1!=r2);
+    TEST_ASSERT(r1!=r2);
 
     // Test_Run_Result(level,records)
     Test_Run_Result r3(LEVEL_AUDIT,LEVEL_DEBUG,Records_t());
-    TEST_ASSERT(Test_Exception,r3.build_level()==LEVEL_AUDIT);
-    TEST_ASSERT(Test_Exception,r3.target_level()==LEVEL_DEBUG);
-    TEST_ASSERT(Test_Exception,r3.abstract_state()==Test_Run_Result::STATE_EMPTY);
-    TEST_ASSERT(Test_Exception,r3.failure_count()==0);
-    TEST_ASSERT(Test_Exception,r3.invalidation_count()==0);
-    TEST_ASSERT(Test_Exception,r3.records().size()==0);
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(r3.build_level()==LEVEL_AUDIT);
+    TEST_ASSERT(r3.target_level()==LEVEL_DEBUG);
+    TEST_ASSERT(r3.abstract_state()==Test_Run_Result::STATE_EMPTY);
+    TEST_ASSERT(r3.failure_count()==0);
+    TEST_ASSERT(r3.invalidation_count()==0);
+    TEST_ASSERT(r3.records().size()==0);
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r3",to_string(r3)));
     // self cmp and assign
-    TEST_ASSERT(Test_Exception,r3==r3);
+    TEST_ASSERT(r3==r3);
     r3=r3;
-    TEST_ASSERT(Test_Exception,r3.build_level()==LEVEL_AUDIT);
-    TEST_ASSERT(Test_Exception,r3.target_level()==LEVEL_DEBUG);
-    TEST_ASSERT(Test_Exception,r3.abstract_state()==Test_Run_Result::STATE_EMPTY);
-    TEST_ASSERT(Test_Exception,r3.failure_count()==0);
-    TEST_ASSERT(Test_Exception,r3.invalidation_count()==0);
-    TEST_ASSERT(Test_Exception,r3.records().size()==0);
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(r3.build_level()==LEVEL_AUDIT);
+    TEST_ASSERT(r3.target_level()==LEVEL_DEBUG);
+    TEST_ASSERT(r3.abstract_state()==Test_Run_Result::STATE_EMPTY);
+    TEST_ASSERT(r3.failure_count()==0);
+    TEST_ASSERT(r3.invalidation_count()==0);
+    TEST_ASSERT(r3.records().size()==0);
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r3",to_string(r3)));
 
 
-    TEST_ASSERT(Test_Exception,r1!=r3);
-    TEST_ASSERT(Test_Exception,r2!=r3);
+    TEST_ASSERT(r1!=r3);
+    TEST_ASSERT(r2!=r3);
 
     // copy constr
     Test_Run_Result r4(r3);
-    TEST_ASSERT(Test_Exception,r4.build_level()==LEVEL_AUDIT);
-    TEST_ASSERT(Test_Exception,r4.target_level()==LEVEL_DEBUG);
-    TEST_ASSERT(Test_Exception,r4.abstract_state()==Test_Run_Result::STATE_EMPTY);
-    TEST_ASSERT(Test_Exception,r4.failure_count()==0);
-    TEST_ASSERT(Test_Exception,r4.invalidation_count()==0);
-    TEST_ASSERT(Test_Exception,r4.records().size()==0);
-    TEST_ASSERT(Test_Exception,r4==r3);
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(r4.build_level()==LEVEL_AUDIT);
+    TEST_ASSERT(r4.target_level()==LEVEL_DEBUG);
+    TEST_ASSERT(r4.abstract_state()==Test_Run_Result::STATE_EMPTY);
+    TEST_ASSERT(r4.failure_count()==0);
+    TEST_ASSERT(r4.invalidation_count()==0);
+    TEST_ASSERT(r4.records().size()==0);
+    TEST_ASSERT(r4==r3);
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r3",to_string(r4)));
 
     // assign
-    TEST_ASSERT(Test_Exception,r1!=r3);
+    TEST_ASSERT(r1!=r3);
     r1=r3;
-    TEST_ASSERT(Test_Exception,r1==r3);
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(r1==r3);
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r3",to_string(r1)));
 }
 
@@ -236,68 +236,68 @@ void cstr_copy_assign_compare_with_records(Test_Data & test_data)
 
     // Test_Run_Result(level,records)
     Test_Run_Result r0(LEVEL_PROD,LEVEL_PROD,Empty_Trace_1sec_1usec_No_Carry().records());
-    TEST_ASSERT(Test_Exception,r0.build_level()==LEVEL_PROD);
-    TEST_ASSERT(Test_Exception,r0.target_level()==LEVEL_PROD);
+    TEST_ASSERT(r0.build_level()==LEVEL_PROD);
+    TEST_ASSERT(r0.target_level()==LEVEL_PROD);
     Empty_Trace_1sec_1usec_No_Carry().check(r0,false,LEVEL_PROD);
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r0",to_string(r0)));
     // self cmp and assign
-    TEST_ASSERT(Test_Exception,r0==r0);
+    TEST_ASSERT(r0==r0);
     r0=r0;
-    TEST_ASSERT(Test_Exception,r0.build_level()==LEVEL_PROD);
-    TEST_ASSERT(Test_Exception,r0.target_level()==LEVEL_PROD);
+    TEST_ASSERT(r0.build_level()==LEVEL_PROD);
+    TEST_ASSERT(r0.target_level()==LEVEL_PROD);
     Empty_Trace_1sec_1usec_No_Carry().check(r0,false,LEVEL_PROD);
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r0",to_string(r0)));
 
     
     // Test_Run_Result(level,records)
     Test_Run_Result r1(LEVEL_AUDIT,LEVEL_DEBUG,Empty_Trace_0sec_0usec().records());
-    TEST_ASSERT(Test_Exception,r1.build_level()==LEVEL_AUDIT);
-    TEST_ASSERT(Test_Exception,r1.target_level()==LEVEL_DEBUG);
+    TEST_ASSERT(r1.build_level()==LEVEL_AUDIT);
+    TEST_ASSERT(r1.target_level()==LEVEL_DEBUG);
     Empty_Trace_0sec_0usec().check(r1,false,LEVEL_DEBUG);
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
     // self cmp and assign
-    TEST_ASSERT(Test_Exception,r1==r1);
+    TEST_ASSERT(r1==r1);
     r1=r1;
-    TEST_ASSERT(Test_Exception,r1.build_level()==LEVEL_AUDIT);
-    TEST_ASSERT(Test_Exception,r1.target_level()==LEVEL_DEBUG);
+    TEST_ASSERT(r1.build_level()==LEVEL_AUDIT);
+    TEST_ASSERT(r1.target_level()==LEVEL_DEBUG);
     Empty_Trace_0sec_0usec().check(r1,false,LEVEL_DEBUG);
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
 
 
     // copy constr
     Test_Run_Result r2(r1);
-    TEST_ASSERT(Test_Exception,r2.build_level()==LEVEL_AUDIT);
-    TEST_ASSERT(Test_Exception,r2.target_level()==LEVEL_DEBUG);
+    TEST_ASSERT(r2.build_level()==LEVEL_AUDIT);
+    TEST_ASSERT(r2.target_level()==LEVEL_DEBUG);
     Empty_Trace_0sec_0usec().check(r2,false,LEVEL_DEBUG);
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r2)));
-    TEST_ASSERT(Test_Exception,r2==r2);
-    TEST_ASSERT(Test_Exception,r1==r2);
+    TEST_ASSERT(r2==r2);
+    TEST_ASSERT(r1==r2);
 
 
     // assign
     Test_Run_Result r3(LEVEL_DEBUG,LEVEL_DEBUG);
-    TEST_ASSERT(Test_Exception,r3!=r2);
+    TEST_ASSERT(r3!=r2);
     r3=r2;
-    TEST_ASSERT(Test_Exception,r2==r3);
+    TEST_ASSERT(r2==r3);
     Empty_Trace_0sec_0usec().check(r3,false,LEVEL_DEBUG);
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r3)));
 
 
     // different level, different records...
-    TEST_ASSERT(Test_Exception,r0.records()!=r1.records());
-    TEST_ASSERT(Test_Exception,r0.build_level()!=r1.build_level());
-    TEST_ASSERT(Test_Exception,r0!=r1);
+    TEST_ASSERT(r0.records()!=r1.records());
+    TEST_ASSERT(r0.build_level()!=r1.build_level());
+    TEST_ASSERT(r0!=r1);
 
-    TEST_ASSERT(Test_Exception,r0!=r3);
+    TEST_ASSERT(r0!=r3);
     r3=r0;
-    TEST_ASSERT(Test_Exception,r0==r3);
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(r0==r3);
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r0",to_string(r3)));
     Empty_Trace_1sec_1usec_No_Carry().check(r3,false,LEVEL_PROD);
 }
@@ -370,10 +370,10 @@ void Correct_Trace_Processing::copy_as_whole(Records_t const & orig,Test_Data & 
     // copy as whole here
     Test_Run_Result result(LEVEL_AUDIT,target_level,orig); 
     // check the level
-    TEST_ASSERT(Test_Exception,result.build_level()==LEVEL_AUDIT);
-    TEST_ASSERT(Test_Exception,result.target_level()==target_level);
+    TEST_ASSERT(result.build_level()==LEVEL_AUDIT);
+    TEST_ASSERT(result.target_level()==target_level);
     // check the operator<<
-    TEST_ASSERT(Test_Exception,
+    TEST_ASSERT(
 		test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "result-" + ::std::string(level_to_string(target_level)),
 		 ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
@@ -383,13 +383,13 @@ void Correct_Trace_Processing::copy_as_whole(Records_t const & orig,Test_Data & 
 
     // copy cstr
     Test_Run_Result result1(result);
-    TEST_ASSERT(Test_Exception,result==result1);
+    TEST_ASSERT(result==result1);
     cmp_records_and_completion(orig,result1);
     // assignment
     Test_Run_Result result2(LEVEL_AUDIT,LEVEL_AUDIT);
-    TEST_ASSERT(Test_Exception,result!=result2);
+    TEST_ASSERT(result!=result2);
     result2=result;
-    TEST_ASSERT(Test_Exception,result==result2);
+    TEST_ASSERT(result==result2);
     cmp_records_and_completion(orig,result2);	
 }
 
@@ -399,10 +399,10 @@ void Correct_Trace_Processing::manual_copy(Records_t const & orig,Test_Data & te
     // empty copy
     Test_Run_Result result(LEVEL_AUDIT,target_level); 
     // check the level
-    TEST_ASSERT(Test_Exception,result.build_level()==LEVEL_AUDIT); 
-    TEST_ASSERT(Test_Exception,result.target_level()==target_level); 
+    TEST_ASSERT(result.build_level()==LEVEL_AUDIT); 
+    TEST_ASSERT(result.target_level()==target_level); 
     // really empty?
-    TEST_ASSERT(Test_Exception,result.abstract_state()==Test_Run_Result::STATE_EMPTY); 
+    TEST_ASSERT(result.abstract_state()==Test_Run_Result::STATE_EMPTY); 
 	
     // do a manual copy just leaving out the last record
     Const_Iterator_t cur(orig.begin());
@@ -410,13 +410,13 @@ void Correct_Trace_Processing::manual_copy(Records_t const & orig,Test_Data & te
     for(;cur!=end;++cur) {
 	result.add_record(*cur);
 	// check incomplete state
-	TEST_ASSERT(Test_Exception,result.abstract_state()==Test_Run_Result::STATE_INCOMPLETE); 
+	TEST_ASSERT(result.abstract_state()==Test_Run_Result::STATE_INCOMPLETE); 
     }
     // add last (check for completion (if complete) is in cmp_records_and_completion... by m_record_vector->check)
     result.add_record(*cur);
 
     // check operator<<
-    TEST_ASSERT(Test_Exception,
+    TEST_ASSERT(
 		test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "result-" + ::std::string(level_to_string(target_level)),
 		 ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
@@ -498,9 +498,9 @@ void Correct_Trace_Processing::cmp_records(Records_t const & orig,
     for(;cur!=end;++cur) {
 	if(cur->type()==TYPE_LOG_OPEN) continue;
 	if(cur->type()==TYPE_LOG_CLOSE) continue;
-	TEST_ASSERT(Test_Exception,*cur==*cur2++);
+	TEST_ASSERT(*cur==*cur2++);
     }
-    TEST_ASSERT(Test_Exception,cur2==end2);
+    TEST_ASSERT(cur2==end2);
 }
 
 
@@ -571,10 +571,10 @@ void Incorrect_Trace_Processing::manual_copy(Records_t const & orig,Test_Data & 
     // empty copy
     Test_Run_Result result(LEVEL_PROD,LEVEL_PROD); 
     // check the level
-    TEST_ASSERT(Test_Exception,result.build_level()==LEVEL_PROD); 
-    TEST_ASSERT(Test_Exception,result.target_level()==LEVEL_PROD); 
+    TEST_ASSERT(result.build_level()==LEVEL_PROD); 
+    TEST_ASSERT(result.target_level()==LEVEL_PROD); 
     // really empty?
-    TEST_ASSERT(Test_Exception,result.abstract_state()==Test_Run_Result::STATE_EMPTY); 
+    TEST_ASSERT(result.abstract_state()==Test_Run_Result::STATE_EMPTY); 
     
     
     // do a manual copy just leaving out the last record
@@ -583,7 +583,7 @@ void Incorrect_Trace_Processing::manual_copy(Records_t const & orig,Test_Data & 
     for(;cur!=end;++cur) {
 	result.add_record(*cur);
 	// check (in)complete state
-	TEST_ASSERT(Test_Exception,result.abstract_state()==
+	TEST_ASSERT(result.abstract_state()==
 		    (cur->type()==TYPE_TESTCASE_EXIT 
 		     ? Test_Run_Result::STATE_COMPLETE 
 		     : Test_Run_Result::STATE_INCOMPLETE)); 
@@ -595,7 +595,7 @@ void Incorrect_Trace_Processing::manual_copy(Records_t const & orig,Test_Data & 
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
     
     // check operator<<
-    TEST_ASSERT(Test_Exception,
+    TEST_ASSERT(
 		test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "result",
 		 ::diagnostics::internal::to_string<Test_Run_Result>(result))); 
@@ -614,9 +614,9 @@ void Incorrect_Trace_Processing::check_result(Records_t const & orig,
     for(;cur!=end;++cur) {
 	if(cur->type()==TYPE_LOG_OPEN) continue;
 	if(cur->type()==TYPE_LOG_CLOSE) continue;
-	TEST_ASSERT(Test_Exception,*cur==*cur2++);
+	TEST_ASSERT(*cur==*cur2++);
     }
-    TEST_ASSERT(Test_Exception,cur2==end2);
+    TEST_ASSERT(cur2==end2);
     m_record_vector->check(result,false,LEVEL_PROD);
 }
 
@@ -627,8 +627,8 @@ void Incorrect_Trace_Processing::check_result(Records_t const & orig,
  */
 void level_odering(Test_Data &)
 {
-    TEST_ASSERT(Test_Exception,LEVEL_PROD<LEVEL_DEBUG);
-    TEST_ASSERT(Test_Exception,LEVEL_DEBUG<LEVEL_AUDIT);
+    TEST_ASSERT(LEVEL_PROD<LEVEL_DEBUG);
+    TEST_ASSERT(LEVEL_DEBUG<LEVEL_AUDIT);
 }
 
 

@@ -12,7 +12,7 @@
  * DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT
  *
- * $Id: exceptionless_block_annotation.t.cpp,v 1.11 2005/06/16 21:20:59 schallha Exp $
+ * $Id: exceptionless_block_annotation.t.cpp,v 1.12 2005/06/18 12:28:36 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -56,7 +56,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
     Logging_Config::register_logger(logger); \
  \
     Iter_t current(records.begin());  \
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN); \
+    TEST_ASSERT(current->type()==TYPE_LOG_OPEN); \
     ++current; \
  \
     TEST_NO_IMPLICIT_LOGGING_ENTER; \
@@ -64,7 +64,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
     DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL_PROD,10,rethrow,EXPLICIT_TE, ::diagnostics::Exception,STR_WHAT); \
     TEST_NO_IMPLICIT_LOGGING_EXIT; \
  \
-    TEST_ASSERT(Test_Exception,current==records.end()); \
+    TEST_ASSERT(current==records.end()); \
      \
     if(rethrow) { \
 	TEST_THROWING_BLOCK_ENTER; \
@@ -135,7 +135,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
     Logging_Config::unregister_logger(logger); \
  \
     current=records.begin();  \
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN); \
+    TEST_ASSERT(current->type()==TYPE_LOG_OPEN); \
     ++current; \
      \
     TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,20,"excep.name=\"Test_Exception\" excep.what=\"what\""); \
@@ -150,8 +150,8 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,50,""); \
     ++current; \
  \
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE); \
-    TEST_ASSERT(Test_Exception,current+1==records.end());  \
+    TEST_ASSERT(current->type()==TYPE_LOG_CLOSE); \
+    TEST_ASSERT(current+1==records.end());  \
     delete logger; \
  \
 } 

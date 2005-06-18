@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Std_Test_Case
  *
- * $Id: std_test_case.t.cpp,v 1.9 2005/06/16 21:20:58 schallha Exp $
+ * $Id: std_test_case.t.cpp,v 1.10 2005/06/18 12:28:35 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -42,12 +42,12 @@ TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 void timeout_eq_0(Test_Data & test_data) 
 {
     Dummy_Test_Case t("name",0,false,false,false,false);
-    TEST_ASSERT(Test_Exception,t.name()=="name");
-    TEST_ASSERT(Test_Exception,t.timeout()==0);
-    TEST_ASSERT(Test_Exception,t.is_rerunable()==false);
-    TEST_ASSERT(Test_Exception,t.is_testable_at(LEVEL_PROD)==false);
-    TEST_ASSERT(Test_Exception,t.is_testable_at(LEVEL_DEBUG)==false);
-    TEST_ASSERT(Test_Exception,t.is_testable_at(LEVEL_AUDIT)==false);
+    TEST_ASSERT(t.name()=="name");
+    TEST_ASSERT(t.timeout()==0);
+    TEST_ASSERT(t.is_rerunable()==false);
+    TEST_ASSERT(t.is_testable_at(LEVEL_PROD)==false);
+    TEST_ASSERT(t.is_testable_at(LEVEL_DEBUG)==false);
+    TEST_ASSERT(t.is_testable_at(LEVEL_AUDIT)==false);
 }
 
 /**
@@ -56,12 +56,12 @@ void timeout_eq_0(Test_Data & test_data)
 void timeout_gt_0(Test_Data & test_data) 
 {
     Dummy_Test_Case t("name1",2,true,true,false,false);
-    TEST_ASSERT(Test_Exception,t.name()=="name1");
-    TEST_ASSERT(Test_Exception,t.timeout()==2);
-    TEST_ASSERT(Test_Exception,t.is_rerunable()==true);
-    TEST_ASSERT(Test_Exception,t.is_testable_at(LEVEL_PROD)==true);
-    TEST_ASSERT(Test_Exception,t.is_testable_at(LEVEL_DEBUG)==false);
-    TEST_ASSERT(Test_Exception,t.is_testable_at(LEVEL_AUDIT)==false);
+    TEST_ASSERT(t.name()=="name1");
+    TEST_ASSERT(t.timeout()==2);
+    TEST_ASSERT(t.is_rerunable()==true);
+    TEST_ASSERT(t.is_testable_at(LEVEL_PROD)==true);
+    TEST_ASSERT(t.is_testable_at(LEVEL_DEBUG)==false);
+    TEST_ASSERT(t.is_testable_at(LEVEL_AUDIT)==false);
 }
 
 /**
@@ -72,9 +72,9 @@ void all_is_testable_at_combinations(Test_Data & test_data)
     int i;
     for(i=0;i<8;++i) {
 	Dummy_Test_Case t("name1",2,true,i&(1<<LEVEL_PROD),i&(1<<LEVEL_DEBUG),i&(1<<LEVEL_AUDIT));
-	TEST_ASSERT(Test_Exception,t.is_testable_at(LEVEL_PROD)==static_cast<bool>(i&(1<<LEVEL_PROD)));
-	TEST_ASSERT(Test_Exception,t.is_testable_at(LEVEL_DEBUG)==static_cast<bool>(i&(1<<LEVEL_DEBUG)));
-	TEST_ASSERT(Test_Exception,t.is_testable_at(LEVEL_AUDIT)==static_cast<bool>(i&(1<<LEVEL_AUDIT)));
+	TEST_ASSERT(t.is_testable_at(LEVEL_PROD)==static_cast<bool>(i&(1<<LEVEL_PROD)));
+	TEST_ASSERT(t.is_testable_at(LEVEL_DEBUG)==static_cast<bool>(i&(1<<LEVEL_DEBUG)));
+	TEST_ASSERT(t.is_testable_at(LEVEL_AUDIT)==static_cast<bool>(i&(1<<LEVEL_AUDIT)));
     }
 }
 

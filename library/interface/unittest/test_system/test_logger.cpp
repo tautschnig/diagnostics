@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::unittest::Test_Logger Class
  *
- * $Id: test_logger.cpp,v 1.12 2005/06/17 01:09:26 schallha Exp $
+ * $Id: test_logger.cpp,v 1.13 2005/06/18 12:28:34 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -83,6 +83,7 @@ void Test_Logger::log(Record const & record)
 		case Test_Run_Result::STATE_INCOMPLETE:
 			if(record.level()==LEVEL_TEST 
 			   || record.type()==TYPE_FAILED_ASSERTION
+			   || record.type()==TYPE_UNEXPECTED_EXCEPTION
 			   || (record.type()==TYPE_FAILED_CHECK && record.level()>m_target_level)) 
 				{
 					try{

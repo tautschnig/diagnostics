@@ -64,14 +64,14 @@ void Empty_Trace_0sec_0usec::check(::diagnostics::unittest::Test_Run_Result cons
     using namespace diagnostics;
     using namespace unittest;
     
-    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
-    TEST_ASSERT(Test_Exception,t.failure_count()==0);
-    TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+    TEST_ASSERT(t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(t.failure_count()==0);
+    TEST_ASSERT(t.invalidation_count()==0);
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-    TEST_ASSERT(Test_Exception,t.sec()==0);
-    TEST_ASSERT(Test_Exception,t.usec()==0);
+    TEST_ASSERT(t.sec()==0);
+    TEST_ASSERT(t.usec()==0);
 #endif
-    TEST_ASSERT(Test_Exception,t.records().size()==2);
+    TEST_ASSERT(t.records().size()==2);
 }
 
     
@@ -117,14 +117,14 @@ void Empty_Trace_1sec_1usec_No_Carry::check(::diagnostics::unittest::Test_Run_Re
     using namespace diagnostics;
     using namespace unittest;
     
-    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
-    TEST_ASSERT(Test_Exception,t.failure_count()==0);
-    TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+    TEST_ASSERT(t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(t.failure_count()==0);
+    TEST_ASSERT(t.invalidation_count()==0);
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-    TEST_ASSERT(Test_Exception,t.sec()==1);
-    TEST_ASSERT(Test_Exception,t.usec()==1);
+    TEST_ASSERT(t.sec()==1);
+    TEST_ASSERT(t.usec()==1);
 #endif
-    TEST_ASSERT(Test_Exception,t.records().size()==2);
+    TEST_ASSERT(t.records().size()==2);
 }
 
 
@@ -169,14 +169,14 @@ void Empty_Trace_1sec_1usec_With_Carry::check(::diagnostics::unittest::Test_Run_
     using namespace diagnostics;
     using namespace unittest;
     
-    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
-    TEST_ASSERT(Test_Exception,t.failure_count()==0);
-    TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+    TEST_ASSERT(t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(t.failure_count()==0);
+    TEST_ASSERT(t.invalidation_count()==0);
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-    TEST_ASSERT(Test_Exception,t.sec()==1);
-    TEST_ASSERT(Test_Exception,t.usec()==1);
+    TEST_ASSERT(t.sec()==1);
+    TEST_ASSERT(t.usec()==1);
 #endif
-    TEST_ASSERT(Test_Exception,t.records().size()==2);
+    TEST_ASSERT(t.records().size()==2);
 }
 
 
@@ -206,14 +206,14 @@ void Trace_With_One_Failure::check(::diagnostics::unittest::Test_Run_Result cons
     using namespace diagnostics;
     using namespace unittest;
     
-    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
-    TEST_ASSERT(Test_Exception,t.failure_count()==1);
-    TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+    TEST_ASSERT(t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(t.failure_count()==1);
+    TEST_ASSERT(t.invalidation_count()==0);
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-    TEST_ASSERT(Test_Exception,t.sec()==0);
-    TEST_ASSERT(Test_Exception,t.usec()==0);
+    TEST_ASSERT(t.sec()==0);
+    TEST_ASSERT(t.usec()==0);
 #endif
-    TEST_ASSERT(Test_Exception,t.records().size()==3);
+    TEST_ASSERT(t.records().size()==3);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -243,14 +243,14 @@ void Trace_With_One_Invalidation::check(::diagnostics::unittest::Test_Run_Result
     using namespace diagnostics;
     using namespace unittest;
     
-    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
-    TEST_ASSERT(Test_Exception,t.failure_count()==0);
-    TEST_ASSERT(Test_Exception,t.invalidation_count()==1);
+    TEST_ASSERT(t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(t.failure_count()==0);
+    TEST_ASSERT(t.invalidation_count()==1);
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-    TEST_ASSERT(Test_Exception,t.sec()==0);
-    TEST_ASSERT(Test_Exception,t.usec()==0);
+    TEST_ASSERT(t.sec()==0);
+    TEST_ASSERT(t.usec()==0);
 #endif
-    TEST_ASSERT(Test_Exception,t.records().size()==3);
+    TEST_ASSERT(t.records().size()==3);
 }
 
 
@@ -280,14 +280,14 @@ void Trace_With_One_Failed_Check::check(::diagnostics::unittest::Test_Run_Result
     using namespace diagnostics;
     using namespace unittest;
     
-    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
-    TEST_ASSERT(Test_Exception,t.failure_count()==(target_level==LEVEL_AUDIT ? 0 : 1));
-    TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
+    TEST_ASSERT(t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(t.failure_count()==(target_level==LEVEL_AUDIT ? 0 : 1));
+    TEST_ASSERT(t.invalidation_count()==0);
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-    TEST_ASSERT(Test_Exception,t.sec()==0);
-    TEST_ASSERT(Test_Exception,t.usec()==0);
+    TEST_ASSERT(t.sec()==0);
+    TEST_ASSERT(t.usec()==0);
 #endif
-    TEST_ASSERT(Test_Exception,t.records().size()== (logging ? (target_level!=LEVEL_AUDIT ? 3 : 2) : 3));
+    TEST_ASSERT(t.records().size()== (logging ? (target_level!=LEVEL_AUDIT ? 3 : 2) : 3));
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -317,20 +317,20 @@ void Trace_With_All_Level_Type_Combinations::check(::diagnostics::unittest::Test
     using namespace diagnostics;
     using namespace unittest;
     
-    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
-    TEST_ASSERT(Test_Exception,t.failure_count()==(target_level==LEVEL_AUDIT 
-						   ? 7
-						   : (target_level==LEVEL_DEBUG ? 8 : 9)));
-    TEST_ASSERT(Test_Exception,t.invalidation_count()==1);
+    TEST_ASSERT(t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(t.failure_count()==(target_level==LEVEL_AUDIT 
+						   ? 10
+						   : (target_level==LEVEL_DEBUG ? 11 : 12)));
+    TEST_ASSERT(t.invalidation_count()==1);
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-    TEST_ASSERT(Test_Exception,t.sec()==0);
-    TEST_ASSERT(Test_Exception,t.usec()==0);
+    TEST_ASSERT(t.sec()==0);
+    TEST_ASSERT(t.usec()==0);
 #endif
     int level_ajust=0; // LEVEL_AUDIT
     if(target_level==LEVEL_DEBUG) level_ajust=1;
     else if(target_level==LEVEL_PROD) level_ajust=2;
     
-    TEST_ASSERT(Test_Exception,t.records().size()==(logging ? (16+2+level_ajust) : (13*4+2)));
+    TEST_ASSERT(t.records().size()==(logging ? (19+2+level_ajust) : (13*4+2)));
 }
 
 void Trace_With_All_Level_Type_Combinations::inner_records(::std::vector< ::diagnostics::Record> & result)
@@ -347,9 +347,9 @@ void Trace_With_All_Level_Type_Combinations::inner_records(::std::vector< ::diag
     PUSH_RECORD("failed assertion -- FAILURE",LEVEL_PROD,TYPE_FAILED_ASSERTION);
     PUSH_RECORD("failed assertion -- FAILURE",LEVEL_TEST,TYPE_FAILED_ASSERTION);
 
-    PUSH_RECORD("unexpected exception",LEVEL_AUDIT,TYPE_UNEXPECTED_EXCEPTION);
-    PUSH_RECORD("unexpected exception",LEVEL_DEBUG,TYPE_UNEXPECTED_EXCEPTION);
-    PUSH_RECORD("unexpected exception",LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION);
+    PUSH_RECORD("unexpected exception -- FAILURE",LEVEL_AUDIT,TYPE_UNEXPECTED_EXCEPTION);
+    PUSH_RECORD("unexpected exception -- FAILURE",LEVEL_DEBUG,TYPE_UNEXPECTED_EXCEPTION);
+    PUSH_RECORD("unexpected exception -- FAILURE",LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION);
     PUSH_RECORD("unexpected exception -- FAILURE",LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION);
 
     PUSH_RECORD("wrong exception",LEVEL_AUDIT,TYPE_WRONG_EXCEPTION);
@@ -449,20 +449,20 @@ void Trace_With_All_Level_Type_Combinations_Times_2::check(::diagnostics::unitte
     using namespace diagnostics;
     using namespace unittest;
     
-    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
-    TEST_ASSERT(Test_Exception,t.failure_count()==(target_level==LEVEL_AUDIT 
-						   ? 7
-						   : (target_level==LEVEL_DEBUG ? 8 : 9))*2);
-    TEST_ASSERT(Test_Exception,t.invalidation_count()==1*2);
+    TEST_ASSERT(t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(t.failure_count()==(target_level==LEVEL_AUDIT 
+						   ? 10
+						   : (target_level==LEVEL_DEBUG ? 11 : 12))*2);
+    TEST_ASSERT(t.invalidation_count()==1*2);
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-    TEST_ASSERT(Test_Exception,t.sec()==0);
-    TEST_ASSERT(Test_Exception,t.usec()==0);
+    TEST_ASSERT(t.sec()==0);
+    TEST_ASSERT(t.usec()==0);
 #endif
     int level_ajust=0; // LEVEL_AUDIT
     if(target_level==LEVEL_DEBUG) level_ajust=2;
     else if(target_level==LEVEL_PROD) level_ajust=4;
 
-    TEST_ASSERT(Test_Exception,t.records().size()==(logging ? (32+2+level_ajust) : ((13*4)*2+2)));
+    TEST_ASSERT(t.records().size()==(logging ? (38+2+level_ajust) : ((13*4)*2+2)));
 }
 
 
@@ -491,10 +491,10 @@ void Trace_With_Two_Test_Case_Enter_Msgs::check(::diagnostics::unittest::Test_Ru
     using namespace diagnostics;
     using namespace unittest;
     
-    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_INCOMPLETE);
-    TEST_ASSERT(Test_Exception,t.failure_count()==0);
-    TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
-    TEST_ASSERT(Test_Exception,t.records().size()==2);
+    TEST_ASSERT(t.abstract_state()==Test_Run_Result::STATE_INCOMPLETE);
+    TEST_ASSERT(t.failure_count()==0);
+    TEST_ASSERT(t.invalidation_count()==0);
+    TEST_ASSERT(t.records().size()==2);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -520,10 +520,10 @@ void Trace_With_No_Test_Case_Enter::check(::diagnostics::unittest::Test_Run_Resu
     using namespace diagnostics;
     using namespace unittest;
     
-    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_EMPTY);
-    TEST_ASSERT(Test_Exception,t.failure_count()==0);
-    TEST_ASSERT(Test_Exception,t.invalidation_count()==0);
-    TEST_ASSERT(Test_Exception,t.records().size()==0);
+    TEST_ASSERT(t.abstract_state()==Test_Run_Result::STATE_EMPTY);
+    TEST_ASSERT(t.failure_count()==0);
+    TEST_ASSERT(t.invalidation_count()==0);
+    TEST_ASSERT(t.records().size()==0);
 }
 
 
@@ -553,16 +553,16 @@ void Trace_With_Two_Test_Case_Exits::check(::diagnostics::unittest::Test_Run_Res
     using namespace diagnostics;
     using namespace unittest;
     
-    TEST_ASSERT(Test_Exception,t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
-    TEST_ASSERT(Test_Exception,t.failure_count()==(target_level==LEVEL_AUDIT 
-						   ? 7
-						   : (target_level==LEVEL_DEBUG ? 8 : 9)));
-    TEST_ASSERT(Test_Exception,t.invalidation_count()==1);
+    TEST_ASSERT(t.abstract_state()==Test_Run_Result::STATE_COMPLETE);
+    TEST_ASSERT(t.failure_count()==(target_level==LEVEL_AUDIT 
+						   ? 10
+						   : (target_level==LEVEL_DEBUG ? 11 : 12)));
+    TEST_ASSERT(t.invalidation_count()==1);
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-    TEST_ASSERT(Test_Exception,t.sec()==0);
-    TEST_ASSERT(Test_Exception,t.usec()==0);
+    TEST_ASSERT(t.sec()==0);
+    TEST_ASSERT(t.usec()==0);
 #endif
-    TEST_ASSERT(Test_Exception,t.records().size()==(logging ? 16 : (13*4+2)));
+    TEST_ASSERT(t.records().size()==(logging ? 19 : (13*4+2)));
 }
 
 

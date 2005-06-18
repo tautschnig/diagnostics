@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] Implementation of the compliance test for
  * @ref diagnostics::unittest::Test_Data_Source
  *
- * $Id: test_data_source.ts.cpp,v 1.4 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_data_source.ts.cpp,v 1.5 2005/06/18 12:28:34 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -54,7 +54,7 @@ void Test_Data_Source_Compliance::operator()(Test_Data & test_data) const
 {
     ////////////////////////////////////////////////////////////////////////////////
     // uninitialized
-    TEST_ASSERT(Test_Exception,m_source->is_initialized()==false);
+    TEST_ASSERT(m_source->is_initialized()==false);
 
     TEST_THROWING_BLOCK_ENTER;
     m_source->exists_entry("x");
@@ -71,9 +71,9 @@ void Test_Data_Source_Compliance::operator()(Test_Data & test_data) const
     ////////////////////////////////////////////////////////////////////////////////
     // initilized
 
-    TEST_ASSERT(Test_Exception,m_source_init->is_initialized()==true);
+    TEST_ASSERT(m_source_init->is_initialized()==true);
 
-    TEST_ASSERT(Test_Exception,m_source_init->exists_entry("x")==false);
+    TEST_ASSERT(m_source_init->exists_entry("x")==false);
     
     TEST_THROWING_BLOCK_ENTER;
     m_source_init->get_entry("x");
@@ -81,23 +81,23 @@ void Test_Data_Source_Compliance::operator()(Test_Data & test_data) const
 
     // set now
     m_source_init->set_entry("x","y");
-    TEST_ASSERT(Test_Exception,m_source_init->get_entry("x")=="y");
+    TEST_ASSERT(m_source_init->get_entry("x")=="y");
     TEST_THROWING_BLOCK_ENTER;
     m_source_init->get_entry("x1");
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
     // set another one
     m_source_init->set_entry("x1","y1");
-    TEST_ASSERT(Test_Exception,m_source_init->get_entry("x")=="y");
-    TEST_ASSERT(Test_Exception,m_source_init->get_entry("x1")=="y1");
+    TEST_ASSERT(m_source_init->get_entry("x")=="y");
+    TEST_ASSERT(m_source_init->get_entry("x1")=="y1");
     TEST_THROWING_BLOCK_ENTER;
     m_source_init->get_entry("x2");
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
     // overwrite
     m_source_init->set_entry("x","Y");
-    TEST_ASSERT(Test_Exception,m_source_init->get_entry("x")=="Y");
-    TEST_ASSERT(Test_Exception,m_source_init->get_entry("x1")=="y1");
+    TEST_ASSERT(m_source_init->get_entry("x")=="Y");
+    TEST_ASSERT(m_source_init->get_entry("x1")=="y1");
     TEST_THROWING_BLOCK_ENTER;
     m_source_init->get_entry("x2");
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);

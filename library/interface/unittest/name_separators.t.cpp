@@ -13,7 +13,7 @@
  * diagnostics::unittest::name_adheres_convention and @ref
  * diagnostics::unittest::path_adheres_convention
  *
- * $Id: name_separators.t.cpp,v 1.6 2005/06/16 21:20:58 schallha Exp $
+ * $Id: name_separators.t.cpp,v 1.7 2005/06/18 12:28:35 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -39,27 +39,27 @@ void test_name_adheres_convention(Test_Data & test_data)
     ::std::string const ds(DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR);
     ::std::string const a(DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK);
 
-    TEST_ASSERT(Test_Exception,name_adheres_convention(""));
+    TEST_ASSERT(name_adheres_convention(""));
 
-    TEST_ASSERT(Test_Exception,name_adheres_convention("bla"));
+    TEST_ASSERT(name_adheres_convention("bla"));
 
-    TEST_ASSERT(Test_Exception,!name_adheres_convention(cs));
-    TEST_ASSERT(Test_Exception,!name_adheres_convention(ds));
+    TEST_ASSERT(!name_adheres_convention(cs));
+    TEST_ASSERT(!name_adheres_convention(ds));
 
-    TEST_ASSERT(Test_Exception,!name_adheres_convention("bla" + cs));
-    TEST_ASSERT(Test_Exception,!name_adheres_convention("bla" + ds));
-    TEST_ASSERT(Test_Exception,!name_adheres_convention("bla" + a));
+    TEST_ASSERT(!name_adheres_convention("bla" + cs));
+    TEST_ASSERT(!name_adheres_convention("bla" + ds));
+    TEST_ASSERT(!name_adheres_convention("bla" + a));
 
-    TEST_ASSERT(Test_Exception,!name_adheres_convention(cs + "bla"));
-    TEST_ASSERT(Test_Exception,!name_adheres_convention(ds + "bla"));
-    TEST_ASSERT(Test_Exception,!name_adheres_convention(a + "bla"));
+    TEST_ASSERT(!name_adheres_convention(cs + "bla"));
+    TEST_ASSERT(!name_adheres_convention(ds + "bla"));
+    TEST_ASSERT(!name_adheres_convention(a + "bla"));
 
-    TEST_ASSERT(Test_Exception,!name_adheres_convention("xyz" + cs + "bla"));
-    TEST_ASSERT(Test_Exception,!name_adheres_convention("xyz" + ds + "bla"));
-    TEST_ASSERT(Test_Exception,!name_adheres_convention("xyz" + a + "bla"));
+    TEST_ASSERT(!name_adheres_convention("xyz" + cs + "bla"));
+    TEST_ASSERT(!name_adheres_convention("xyz" + ds + "bla"));
+    TEST_ASSERT(!name_adheres_convention("xyz" + a + "bla"));
 
     // if this test fails, the implementation of name_adheres_convention must be changed!
-    TEST_ASSERT(Test_Exception,cs+cs==ds);
+    TEST_ASSERT(cs+cs==ds);
 }
 
 
@@ -74,40 +74,40 @@ void test_path_adheres_convention(Test_Data & test_data)
 
 
     // correct
-    TEST_ASSERT(Test_Exception,path_adheres_convention(cs + "x"));
-    TEST_ASSERT(Test_Exception,path_adheres_convention(cs + "x" + cs + "x"));
+    TEST_ASSERT(path_adheres_convention(cs + "x"));
+    TEST_ASSERT(path_adheres_convention(cs + "x" + cs + "x"));
 
 
     // ends with a DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR
-    TEST_ASSERT(Test_Exception,!path_adheres_convention(cs));
-    TEST_ASSERT(Test_Exception,!path_adheres_convention(cs + "x" + cs));
+    TEST_ASSERT(!path_adheres_convention(cs));
+    TEST_ASSERT(!path_adheres_convention(cs + "x" + cs));
 
 
     // no leading DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR
-    TEST_ASSERT(Test_Exception,!path_adheres_convention(""));
-    TEST_ASSERT(Test_Exception,!path_adheres_convention("bla"));
+    TEST_ASSERT(!path_adheres_convention(""));
+    TEST_ASSERT(!path_adheres_convention("bla"));
 
 
     // two times DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR
-    TEST_ASSERT(Test_Exception,!path_adheres_convention(cs + cs));
+    TEST_ASSERT(!path_adheres_convention(cs + cs));
     
     // placement of DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR
-    TEST_ASSERT(Test_Exception,!path_adheres_convention(ds));
-    TEST_ASSERT(Test_Exception,!path_adheres_convention("bla" + ds));
-    TEST_ASSERT(Test_Exception,!path_adheres_convention(ds + "bla"));
-    TEST_ASSERT(Test_Exception,!path_adheres_convention("xyz" + ds + "bla"));
-    TEST_ASSERT(Test_Exception,!path_adheres_convention(cs + "bla" + ds));
-    TEST_ASSERT(Test_Exception,!path_adheres_convention(cs + ds + "bla"));
-    TEST_ASSERT(Test_Exception,!path_adheres_convention(cs + "xyz" + ds + "bla"));
+    TEST_ASSERT(!path_adheres_convention(ds));
+    TEST_ASSERT(!path_adheres_convention("bla" + ds));
+    TEST_ASSERT(!path_adheres_convention(ds + "bla"));
+    TEST_ASSERT(!path_adheres_convention("xyz" + ds + "bla"));
+    TEST_ASSERT(!path_adheres_convention(cs + "bla" + ds));
+    TEST_ASSERT(!path_adheres_convention(cs + ds + "bla"));
+    TEST_ASSERT(!path_adheres_convention(cs + "xyz" + ds + "bla"));
 
     // placement of DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK
-    TEST_ASSERT(Test_Exception,!path_adheres_convention(a));
-    TEST_ASSERT(Test_Exception,!path_adheres_convention("bla" + a));
-    TEST_ASSERT(Test_Exception,!path_adheres_convention(a + "bla"));
-    TEST_ASSERT(Test_Exception,!path_adheres_convention("xyz" + a + "bla"));
-    TEST_ASSERT(Test_Exception,!path_adheres_convention(cs + "bla" + a));
-    TEST_ASSERT(Test_Exception,!path_adheres_convention(cs + a + "bla"));
-    TEST_ASSERT(Test_Exception,!path_adheres_convention(cs + "xyz" + a + "bla"));
+    TEST_ASSERT(!path_adheres_convention(a));
+    TEST_ASSERT(!path_adheres_convention("bla" + a));
+    TEST_ASSERT(!path_adheres_convention(a + "bla"));
+    TEST_ASSERT(!path_adheres_convention("xyz" + a + "bla"));
+    TEST_ASSERT(!path_adheres_convention(cs + "bla" + a));
+    TEST_ASSERT(!path_adheres_convention(cs + a + "bla"));
+    TEST_ASSERT(!path_adheres_convention(cs + "xyz" + a + "bla"));
 
 }
 
@@ -122,46 +122,46 @@ void test_mask_adheres_convention(Test_Data & test_data)
 
 
     // correct
-    TEST_ASSERT(Test_Exception,mask_adheres_convention(cs + "x"));
-    TEST_ASSERT(Test_Exception,mask_adheres_convention(cs + "x" + cs + "x"));
-    TEST_ASSERT(Test_Exception,mask_adheres_convention(cs + a));
-    TEST_ASSERT(Test_Exception,mask_adheres_convention(cs + a + cs + "x"));
-    TEST_ASSERT(Test_Exception,mask_adheres_convention(cs + a + cs + a));
-    TEST_ASSERT(Test_Exception,mask_adheres_convention(cs + "x" + cs + a));
+    TEST_ASSERT(mask_adheres_convention(cs + "x"));
+    TEST_ASSERT(mask_adheres_convention(cs + "x" + cs + "x"));
+    TEST_ASSERT(mask_adheres_convention(cs + a));
+    TEST_ASSERT(mask_adheres_convention(cs + a + cs + "x"));
+    TEST_ASSERT(mask_adheres_convention(cs + a + cs + a));
+    TEST_ASSERT(mask_adheres_convention(cs + "x" + cs + a));
 
 
     // ends with a DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention(cs));
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention(cs + "x" + cs));
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention(cs + a + cs));
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention(cs + a + cs + "x" + cs));
+    TEST_ASSERT(!mask_adheres_convention(cs));
+    TEST_ASSERT(!mask_adheres_convention(cs + "x" + cs));
+    TEST_ASSERT(!mask_adheres_convention(cs + a + cs));
+    TEST_ASSERT(!mask_adheres_convention(cs + a + cs + "x" + cs));
 
 
     // no leading DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention(""));
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention("bla"));
+    TEST_ASSERT(!mask_adheres_convention(""));
+    TEST_ASSERT(!mask_adheres_convention("bla"));
 
     // two times DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention(cs + cs));
+    TEST_ASSERT(!mask_adheres_convention(cs + cs));
     
     // placement of DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention(ds));
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention("bla" + ds));
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention(ds + "bla"));
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention("xyz" + ds + "bla"));
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention(cs + "bla" + ds));
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention(cs + ds + "bla"));
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention(cs + "xyz" + ds + "bla"));
+    TEST_ASSERT(!mask_adheres_convention(ds));
+    TEST_ASSERT(!mask_adheres_convention("bla" + ds));
+    TEST_ASSERT(!mask_adheres_convention(ds + "bla"));
+    TEST_ASSERT(!mask_adheres_convention("xyz" + ds + "bla"));
+    TEST_ASSERT(!mask_adheres_convention(cs + "bla" + ds));
+    TEST_ASSERT(!mask_adheres_convention(cs + ds + "bla"));
+    TEST_ASSERT(!mask_adheres_convention(cs + "xyz" + ds + "bla"));
 
     // placement of DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention(a));
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention("bla" + a));
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention(a + "bla"));
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention("xyz" + a + "bla"));
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention(cs + "bla" + a));
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention(cs + a + "bla"));
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention(cs + "xyz" + a + "bla"));
-    TEST_ASSERT(Test_Exception,!mask_adheres_convention(cs + a + cs + a + "x"));
+    TEST_ASSERT(!mask_adheres_convention(a));
+    TEST_ASSERT(!mask_adheres_convention("bla" + a));
+    TEST_ASSERT(!mask_adheres_convention(a + "bla"));
+    TEST_ASSERT(!mask_adheres_convention("xyz" + a + "bla"));
+    TEST_ASSERT(!mask_adheres_convention(cs + "bla" + a));
+    TEST_ASSERT(!mask_adheres_convention(cs + a + "bla"));
+    TEST_ASSERT(!mask_adheres_convention(cs + "xyz" + a + "bla"));
+    TEST_ASSERT(!mask_adheres_convention(cs + a + cs + a + "x"));
 
 }
 
@@ -176,13 +176,13 @@ void case_seperator_twice_is_data_seperator(Test_Data & test_data)
     ::std::string const a(DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK);
 
     // if this test fails, the implementation of all three functions has to change
-    TEST_ASSERT(Test_Exception,cs+cs==ds);
+    TEST_ASSERT(cs+cs==ds);
 
     // if this test fails, the implementation of all three functions has to change
-    TEST_ASSERT(Test_Exception,cs.size()==1);
+    TEST_ASSERT(cs.size()==1);
 
     // if this test fails, the implementation of all three functions has to change
-    TEST_ASSERT(Test_Exception,a.size()==1);
+    TEST_ASSERT(a.size()==1);
 }
 
 

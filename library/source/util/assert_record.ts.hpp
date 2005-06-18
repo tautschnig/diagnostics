@@ -13,18 +13,18 @@
 #include <diagnostics/frame/record.hpp>
 
 #define TEST_ASSERT_RECORD(LEVEL,TYPE,NR_WHAT,STR_WHAT,BASE,FILE,LINE) do {\
-    TEST_ASSERT(Test_Exception,current->level()==(LEVEL)); \
-    TEST_ASSERT(Test_Exception,current->type()==(TYPE)); \
-    TEST_ASSERT(Test_Exception,current->nr_what()==(NR_WHAT)); \
-    TEST_ASSERT(Test_Exception,current->str_what()==(STR_WHAT)); \
-    TEST_ASSERT(Test_Exception,current->base_file_name()==(BASE)); \
-    TEST_ASSERT(Test_Exception,current->file_name()==(FILE)); \
-    TEST_ASSERT(Test_Exception,current->line()==(LINE)); } while(false)
+    TEST_ASSERT(current->level()==(LEVEL)); \
+    TEST_ASSERT(current->type()==(TYPE)); \
+    TEST_ASSERT(current->nr_what()==(NR_WHAT)); \
+    TEST_ASSERT(current->str_what()==(STR_WHAT)); \
+    TEST_ASSERT(current->base_file_name()==(BASE)); \
+    TEST_ASSERT(current->file_name()==(FILE)); \
+    TEST_ASSERT(current->line()==(LINE)); } while(false)
 
 #define TEST_ASSERT_RECORD1(LEVEL,TYPE,NR_WHAT,STR_WHAT) do {\
-    TEST_ASSERT(Test_Exception,current->level()==(LEVEL)); \
-    TEST_ASSERT(Test_Exception,current->type()==(TYPE)); \
-    TEST_ASSERT(Test_Exception,current->nr_what()==(NR_WHAT)); \
-    TEST_ASSERT(Test_Exception,current->str_what()==(STR_WHAT)); } while(false)
+    TEST_ASSERT(current->level()==(LEVEL)); \
+    TEST_ASSERT(current->type()==(TYPE)); \
+    TEST_ASSERT(current->nr_what()==(NR_WHAT)); \
+    TEST_ASSERT(current->str_what()==(STR_WHAT)); } while(false)
 
 #endif

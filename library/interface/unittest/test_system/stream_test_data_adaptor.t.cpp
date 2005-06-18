@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Interactive_Test_Data_Adaptor
  *
- * $Id: stream_test_data_adaptor.t.cpp,v 1.3 2005/06/17 13:13:23 schallha Exp $
+ * $Id: stream_test_data_adaptor.t.cpp,v 1.4 2005/06/18 12:28:34 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -40,21 +40,21 @@ TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 void interactive(Test_Data & test_data)
 {
     Stream_Test_Data_Adaptor adaptor(::std::cin, ::std::cout);
-	TEST_ASSERT(Test_Exception,adaptor.backend()==NULL);
+	TEST_ASSERT(adaptor.backend()==NULL);
 
-	TEST_ASSERT(Test_Exception,adaptor.is_interactive());
-
-	adaptor.interactive(true);
-	TEST_ASSERT(Test_Exception,adaptor.is_interactive());
-
-	adaptor.interactive(false);
-	TEST_ASSERT(Test_Exception,!adaptor.is_interactive());
-
-	adaptor.interactive(false);
-	TEST_ASSERT(Test_Exception,!adaptor.is_interactive());
+	TEST_ASSERT(adaptor.is_interactive());
 
 	adaptor.interactive(true);
-	TEST_ASSERT(Test_Exception,adaptor.is_interactive());
+	TEST_ASSERT(adaptor.is_interactive());
+
+	adaptor.interactive(false);
+	TEST_ASSERT(!adaptor.is_interactive());
+
+	adaptor.interactive(false);
+	TEST_ASSERT(!adaptor.is_interactive());
+
+	adaptor.interactive(true);
+	TEST_ASSERT(adaptor.is_interactive());
 }
 
 /**
@@ -66,15 +66,15 @@ void get_compare_non_interactive(Test_Data & test_data)
     Stream_Test_Data_Adaptor adaptor(::std::cin, ::std::cout);
 
 	// switch into non-interactive mode
-	TEST_ASSERT(Test_Exception,adaptor.is_interactive());
+	TEST_ASSERT(adaptor.is_interactive());
 	adaptor.interactive(false);
-	TEST_ASSERT(Test_Exception,!adaptor.is_interactive());
+	TEST_ASSERT(!adaptor.is_interactive());
 
     // copy for later comparision
     Dummy_Test_Data_Source::Data_t const data(source.data());
     
     // backend()==NULL after construction
-    TEST_ASSERT(Test_Exception,adaptor.backend()==NULL);
+    TEST_ASSERT(adaptor.backend()==NULL);
 
     // get throws if backend()==NULL
     TEST_THROWING_BLOCK_ENTER;
@@ -88,11 +88,11 @@ void get_compare_non_interactive(Test_Data & test_data)
 
     // attach and check backend()
     adaptor.attach(&source);
-    TEST_ASSERT(Test_Exception,adaptor.backend()==&source);
+    TEST_ASSERT(adaptor.backend()==&source);
 
     // get of an existing entry
-    TEST_ASSERT(Test_Exception,adaptor.get("1")=="A");
-    TEST_ASSERT(Test_Exception,adaptor.get("2")=="B");
+    TEST_ASSERT(adaptor.get("1")=="A");
+    TEST_ASSERT(adaptor.get("2")=="B");
 
     // get of an non-existing entry
     TEST_THROWING_BLOCK_ENTER;
@@ -100,11 +100,11 @@ void get_compare_non_interactive(Test_Data & test_data)
     TEST_THROWING_BLOCK_EXIT(Test_Exception);
 
     // compare of an existing entry
-    TEST_ASSERT(Test_Exception,adaptor.compare("1","A"));
-    TEST_ASSERT(Test_Exception,!adaptor.compare("1","XXX"));
+    TEST_ASSERT(adaptor.compare("1","A"));
+    TEST_ASSERT(!adaptor.compare("1","XXX"));
 
-    TEST_ASSERT(Test_Exception,adaptor.compare("2","B"));
-    TEST_ASSERT(Test_Exception,!adaptor.compare("2","XXX"));
+    TEST_ASSERT(adaptor.compare("2","B"));
+    TEST_ASSERT(!adaptor.compare("2","XXX"));
 
     // compare of an non-existing entry
     TEST_THROWING_BLOCK_ENTER;
@@ -112,7 +112,7 @@ void get_compare_non_interactive(Test_Data & test_data)
     TEST_THROWING_BLOCK_EXIT(Test_Exception);
 
     // compare data of Test_Data_Source
-    TEST_ASSERT(Test_Exception,data==source.data());
+    TEST_ASSERT(data==source.data());
 }
 
 
@@ -130,13 +130,13 @@ void get_compare_interactive(Test_Data & test_data)
 
     Dummy_Test_Data_Source source;
     Stream_Test_Data_Adaptor adaptor(in,out);
-	TEST_ASSERT(Test_Exception,adaptor.is_interactive());
+	TEST_ASSERT(adaptor.is_interactive());
 
     // copy for later comparision
     Dummy_Test_Data_Source::Data_t data(source.data());
     
     // backend()==NULL after construction
-    TEST_ASSERT(Test_Exception,adaptor.backend()==NULL);
+    TEST_ASSERT(adaptor.backend()==NULL);
 
     // get throws if backend()==NULL
     TEST_THROWING_BLOCK_ENTER;
@@ -150,11 +150,11 @@ void get_compare_interactive(Test_Data & test_data)
 
     // attach and check backend()
     adaptor.attach(&source);
-    TEST_ASSERT(Test_Exception,adaptor.backend()==&source);
+    TEST_ASSERT(adaptor.backend()==&source);
 
     // get of an existing entry
-    TEST_ASSERT(Test_Exception,adaptor.get("1")=="A");
-    TEST_ASSERT(Test_Exception,adaptor.get("2")=="B");
+    TEST_ASSERT(adaptor.get("1")=="A");
+    TEST_ASSERT(adaptor.get("2")=="B");
 
 	// in-feed 1: n
     // get of an non-existing entry
@@ -169,8 +169,8 @@ void get_compare_interactive(Test_Data & test_data)
     TEST_THROWING_BLOCK_EXIT(Test_Exception);
 
     // compare of an existing entry
-    TEST_ASSERT(Test_Exception,adaptor.compare("1","A"));
-    TEST_ASSERT(Test_Exception,adaptor.compare("2","B"));
+    TEST_ASSERT(adaptor.compare("1","A"));
+    TEST_ASSERT(adaptor.compare("2","B"));
 
 	// in-feed 3: n
     // compare of an non-existing entry
@@ -180,50 +180,50 @@ void get_compare_interactive(Test_Data & test_data)
 
 	// in-feed 4: n
     // compare of an mismatching entry
-    TEST_ASSERT(Test_Exception,!adaptor.compare("1","AA"));
+    TEST_ASSERT(!adaptor.compare("1","AA"));
 
     // compare data of Test_Data_Source
-    TEST_ASSERT(Test_Exception,data==source.data());
+    TEST_ASSERT(data==source.data());
 
 	// in-feed 5: y
     // get of an non-existing entry
-	TEST_ASSERT(Test_Exception,adaptor.get("DOES NOT EXIST YET")=="");
+	TEST_ASSERT(adaptor.get("DOES NOT EXIST YET")=="");
 
     // modify and compare data of Test_Data_Source
 	data["DOES NOT EXIST YET"]="";
-    TEST_ASSERT(Test_Exception,data==source.data());
+    TEST_ASSERT(data==source.data());
 
     // get of a now existing entry
-	TEST_ASSERT(Test_Exception,adaptor.get("DOES NOT EXIST YET")=="");
+	TEST_ASSERT(adaptor.get("DOES NOT EXIST YET")=="");
 
 	// in-feed 6: n
     // compare of a mismatching entry
-    TEST_ASSERT(Test_Exception,!adaptor.compare("DOES NOT EXIST YET","bla"));
+    TEST_ASSERT(!adaptor.compare("DOES NOT EXIST YET","bla"));
 
     // get of a now existing entry
-	TEST_ASSERT(Test_Exception,adaptor.get("DOES NOT EXIST YET")=="");
+	TEST_ASSERT(adaptor.get("DOES NOT EXIST YET")=="");
 
     // compare data of Test_Data_Source
-    TEST_ASSERT(Test_Exception,data==source.data());
+    TEST_ASSERT(data==source.data());
 
 	// in-feed 7: y
     // compare of a mismatching entry
-	TEST_ASSERT(Test_Exception,adaptor.compare("DOES NOT EXIST YET","bla"));
+	TEST_ASSERT(adaptor.compare("DOES NOT EXIST YET","bla"));
 
     // modify and compare data of Test_Data_Source
 	data["DOES NOT EXIST YET"]="bla";
-    TEST_ASSERT(Test_Exception,data==source.data());
+    TEST_ASSERT(data==source.data());
 
     // get of a now existing entry
-	TEST_ASSERT(Test_Exception,adaptor.get("DOES NOT EXIST YET")=="bla");
+	TEST_ASSERT(adaptor.get("DOES NOT EXIST YET")=="bla");
 
 	// check end of input stream
 	char c;
 	in >> c;
-	TEST_ASSERT(Test_Exception,in.eof());
+	TEST_ASSERT(in.eof());
 
 	// check the output stream
-	TEST_ASSERT(Test_Exception,test_data.compare("output",out.str()));
+	TEST_ASSERT(test_data.compare("output",out.str()));
 }
 
 

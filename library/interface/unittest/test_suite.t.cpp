@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] testing @ref
  * diagnostics::unittest::Test_Suite
  *
- * $Id: test_suite.t.cpp,v 1.9 2005/06/16 21:20:58 schallha Exp $
+ * $Id: test_suite.t.cpp,v 1.10 2005/06/18 12:28:35 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -41,25 +41,25 @@ TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 void std_usage(Test_Data & test_data)
 {
     Test_Suite s("suite");
-    TEST_ASSERT(Test_Exception,s.name()=="suite");
-    TEST_ASSERT(Test_Exception,s.test_cases().size()==0);
-    TEST_ASSERT(Test_Exception,s.test_suites().size()==0);
+    TEST_ASSERT(s.name()=="suite");
+    TEST_ASSERT(s.test_cases().size()==0);
+    TEST_ASSERT(s.test_suites().size()==0);
 
     Stupid_Test_Case *t(new Stupid_Test_Case("case"));
     s.add(t);
-    TEST_ASSERT(Test_Exception,s.test_cases().size()==1);
+    TEST_ASSERT(s.test_cases().size()==1);
 
     Stupid_Test_Case *t2(new Stupid_Test_Case("case2"));
     s.add(t2);
-    TEST_ASSERT(Test_Exception,s.test_cases().size()==2);
+    TEST_ASSERT(s.test_cases().size()==2);
 
     Test_Suite *s2(new Test_Suite("suite2"));
     s.add(s2);
-    TEST_ASSERT(Test_Exception,s.test_suites().size()==1);
+    TEST_ASSERT(s.test_suites().size()==1);
 
     Test_Suite *s3(new Test_Suite("suite3"));
     s.add(s3);
-    TEST_ASSERT(Test_Exception,s.test_suites().size()==2);
+    TEST_ASSERT(s.test_suites().size()==2);
 }
 
 /**
@@ -71,26 +71,26 @@ void invalid_case_adds(Test_Data & test_data)
     Test_Suite s("suite");
     Stupid_Test_Case *t(new Stupid_Test_Case("case"));
     s.add(t);
-    TEST_ASSERT(Test_Exception,s.test_cases().size()==1);
+    TEST_ASSERT(s.test_cases().size()==1);
 
     // same name
     TEST_THROWING_BLOCK_ENTER;
     Stupid_Test_Case *t2(new Stupid_Test_Case("case")); // never mind the leak
     s.add(t2);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
-    TEST_ASSERT(Test_Exception,s.test_cases().size()==1);
+    TEST_ASSERT(s.test_cases().size()==1);
 
     // NULL pointer
     TEST_THROWING_BLOCK_ENTER;
     s.add(static_cast<Test_Case*>(NULL));
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
-    TEST_ASSERT(Test_Exception,s.test_cases().size()==1);
+    TEST_ASSERT(s.test_cases().size()==1);
 
 
     // correct usage to check
     Stupid_Test_Case *t2(new Stupid_Test_Case("case2"));
     s.add(t2);
-    TEST_ASSERT(Test_Exception,s.test_cases().size()==2);
+    TEST_ASSERT(s.test_cases().size()==2);
 }
 
 /**
@@ -102,32 +102,32 @@ void invalid_suite_adds(Test_Data & test_data)
     Test_Suite s("suite");
     Test_Suite *s2=new Test_Suite("suite2");
     s.add(s2);
-    TEST_ASSERT(Test_Exception,s.test_suites().size()==1);
+    TEST_ASSERT(s.test_suites().size()==1);
 
     // same name
     TEST_THROWING_BLOCK_ENTER;
     Test_Suite *s3(new Test_Suite("suite2")); // never mind the leak
     s.add(s3);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
-    TEST_ASSERT(Test_Exception,s.test_suites().size()==1);
+    TEST_ASSERT(s.test_suites().size()==1);
 
     // NULL pointer
     TEST_THROWING_BLOCK_ENTER;
     s.add(static_cast<Test_Suite*>(NULL));
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
-    TEST_ASSERT(Test_Exception,s.test_suites().size()==1);
+    TEST_ASSERT(s.test_suites().size()==1);
 
     // empty name
     TEST_THROWING_BLOCK_ENTER;
     Test_Suite *s3(new Test_Suite("")); // never mind the leak
     s.add(s3);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
-    TEST_ASSERT(Test_Exception,s.test_suites().size()==1);
+    TEST_ASSERT(s.test_suites().size()==1);
 
     // correct usage to check
     Test_Suite *s3(new Test_Suite("suite3"));
     s.add(s3);
-    TEST_ASSERT(Test_Exception,s.test_suites().size()==2);
+    TEST_ASSERT(s.test_suites().size()==2);
 }
 
 /**

@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Run_Result
  * class
  *
- * $Id: test_run_result.hpp,v 1.18 2005/06/17 20:33:04 schallha Exp $
+ * $Id: test_run_result.hpp,v 1.19 2005/06/18 12:28:34 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -267,10 +267,9 @@ public:
      * @post @a record.type() == @ref TYPE_TESTCASE_ENTER --> POST.abstract_state() == @ref STATE_INCOMPLETE
      * @post @a record.type() == @ref TYPE_TESTCASE_EXIT  --> POST.abstract_state() == @ref STATE_COMPLETE
      * @post @a record.type() == @ref TYPE_FAILED_ASSERTION --> PRE.failure_count()+1 == POST.failure_count()
+     * @post @a record.type() == @ref TYPE_UNEXPECTED_EXCEPTION --> PRE.failure_count()+1 == POST.failure_count()
      * @post @a record.type() == @ref TYPE_FAILED_CHECK && @a record.level() == @ref LEVEL_TEST --> 
      *           PRE.invalidation_count()+1 == POST.invalidation_count()
-     * @post @a record.type() == @ref TYPE_UNEXPECTED_EXCEPTION && @a record.level() == @ref LEVEL_TEST --> 
-     *           PRE.failure_count()+1 == POST.failure_count()
      * @post @a record.type() == @ref TYPE_WRONG_EXCEPTION && @a record.level() == @ref LEVEL_TEST --> 
      *           PRE.failure_count()+1 == POST.failure_count()
      * @post @a record.type() == @ref TYPE_WRONG_EXCEPTION && @a record.level() == @ref LEVEL_TEST --> 

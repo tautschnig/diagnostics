@@ -10,7 +10,7 @@
  * @file library/interface/unittest/test_system/file_test_data_source.t.cpp
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::File_Test_Data_Source
  *
- * $Id: file_test_data_source.t.cpp,v 1.8 2005/06/16 21:20:58 schallha Exp $
+ * $Id: file_test_data_source.t.cpp,v 1.9 2005/06/18 12:28:34 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -39,7 +39,7 @@ TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 void creation(Test_Data & data)
 {
     File_Test_Data_Source s;
-    TEST_ASSERT(Test_Exception,s.is_initialized()==false);
+    TEST_ASSERT(s.is_initialized()==false);
 
     TEST_THROWING_BLOCK_ENTER;
     s.is_modified();
@@ -61,7 +61,7 @@ void creation(Test_Data & data)
     s.set_entry("x","y");
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
-    TEST_ASSERT(Test_Exception,s.is_initialized()==false);
+    TEST_ASSERT(s.is_initialized()==false);
 }
 
 
@@ -71,18 +71,18 @@ void creation(Test_Data & data)
 void init(Test_Data & data)
 {
     File_Test_Data_Source s;
-    TEST_ASSERT(Test_Exception,s.is_initialized()==false);
+    TEST_ASSERT(s.is_initialized()==false);
 
     TEST_THROWING_BLOCK_ENTER;
     s.is_modified();
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
     s.init(NONEXISTINGTESTFILENAME);
-    TEST_ASSERT(Test_Exception,s.is_initialized()==true);
-    TEST_ASSERT(Test_Exception,s.is_modified()==false);
-    TEST_ASSERT(Test_Exception,s.file_name()==NONEXISTINGTESTFILENAME);
+    TEST_ASSERT(s.is_initialized()==true);
+    TEST_ASSERT(s.is_modified()==false);
+    TEST_ASSERT(s.file_name()==NONEXISTINGTESTFILENAME);
 
-    TEST_ASSERT(Test_Exception,s.exists_entry("x")==false);
+    TEST_ASSERT(s.exists_entry("x")==false);
     
     TEST_THROWING_BLOCK_ENTER;
     s.get_entry("x");
@@ -101,19 +101,19 @@ void exists_set_get_modified(Test_Data & data)
 {
     File_Test_Data_Source s;
     s.init(NONEXISTINGTESTFILENAME);
-    TEST_ASSERT(Test_Exception,s.is_modified()==false);
+    TEST_ASSERT(s.is_modified()==false);
 
-    TEST_ASSERT(Test_Exception,s.exists_entry("x")==false);
+    TEST_ASSERT(s.exists_entry("x")==false);
     
     TEST_THROWING_BLOCK_ENTER;
     s.get_entry("x");
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
-    TEST_ASSERT(Test_Exception,s.is_modified()==false);
+    TEST_ASSERT(s.is_modified()==false);
     // set now
     s.set_entry("x","y");
-    TEST_ASSERT(Test_Exception,s.is_modified()==true);
-    TEST_ASSERT(Test_Exception,s.get_entry("x")=="y");
+    TEST_ASSERT(s.is_modified()==true);
+    TEST_ASSERT(s.get_entry("x")=="y");
     TEST_THROWING_BLOCK_ENTER;
     s.get_entry("x1");
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
@@ -121,25 +121,25 @@ void exists_set_get_modified(Test_Data & data)
 
     // set another one
     s.set_entry("x1","y1");
-    TEST_ASSERT(Test_Exception,s.is_modified()==true);
-    TEST_ASSERT(Test_Exception,s.get_entry("x")=="y");
-    TEST_ASSERT(Test_Exception,s.get_entry("x1")=="y1");
+    TEST_ASSERT(s.is_modified()==true);
+    TEST_ASSERT(s.get_entry("x")=="y");
+    TEST_ASSERT(s.get_entry("x1")=="y1");
     TEST_THROWING_BLOCK_ENTER;
     s.get_entry("x2");
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
     // overwrite
     s.set_entry("x","Y");
-    TEST_ASSERT(Test_Exception,s.is_modified()==true);
-    TEST_ASSERT(Test_Exception,s.get_entry("x")=="Y");
-    TEST_ASSERT(Test_Exception,s.get_entry("x1")=="y1");
+    TEST_ASSERT(s.is_modified()==true);
+    TEST_ASSERT(s.get_entry("x")=="Y");
+    TEST_ASSERT(s.get_entry("x1")=="y1");
     TEST_THROWING_BLOCK_ENTER;
     s.get_entry("x2");
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
     // reinit
     s.init(NONEXISTINGTESTFILENAME);
-    TEST_ASSERT(Test_Exception,s.is_modified()==false);
+    TEST_ASSERT(s.is_modified()==false);
     TEST_THROWING_BLOCK_ENTER;
     s.get_entry("x");
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
@@ -164,7 +164,7 @@ void save_load(Test_Data & data)
     
     // init
     s.init(TESTFILENAME);
-    TEST_ASSERT(Test_Exception,s.is_modified()==false);
+    TEST_ASSERT(s.is_modified()==false);
 
     TEST_THROWING_BLOCK_ENTER;
     s.get_entry("x");
@@ -175,31 +175,31 @@ void save_load(Test_Data & data)
     s.set_entry("x1","y1");
     s.set_entry("x","Y");
 
-    TEST_ASSERT(Test_Exception,s.is_modified()==true);
+    TEST_ASSERT(s.is_modified()==true);
     s.save(TESTFILENAME);
-    TEST_ASSERT(Test_Exception,s.is_initialized()==true);
-    TEST_ASSERT(Test_Exception,s.is_modified()==false);
-    TEST_ASSERT(Test_Exception,s.file_name()==TESTFILENAME);
+    TEST_ASSERT(s.is_initialized()==true);
+    TEST_ASSERT(s.is_modified()==false);
+    TEST_ASSERT(s.file_name()==TESTFILENAME);
 
     // load into another source
     File_Test_Data_Source s2;
     s2.load(TESTFILENAME);
-    TEST_ASSERT(Test_Exception,s2.is_initialized()==true);
-    TEST_ASSERT(Test_Exception,s2.is_modified()==false);
-    TEST_ASSERT(Test_Exception,s2.file_name()==TESTFILENAME);
-    TEST_ASSERT(Test_Exception,s2.get_entry("x")=="Y");
-    TEST_ASSERT(Test_Exception,s2.get_entry("x1")=="y1");
+    TEST_ASSERT(s2.is_initialized()==true);
+    TEST_ASSERT(s2.is_modified()==false);
+    TEST_ASSERT(s2.file_name()==TESTFILENAME);
+    TEST_ASSERT(s2.get_entry("x")=="Y");
+    TEST_ASSERT(s2.get_entry("x1")=="y1");
 
     // overwrite -- no change -- still is_modified turns true
     s2.set_entry("x1","y1");
-    TEST_ASSERT(Test_Exception,s2.get_entry("x1")=="y1");
-    TEST_ASSERT(Test_Exception,s2.is_modified()==true);
+    TEST_ASSERT(s2.get_entry("x1")=="y1");
+    TEST_ASSERT(s2.is_modified()==true);
     
     // save into another file
     s2.save(TESTFILENAME "2");
-    TEST_ASSERT(Test_Exception,s2.is_initialized()==true);
-    TEST_ASSERT(Test_Exception,s2.is_modified()==false);
-    TEST_ASSERT(Test_Exception,s2.file_name()==TESTFILENAME "2");
+    TEST_ASSERT(s2.is_initialized()==true);
+    TEST_ASSERT(s2.is_modified()==false);
+    TEST_ASSERT(s2.file_name()==TESTFILENAME "2");
 }
 
 

@@ -10,7 +10,7 @@
  * @file library/interface/unittest/test_system/list_test_suite_traversal.t.cpp
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::List_Test_Suite_Traversal
  *
- * $Id: list_test_suite_traversal.t.cpp,v 1.11 2005/06/16 21:20:57 schallha Exp $
+ * $Id: list_test_suite_traversal.t.cpp,v 1.12 2005/06/18 12:28:34 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -42,14 +42,14 @@ void dump_simple_test_suite(Test_Data & test_data)
     
     Test_Suite *s1(simple_test_suite());
 
-    TEST_ASSERT(Test_Exception,test_data.compare("A",dump_test_suite(s1,"/*",LEVEL_TEST)));
-    TEST_ASSERT(Test_Exception,test_data.compare("A-S2-A",dump_test_suite(s1,"/*/S2/*",LEVEL_TEST)));
-    TEST_ASSERT(Test_Exception,test_data.compare("A-S3-A",dump_test_suite(s1,"/*/S3/*",LEVEL_TEST)));
-    TEST_ASSERT(Test_Exception,test_data.compare("A-A-C1",dump_test_suite(s1,"/*/*/C1",LEVEL_TEST)));
-    TEST_ASSERT(Test_Exception,test_data.compare("A-A-C2",dump_test_suite(s1,"/*/*/C2",LEVEL_TEST)));
-    TEST_ASSERT(Test_Exception,test_data.compare("A-A-A",dump_test_suite(s1,"/*/*/*",LEVEL_TEST)));
-    TEST_ASSERT(Test_Exception,test_data.compare("A-C1",dump_test_suite(s1,"/*/C1",LEVEL_TEST)));
-    TEST_ASSERT(Test_Exception,test_data.compare("A-A",dump_test_suite(s1,"/*/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("A",dump_test_suite(s1,"/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("A-S2-A",dump_test_suite(s1,"/*/S2/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("A-S3-A",dump_test_suite(s1,"/*/S3/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("A-A-C1",dump_test_suite(s1,"/*/*/C1",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("A-A-C2",dump_test_suite(s1,"/*/*/C2",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("A-A-A",dump_test_suite(s1,"/*/*/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("A-C1",dump_test_suite(s1,"/*/C1",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("A-A",dump_test_suite(s1,"/*/*",LEVEL_TEST)));
 
     delete s1;
 }
@@ -60,7 +60,7 @@ void dump_simple_unnamed_test_suite(Test_Data & test_data)
     
     Test_Suite *s1(simple_unnamed_test_suite());
 
-    TEST_ASSERT(Test_Exception,test_data.compare("A",dump_test_suite(s1,"/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("A",dump_test_suite(s1,"/*",LEVEL_TEST)));
 
     delete s1;
 }
@@ -71,14 +71,14 @@ void dump_test_suite_all_test_case_variations(Test_Data & test_data)
     
     Test_Suite *s1(test_suite_all_test_case_variations());
 
-    TEST_ASSERT(Test_Exception,test_data.compare("A",dump_test_suite(s1,"/*",LEVEL_TEST)));
-    TEST_ASSERT(Test_Exception,test_data.compare("A-S2-A",dump_test_suite(s1,"/*/S2/*",LEVEL_TEST)));
-    TEST_ASSERT(Test_Exception,test_data.compare("A-S3-A",dump_test_suite(s1,"/*/S3/*",LEVEL_TEST)));
-    TEST_ASSERT(Test_Exception,test_data.compare("A-A-name2",dump_test_suite(s1,"/*/*/name2",LEVEL_TEST)));
-    TEST_ASSERT(Test_Exception,test_data.compare("A-A-name3",dump_test_suite(s1,"/*/*/name3",LEVEL_TEST)));
-    TEST_ASSERT(Test_Exception,test_data.compare("A-A-A",dump_test_suite(s1,"/*/*/*",LEVEL_TEST)));
-    TEST_ASSERT(Test_Exception,test_data.compare("A-name2",dump_test_suite(s1,"/*/name2",LEVEL_TEST)));
-    TEST_ASSERT(Test_Exception,test_data.compare("A-A",dump_test_suite(s1,"/*/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("A",dump_test_suite(s1,"/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("A-S2-A",dump_test_suite(s1,"/*/S2/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("A-S3-A",dump_test_suite(s1,"/*/S3/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("A-A-name2",dump_test_suite(s1,"/*/*/name2",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("A-A-name3",dump_test_suite(s1,"/*/*/name3",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("A-A-A",dump_test_suite(s1,"/*/*/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("A-name2",dump_test_suite(s1,"/*/name2",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("A-A",dump_test_suite(s1,"/*/*",LEVEL_TEST)));
 
     delete s1;
 }
@@ -104,7 +104,7 @@ void dump_and_traverse_simple_test_suite_twice(Test_Data & test_data)
     }
     
 
-    TEST_ASSERT(Test_Exception,test_data.compare("twice",stream.str()));
+    TEST_ASSERT(test_data.compare("twice",stream.str()));
 
     delete s1;
 }

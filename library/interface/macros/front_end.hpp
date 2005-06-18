@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/marcos/front_end.hpp
  *
- * $Id: front_end.hpp,v 1.17 2005/06/10 13:39:57 schallha Exp $
+ * $Id: front_end.hpp,v 1.18 2005/06/18 12:28:36 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -43,7 +43,7 @@
 #ifndef DIAGNOSTICS_BASE_EXCEPTION_TYPE
 #  define DIAGNOSTICS_BASE_EXCEPTION_TYPE ::diagnostics::Exception
 #  include <diagnostics/exception.hpp>
-#  define DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT(EX) (::std::string("excep.name=\"") + (EX).name() + "\" excep.what=\"" + (EX).what() + "\"")
+#  define DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT(EX) (::std::string("EXCEPTION=\"") + (EX).name() + "\" WHAT=\"" + (EX).what() + "\"")
 #endif
 
 #ifndef DIAGNOSTICS_HANDLE_TEST_EXCEPTION_EXPLICITLY
@@ -110,48 +110,48 @@
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_AUDIT, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
                                  ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("procedure=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
+                                 ::std::string("PROCEDURE=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 #  define DIAGNOSTICS_AUDIT_PROCEDURE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #  define DIAGNOSTICS_AUDIT_PROCEDURE_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_AUDIT, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
                                  ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("procedure=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
+                                 ::std::string("PROCEDURE=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 
 #  define DIAGNOSTICS_AUDIT_METHOD_ENTER(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_AUDIT, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("mehtod=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
+                                 ::std::string("MEHTOD=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 #  define DIAGNOSTICS_AUDIT_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #  define DIAGNOSTICS_AUDIT_METHOD_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_AUDIT, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("method=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
+                                 ::std::string("METHOD=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 
 #  define DIAGNOSTICS_AUDIT_ASSERT(NAME,COND) \
     DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_AUDIT,NAME,\
                             DIAGNOSTICS_NR_WHAT_DEFAULT,\
-                            "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
+                            "CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\"",\
                             (COND),\
                             DIAGNOSTICS_FAILED_ASSERT_ACTION(::diagnostics::LEVEL_AUDIT,NAME,COND))
 #  define DIAGNOSTICS_AUDIT_ASSERT1(NAME,COND,EXCEP_WHAT) \
     DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_AUDIT,NAME,\
                             DIAGNOSTICS_NR_WHAT_DEFAULT,\
-                            ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (EXCEP_WHAT) + "\"",\
+                            ::std::string("CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\" WHAT=\"") + (EXCEP_WHAT) + "\"",\
                             (COND),\
                             DIAGNOSTICS_FAILED_ASSERT_ACTION1(::diagnostics::LEVEL_AUDIT,NAME,COND,EXCEP_WHAT))
 #  define DIAGNOSTICS_AUDIT_CHECK(NAME,COND) \
     DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_AUDIT,NAME,\
                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
-                           "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
+                           "CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\"",\
                            (COND),\
                            DIAGNOSTICS_FAILED_CHECK_ACTION(::diagnostics::LEVEL_AUDIT,NAME,COND))
 #  define DIAGNOSTICS_AUDIT_CHECK1(NAME,COND,STR_WHAT) \
     DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_AUDIT,NAME,\
                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
-                           ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
+                           ::std::string("CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\" WHAT=\"") + (STR_WHAT) + "\"",\
                            (COND),\
                            DIAGNOSTICS_FAILED_CHECK_ACTION1(::diagnostics::LEVEL_AUDIT,NAME,COND,STR_WHAT))
 
@@ -239,48 +239,48 @@
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
                                  ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("procedure=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                                 ::std::string("PROCEDURE=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 #  define DIAGNOSTICS_DEBUG_PROCEDURE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #  define DIAGNOSTICS_DEBUG_PROCEDURE_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
                                  ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("procedure=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                                 ::std::string("PROCEDURE=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 
 #  define DIAGNOSTICS_DEBUG_METHOD_ENTER(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("mehtod=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                                 ::std::string("MEHTOD=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 #  define DIAGNOSTICS_DEBUG_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #  define DIAGNOSTICS_DEBUG_METHOD_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("method=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                                 ::std::string("METHOD=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 
 #  define DIAGNOSTICS_DEBUG_ASSERT(NAME,COND) \
     DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_DEBUG,NAME,\
                             DIAGNOSTICS_NR_WHAT_DEFAULT,\
-                            "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
+                            "CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\"",\
                             (COND),\
                             DIAGNOSTICS_FAILED_ASSERT_ACTION(::diagnostics::LEVEL_DEBUG,NAME,COND))
 #  define DIAGNOSTICS_DEBUG_ASSERT1(NAME,COND,STR_WHAT) \
     DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_DEBUG,NAME,\
                             DIAGNOSTICS_NR_WHAT_DEFAULT,\
-                            ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
+                            ::std::string("CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\" WHAT=\"") + (STR_WHAT) + "\"",\
                             (COND),\
                             DIAGNOSTICS_FAILED_ASSERT_ACTION1(::diagnostics::LEVEL_DEBUG,NAME,COND,STR_WHAT))
 #  define DIAGNOSTICS_DEBUG_CHECK(NAME,COND) \
     DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_DEBUG,NAME,\
                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
-                           "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
+                           "CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\"",\
                            (COND),\
                            DIAGNOSTICS_FAILED_CHECK_ACTION(::diagnostics::LEVEL_DEBUG,NAME,COND))
 #  define DIAGNOSTICS_DEBUG_CHECK1(NAME,COND,STR_WHAT) \
     DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_DEBUG,NAME,\
                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
-                           ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
+                           ::std::string("CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\" WHAT=\"") + (STR_WHAT) + "\"",\
                            (COND),\
                            DIAGNOSTICS_FAILED_CHECK_ACTION1(::diagnostics::LEVEL_DEBUG,NAME,COND,STR_WHAT))
 
@@ -374,36 +374,36 @@
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
                                  ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("procedure=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                                 ::std::string("PROCEDURE=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 #define DIAGNOSTICS_PROD_PROCEDURE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #define DIAGNOSTICS_PROD_PROCEDURE_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
                                  ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("procedure=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                                 ::std::string("PROCEDURE=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 
 #define DIAGNOSTICS_PROD_METHOD_ENTER(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("mehtod=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                                 ::std::string("MEHTOD=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 #define DIAGNOSTICS_PROD_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #define DIAGNOSTICS_PROD_METHOD_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("method=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                                 ::std::string("METHOD=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 
 #define DIAGNOSTICS_PROD_ASSERT(NAME,COND) \
     DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_PROD,NAME,\
                             DIAGNOSTICS_NR_WHAT_DEFAULT,\
-                            "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
+                            "CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\"",\
                             (COND),\
                             DIAGNOSTICS_FAILED_ASSERT_ACTION(::diagnostics::LEVEL_PROD,NAME,COND))
 #define DIAGNOSTICS_PROD_ASSERT1(NAME,COND,STR_WHAT) \
     DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_PROD,NAME,\
                             DIAGNOSTICS_NR_WHAT_DEFAULT,\
-                            ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
+                            ::std::string("CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\" WHAT=\"") + (STR_WHAT) + "\"",\
                             (COND),\
                             DIAGNOSTICS_FAILED_ASSERT_ACTION1(::diagnostics::LEVEL_PROD,NAME,COND,STR_WHAT))
 
@@ -436,13 +436,13 @@
 #  define DIAGNOSTICS_PROD_CHECK(NAME,COND) \
     DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_PROD,NAME,\
                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
-                           "condition=\"" #COND "\" excep.name=\"" #NAME "\"",\
+                           "CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\"",\
                            (COND),\
                            DIAGNOSTICS_FAILED_CHECK_ACTION(::diagnostics::LEVEL_PROD,NAME,COND))
 #  define DIAGNOSTICS_PROD_CHECK1(NAME,COND,STR_WHAT) \
     DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_PROD,NAME,\
                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
-                           ::std::string("condition=\"" #COND "\" excep.name=\"" #NAME "\" execp.what=\"") + (STR_WHAT) + "\"",\
+                           ::std::string("CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\" WHAT=\"") + (STR_WHAT) + "\"",\
                            (COND),\
                            DIAGNOSTICS_FAILED_CHECK_ACTION1(::diagnostics::LEVEL_PROD,NAME,COND,STR_WHAT))
 

@@ -10,7 +10,7 @@
  * @file "library/interface/frame/type.t.cpp"
  * @brief [LEVEL: alpha] testing type.hpp
  *
- * $Id: type.t.cpp,v 1.8 2005/06/16 21:21:00 schallha Exp $
+ * $Id: type.t.cpp,v 1.9 2005/06/18 12:28:37 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -33,7 +33,7 @@ void test_type_to_string(Test_Data & test_data)
     ::std::ostringstream stream;
     for(int i=0;i<=TYPE_MAX+1;++i)
 	stream << type_to_string(static_cast<Type_t>(i)) << ::std::endl;
-    TEST_ASSERT(Test_Exception,test_data.compare("all conversions",stream.str()));
+    TEST_ASSERT(test_data.compare("all conversions",stream.str()));
 }
 
 TEST_COMPONENT_TEST_NAMESPACE_END;

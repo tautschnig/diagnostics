@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Logger Class 
  *
- * $Id: test_logger.hpp,v 1.10 2005/06/17 13:40:52 schallha Exp $
+ * $Id: test_logger.hpp,v 1.11 2005/06/18 12:28:34 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -203,6 +203,7 @@ public:
      *           [@a record is added to the current Test_Run_Result, iff
      *           record.level() == @ref LEVEL_TEST 
      *           || record.type() == @ref TYPE_FAILED_ASSERTION 
+	 *           || record.type() == @ref TYPE_UNEXPECTED_EXCEPTION
      *           || (record.type() == @ref TYPE_FAILED_CHECK 
      *               && record.level()> PRE.m_target_level]
      *

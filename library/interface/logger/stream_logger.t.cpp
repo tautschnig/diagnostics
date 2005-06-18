@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Stream_Logger
  *
- * $Id: stream_logger.t.cpp,v 1.9 2005/06/17 20:33:05 schallha Exp $
+ * $Id: stream_logger.t.cpp,v 1.10 2005/06/18 12:28:36 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -69,19 +69,19 @@ void all_methods(Test_Data & data)
 
     // log the first and check
     logger.log(r1);
-    TEST_ASSERT(Test_Exception,sr1==stream.str());
+    TEST_ASSERT(sr1==stream.str());
 
     // log the second and check
     logger.log(r2);
-    TEST_ASSERT(Test_Exception,sr1r2==stream.str());
+    TEST_ASSERT(sr1r2==stream.str());
 
     // close and check the stream
     logger.close();
-    TEST_ASSERT(Test_Exception,sr1r2==stream.str());
+    TEST_ASSERT(sr1r2==stream.str());
 
     // should generate a PANIC LOG
     ::std::ofstream bugg_stream("this_directory)does)not)exist/and_thus_this_file_cannot_be_opened");
-    TEST_ASSERT(Test_Exception,!bugg_stream.good());
+    TEST_ASSERT(!bugg_stream.good());
     Stream_Logger buggy_logger(bugg_stream);
     buggy_logger.log(r1);
 }

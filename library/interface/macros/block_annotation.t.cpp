@@ -11,7 +11,7 @@
  * [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_BLOCK_EXIT
  *
- * $Id: block_annotation.t.cpp,v 1.10 2005/06/16 21:20:59 schallha Exp $
+ * $Id: block_annotation.t.cpp,v 1.11 2005/06/18 12:28:36 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -74,7 +74,7 @@ void block_guard(Test_Data & data)
 
     // checking
     Iter_t current(records.begin()); 
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN);
+    TEST_ASSERT(current->type()==TYPE_LOG_OPEN);
     ++current;
 
     TEST_ASSERT_RECORD(LEVEL_PROD,TYPE_TRACE,0,"what","base","file",1);
@@ -96,8 +96,8 @@ void block_guard(Test_Data & data)
     TEST_ASSERT_RECORD(LEVEL_PROD,TYPE_TRACE_BINARY,2,"what","base","file",1);
     ++current;
 
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE);
-    TEST_ASSERT(Test_Exception,current+1==records.end()); 
+    TEST_ASSERT(current->type()==TYPE_LOG_CLOSE);
+    TEST_ASSERT(current+1==records.end()); 
     delete logger;
 
 }
@@ -134,7 +134,7 @@ void block_guard_macro(Test_Data & data)
 
     // checking
     Iter_t current(records.begin()); 
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN);
+    TEST_ASSERT(current->type()==TYPE_LOG_OPEN);
     ++current;
 
     TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_TRACE,10,"what");
@@ -156,8 +156,8 @@ void block_guard_macro(Test_Data & data)
     TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_TRACE_BINARY,10,"what");
     ++current;
 
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE);
-    TEST_ASSERT(Test_Exception,current+1==records.end()); 
+    TEST_ASSERT(current->type()==TYPE_LOG_CLOSE);
+    TEST_ASSERT(current+1==records.end()); 
     delete logger;
 
 }
@@ -183,7 +183,7 @@ void block_enter_exit(Test_Data & data)
 
     // checking
     Iter_t current(records.begin()); 
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_OPEN);
+    TEST_ASSERT(current->type()==TYPE_LOG_OPEN);
     ++current;
 
     TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_BLOCK_ENTER,10,"what");
@@ -196,8 +196,8 @@ void block_enter_exit(Test_Data & data)
     ++current;
 
 
-    TEST_ASSERT(Test_Exception,current->type()==TYPE_LOG_CLOSE);
-    TEST_ASSERT(Test_Exception,current+1==records.end()); 
+    TEST_ASSERT(current->type()==TYPE_LOG_CLOSE);
+    TEST_ASSERT(current+1==records.end()); 
     	    
     delete logger;
 

@@ -12,7 +12,7 @@
  * DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT
  *
- * $Id: throwing_block_annotation.t.cpp,v 1.10 2005/06/16 21:20:59 schallha Exp $
+ * $Id: throwing_block_annotation.t.cpp,v 1.11 2005/06/18 12:28:35 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -72,7 +72,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	TEST_THROWING_BLOCK_EXIT(int); \
  \
 	current=records.begin();   \
-	TEST_CHECK(Test_Exception,current->type()==TYPE_LOG_OPEN);  \
+	TEST_CHECK(current->type()==TYPE_LOG_OPEN);  \
 	++current;  \
  \
 	TEST_NO_IMPLICIT_LOGGING_ENTER; \
@@ -125,7 +125,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	TEST_EXCEPTIONLESS_BLOCK_EXIT; \
  \
 	current=records.begin();   \
-	TEST_CHECK(Test_Exception,current->type()==TYPE_LOG_OPEN);  \
+	TEST_CHECK(current->type()==TYPE_LOG_OPEN);  \
 	++current;  \
  \
 	TEST_NO_IMPLICIT_LOGGING_ENTER; \
@@ -172,7 +172,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
     Logging_Config::unregister_logger(logger); \
  \
     current=records.begin();   \
-    TEST_CHECK(Test_Exception,current->type()==TYPE_LOG_OPEN);  \
+    TEST_CHECK(current->type()==TYPE_LOG_OPEN);  \
     ++current; \
  \
     TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_MISSING_EXCEPTION,20,"expected.name=\"int\" expected.predicate=\"true\""); \
@@ -192,8 +192,8 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 			"expected.predicate=\"(e.what()==\"other\")\" excep.name=\"Test_Exception\" excep.what=\"what\""); \
     ++current; \
  \
-    TEST_CHECK(Test_Exception,current->type()==TYPE_LOG_CLOSE); \
-    TEST_CHECK(Test_Exception,current+1==records.end()); \
+    TEST_CHECK(current->type()==TYPE_LOG_CLOSE); \
+    TEST_CHECK(current+1==records.end()); \
     delete logger; \
  \
 }

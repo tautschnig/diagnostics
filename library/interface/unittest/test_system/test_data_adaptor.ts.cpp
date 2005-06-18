@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] Implementation of the compliance test for
  * @ref diagnostics::unittest::Test_Data_Adaptor
  *
- * $Id: test_data_adaptor.ts.cpp,v 1.9 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_data_adaptor.ts.cpp,v 1.10 2005/06/18 12:28:34 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -57,7 +57,7 @@ void Test_Data_Adaptor_Compliance::operator()(Test_Data & test_data) const
     Dummy_Test_Data_Source::Data_t const data(source.data());
 
     // backend()==NULL after construction
-    TEST_ASSERT(Test_Exception,m_adaptor->backend()==NULL);
+    TEST_ASSERT(m_adaptor->backend()==NULL);
 
     // get() throws if backend()==NULL
     TEST_THROWING_BLOCK_ENTER;
@@ -68,24 +68,24 @@ void Test_Data_Adaptor_Compliance::operator()(Test_Data & test_data) const
     TEST_THROWING_BLOCK_ENTER;
     m_adaptor->attach(NULL);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
-    TEST_ASSERT(Test_Exception,m_adaptor->backend()==NULL);
+    TEST_ASSERT(m_adaptor->backend()==NULL);
     
     // attach(&source) --> backend()==&source and get does not throw
     m_adaptor->attach(&source);
-    TEST_ASSERT(Test_Exception,m_adaptor->backend()==&source);
+    TEST_ASSERT(m_adaptor->backend()==&source);
 
     // attach(NULL) throws and does not change backend()
     TEST_THROWING_BLOCK_ENTER;
     m_adaptor->attach(NULL);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
-    TEST_ASSERT(Test_Exception,m_adaptor->backend()==&source);
+    TEST_ASSERT(m_adaptor->backend()==&source);
 
 
     // we can access the 1
-    TEST_ASSERT(Test_Exception,m_adaptor->get("1")=="A");
+    TEST_ASSERT(m_adaptor->get("1")=="A");
 
     // compare data of Test_Data_Source
-    TEST_ASSERT(Test_Exception,data==source.data());
+    TEST_ASSERT(data==source.data());
 }
 
 

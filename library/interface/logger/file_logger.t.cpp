@@ -10,7 +10,7 @@
  * @file "library/interface/logger/file_logger.t.cpp"
  * @brief [LEVEL: alpha] testing @ref diagnostics::File_Logger
  *
- * $Id: file_logger.t.cpp,v 1.11 2005/06/17 20:33:05 schallha Exp $
+ * $Id: file_logger.t.cpp,v 1.12 2005/06/18 12:28:36 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -79,19 +79,19 @@ void all_methods(Test_Data & data)
     {
 		::std::ifstream logfile(TEST_FILENAME);
 		// the file exists
-		TEST_ASSERT(Test_Exception,logfile.good());
+		TEST_ASSERT(logfile.good());
 	
 		// the first line is the first record
 		logfile.getline(buffer,BUFFER_SIZE);
-		TEST_ASSERT(Test_Exception,buffer==to_string(r1));
+		TEST_ASSERT(buffer==to_string(r1));
 	
 		// the second line is the second record
 		logfile.getline(buffer,BUFFER_SIZE);
-		TEST_ASSERT(Test_Exception,buffer==to_string(r2));
+		TEST_ASSERT(buffer==to_string(r2));
 
 		// check for eof
 		logfile.get();
-		TEST_ASSERT(Test_Exception,logfile.eof());
+		TEST_ASSERT(logfile.eof());
     }
     
     // append
@@ -110,27 +110,27 @@ void all_methods(Test_Data & data)
     {
 		::std::ifstream logfile(TEST_FILENAME);
 		// the file exists
-		TEST_ASSERT(Test_Exception,logfile.good());
+		TEST_ASSERT(logfile.good());
 	
 		// the first line is the first record
 		logfile.getline(buffer,BUFFER_SIZE);
-		TEST_ASSERT(Test_Exception,buffer==to_string(r1));
+		TEST_ASSERT(buffer==to_string(r1));
 	
 		// the second line is the second record
 		logfile.getline(buffer,BUFFER_SIZE);
-		TEST_ASSERT(Test_Exception,buffer==to_string(r2));
+		TEST_ASSERT(buffer==to_string(r2));
 
 		// the third line is the first record
 		logfile.getline(buffer,BUFFER_SIZE);
-		TEST_ASSERT(Test_Exception,buffer==to_string(r1));
+		TEST_ASSERT(buffer==to_string(r1));
 	
 		// the fourth line is the second record
 		logfile.getline(buffer,BUFFER_SIZE);
-		TEST_ASSERT(Test_Exception,buffer==to_string(r2));
+		TEST_ASSERT(buffer==to_string(r2));
 
 		// check for eof
 		logfile.get();
-		TEST_ASSERT(Test_Exception,logfile.eof());
+		TEST_ASSERT(logfile.eof());
     }
     
 

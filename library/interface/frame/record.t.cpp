@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Record
  *
- * $Id: record.t.cpp,v 1.11 2005/06/17 20:33:05 schallha Exp $
+ * $Id: record.t.cpp,v 1.12 2005/06/18 12:28:37 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -54,37 +54,37 @@ using namespace unittest;
 void assembly_cstr(Test_Data & test_data)
 {
     RECORD_1;
-    TEST_ASSERT(Test_Exception,r1.level()==LEVEL_TEST);
-    TEST_ASSERT(Test_Exception,r1.type()==TYPE_TESTCASE_ENTER);
-    TEST_ASSERT(Test_Exception,r1.nr_what()==0);
-    TEST_ASSERT(Test_Exception,r1.str_what()=="what");
-    TEST_ASSERT(Test_Exception,r1.base_file_name()=="base");
-    TEST_ASSERT(Test_Exception,r1.file_name()=="file");
-    TEST_ASSERT(Test_Exception,r1.line()==1);
+    TEST_ASSERT(r1.level()==LEVEL_TEST);
+    TEST_ASSERT(r1.type()==TYPE_TESTCASE_ENTER);
+    TEST_ASSERT(r1.nr_what()==0);
+    TEST_ASSERT(r1.str_what()=="what");
+    TEST_ASSERT(r1.base_file_name()=="base");
+    TEST_ASSERT(r1.file_name()=="file");
+    TEST_ASSERT(r1.line()==1);
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-    TEST_ASSERT(Test_Exception,r1.pid()==2);
-    TEST_ASSERT(Test_Exception,r1.tid()==3);
-    TEST_ASSERT(Test_Exception,r1.sec()==4);
-    TEST_ASSERT(Test_Exception,r1.usec()==5);
-    TEST_ASSERT(Test_Exception,r1.hostname()=="host");
+    TEST_ASSERT(r1.pid()==2);
+    TEST_ASSERT(r1.tid()==3);
+    TEST_ASSERT(r1.sec()==4);
+    TEST_ASSERT(r1.usec()==5);
+    TEST_ASSERT(r1.hostname()=="host");
 #endif
 
     ////////////////////////////////////////////////////////////////////////////////
     
     RECORD_2;
-    TEST_ASSERT(Test_Exception,r2.level()==LEVEL_AUDIT);
-    TEST_ASSERT(Test_Exception,r2.type()==TYPE_TESTCASE_EXIT);
-    TEST_ASSERT(Test_Exception,r2.nr_what()==1);
-    TEST_ASSERT(Test_Exception,r2.str_what()=="what1");
-    TEST_ASSERT(Test_Exception,r2.base_file_name()=="base1");
-    TEST_ASSERT(Test_Exception,r2.file_name()=="file1");
-    TEST_ASSERT(Test_Exception,r2.line()==2);
+    TEST_ASSERT(r2.level()==LEVEL_AUDIT);
+    TEST_ASSERT(r2.type()==TYPE_TESTCASE_EXIT);
+    TEST_ASSERT(r2.nr_what()==1);
+    TEST_ASSERT(r2.str_what()=="what1");
+    TEST_ASSERT(r2.base_file_name()=="base1");
+    TEST_ASSERT(r2.file_name()=="file1");
+    TEST_ASSERT(r2.line()==2);
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-    TEST_ASSERT(Test_Exception,r2.pid()==3);
-    TEST_ASSERT(Test_Exception,r2.tid()==4);
-    TEST_ASSERT(Test_Exception,r2.sec()==5);
-    TEST_ASSERT(Test_Exception,r2.usec()==6);
-    TEST_ASSERT(Test_Exception,r2.hostname()=="host1");
+    TEST_ASSERT(r2.pid()==3);
+    TEST_ASSERT(r2.tid()==4);
+    TEST_ASSERT(r2.sec()==5);
+    TEST_ASSERT(r2.usec()==6);
+    TEST_ASSERT(r2.hostname()=="host1");
 #endif
 }
 
@@ -97,11 +97,11 @@ void stream_operator(Test_Data & test_data)
 {
     using ::diagnostics::internal::to_string;
     RECORD_1;
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
     
     RECORD_2;
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r2)));
 }
 
@@ -113,31 +113,31 @@ void copy_cstr_and_assignment(Test_Data & test_data)
 {
     using ::diagnostics::internal::to_string;
     RECORD_1;
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
     
     RECORD_2;
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r2)));
 
     // copy r1->r3
     Record r3(r1);
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r3)));
 
     // copy r2->r4
     Record r4(r2);
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r4)));    
 
     // assign r2->r3
     r3=r2;
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r3)));
 
     // assign r1->r4
     r3=r2;
-    TEST_ASSERT(Test_Exception,test_data.compare
+    TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r4)));
 }
 
@@ -150,16 +150,16 @@ void comparison(Test_Data & test_data)
     RECORD_1;
     RECORD_2;
 
-    TEST_ASSERT(Test_Exception,r1!=r2);
+    TEST_ASSERT(r1!=r2);
 
     Record r3(r1);
-    TEST_ASSERT(Test_Exception,r1==r3);
-    TEST_ASSERT(Test_Exception,r2!=r3);
+    TEST_ASSERT(r1==r3);
+    TEST_ASSERT(r2!=r3);
 
     Record r4(r2);
-    TEST_ASSERT(Test_Exception,r2==r4);
-    TEST_ASSERT(Test_Exception,r1!=r4);
-    TEST_ASSERT(Test_Exception,r3!=r4);
+    TEST_ASSERT(r2==r4);
+    TEST_ASSERT(r1!=r4);
+    TEST_ASSERT(r3!=r4);
 }
 
 

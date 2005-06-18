@@ -10,7 +10,7 @@
  * @file library/interface/macros/check_annotation.t.cpp
  * @brief [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_CHECK
  *
- * $Id: check_annotation.t.cpp,v 1.9 2005/06/16 21:20:59 schallha Exp $
+ * $Id: check_annotation.t.cpp,v 1.10 2005/06/18 12:28:36 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -45,7 +45,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 #define AC_NOOP ((void)0)
 
 void use_check_throw(bool const succeed,
-		      ::std::string const what)
+					 ::std::string const what)
 {
     Dummy_Logger * logger=new Dummy_Logger; 
     Dummy_Logger::Records_t & records(logger->records()); 
@@ -53,65 +53,65 @@ void use_check_throw(bool const succeed,
 
     Logging_Config::register_logger(logger);
     if(succeed) {
-	TEST_EXCEPTIONLESS_BLOCK_ENTER;
-	TEST_NO_IMPLICIT_LOGGING_ENTER;
-	DIAGNOSTICS_BASE_CHECK(LEVEL_PROD,Test_Exception,0,what,succeed,AC_THROW(Test_Exception,what));
-	DIAGNOSTICS_BASE_CHECK(LEVEL_DEBUG,Test_Exception,1,what,succeed,AC_THROW(Test_Exception,what));
-	DIAGNOSTICS_BASE_CHECK(LEVEL_AUDIT,Test_Exception,2,what,succeed,AC_THROW(Test_Exception,what));
-	DIAGNOSTICS_BASE_CHECK(LEVEL_TEST,Test_Exception,3,what,succeed,AC_THROW(Test_Exception,what));
-	TEST_NO_IMPLICIT_LOGGING_EXIT;
-	TEST_EXCEPTIONLESS_BLOCK_EXIT;
+		TEST_EXCEPTIONLESS_BLOCK_ENTER;
+		TEST_NO_IMPLICIT_LOGGING_ENTER;
+		DIAGNOSTICS_BASE_CHECK(LEVEL_PROD,Test_Exception,0,what,succeed,AC_THROW(Test_Exception,what));
+		DIAGNOSTICS_BASE_CHECK(LEVEL_DEBUG,Test_Exception,1,what,succeed,AC_THROW(Test_Exception,what));
+		DIAGNOSTICS_BASE_CHECK(LEVEL_AUDIT,Test_Exception,2,what,succeed,AC_THROW(Test_Exception,what));
+		DIAGNOSTICS_BASE_CHECK(LEVEL_TEST,Test_Exception,3,what,succeed,AC_THROW(Test_Exception,what));
+		TEST_NO_IMPLICIT_LOGGING_EXIT;
+		TEST_EXCEPTIONLESS_BLOCK_EXIT;
     }
     else {
-	TEST_THROWING_BLOCK_ENTER;
-	TEST_NO_IMPLICIT_LOGGING_ENTER;
-	DIAGNOSTICS_BASE_CHECK(LEVEL_PROD,Test_Exception,0,what,succeed,AC_THROW(Test_Exception,what));
-	TEST_NO_IMPLICIT_LOGGING_EXIT;
-	TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
+		TEST_THROWING_BLOCK_ENTER;
+		TEST_NO_IMPLICIT_LOGGING_ENTER;
+		DIAGNOSTICS_BASE_CHECK(LEVEL_PROD,Test_Exception,0,what,succeed,AC_THROW(Test_Exception,what));
+		TEST_NO_IMPLICIT_LOGGING_EXIT;
+		TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
 
-	TEST_THROWING_BLOCK_ENTER;
-	TEST_NO_IMPLICIT_LOGGING_ENTER;
-	DIAGNOSTICS_BASE_CHECK(LEVEL_DEBUG,Test_Exception,1,what,succeed,AC_THROW(Test_Exception,what));
-	TEST_NO_IMPLICIT_LOGGING_EXIT;
-	TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
+		TEST_THROWING_BLOCK_ENTER;
+		TEST_NO_IMPLICIT_LOGGING_ENTER;
+		DIAGNOSTICS_BASE_CHECK(LEVEL_DEBUG,Test_Exception,1,what,succeed,AC_THROW(Test_Exception,what));
+		TEST_NO_IMPLICIT_LOGGING_EXIT;
+		TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
 
-	TEST_THROWING_BLOCK_ENTER;
-	TEST_NO_IMPLICIT_LOGGING_ENTER;
-	DIAGNOSTICS_BASE_CHECK(LEVEL_AUDIT,Test_Exception,2,what,succeed,AC_THROW(Test_Exception,what));
-	TEST_NO_IMPLICIT_LOGGING_EXIT;
-	TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
+		TEST_THROWING_BLOCK_ENTER;
+		TEST_NO_IMPLICIT_LOGGING_ENTER;
+		DIAGNOSTICS_BASE_CHECK(LEVEL_AUDIT,Test_Exception,2,what,succeed,AC_THROW(Test_Exception,what));
+		TEST_NO_IMPLICIT_LOGGING_EXIT;
+		TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
 
-	TEST_THROWING_BLOCK_ENTER;
-	TEST_NO_IMPLICIT_LOGGING_ENTER;
-	DIAGNOSTICS_BASE_CHECK(LEVEL_TEST,Test_Exception,3,what,succeed,AC_THROW(Test_Exception,what));
-	TEST_NO_IMPLICIT_LOGGING_EXIT;
-	TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
+		TEST_THROWING_BLOCK_ENTER;
+		TEST_NO_IMPLICIT_LOGGING_ENTER;
+		DIAGNOSTICS_BASE_CHECK(LEVEL_TEST,Test_Exception,3,what,succeed,AC_THROW(Test_Exception,what));
+		TEST_NO_IMPLICIT_LOGGING_EXIT;
+		TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
     }
     Logging_Config::unregister_logger(logger);
     
     // checking
     Iter_t current(records.begin()); 
-    TEST_CHECK(Test_Exception,current->type()==TYPE_LOG_OPEN);
+    TEST_CHECK(current->type()==TYPE_LOG_OPEN);
     ++current;
     if(!succeed) {
-	TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_FAILED_CHECK,0,what);
-	++current;
-	TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_FAILED_CHECK,1,what);
-	++current;
-	TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_FAILED_CHECK,2,what);
-	++current;
-	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_FAILED_CHECK,3,what);
-	++current;
+		TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_FAILED_CHECK,0,what);
+		++current;
+		TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_FAILED_CHECK,1,what);
+		++current;
+		TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_FAILED_CHECK,2,what);
+		++current;
+		TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_FAILED_CHECK,3,what);
+		++current;
     }
-    TEST_CHECK(Test_Exception,current->type()==TYPE_LOG_CLOSE);
-    TEST_CHECK(Test_Exception,current+1==records.end()); 
+    TEST_CHECK(current->type()==TYPE_LOG_CLOSE);
+    TEST_CHECK(current+1==records.end()); 
     
     delete logger;
 }
 
 
 void use_check_nothrow(bool const succeed,
-			::std::string const what)
+					   ::std::string const what)
 {
     Dummy_Logger * logger=new Dummy_Logger; 
     Dummy_Logger::Records_t & records(logger->records()); 
@@ -130,20 +130,20 @@ void use_check_nothrow(bool const succeed,
     
     // checking
     Iter_t current(records.begin()); 
-    TEST_CHECK(Test_Exception,current->type()==TYPE_LOG_OPEN);
+    TEST_CHECK(current->type()==TYPE_LOG_OPEN);
     ++current;
     if(!succeed) {
-	TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_FAILED_CHECK,0,what);
-	++current;
-	TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_FAILED_CHECK,1,what);
-	++current;
-	TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_FAILED_CHECK,2,what);
-	++current;
-	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_FAILED_CHECK,3,what);
-	++current;
+		TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_FAILED_CHECK,0,what);
+		++current;
+		TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_FAILED_CHECK,1,what);
+		++current;
+		TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_FAILED_CHECK,2,what);
+		++current;
+		TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_FAILED_CHECK,3,what);
+		++current;
     }
-    TEST_CHECK(Test_Exception,current->type()==TYPE_LOG_CLOSE);
-    TEST_CHECK(Test_Exception,current+1==records.end()); 
+    TEST_CHECK(current->type()==TYPE_LOG_CLOSE);
+    TEST_CHECK(current+1==records.end()); 
     
     delete logger;
 }

@@ -10,7 +10,7 @@
  * @file library/interface/unittest/test_case_cstr.t.cpp
  * @brief [LEVEL: alpha] testing test_case_cstr.hpp
  *
- * $Id: test_case_cstr.t.cpp,v 1.8 2005/06/16 21:20:58 schallha Exp $
+ * $Id: test_case_cstr.t.cpp,v 1.9 2005/06/18 12:28:35 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -65,22 +65,22 @@ void normal_composition(Test_Data & test_data)
     TEST_NONFCT_CASE(Test_Function_Object(6),10);
 
     // all debug levels with all matching mask
-    TEST_ASSERT(Test_Exception,test_data.compare("list_all",dump_test_suite(test_suite,"/*",LEVEL_TEST)));
-    TEST_ASSERT(Test_Exception,test_data.compare("list_audit",dump_test_suite(test_suite,"/*",LEVEL_AUDIT)));
-    TEST_ASSERT(Test_Exception,test_data.compare("list_debug",dump_test_suite(test_suite,"/*",LEVEL_DEBUG)));
-    TEST_ASSERT(Test_Exception,test_data.compare("list_prod",dump_test_suite(test_suite,"/*",LEVEL_PROD)));
+    TEST_ASSERT(test_data.compare("list_all",dump_test_suite(test_suite,"/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("list_audit",dump_test_suite(test_suite,"/*",LEVEL_AUDIT)));
+    TEST_ASSERT(test_data.compare("list_debug",dump_test_suite(test_suite,"/*",LEVEL_DEBUG)));
+    TEST_ASSERT(test_data.compare("list_prod",dump_test_suite(test_suite,"/*",LEVEL_PROD)));
 
     // LEVEL_TEST with all subbranches
-    TEST_ASSERT(Test_Exception,test_data.compare("list_fct",dump_test_suite(test_suite,"/*/fct/*",LEVEL_TEST)));
-    TEST_ASSERT(Test_Exception,test_data.compare("list_fct_normal",dump_test_suite(test_suite,"/*/fct/normal/*",LEVEL_TEST)));
-    TEST_ASSERT(Test_Exception,test_data.compare("list_fct_abnormal",dump_test_suite(test_suite,"/*/fct/abnormal/*",LEVEL_TEST)));
-    TEST_ASSERT(Test_Exception,test_data.compare("list_nonfct",dump_test_suite(test_suite,"/*/nonfct/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("list_fct",dump_test_suite(test_suite,"/*/fct/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("list_fct_normal",dump_test_suite(test_suite,"/*/fct/normal/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("list_fct_abnormal",dump_test_suite(test_suite,"/*/fct/abnormal/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("list_nonfct",dump_test_suite(test_suite,"/*/nonfct/*",LEVEL_TEST)));
 
     // an intersection
-    TEST_ASSERT(Test_Exception,test_data.compare("list_fct_abnormal_deb",dump_test_suite(test_suite,"/*/fct/abnormal/*",LEVEL_DEBUG)));
+    TEST_ASSERT(test_data.compare("list_fct_abnormal_deb",dump_test_suite(test_suite,"/*/fct/abnormal/*",LEVEL_DEBUG)));
 
     // an empty intersection
-    TEST_ASSERT(Test_Exception,test_data.compare("list_nonfct_deb",dump_test_suite(test_suite,"/*/nonfct/*",LEVEL_DEBUG)));
+    TEST_ASSERT(test_data.compare("list_nonfct_deb",dump_test_suite(test_suite,"/*/nonfct/*",LEVEL_DEBUG)));
 
     // adding same test twice -- but in different suites is not very sensible, but allowed.
     TEST_ABNORMAL_CASE(Test_Function_Object(0),LEVEL_PROD);
@@ -88,7 +88,7 @@ void normal_composition(Test_Data & test_data)
     TEST_NORMAL_CASE(Test_Function_Object(6),LEVEL_DEBUG);
 
     // listing all again
-    TEST_ASSERT(Test_Exception,test_data.compare("list_all_expanded",dump_test_suite(test_suite,"/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("list_all_expanded",dump_test_suite(test_suite,"/*",LEVEL_TEST)));
 }
 
 /**
@@ -108,7 +108,7 @@ void erronous_composition_attempts(Test_Data & test_data)
     TEST_NONFCT_CASE(Test_Function_Object(6),10);
 
     // all debug levels with all matching mask
-    TEST_ASSERT(Test_Exception,test_data.compare("list_all",dump_test_suite(test_suite,"/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("list_all",dump_test_suite(test_suite,"/*",LEVEL_TEST)));
 
     // adding into normal again
     TEST_THROWING_BLOCK_ENTER;
@@ -131,7 +131,7 @@ void erronous_composition_attempts(Test_Data & test_data)
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
     // all debug levels with all matching mask -- same string -- id
-    TEST_ASSERT(Test_Exception,test_data.compare("list_all",dump_test_suite(test_suite,"/*",LEVEL_TEST)));
+    TEST_ASSERT(test_data.compare("list_all",dump_test_suite(test_suite,"/*",LEVEL_TEST)));
 }
 
 
