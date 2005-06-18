@@ -9,7 +9,7 @@
 /**
  * @file "library/source/frame/logging_implementation.cpp"
  *
- * $Id: logging_implementation.cpp,v 1.9 2005/06/17 20:33:04 schallha Exp $
+ * $Id: logging_implementation.cpp,v 1.10 2005/06/18 14:54:23 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -45,18 +45,18 @@ Logging_Implementation::Logging_Implementation()
     Platform::get_time(m_startup_sec,m_startup_usec);
 
     if(Platform::get_hostname(m_hostname,m_HOSTNAME_MAX_LEN)) {
-	DIAGNOSTICS_PANIC_LOG_INTERNAL("Error getting hostname -- aborting");
-	abort();
+		DIAGNOSTICS_PANIC_LOG_INTERNAL("Error getting hostname -- aborting");
+		::std::abort();
     }
 #endif
 
     // setting the initial loggers
     try {
-	set_initial_loggers(m_loggers);
+		set_initial_loggers(m_loggers);
     }
     catch(...){
-	DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while calling set_initial_loggers -- aborting");
-	::std::abort();
+		DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while calling set_initial_loggers -- aborting");
+		::std::abort();
     }
 
     // sending initial message
@@ -65,11 +65,11 @@ Logging_Implementation::Logging_Implementation()
     what << "diagnostics startup time " << m_startup_sec << "-" << m_startup_usec;
 #endif
     try {
-	log(LEVEL_SYSTEM,TYPE_LOG_OPEN,0,"Starting Logging Framework: "+what.str(),"","",1);
+		log(LEVEL_SYSTEM,TYPE_LOG_OPEN,0,"Starting Logging Framework: "+what.str(),"","",1);
     }
     catch(...){
-	DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while sending log_open -- aborting");
-	::std::abort();
+		DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while sending log_open -- aborting");
+		::std::abort();
     }
 }
 
@@ -77,22 +77,22 @@ Logging_Implementation::~Logging_Implementation()
 {
     // sending final message
     try {
-	log(LEVEL_SYSTEM,TYPE_LOG_CLOSE,0,"Stopping Logging Framework","","",1);
+		log(LEVEL_SYSTEM,TYPE_LOG_CLOSE,0,"Stopping Logging Framework","","",1);
     }
     catch(...){
-	DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while sending log_close");
+		DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while sending log_close");
     }
 
     // closing loggers
     Loggers_t::const_iterator current(m_loggers.begin());
     Loggers_t::const_iterator const end(m_loggers.end());
     for(;current!=end;++current) {
-	try {
-	    (*current)->close();
-	}
-	catch(...){
-	    DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while closing logger");
-	}
+		try {
+			(*current)->close();
+		}
+		catch(...){
+			DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while closing logger");
+		}
     }
 
     // unregistering them all
@@ -126,7 +126,7 @@ void Logging_Implementation::register_logger(Logger * const logger)
     Loggers_t::iterator const end(m_loggers.end());
 
     for(;current!=end;++current) {
-	if(*current==logger) throw Logging_Config_Exception("logger already registered");
+		if(*current==logger) throw Logging_Config_Exception("logger already registered");
     }
     // sending initial message
     ::std::ostringstream what;
@@ -150,29 +150,29 @@ void Logging_Implementation::unregister_logger(Logger * const logger)
     Loggers_t::iterator const end(m_loggers.end());
 
     for(;current!=end;++current) {
-	if(*current==logger) {
-	    m_loggers.erase(current);
-	    // logger is unregistered -- afterwards it might throw...
-	    DIAGNOSTICS_RECORD(LEVEL_SYSTEM,TYPE_LOG_CLOSE,0,"Stopping Logger","","",0);
-	    logger->log(record);
-	    return;
-	}
+		if(*current==logger) {
+			m_loggers.erase(current);
+			// logger is unregistered -- afterwards it might throw...
+			DIAGNOSTICS_RECORD(LEVEL_SYSTEM,TYPE_LOG_CLOSE,0,"Stopping Logger","","",0);
+			logger->log(record);
+			return;
+		}
     }
     throw Logging_Config_Exception("logger not registered");
 }
 
 void Logging_Implementation::panic_log(::std::string const & what,
-				       char const * const base_file_name,
-				       char const * const file_name,
-				       int const line) 
+									   char const * const base_file_name,
+									   char const * const file_name,
+									   int const line) 
 {
     // if this does not work -- we're done.
     ::std::cerr << "PANIC LOG: " 
-		<< what << " [ " 
-		<< base_file_name << " "
-		<< file_name << " "
-		<< line << " ]" 
-		<< ::std::endl;
+				<< what << " [ " 
+				<< base_file_name << " "
+				<< file_name << " "
+				<< line << " ]" 
+				<< ::std::endl;
 }
 
 
