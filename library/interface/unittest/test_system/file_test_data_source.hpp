@@ -10,7 +10,7 @@
  * @file diagnostics/unittest/test_system/file_test_data_source.hpp
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::File_Test_Data_Source class
  *
- * $Id: file_test_data_source.hpp,v 1.5 2005/06/10 13:39:57 schallha Exp $
+ * $Id: file_test_data_source.hpp,v 1.6 2005/06/18 19:38:40 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -103,17 +103,15 @@ public:
     void init(::std::string const & file_name);
 
     /**
-     * @brief Tries to open @a file_name and to load entries from it.
-     *
-     * @pre @a file_name exists 
-     * @pre @a file_name is formated correctly 
+     * @brief The File_Test_Data_Source is initialized to @a
+     * file_name and with an EMPTY set of test data entries.
      *
      * @post POST.is_initialized()==true
      * @post POST.is_modified()==false
      * @post POST.file_name()==@a file_name
-     * @post POST contains the entries which were stored in @a file_name
+     * @post POST contains no entries
      *
-     * @throw Test_System_Exception if the preconditions are not met (nothing changed)
+     * @throw never
      */
     void load(::std::string const & file_name);
 
@@ -122,7 +120,7 @@ public:
      * entries to it. No backup is made before the writing is started.
      *
      * @pre is_initialized()==true
-     * @pre is_modified()==true || @a file_name!=file_name() --> @a file_name can be opened, enough space exists
+     * @pre (is_modified()==true || @a file_name!=file_name()) --> @a file_name can be opened, enough space exists
      *
      * @post POST.is_modified()==false
      * @post POST.file_name()==@a file_name
@@ -135,6 +133,26 @@ public:
      * undefined state)
      */
     void save(::std::string const & file_name);
+
+    /**
+     * @brief Tries to open @a file_name and to save its current
+     * entries to it. No backup is made before the writing is started.
+     *
+     * @pre is_initialized()==true
+     * @pre (is_modified()==true || @a file_name!=file_name() || @a force) 
+	 *       --> @a file_name can be opened, enough space exists
+     *
+     * @post POST.is_modified()==false
+     * @post POST.file_name()==@a file_name
+     * @post (PRE.is_modified()==true || PRE.file_name()!=@ a file_name || @a froce)
+     * --> a file @a file_name is created/overwritten with the entries
+     * of this
+     *
+     * @throw Test_System_Exception if the preconditions are not met
+     * (nothing changed -- however, the file @a file_name is an
+     * undefined state)
+     */
+    void save(::std::string const & file_name, bool const force);
 
     /**
      * @brief true if the set of entries has been modified by a call

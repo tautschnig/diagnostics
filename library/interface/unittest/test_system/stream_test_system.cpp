@@ -11,12 +11,14 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Stream_Test_System Class
  *
- * $Id: stream_test_system.cpp,v 1.6 2005/06/18 13:59:44 schallha Exp $
+ * $Id: stream_test_system.cpp,v 1.7 2005/06/18 19:38:40 schallha Exp $
  * 
  * @author Christian Schallhart
  */
 
 #include <diagnostics/unittest/test_system/stream_test_system.hpp>
+
+#include <diagnostics/frame/logging_facility.hpp>
 
 #include <diagnostics/unittest/name_separators.hpp>
 #include <diagnostics/unittest/test_suite.hpp>
@@ -33,6 +35,7 @@
 #include <diagnostics/unittest/test_exception.hpp>
 
 #include <diagnostics/util/from_string.hpp>
+#include <diagnostics/util/to_string.hpp>
 
 #include <iostream>
 #include <fstream>
@@ -47,10 +50,12 @@ class Stream_Test_System_Implementation
 {
 public:
     Stream_Test_System_Implementation(Level_t const build_level,
-									 int const argc,
-									 char const * const * argv,
-									 ::std::string const & default_test_data_file_name,
-									 ::std::string const & default_result_log_file_name);
+									  int const argc,
+									  char const * const * argv,
+									  ::std::string const & default_test_data_file_name,
+									  ::std::istream & in,
+									  ::std::ostream & out,
+									  ::std::ostream & log);
     
     
     ~Stream_Test_System_Implementation();
@@ -74,16 +79,14 @@ private:
 	::std::string p_fraction_to_string(int const value, int const total);
 
 
-	::std::ofstream m_result_log_stream;
+	::std::istream & m_in;
+	::std::ostream & m_out;
+	::std::ostream & m_log;
 
     Level_t m_build_level;
 	int const m_argc;
 	char const * const * const m_argv;
 	::std::string m_test_data_file_name;
-	::std::string m_result_log_file_name;
-
-	//Stream_Test_Data_Interaction m_interaction;
-	//Interactive_Test_Backend m_test_backend;
 
     Test_Suite m_test_suite;
 
@@ -93,36 +96,63 @@ private:
 
 Stream_Test_System_Implementation::
 Stream_Test_System_Implementation(Level_t const build_level,
-								 int const argc,
-								 char const * const * argv,
-								 ::std::string const & default_test_data_file_name,
-								 ::std::string const & default_result_log_file_name)
-    : m_build_level(build_level),
+								  int const argc,
+								  char const * const * argv,
+								  ::std::string const & default_test_data_file_name,
+								  ::std::istream & in,
+								  ::std::ostream & out,
+								  ::std::ostream & log)
+    : m_in(in),
+	  m_out(out),
+	  m_log(log),
+	  m_build_level(build_level),
 	  m_argc(argc),
 	  m_argv(argv),
 	  m_test_data_file_name(default_test_data_file_name),
-	  m_result_log_file_name(default_result_log_file_name),
 	  m_test_suite(""),
-	  m_interactive_test_data(::std::cin,
-							  ::std::cout)
+	  m_interactive_test_data(m_in,m_out)
 {
+	// checking build level /////////////////////////////////////////////
 	if(build_level>=LEVEL_TEST) 
 		throw Test_System_Exception(::std::string("Build_Level '") + 
 									level_to_string(build_level) + 
 									"' failed to one of PRO,DEB, or AUD");
 
-	// opening the result log
-	m_result_log_stream.open(default_result_log_file_name.c_str(),::std::ios::app);
-    if(!m_result_log_stream.good()) throw Test_System_Exception("Could not open " + m_result_log_file_name);
+	// checking arguments ///////////////////////////////////////////////
+    if(m_argc!=1) {
+		if(!::std::strcmp(m_argv[1],"list") 
+		   || !::std::strcmp(m_argv[1],"run")) {
+			using ::diagnostics::internal::from_string;
+			using ::diagnostics::internal::to_string;
+			if(m_argc!=4)
+				throw Test_System_Exception(::std::string(m_argv[1])+" requires <mask> <level>");
+			if(!mask_adheres_convention(m_argv[2]))
+				throw Test_System_Exception(::std::string("Invalid mask '") + argv[2] + "'");
+			
+			int const level(from_string<int>(m_argv[3]));
+			if(level<0 || level>LEVEL_TEST)
+				throw Test_System_Exception
+					(::std::string("Level '") 
+					 + level_to_string(static_cast<Level_t>(level)) + "' (numerically: " 
+					 + to_string(level) + ") failed to one of PRO,DEB,AUD, or TES");
+		}
+		else throw Test_System_Exception(::std::string("unkown command: '")+m_argv[1]+"'");
+		
+	}
 
-	// loading test_data
+
+	// loading test_data //////////////////////////////////////////////
     try {
 		m_test_data_source.load(m_test_data_file_name);
     }
     catch(Test_System_Exception & e){
 		::std::ifstream s(m_test_data_file_name.c_str());
-		if(s.good()) throw;
+		if(s.good()) 
+			// the file exists but is not properly formated
+			throw;
 		m_test_data_source.init(m_test_data_file_name);
+		// we save to check, whether we can write the file
+		m_test_data_source.save(m_test_data_file_name,true);
     }
     m_interactive_test_data.attach(&m_test_data_source);
 
@@ -130,7 +160,20 @@ Stream_Test_System_Implementation(Level_t const build_level,
 
 Stream_Test_System_Implementation::~Stream_Test_System_Implementation()
 {    
-	m_test_data_source.save(m_test_data_file_name);
+	try {
+		m_test_data_source.save(m_test_data_file_name);
+	}
+	catch(Test_System_Exception & e){
+		DIAGNOSTICS_PANIC_LOG("Exception while saving  '" 
+							  + m_test_data_file_name
+							  + "' failed: EXCEPTION=\"Test_System_Exception\" WHAT=\""
+							  + e.what() + "\"");
+	}
+	catch(...){
+		DIAGNOSTICS_PANIC_LOG("Unknown exception while saving test data '" 
+							  + m_test_data_file_name 
+							  + "'. CHANGES MIGHT BE LOST");
+	}
 }
 
 void Stream_Test_System_Implementation::add(Test_Suite * const test_suite)
@@ -145,7 +188,7 @@ void Stream_Test_System_Implementation::add(Test_Case * const test_case)
 
 
 void Stream_Test_System_Implementation::p_run(::std::string const & mask,
-											 Level_t const level)
+											  Level_t const level)
 {
 	if(!mask_adheres_convention(mask))
 		throw Test_System_Exception("Invalid mask '" + mask + "'");
@@ -158,8 +201,8 @@ void Stream_Test_System_Implementation::p_run(::std::string const & mask,
 		buffer << "\n********************************************************************************\n" 
 			   << "Started RUN with mask " << mask << " and level " << level_to_string(level) << '\n'
 			   << "--------------------------------------------------------------------------------\n";
-		::std::cout << buffer.str();
-		m_result_log_stream << buffer.str();
+		m_out << buffer.str();
+		m_log << buffer.str();
 	}
 	
 	
@@ -194,8 +237,8 @@ void Stream_Test_System_Implementation::p_run(::std::string const & mask,
     List_Results_t::const_iterator const end(list_results.end());
 	for(;current!=end;++current){
 		run_traversal.traverse(m_test_suite,(*current)->test_case_path(),level);
-		::std::cout << *run_results[0] << '\n';
-		m_result_log_stream << *run_results[0] << '\n';
+		m_out << *run_results[0] << '\n';
+		m_log << *run_results[0] << '\n';
 		if(run_results[0]->invalidation_count()!=0) ++invalid;
 		else if(run_results[0]->failure_count()!=0) ++failed;
 		else ++success;
@@ -217,8 +260,8 @@ void Stream_Test_System_Implementation::p_run(::std::string const & mask,
 			   << "\nTOTAL         " << ::std::setw(3) << total
 			   << "\n********************************************************************************\n";
 	
-		::std::cout << buffer.str() << ::std::endl;
-		m_result_log_stream << buffer.str() << ::std::endl;
+		m_out << buffer.str() << ::std::endl;
+		m_log << buffer.str() << ::std::endl;
 	}
 }
 
@@ -234,7 +277,7 @@ void Stream_Test_System_Implementation::p_run(::std::string const & mask,
 			  
 
 void Stream_Test_System_Implementation::p_list(::std::string const & mask,
-											  Level_t const level)
+											   Level_t const level)
 {
 	if(!mask_adheres_convention(mask))
 		throw Test_System_Exception("Invalid mask '" + mask + "'");
@@ -250,8 +293,8 @@ void Stream_Test_System_Implementation::p_list(::std::string const & mask,
 			   << "Started LIST with mask " << mask << " and level " << level_to_string(level) 
 			   << "\n--------------------------------------------------------------------------------\n";
 		
-		::std::cout << buffer.str() << ::std::endl;
-		m_result_log_stream << buffer.str() << ::std::endl;
+		m_out << buffer.str() << ::std::endl;
+		m_log << buffer.str() << ::std::endl;
 	}
 	
 
@@ -264,8 +307,8 @@ void Stream_Test_System_Implementation::p_list(::std::string const & mask,
     Results_t::const_iterator current(results.begin());
     Results_t::const_iterator const end(results.end());
     for(;current!=end;++current) {
-		::std::cout << **current << '\n';
-		m_result_log_stream << **current << '\n';
+		m_out << **current << '\n';
+		m_log << **current << '\n';
 		delete *current;
     }
 
@@ -277,8 +320,8 @@ void Stream_Test_System_Implementation::p_list(::std::string const & mask,
 			   << "\nTOTAL         " << results.size()
 			   << "\n********************************************************************************" << ::std::endl;
 
-		::std::cout << buffer.str() << ::std::endl;
-		m_result_log_stream << buffer.str() << ::std::endl;
+		m_out << buffer.str() << ::std::endl;
+		m_log << buffer.str() << ::std::endl;
 	}
 
 }
@@ -288,67 +331,58 @@ void Stream_Test_System_Implementation::run()
 {
     using ::diagnostics::internal::from_string;
 
+	// check are already done by the constructor
+
     if(m_argc==1) 
 		interactive_run();
     else {
 		m_interactive_test_data.interactive(false);
-		// argc>1
-		if(!::std::strcmp(m_argv[1],"list")){
-			if(m_argc==4) 
-				p_list(m_argv[2],static_cast<Level_t>(from_string<int>(m_argv[3])));
-			else 
-				throw Test_System_Exception("list requires <mask> <level>");
-		}
-		else if(!::std::strcmp(m_argv[1],"run")){
-			if(m_argc==4)
-				p_run(m_argv[2],static_cast<Level_t>(from_string<int>(m_argv[3])));
-			else 
-				throw Test_System_Exception("run requires <mask> <level>");
-		}
-		else throw Test_System_Exception(::std::string("unkown command: ")+m_argv[1]);
+		if(!::std::strcmp(m_argv[1],"list"))
+			p_list(m_argv[2],static_cast<Level_t>(from_string<int>(m_argv[3])));
+		else // if(!::std::strcmp(m_argv[1],"run"))
+			p_run(m_argv[2],static_cast<Level_t>(from_string<int>(m_argv[3])));
     }
 }
 
 void Stream_Test_System_Implementation::interactive_run()
 {
-    ::std::cout << "Test Data is taken from: " << m_test_data_file_name 
-				<< "\nResults are written to: " <<  m_result_log_file_name
-				<< ::std::endl;
+    m_out << "Test Data is taken from: " << m_test_data_file_name 
+		  << ::std::endl;
 
     for(;;) try {
 		::std::string command;
 		::std::string mask;
 		int level;
-		::std::cout << "> ";
-		::std::cin >> command;
+		m_out << "> ";
+		m_in >> command;
 	
 		if(command=="interactive") {
 			bool value;
-			::std::cin >> value;
+			m_in >> value;
 			m_interactive_test_data.interactive(value);
 		}
 		else if(command=="run") {
-			::std::cin >> mask;
-			::std::cin >> level;
+			m_in >> mask;
+			m_in >> level;
 			p_run(mask,static_cast<Level_t>(level));
 		}
 		else if(command=="list") {
-			::std::cin >> mask;
-			::std::cin >> level;
+			m_in >> mask;
+			m_in >> level;
 			p_list(mask,static_cast<Level_t>(level));
 		}
 		else if(command=="quit")
 			break;
 		else {
-			::std::cout << "Commands: " << ::std::endl 
-						<< "run <mask> <level>" << ::std::endl
-						<< "list <mask> <level>" << ::std::endl
-						<< "interactive <bool>" << ::std::endl
-						<< "quit" << ::std::endl;
+			m_out << "Commands: " << ::std::endl 
+				  << "run <mask> <level>" << ::std::endl
+				  << "list <mask> <level>" << ::std::endl
+				  << "interactive <bool>" << ::std::endl
+				  << "quit" << ::std::endl;
 		}
     }
 	catch(Test_System_Exception & e) {
-		::std::cout << "An Test_System_Exception occured: " << e.what() << '\n' << ::std::endl;
+		m_out << "An Test_System_Exception occured: " << e.what() << '\n' << ::std::endl;
 	}
 	/// @todo clarify
 }
@@ -357,15 +391,19 @@ void Stream_Test_System_Implementation::interactive_run()
 ////////////////////////////////////////////////////////////////////////////////
 
 Stream_Test_System::Stream_Test_System(Level_t const build_level,
-									 int const argc,
-									 char const * const * argv,
-									 ::std::string const & default_test_data_file_name,
-									 ::std::string const & default_result_log_file_name) 
+									   int const argc,
+									   char const * const * argv,
+									   ::std::string const & default_test_data_file_name,
+									   ::std::istream & in,
+									   ::std::ostream & out,
+									   ::std::ostream & log)
     : m_impl(new Stream_Test_System_Implementation(build_level,
-												  argc,
-												  argv,
-												  default_test_data_file_name,
-												  default_result_log_file_name))
+												   argc,
+												   argv,
+												   default_test_data_file_name,
+												   in,
+												   out,
+												   log))
 {
 }
 

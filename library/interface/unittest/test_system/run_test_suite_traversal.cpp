@@ -12,7 +12,7 @@
  * @brief [LEVEL: pre-alpha] Implementation @ref
  * diagnostics::unittest::Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.cpp,v 1.19 2005/06/15 21:48:28 schallha Exp $
+ * $Id: run_test_suite_traversal.cpp,v 1.20 2005/06/18 19:38:40 schallha Exp $
  * 
  * @author Christian Schallhart
  *
@@ -122,25 +122,25 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
 		// It is an error to end a test case with an exception. 
 		// We know the type, we report.
 		DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
-							 "case=\"" + test_case_path
-							 + " excep.name=\"" + e.name()
-							 + " excep.what=\"" + e.what()
+							 "at the end of CASE=\"" + test_case_path
+							 + " EXCEPTION=\"" + e.name()
+							 + " WHAT=\"" + e.what()
 							 + "\"");
     }
     catch(::std::exception & e) {
 		// It is an error to end a test case with an exception. 
 		// We know the type, we report.
 		DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
-							 "case=\"" + test_case_path
+							 "at the end of CASE=\"" + test_case_path
 							 + " ::std::exception"
-							 + " excep.what=\"" + e.what()
+							 + " WHAT=\"" + e.what()
 							 + "\"");
     }
     catch(...){
 		// It is an error to end a test case with an exception.
 		// However, it some custom exception, we do not know about.
 		DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
-							 "case=\"" + test_case_path+"\"");
+							 "at the end of CASE=\"" + test_case_path+"\"");
     }
     DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_EXIT,0,test_case_path);
     Logging_Config::unregister_logger(&logger);

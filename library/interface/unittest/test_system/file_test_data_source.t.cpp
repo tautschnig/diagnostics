@@ -10,7 +10,7 @@
  * @file library/interface/unittest/test_system/file_test_data_source.t.cpp
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::File_Test_Data_Source
  *
- * $Id: file_test_data_source.t.cpp,v 1.9 2005/06/18 12:28:34 schallha Exp $
+ * $Id: file_test_data_source.t.cpp,v 1.10 2005/06/18 19:38:40 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -200,6 +200,42 @@ void save_load(Test_Data & data)
     TEST_ASSERT(s2.is_initialized()==true);
     TEST_ASSERT(s2.is_modified()==false);
     TEST_ASSERT(s2.file_name()==TESTFILENAME "2");
+
+
+    // init to TESTFILENAME "2" /////////////////////////////////
+    s2.init(TESTFILENAME "2");
+    TEST_ASSERT(s2.is_initialized()==true);
+    TEST_ASSERT(s2.is_modified()==false);
+    TEST_ASSERT(s2.file_name()==TESTFILENAME "2");
+
+	// save to TESTFILENAME "2" -- NO FORCE
+	s2.save(TESTFILENAME "2");
+
+    // load TESTFILENAME "2" and check that it did not change
+    s2.load(TESTFILENAME "2");
+    TEST_ASSERT(s2.is_initialized()==true);
+    TEST_ASSERT(s2.is_modified()==false);
+    TEST_ASSERT(s2.file_name()==TESTFILENAME "2");
+    TEST_ASSERT(s2.get_entry("x")=="Y");
+    TEST_ASSERT(s2.get_entry("x1")=="y1");
+
+
+    // init to TESTFILENAME "2" /////////////////////////////////
+    s2.init(TESTFILENAME "2");
+    TEST_ASSERT(s2.is_initialized()==true);
+    TEST_ASSERT(s2.is_modified()==false);
+    TEST_ASSERT(s2.file_name()==TESTFILENAME "2");
+
+	// save to TESTFILENAME "2" -- WITH FORCE //////////////////
+	s2.save(TESTFILENAME "2",true);
+
+    // load TESTFILENAME "2" and check that it did not change
+    s2.load(TESTFILENAME "2");
+    TEST_ASSERT(s2.is_initialized()==true);
+    TEST_ASSERT(s2.is_modified()==false);
+    TEST_ASSERT(s2.file_name()==TESTFILENAME "2");
+    TEST_ASSERT(!s2.exists_entry("x"));
+    TEST_ASSERT(!s2.exists_entry("x1"));
 }
 
 

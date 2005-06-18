@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] implementation of @ref
  * diagnostics::unittest::Stream_Test_Data_Adaptor class
  *
- * $Id: stream_test_data_adaptor.cpp,v 1.3 2005/06/17 13:13:23 schallha Exp $
+ * $Id: stream_test_data_adaptor.cpp,v 1.4 2005/06/18 19:38:40 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -52,7 +52,6 @@ bool Stream_Test_Data_Adaptor::p_missing_test_data(::std::string const & id,
 {
 	if(!m_interactive) return false;
 	
-	/// @todo something more sensible. Allow editing of data
 	m_output << "MISSING ENTRY: ID='" << id << "'" << "proceed ?\n"
 			 << data
 			 << ::std::endl;

@@ -10,7 +10,7 @@
  * @file diagnostics/interface/unittest/test_system/file_test_data_source.cpp
  * @brief [LEVEL: alpha] Implementation @ref diagnostics::unittest::File_Test_Data_Source class
  *
- * $Id: file_test_data_source.cpp,v 1.5 2005/06/10 13:39:57 schallha Exp $
+ * $Id: file_test_data_source.cpp,v 1.6 2005/06/18 19:38:40 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -78,12 +78,19 @@ void File_Test_Data_Source::load(::std::string const & file_name)
 
 void File_Test_Data_Source::save(::std::string const & file_name) 
 {
+	save(file_name,false);
+}
+
+
+void File_Test_Data_Source::save(::std::string const & file_name,
+								 bool const force) 
+{
     using namespace ::diagnostics::internal;
 
     if(!m_initialized) throw Test_System_Exception("Attempt to save an uninitialized File_Test_Data_Source");
 
-    // unmodified file
-    if(!m_modified && file_name==m_file_name) return;
+    // unmodified file -- no force
+    if(!m_modified && file_name==m_file_name && !force) return;
     
     ::std::ofstream file(file_name.c_str());
     if(!file.good()) throw Test_System_Exception("Could not open " + file_name);

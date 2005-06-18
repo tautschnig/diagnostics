@@ -8,7 +8,7 @@
 
 /**
  * @file "library/interface/frame/logging_config.cpp"
- * $Id: logging_config.cpp,v 1.4 2005/06/10 13:39:58 schallha Exp $
+ * $Id: logging_config.cpp,v 1.5 2005/06/18 19:38:42 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -31,7 +31,7 @@ void Logging_Config::register_logger(Logger * const logger)
 	throw Logging_Config_Exception("Recursive Lock: in Logging_Config::register_logger");
 
     // Aborts if instance fails (precisely, the internal cstr).
-    // Throws Logging_Config_Exception if the logger is not registered.
+    // Throws Logging_Config_Exception if the logger is already registered.
     // If the logger throws, the exception is going through and is, indeed, unexpected. 
     INTERNAL_NAMESPACE::Logging_Implementation::instance()->register_logger(logger);
 }

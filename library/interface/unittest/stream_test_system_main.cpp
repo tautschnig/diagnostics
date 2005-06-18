@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Stream_Test_System_Main
  *
- * $Id: stream_test_system_main.cpp,v 1.2 2005/06/17 11:34:47 schallha Exp $
+ * $Id: stream_test_system_main.cpp,v 1.3 2005/06/18 19:38:41 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -28,6 +28,8 @@
 #include <diagnostics/unittest/test_system/stream_test_system.hpp>
 #include <diagnostics/unittest/test_system/test_logger_wrapper.hpp>
 
+#include <fstream>
+#include <string>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
@@ -47,16 +49,29 @@ int Stream_Test_System_Main::main(int const argc,char const * const * const argv
     try 
 	{
 	    Logging_Config::init();
+
+		char const * result_log_file_name("test/result.log");
+		char const * test_data_file_name("test/test.dat");
+
+		// opening the result log
+		::std::ofstream result_log_stream(result_log_file_name,::std::ios::app);
+		if(!result_log_stream.good()) 
+			throw Test_System_Exception(::std::string("Could not open ") + result_log_file_name);
+
+
 	    Stream_Test_System test_system(static_cast<Level_t>(debug_level), 
-					  argc,argv,"test/test.dat","test/result.log"); 
+									   argc,argv,test_data_file_name,
+									   ::std::cin,
+									   ::std::cout,
+									   result_log_stream); 
 	    test_system.add((*build_test_suite_ptr)()); 
 	    test_system.run(); 
 
 	} 
     catch(::diagnostics::Exception & e) { 
-		DIAGNOSTICS_PANIC_LOG(::std::string("excep.name=\"")+e.name()+"\" execp.what=\""+e.what()+"\"");
+		DIAGNOSTICS_PANIC_LOG(::std::string("EXCEPTION=\"")+e.name()+"\" WHAT=\""+e.what()+"\"");
 		DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,0,
-							 ::std::string("excep.name=\"")+e.name()+"\" execp.what=\""+e.what()+"\"");
+							 ::std::string("EXCEPTION=\"")+e.name()+"\" WHAT=\""+e.what()+"\"");
 		result=-1;
     }
     catch(...) { 

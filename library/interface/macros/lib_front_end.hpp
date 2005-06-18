@@ -7,9 +7,9 @@
  */
 
 /**
- * @file diagnostics/marcos/front_end.hpp
+ * @file diagnostics/marcos/lib_front_end.hpp
  *
- * $Id: lib_front_end.hpp,v 1.16 2005/06/18 13:59:45 schallha Exp $
+ * $Id: lib_front_end.hpp,v 1.17 2005/06/18 19:38:41 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -17,6 +17,8 @@
  * specific for a library. This file is meant as a template for a
  * library specific interface. Copy the this file and replace XXX with
  * the library name.
+ *
+ * @test diagnostics/macros/lib_front_end.t.cpp
  */
 #ifndef DIAGNOSTICS__MACROS__LIB_FONT_END__INCLUDE_GUARD
 #define DIAGNOSTICS__MACROS__LIB_FONT_END__INCLUDE_GUARD

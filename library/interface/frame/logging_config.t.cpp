@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Logging_Config
  *
- * $Id: logging_config.t.cpp,v 1.13 2005/06/18 12:28:37 schallha Exp $
+ * $Id: logging_config.t.cpp,v 1.14 2005/06/18 19:38:42 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -34,6 +34,7 @@
 #include "library/source/util/dummy_logger.ts.hpp"
 
 #include <vector>
+#include <fstream>
 
 #define TEST_COMPONENT_NAME Logging_Config
 #define TEST_COMPONENT_NAMESPACE diagnostics
@@ -175,22 +176,30 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 /**
- * @brief manual start -- we mess around with the initial logger 
+ * @brief manual start -- we mess around with the initial logger: We
+ * do NOT call @ref Logging_Config::init.
  */
 int main(int argc,char ** argv) 
 try 
    { 
-   ::diagnostics::unittest::Stream_Test_System test_system(static_cast< ::diagnostics::Level_t>(DEBUG__LEVEL__), 
-														   argc,argv,"test/test.dat","test/result.log"); 
-   test_system.add(::diagnostics::unittest::build_test_suite()); 
-   test_system.run(); 
-   return 0; 
+	   ::ofstream log_stream("test/result.log", ::std::ios::app);
+		if(!log_stream.good()) 
+			throw ::diagnostics::unittest::Test_System_Exception
+				("Could not open " "test/result.log");
+
+	   ::diagnostics::unittest::Stream_Test_System 
+			 test_system(static_cast< ::diagnostics::Level_t>(DEBUG__LEVEL__), 
+						 argc,argv,"test/test.dat", ::std::cin, ::std::cout,
+						 log_stream);
+	   test_system.add(::diagnostics::unittest::build_test_suite()); 
+	   test_system.run(); 
+	   return 0; 
    } 
 catch(::diagnostics::unittest::Test_System_Exception & e) 
 { 
-   ::std::cerr << "An Error occurred -- caught Test_System_Exception with what '" 
-               << e.what() 
-               << "'" << ::std::endl; 
+	::std::cerr << "An Error occurred -- caught Test_System_Exception with what '" 
+				<< e.what() 
+				<< "'" << ::std::endl; 
 }
 catch(...) 
 { 

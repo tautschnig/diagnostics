@@ -9,11 +9,13 @@
 /**
  * @file diagnostics/marcos/test_front_end.hpp
  *
- * $Id: test_front_end.hpp,v 1.19 2005/06/18 13:59:45 schallha Exp $
+ * $Id: test_front_end.hpp,v 1.20 2005/06/18 19:38:41 schallha Exp $
  *
  * @author Christian Schallhart
  *
  * @brief [LEVEL: alpha] Macros for testing
+ *
+ * @todo diagnostics/macros/test_front_end.t.hpp
  */
 #ifndef DIAGNOSTICS__MACROS__TEST_FRONT_END_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__MACROS__TEST_FRONT_END_HPP__INCLUDE_GUARD

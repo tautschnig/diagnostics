@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] The @ref diagnostics::Logging_Config facade
  *
- * $Id: logging_config.hpp,v 1.13 2005/06/17 20:33:05 schallha Exp $
+ * $Id: logging_config.hpp,v 1.14 2005/06/18 19:38:42 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -62,25 +62,24 @@ class Logging_Config
      */
 public:
     /**
-     * @brief Registers a new logger in the logging framework.
+     * @brief Registers a logger in the logging framework.
      *
      * The @a logger receives a @ref TYPE_LOG_OPEN message
      * immediately. If an exception occurs, @a logger is not
      * registered. However, the message might be sent already.
 	 *
-	 * @todo missing pre/post clauses. What happens if already registered?
+	 * @pre @a logger != NULL
+	 * @pre @a logger is not registered at the time of calling
+	 * @pre the call is not nested, i.e., orginates not from within
+	 * diagsnotic-land
+	 * @post the logger is registered 
      *
      * @throw Logging_Config_Exception 
-     * @arg if @a logger is already registered, 
-     * @arg if @a logger equals NULL, 
-     * @arg if the call is nested, 
-     * @arg or if an internal problem occurs.
-     *
      */
     static void register_logger(Logger * const logger);
 
     /**
-     * @brief Unregisters a new logger in the logging framework.
+     * @brief Unregisters a logger in the logging framework.
      *
      * The @a logger receives a @ref TYPE_LOG_CLOSE message
      * beforehand. 
@@ -90,14 +89,13 @@ public:
      * originates from final log message, then the @a logger is
      * already unregistered.
      *
-	 * @todo missing pre/post clauses. What happens if not already registered?
+	 * @pre @a logger != NULL
+	 * @pre @a logger is registered
+	 * @pre the call is not nested, i.e., orginates not from within
+	 * diagsnotic-land
+	 * @post the logger is unregistered (and can be registered again)
 	 *
      * @throw Logging_Config_Exception 
-     * @arg if @a logger is not registered, 
-     * @arg if @a logger equals NULL, 
-     * @arg if the call is nested, 
-     * @arg or if an internal problem occurs.
-     *
      */
     static void unregister_logger(Logger * const logger);
 
@@ -105,9 +103,19 @@ public:
      * @brief Enforces the initialization of the logging
      * framework. This call is a noop, once the logging framework is
      * initialized.
+	 *
+	 * @attention If init fails to set up its internal data
+	 * structures, it will report via @ref DIAGNOSTICS_PANIC_LOG and
+	 * then call ::std::abort.
+	 *
+	 * @attention Any call to @ef Logging_Config or @ref
+	 * Logging_Facility prior to the first call to init, causes an
+	 * implicit call to init.
+	 *
+	 * @pre the call is not nested, i.e., orginates not from within
+	 * diagsnotic-land
      *
-     * @throw Logging_Config_Exception @arg if an internal problem
-     * occurs, @arg or if the call is nested.
+     * @throw Logging_Config_Exception
      */
     static void init();
     // @}

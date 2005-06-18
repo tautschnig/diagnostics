@@ -16,6 +16,9 @@ M0-4 DONE take over improvements from syneight
        - DONE TEST_ASSERT does not require explicit naming of Test_Exception
        - DONE TEST_REALTION(a,==,b) and the like
 
+M0-5 add a accept all non-interactive mode to Stream_Test_Data_Adaptor
+       - adapt Stream_Test_System appropriately
+
 ---------------------------
 M1 get rid of old makefiles
 ---------------------------
@@ -130,3 +133,33 @@ M8-4 build a pipe-filter architecture for Log_Streams
               delivers only the stack to the event)
         - Memory Analysis, i.e., find those events,
               which causes a memory leak
+
+---------------------------
+M9 Advanced Diagnosis Tools
+---------------------------
+
+M9-1 Consider to assert future events. For example,
+     once a request has been taken, allow to assert
+     that in 3 seconds, a response will go out.
+     For example:
+
+     DIAGNOSTICS_AUDIT_INJECT(FUTURE_MONITOR(response_nr_what,3));
+
+     or:
+
+     DIAGNOSTICS_AUDIT_INJECT(LTL_MONITOR("F event(5)",3)); 
+ 
+     with response_nr_what=5
+
+M9-2 Consider a Diagnostics_Facility:
+
+     Diagnostics_Facility::register_constraint("event(4) -> F event(5)");
+
+     or a Constraint_Database:
+
+     constraint_database.register_constraint("event(4) -> F event(5)");
+	 ...
+	 Diagnostics_Facility::register_constraints(constraint_database);
+
+     the latter might allow the intelligent generation of monitors. 
+
