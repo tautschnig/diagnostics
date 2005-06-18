@@ -12,7 +12,7 @@
  * @brief [LEVEL:alpha] definition of the message and record types:
  * @ref diagnostics::Type_t
  *
- * $Id: type.hpp,v 1.13 2005/06/17 13:40:53 schallha Exp $
+ * $Id: type.hpp,v 1.14 2005/06/18 14:52:01 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -27,9 +27,12 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 /**
- * @brief The message types determine the meaning of a log message,
- * i.e., depending on the type of message, the name and what have
- * specific contents -- see @ref diagnostics::Logging_Facility::log.
+ * @brief The message types determine the meaning of a log message. It
+ * has no consequences on format of the fields of a @ref
+ * ::diagnostics::Record -- but it does determine (together with other
+ * parameters) whether is treated as an error-indication by the
+ * unittest framework (see @ref
+ * ::diagnostics::unittest::Test_Run_Result for details).
  */
 typedef enum {
     /**
