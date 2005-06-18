@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] The @ref diagnostics::Logging_Config facade
  *
- * $Id: logging_config.hpp,v 1.14 2005/06/18 19:38:42 schallha Exp $
+ * $Id: logging_config.hpp,v 1.15 2005/06/18 21:09:08 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -108,7 +108,7 @@ public:
 	 * structures, it will report via @ref DIAGNOSTICS_PANIC_LOG and
 	 * then call ::std::abort.
 	 *
-	 * @attention Any call to @ef Logging_Config or @ref
+	 * @attention Any call to @ref Logging_Config or @ref
 	 * Logging_Facility prior to the first call to init, causes an
 	 * implicit call to init.
 	 *
