@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Stream_Logger
  *
- * $Id: stream_logger.t.cpp,v 1.10 2005/06/18 12:28:36 schallha Exp $
+ * $Id: stream_logger.t.cpp,v 1.11 2005/06/18 13:59:46 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -24,7 +24,7 @@
 #include <diagnostics/frame/logging_config_exception.hpp>
 
 // test support
-#include "library/source/util/to_string.hpp"
+#include <diagnostics/util/to_string.hpp>
 
 #include <sstream>
 #include <fstream>

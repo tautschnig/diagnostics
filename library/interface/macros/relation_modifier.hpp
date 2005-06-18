@@ -1,0 +1,46 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
+/**
+ * @file diagnostics/marcos/relation_modifier.hpp
+ *
+ * $Id: relation_modifier.hpp,v 1.1 2005/06/18 13:59:45 schallha Exp $
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: init] @ref DIAGNOSTICS_RELATION is used to wrap a
+ * comparision A OP B such that the conctents A and B are logged if
+ * the comparision fails.
+ *
+ * @test diagnostics/interface/macros/relation_modifier.t.cpp
+ */
+
+#ifndef DIAGNOSTICS__MACROS__RELATION_MODIFIER_HPP
+#define DIAGNOSTICS__MACROS__RELATION_MODIFIER_HPP
+
+#include <diagnostics/util/to_string.hpp>
+
+
+/**
+ * @brief This macro is used to adapta ASSERT and CHECK macros such
+ * that they assert or a relation. If the relation is satisfied, the
+ * arguments to the comparision are converted to strings and included
+ * into the exception what and the log message.
+ *
+ * for example: DIAGNOSTICS_RELATION(DIAGNOSTICS_AUDIT_ASSERT1,Test_Exception,min,<=,max);
+ *
+ * This macros is usually wrapped into other macros for the sake of succinctness.
+ */ 
+#define DIAGNOSTICS_RELATION(MACRO,NAME,OP1,REL,OP2) \
+     MACRO(NAME,\
+          ((OP1) REL (OP2)), \
+          "(" #OP1 ")" #REL "(" #OP2 ") EVALUATES TO (" \
+           + ::diagnostics::internal::to_string((OP1),")",#REL,"(",(OP2),")"))
+
+
+#endif

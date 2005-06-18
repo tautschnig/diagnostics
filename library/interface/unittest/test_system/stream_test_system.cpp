@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Stream_Test_System Class
  *
- * $Id: stream_test_system.cpp,v 1.5 2005/06/17 12:33:44 schallha Exp $
+ * $Id: stream_test_system.cpp,v 1.6 2005/06/18 13:59:44 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -32,7 +32,7 @@
 
 #include <diagnostics/unittest/test_exception.hpp>
 
-#include "library/source/util/from_string.hpp"
+#include <diagnostics/util/from_string.hpp>
 
 #include <iostream>
 #include <fstream>

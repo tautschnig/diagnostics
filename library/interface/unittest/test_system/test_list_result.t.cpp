@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Test_List_Result
  *
- * $Id: test_list_result.t.cpp,v 1.9 2005/06/18 12:28:34 schallha Exp $
+ * $Id: test_list_result.t.cpp,v 1.10 2005/06/18 13:59:44 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -20,7 +20,7 @@
 #include <diagnostics/unittest/test_system/test_list_result.hpp>
 
 // used components
-#include "library/source/util/to_string.hpp"
+#include <diagnostics/util/to_string.hpp>
 
 #define TEST_COMPONENT_NAME Test_List_Result
 #define TEST_COMPONENT_NAMESPACE diagnostics::unittest

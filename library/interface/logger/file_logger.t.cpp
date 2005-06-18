@@ -10,7 +10,7 @@
  * @file "library/interface/logger/file_logger.t.cpp"
  * @brief [LEVEL: alpha] testing @ref diagnostics::File_Logger
  *
- * $Id: file_logger.t.cpp,v 1.12 2005/06/18 12:28:36 schallha Exp $
+ * $Id: file_logger.t.cpp,v 1.13 2005/06/18 13:59:46 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -23,7 +23,7 @@
 #include <diagnostics/frame/logging_config_exception.hpp>
 
 // test support
-#include "library/source/util/to_string.hpp"
+#include <diagnostics/util/to_string.hpp>
 
 #include <sstream>
 

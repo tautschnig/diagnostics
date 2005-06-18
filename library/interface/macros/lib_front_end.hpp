@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/marcos/front_end.hpp
  *
- * $Id: lib_front_end.hpp,v 1.15 2005/06/18 12:28:35 schallha Exp $
+ * $Id: lib_front_end.hpp,v 1.16 2005/06/18 13:59:45 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -26,6 +26,7 @@
 #include <diagnostics/macros/block_annotation.hpp>
 #include <diagnostics/macros/invariance_annotation.hpp>
 #include <diagnostics/macros/exceptionless_block_annotation.hpp>
+#include <diagnostics/macros/relation_modifier.hpp>
 
 #ifndef XXX_DEBUG__LEVEL__
 #  define XXX_DEBUG__LEVEL__ 2
@@ -456,5 +457,22 @@
 #endif
 
 #define XXX_METHOD_GUARD(STR_WHAT) XXX_AUDIT_METHOD_GUARD(STR_WHAT); XXX_AUDIT_CLASS_INVARIANCE_GUARD 
+
+
+#define XXX_AUDIT_ASSERT_RELATION(NAME,OP1,REL,OP2) \
+       DIAGNOSTICS_RELATION(XXX_AUDIT_ASSERT1,NAME,OP1,REL,OP2)
+#define XXX_AUDIT_CHECK_RELATION(NAME,OP1,REL,OP2) \
+       DIAGNOSTICS_RELATION(XXX_AUDIT_CHECK1,NAME,OP1,REL,OP2)
+
+#define XXX_DEBUG_ASSERT_RELATION(NAME,OP1,REL,OP2) \
+       DIAGNOSTICS_RELATION(XXX_DEBUG_ASSERT1,NAME,OP1,REL,OP2)
+#define XXX_DEBUG_CHECK_RELATION(NAME,OP1,REL,OP2) \
+       DIAGNOSTICS_RELATION(XXX_DEBUG_CHECK1,NAME,OP1,REL,OP2)
+
+#define XXX_PROD_ASSERT_RELATION(NAME,OP1,REL,OP2) \
+       DIAGNOSTICS_RELATION(XXX_PROD_ASSERT1,NAME,OP1,REL,OP2)
+#define XXX_PROD_CHECK_RELATION(NAME,OP1,REL,OP2) \
+       DIAGNOSTICS_RELATION(XXX_PROD_CHECK1,NAME,OP1,REL,OP2)
+
 
 #endif

@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::unittest::Test_Logger Class
  *
- * $Id: test_logger.cpp,v 1.13 2005/06/18 12:28:34 schallha Exp $
+ * $Id: test_logger.cpp,v 1.14 2005/06/18 13:59:44 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -27,7 +27,7 @@
 #include <diagnostics/frame/logging_facility.hpp>
 
 
-#include "library/source/util/to_string.hpp"
+#include <diagnostics/util/to_string.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;

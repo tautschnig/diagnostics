@@ -1,0 +1,87 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
+#ifndef DIAGNOSTICS__LIBRARY__UTIL__TO_STRING_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__LIBRARY__UTIL__TO_STRING_HPP__INCLUDE_GUARD
+
+#include <diagnostics/frame/namespace.hpp>
+
+// used in the implementation by value
+#include <sstream>
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+INTERNAL_NAMESPACE_BEGIN;
+
+template<typename T> 
+::std::string to_string(T const & t)
+{
+    ::std::ostringstream os;
+    os << t;
+    return os.str();
+}
+
+template<typename T0,typename T1> 
+::std::string to_string(T0 const & t0,
+						T1 const & t1)
+{
+    ::std::ostringstream os;
+    os << t0 << t1;
+    return os.str();
+}
+
+template<typename T0,typename T1,typename T2> 
+::std::string to_string(T0 const & t0,
+						T1 const & t1,
+						T2 const & t2)
+{
+    ::std::ostringstream os;
+    os << t0 << t1 << t2;
+    return os.str();
+}
+
+template<typename T0,typename T1,typename T2,typename T3> 
+::std::string to_string(T0 const & t0,
+						T1 const & t1,
+						T2 const & t2,
+						T3 const & t3)
+{
+    ::std::ostringstream os;
+    os << t0 << t1 << t2 << t3;
+    return os.str();
+}
+
+template<typename T0,typename T1,typename T2,typename T3, typename T4> 
+::std::string to_string(T0 const & t0,
+						T1 const & t1,
+						T2 const & t2,
+						T3 const & t3,
+						T4 const & t4)
+{
+    ::std::ostringstream os;
+    os << t0 << t1 << t2 << t3 << t4;
+    return os.str();
+}
+
+template<typename T0,typename T1,typename T2,typename T3, typename T4,typename T5> 
+::std::string to_string(T0 const & t0,
+						T1 const & t1,
+						T2 const & t2,
+						T3 const & t3,
+						T4 const & t4,
+						T5 const & t5)
+{
+    ::std::ostringstream os;
+    os << t0 << t1 << t2 << t3 << t4 << t5;
+    return os.str();
+}
+
+
+INTERNAL_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+
+#endif

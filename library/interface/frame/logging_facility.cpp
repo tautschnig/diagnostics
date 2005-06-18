@@ -9,7 +9,7 @@
 /**
  * @file "library/interface/frame/logging_facility.cpp"
  *
- * $Id: logging_facility.cpp,v 1.6 2005/06/10 13:39:57 schallha Exp $
+ * $Id: logging_facility.cpp,v 1.7 2005/06/18 13:59:47 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -21,7 +21,7 @@
 #include "library/source/frame/logging_implementation.hpp"
 #include "library/source/frame/logging_mutex.hpp"
 
-#include "library/source/util/to_string.hpp"
+#include <diagnostics/util/to_string.hpp>
 
 #include <iostream>
 

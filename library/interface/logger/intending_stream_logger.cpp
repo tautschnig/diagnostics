@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] Implementation of the @ref diagnostics::Intending_Stream_Logger class
  *
- * $Id: intending_stream_logger.cpp,v 1.4 2005/06/10 13:39:57 schallha Exp $
+ * $Id: intending_stream_logger.cpp,v 1.5 2005/06/18 13:59:46 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -25,7 +25,7 @@
 
 #include <diagnostics/frame/logging_config_exception.hpp>
 
-#include "library/source/util/to_string.hpp"
+#include <diagnostics/util/to_string.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 

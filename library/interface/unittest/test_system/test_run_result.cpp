@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::unittest::Test_Run_Result class
  *
- * $Id: test_run_result.cpp,v 1.11 2005/06/18 12:28:34 schallha Exp $
+ * $Id: test_run_result.cpp,v 1.12 2005/06/18 13:59:44 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -21,7 +21,7 @@
 
 #include <diagnostics/unittest/test_exception.hpp>
 
-#include "library/source/util/to_string.hpp"
+#include <diagnostics/util/to_string.hpp>
 
 #include <iomanip>
 

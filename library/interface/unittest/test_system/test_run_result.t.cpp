@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Test_Run_Result
  *
- * $Id: test_run_result.t.cpp,v 1.14 2005/06/18 12:28:33 schallha Exp $
+ * $Id: test_run_result.t.cpp,v 1.15 2005/06/18 13:59:44 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -21,7 +21,7 @@
 
 // used components
 #include <diagnostics/unittest/test_system/test_run_result.hpp>
-#include "library/source/util/to_string.hpp"
+#include <diagnostics/util/to_string.hpp>
 
 // test support
 #include "library/source/util/record_vectors.ts.hpp"

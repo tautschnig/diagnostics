@@ -14,7 +14,7 @@
 #include <diagnostics/unittest/test_suite.hpp>
 #include "library/source/util/dummy_test_case.ts.hpp"
 
-#include "library/source/util/to_string.hpp"
+#include <diagnostics/util/to_string.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;

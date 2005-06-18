@@ -10,7 +10,7 @@
  * @file library/interface/macros/assert_annotation.t.cpp
  * @brief [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_ASSERT
  *
- * $Id: assert_annotation.t.cpp,v 1.8 2005/06/18 12:28:36 schallha Exp $
+ * $Id: assert_annotation.t.cpp,v 1.9 2005/06/18 13:59:46 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -45,7 +45,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 #define AC_NOOP ((void)0)
 
 void use_assert_throw(bool const succeed,
-		      ::std::string const what)
+					  ::std::string const what)
 {
     Dummy_Logger * logger=new Dummy_Logger; 
     Dummy_Logger::Records_t & records(logger->records()); 
@@ -53,39 +53,39 @@ void use_assert_throw(bool const succeed,
 
     Logging_Config::register_logger(logger);
     if(succeed) {
-	TEST_EXCEPTIONLESS_BLOCK_ENTER;
-	TEST_NO_IMPLICIT_LOGGING_ENTER;
-	DIAGNOSTICS_BASE_ASSERT(LEVEL_PROD,Test_Exception,0,what,succeed,AC_THROW(Test_Exception,what));
-	DIAGNOSTICS_BASE_ASSERT(LEVEL_DEBUG,Test_Exception,1,what,succeed,AC_THROW(Test_Exception,what));
-	DIAGNOSTICS_BASE_ASSERT(LEVEL_AUDIT,Test_Exception,2,what,succeed,AC_THROW(Test_Exception,what));
-	DIAGNOSTICS_BASE_ASSERT(LEVEL_TEST,Test_Exception,3,what,succeed,AC_THROW(Test_Exception,what));
-	TEST_NO_IMPLICIT_LOGGING_EXIT;
-	TEST_EXCEPTIONLESS_BLOCK_EXIT;
+		TEST_EXCEPTIONLESS_BLOCK_ENTER;
+		TEST_NO_IMPLICIT_LOGGING_ENTER;
+		DIAGNOSTICS_BASE_ASSERT(LEVEL_PROD,Test_Exception,0,what,succeed,AC_THROW(Test_Exception,what));
+		DIAGNOSTICS_BASE_ASSERT(LEVEL_DEBUG,Test_Exception,1,what,succeed,AC_THROW(Test_Exception,what));
+		DIAGNOSTICS_BASE_ASSERT(LEVEL_AUDIT,Test_Exception,2,what,succeed,AC_THROW(Test_Exception,what));
+		DIAGNOSTICS_BASE_ASSERT(LEVEL_TEST,Test_Exception,3,what,succeed,AC_THROW(Test_Exception,what));
+		TEST_NO_IMPLICIT_LOGGING_EXIT;
+		TEST_EXCEPTIONLESS_BLOCK_EXIT;
     }
     else {
-	TEST_THROWING_BLOCK_ENTER;
-	TEST_NO_IMPLICIT_LOGGING_ENTER;
-	DIAGNOSTICS_BASE_ASSERT(LEVEL_PROD,Test_Exception,0,what,succeed,AC_THROW(Test_Exception,what));
-	TEST_NO_IMPLICIT_LOGGING_EXIT;
-	TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
+		TEST_THROWING_BLOCK_ENTER;
+		TEST_NO_IMPLICIT_LOGGING_ENTER;
+		DIAGNOSTICS_BASE_ASSERT(LEVEL_PROD,Test_Exception,0,what,succeed,AC_THROW(Test_Exception,what));
+		TEST_NO_IMPLICIT_LOGGING_EXIT;
+		TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
 
-	TEST_THROWING_BLOCK_ENTER;
-	TEST_NO_IMPLICIT_LOGGING_ENTER;
-	DIAGNOSTICS_BASE_ASSERT(LEVEL_DEBUG,Test_Exception,1,what,succeed,AC_THROW(Test_Exception,what));
-	TEST_NO_IMPLICIT_LOGGING_EXIT;
-	TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
+		TEST_THROWING_BLOCK_ENTER;
+		TEST_NO_IMPLICIT_LOGGING_ENTER;
+		DIAGNOSTICS_BASE_ASSERT(LEVEL_DEBUG,Test_Exception,1,what,succeed,AC_THROW(Test_Exception,what));
+		TEST_NO_IMPLICIT_LOGGING_EXIT;
+		TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
 
-	TEST_THROWING_BLOCK_ENTER;
-	TEST_NO_IMPLICIT_LOGGING_ENTER;
-	DIAGNOSTICS_BASE_ASSERT(LEVEL_AUDIT,Test_Exception,2,what,succeed,AC_THROW(Test_Exception,what));
-	TEST_NO_IMPLICIT_LOGGING_EXIT;
-	TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
+		TEST_THROWING_BLOCK_ENTER;
+		TEST_NO_IMPLICIT_LOGGING_ENTER;
+		DIAGNOSTICS_BASE_ASSERT(LEVEL_AUDIT,Test_Exception,2,what,succeed,AC_THROW(Test_Exception,what));
+		TEST_NO_IMPLICIT_LOGGING_EXIT;
+		TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
 
-	TEST_THROWING_BLOCK_ENTER;
-	TEST_NO_IMPLICIT_LOGGING_ENTER;
-	DIAGNOSTICS_BASE_ASSERT(LEVEL_TEST,Test_Exception,3,what,succeed,AC_THROW(Test_Exception,what));
-	TEST_NO_IMPLICIT_LOGGING_EXIT;
-	TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
+		TEST_THROWING_BLOCK_ENTER;
+		TEST_NO_IMPLICIT_LOGGING_ENTER;
+		DIAGNOSTICS_BASE_ASSERT(LEVEL_TEST,Test_Exception,3,what,succeed,AC_THROW(Test_Exception,what));
+		TEST_NO_IMPLICIT_LOGGING_EXIT;
+		TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
     }
     Logging_Config::unregister_logger(logger);
     
@@ -94,14 +94,14 @@ void use_assert_throw(bool const succeed,
     TEST_ASSERT(current->type()==TYPE_LOG_OPEN);
     ++current;
     if(!succeed) {
-	TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_FAILED_ASSERTION,0,what);
-	++current;
-	TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_FAILED_ASSERTION,1,what);
-	++current;
-	TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_FAILED_ASSERTION,2,what);
-	++current;
-	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_FAILED_ASSERTION,3,what);
-	++current;
+		TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_FAILED_ASSERTION,0,what);
+		++current;
+		TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_FAILED_ASSERTION,1,what);
+		++current;
+		TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_FAILED_ASSERTION,2,what);
+		++current;
+		TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_FAILED_ASSERTION,3,what);
+		++current;
     }
     TEST_ASSERT(current->type()==TYPE_LOG_CLOSE);
     TEST_ASSERT(current+1==records.end()); 
@@ -111,7 +111,7 @@ void use_assert_throw(bool const succeed,
 
 
 void use_assert_nothrow(bool const succeed,
-			::std::string const what)
+						::std::string const what)
 {
     Dummy_Logger * logger=new Dummy_Logger; 
     Dummy_Logger::Records_t & records(logger->records()); 
@@ -133,14 +133,14 @@ void use_assert_nothrow(bool const succeed,
     TEST_ASSERT(current->type()==TYPE_LOG_OPEN);
     ++current;
     if(!succeed) {
-	TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_FAILED_ASSERTION,0,what);
-	++current;
-	TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_FAILED_ASSERTION,1,what);
-	++current;
-	TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_FAILED_ASSERTION,2,what);
-	++current;
-	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_FAILED_ASSERTION,3,what);
-	++current;
+		TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_FAILED_ASSERTION,0,what);
+		++current;
+		TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_FAILED_ASSERTION,1,what);
+		++current;
+		TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_FAILED_ASSERTION,2,what);
+		++current;
+		TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_FAILED_ASSERTION,3,what);
+		++current;
     }
     TEST_ASSERT(current->type()==TYPE_LOG_CLOSE);
     TEST_ASSERT(current+1==records.end()); 

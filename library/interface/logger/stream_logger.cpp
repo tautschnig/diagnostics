@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] Implementation of the @ref diagnostics::Stream_Logger class
  *
- * $Id: stream_logger.cpp,v 1.8 2005/06/10 13:39:57 schallha Exp $
+ * $Id: stream_logger.cpp,v 1.9 2005/06/18 13:59:46 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -25,7 +25,7 @@
 
 #include <diagnostics/frame/logging_config_exception.hpp>
 
-#include "library/source/util/to_string.hpp"
+#include <diagnostics/util/to_string.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 

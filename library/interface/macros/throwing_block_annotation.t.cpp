@@ -12,7 +12,7 @@
  * DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT
  *
- * $Id: throwing_block_annotation.t.cpp,v 1.11 2005/06/18 12:28:35 schallha Exp $
+ * $Id: throwing_block_annotation.t.cpp,v 1.12 2005/06/18 13:59:45 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -27,7 +27,7 @@
 
 // used component
 #include <diagnostics/frame/logging_config.hpp>
-#include "library/source/util/to_string.hpp"
+#include <diagnostics/util/to_string.hpp>
 
 // test support
 #include "library/source/util/dummy_logger.ts.hpp"

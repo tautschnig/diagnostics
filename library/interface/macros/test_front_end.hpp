@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/marcos/test_front_end.hpp
  *
- * $Id: test_front_end.hpp,v 1.18 2005/06/18 12:28:35 schallha Exp $
+ * $Id: test_front_end.hpp,v 1.19 2005/06/18 13:59:45 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -24,6 +24,7 @@
 #include <diagnostics/macros/invariance_annotation.hpp>
 #include <diagnostics/macros/throwing_block_annotation.hpp>
 #include <diagnostics/macros/exceptionless_block_annotation.hpp>
+#include <diagnostics/macros/relation_modifier.hpp>
 
 #include <diagnostics/unittest/test_exception.hpp>
 
@@ -211,5 +212,11 @@
                                                TEST_BASE_EXCEPTION_STR_WHAT)
 
 
+
+
+#define TEST_ASSERT_RELATION(OP1,REL,OP2) \
+       DIAGNOSTICS_RELATION(TEST_ASSERT1,::diagnostics::unittest::Test_Exception,OP1,REL,OP2)
+#define TEST_CHECK_RELATION(OP1,REL,OP2) \
+       DIAGNOSTICS_RELATION(TEST_ASSERT1,::diagnostics::unittest::Test_Exception,OP1,REL,OP2)
 
 #endif

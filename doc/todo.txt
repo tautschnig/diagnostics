@@ -12,9 +12,9 @@ M0-2 support boost as portability layer
 M0-3 DONE change TYPE_UNEXPECTED_EXCEPTION to an level-independent error
        (hits test_logger and test_run_result)
 
-M0-4 take over improvements from syneight
+M0-4 DONE take over improvements from syneight
        - DONE TEST_ASSERT does not require explicit naming of Test_Exception
-       - TEST_REALTION(a,==,b) and the like
+       - DONE TEST_REALTION(a,==,b) and the like
 
 ---------------------------
 M1 get rid of old makefiles

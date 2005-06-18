@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Record
  *
- * $Id: record.t.cpp,v 1.12 2005/06/18 12:28:37 schallha Exp $
+ * $Id: record.t.cpp,v 1.13 2005/06/18 13:59:47 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -20,7 +20,7 @@
 #include <diagnostics/frame/record.hpp>
 
 // used components
-#include "library/source/util/to_string.hpp"
+#include <diagnostics/util/to_string.hpp>
 
 // test support
 #include "library/source/util/system_calls_enabled_str.ts.hpp"
