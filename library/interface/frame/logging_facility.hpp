@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] The @ref diagnostics::Logging_Facility facade
  *
- * $Id: logging_facility.hpp,v 1.16 2005/06/10 13:39:57 schallha Exp $
+ * $Id: logging_facility.hpp,v 1.17 2005/06/18 14:55:19 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -89,7 +89,8 @@ public:
      *
      * @attention The first call @ref Logging_Facility::log or to one
      * of methods of @ref Logging_Config might cause a call to abort,
-     * if the initialization of the logging framework fails.
+     * if the initialization of the logging framework fails. To
+     * enforce initialization, call @ref Logging_Config::init.
      */
     static void log(Level_t const level,
 		    Type_t const type,
