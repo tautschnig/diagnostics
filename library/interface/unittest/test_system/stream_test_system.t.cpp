@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Interactive_Test_Data_Adaptor
  *
- * $Id: stream_test_system.t.cpp,v 1.1 2005/06/18 19:38:40 schallha Exp $
+ * $Id: stream_test_system.t.cpp,v 1.2 2005/06/18 21:00:14 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -42,15 +42,14 @@ void incorrect_construction(Test_Data & test_data)
 	{
 		::std::istringstream in;
 		::std::ostringstream out;
-		::std::ostringstream log;
 		argv[0]="NAME";
 		Stream_Test_System(LEVEL_PROD,
 						   1,
 						   argv,
 						   "test/scratch/blub.dat",
+						   "test/scratch/result_log_file",
 						   in,
-						   out,
-						   log);
+						   out);
 	}
 
 	
@@ -58,51 +57,62 @@ void incorrect_construction(Test_Data & test_data)
 	TEST_THROWING_BLOCK_ENTER;
 	::std::istringstream in;
 	::std::ostringstream out;
-	::std::ostringstream log;
 	argv[0]="NAME";
 	Stream_Test_System(LEVEL_TEST, // <-
 					   1,
 					   argv,
 					   "test/scratch/blub.dat",
+					   "test/scratch/result_log_file",
 					   in,
-					   out,
-					   log);
+					   out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
 	TEST_THROWING_BLOCK_ENTER;
 	::std::istringstream in;
 	::std::ostringstream out;
-	::std::ostringstream log;
 	argv[0]="NAME";
 	Stream_Test_System(LEVEL_SYSTEM, // <-
 					   1,
 					   argv,
 					   "test/scratch/blub.dat",
+					   "test/scratch/result_log_file",
 					   in,
-					   out,
-					   log);
+					   out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
 	// invalid test_data file name ///////////////////////////////////
 	TEST_THROWING_BLOCK_ENTER;
 	::std::istringstream in;
 	::std::ostringstream out;
-	::std::ostringstream log;
 	argv[0]="NAME";
 	Stream_Test_System(LEVEL_AUDIT,
 					   1,
 					   argv,
 					   "A_DIRECTORY_THAT_DOES_NOT_EXIST/AND_A_FILE_YOU_CANNOT_OPEN", // <-
+					   "test/scratch/result_log_file",
 					   in,
-					   out,
-					   log);
+					   out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+
+	// invalid result_log_file file name ///////////////////////////////////
+	TEST_THROWING_BLOCK_ENTER;
+	::std::istringstream in;
+	::std::ostringstream out;
+	argv[0]="NAME";
+	Stream_Test_System(LEVEL_AUDIT,
+					   1,
+					   argv,
+					   "test/scratch/blub.dat",
+					   "A_DIRECTORY_THAT_DOES_NOT_EXIST/AND_A_FILE_YOU_CANNOT_OPEN", // <-
+					   in,
+					   out);
+	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
+
 	
 	// a working one
 	{
 		::std::istringstream in;
 		::std::ostringstream out;
-		::std::ostringstream log;
 		argv[0]="NAME";
 		argv[1]="run";
 		argv[2]="/*";
@@ -111,9 +121,9 @@ void incorrect_construction(Test_Data & test_data)
 						   4,
 						   argv,
 						   "test/scratch/blub.dat",
+						   "test/scratch/result_log_file",
 						   in,
-						   out,
-						   log);
+						   out);
 	}
 	
 	// wronge number of arguments /////////////////////////////////////////
@@ -121,7 +131,6 @@ void incorrect_construction(Test_Data & test_data)
 	TEST_THROWING_BLOCK_ENTER;
 	::std::istringstream in;
 	::std::ostringstream out;
-	::std::ostringstream log;
 	argv[0]="NAME";
 	argv[1]="run";
 	argv[2]="/*";
@@ -130,15 +139,14 @@ void incorrect_construction(Test_Data & test_data)
 					   2, // <-
 					   argv,
 					   "test/scratch/blub.dat",
+					   "test/scratch/result_log_file",
 					   in,
-					   out,
-					   log);
+					   out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
 	TEST_THROWING_BLOCK_ENTER;
 	::std::istringstream in;
 	::std::ostringstream out;
-	::std::ostringstream log;
 	argv[0]="NAME";
 	argv[1]="run";
 	argv[2]="/*";
@@ -147,9 +155,9 @@ void incorrect_construction(Test_Data & test_data)
 					   3, // <-
 					   argv,
 					   "test/scratch/blub.dat",
+					   "test/scratch/result_log_file",
 					   in,
-					   out,
-					   log);
+					   out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
 	// unknown argument /////////////////////////////////////////////////////
@@ -157,7 +165,6 @@ void incorrect_construction(Test_Data & test_data)
 	TEST_THROWING_BLOCK_ENTER;
 	::std::istringstream in;
 	::std::ostringstream out;
-	::std::ostringstream log;
 	argv[0]="NAME";
 	argv[1]="run1"; // <-
 	argv[2]="/*";
@@ -166,15 +173,14 @@ void incorrect_construction(Test_Data & test_data)
 					   4,
 					   argv,
 					   "test/scratch/blub.dat",
+					   "test/scratch/result_log_file",
 					   in,
-					   out,
-					   log);
+					   out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
 	TEST_THROWING_BLOCK_ENTER;
 	::std::istringstream in;
 	::std::ostringstream out;
-	::std::ostringstream log;
 	argv[0]="NAME";
 	argv[1]="bla"; // <-
 	argv[2]="/*";
@@ -183,9 +189,9 @@ void incorrect_construction(Test_Data & test_data)
 					   4,
 					   argv,
 					   "test/scratch/blub.dat",
+					   "test/scratch/result_log_file",
 					   in,
-					   out,
-					   log);
+					   out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
 	
@@ -194,7 +200,6 @@ void incorrect_construction(Test_Data & test_data)
 	TEST_THROWING_BLOCK_ENTER;
 	::std::istringstream in;
 	::std::ostringstream out;
-	::std::ostringstream log;
 	argv[0]="NAME";
 	argv[1]="run"; 
 	argv[2]="----"; // <-
@@ -203,9 +208,9 @@ void incorrect_construction(Test_Data & test_data)
 					   4,
 					   argv,
 					   "test/scratch/blub.dat",
+					   "test/scratch/result_log_file",
 					   in,
-					   out,
-					   log);
+					   out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
 	// invalid level for the command 
@@ -213,18 +218,17 @@ void incorrect_construction(Test_Data & test_data)
 	TEST_THROWING_BLOCK_ENTER;
 	::std::istringstream in;
 	::std::ostringstream out;
-	::std::ostringstream log;
 	argv[0]="NAME";
 	argv[1]="run"; 
 	argv[2]="/*";
-	argv[3]="10"; // <-
+ 	argv[3]="10"; // <-
 	Stream_Test_System(LEVEL_AUDIT,
 					   4,
 					   argv,
 					   "test/scratch/blub.dat",
+					   "test/scratch/result_log_file",
 					   in,
-					   out,
-					   log);
+					   out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 	
 }

@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Stream_Test_System Class
  *
- * $Id: stream_test_system.cpp,v 1.7 2005/06/18 19:38:40 schallha Exp $
+ * $Id: stream_test_system.cpp,v 1.8 2005/06/18 21:00:14 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -53,9 +53,9 @@ public:
 									  int const argc,
 									  char const * const * argv,
 									  ::std::string const & default_test_data_file_name,
+									  ::std::string const & default_result_log_file_name,
 									  ::std::istream & in,
-									  ::std::ostream & out,
-									  ::std::ostream & log);
+									  ::std::ostream & out);
     
     
     ~Stream_Test_System_Implementation();
@@ -81,17 +81,19 @@ private:
 
 	::std::istream & m_in;
 	::std::ostream & m_out;
-	::std::ostream & m_log;
 
     Level_t m_build_level;
 	int const m_argc;
 	char const * const * const m_argv;
 	::std::string m_test_data_file_name;
-
+	::std::string m_result_log_file_name;
+	
     Test_Suite m_test_suite;
 
     File_Test_Data_Source m_test_data_source;
     Stream_Test_Data_Adaptor m_interactive_test_data;
+
+	::std::ofstream m_log;
 };
 
 Stream_Test_System_Implementation::
@@ -99,16 +101,16 @@ Stream_Test_System_Implementation(Level_t const build_level,
 								  int const argc,
 								  char const * const * argv,
 								  ::std::string const & default_test_data_file_name,
+								  ::std::string const & default_result_log_file_name,
 								  ::std::istream & in,
-								  ::std::ostream & out,
-								  ::std::ostream & log)
+								  ::std::ostream & out)
     : m_in(in),
 	  m_out(out),
-	  m_log(log),
 	  m_build_level(build_level),
 	  m_argc(argc),
 	  m_argv(argv),
 	  m_test_data_file_name(default_test_data_file_name),
+	  m_result_log_file_name(default_result_log_file_name),
 	  m_test_suite(""),
 	  m_interactive_test_data(m_in,m_out)
 {
@@ -139,6 +141,12 @@ Stream_Test_System_Implementation(Level_t const build_level,
 		else throw Test_System_Exception(::std::string("unkown command: '")+m_argv[1]+"'");
 		
 	}
+
+	// opening the result log /////////////////////////////////////////////////////////////
+	m_log.open(default_result_log_file_name.c_str(),::std::ios::app);
+	if(!m_log.good()) 
+		throw Test_System_Exception(::std::string("Could not open ") + m_result_log_file_name);
+	
 
 
 	// loading test_data //////////////////////////////////////////////
@@ -346,7 +354,8 @@ void Stream_Test_System_Implementation::run()
 
 void Stream_Test_System_Implementation::interactive_run()
 {
-    m_out << "Test Data is taken from: " << m_test_data_file_name 
+    m_out << "Test Data is taken from: " << m_test_data_file_name  
+		  << "\nResult Log is writen to: " << m_result_log_file_name  
 		  << ::std::endl;
 
     for(;;) try {
@@ -394,16 +403,16 @@ Stream_Test_System::Stream_Test_System(Level_t const build_level,
 									   int const argc,
 									   char const * const * argv,
 									   ::std::string const & default_test_data_file_name,
+									   ::std::string const & default_result_log_file_name,
 									   ::std::istream & in,
-									   ::std::ostream & out,
-									   ::std::ostream & log)
+									   ::std::ostream & out)
     : m_impl(new Stream_Test_System_Implementation(build_level,
 												   argc,
 												   argv,
 												   default_test_data_file_name,
+												   default_result_log_file_name,
 												   in,
-												   out,
-												   log))
+												   out))
 {
 }
 

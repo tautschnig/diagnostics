@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Logging_Config
  *
- * $Id: logging_config.t.cpp,v 1.14 2005/06/18 19:38:42 schallha Exp $
+ * $Id: logging_config.t.cpp,v 1.15 2005/06/18 21:00:15 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -182,15 +182,11 @@ DIAGNOSTICS_NAMESPACE_END;
 int main(int argc,char ** argv) 
 try 
    { 
-	   ::ofstream log_stream("test/result.log", ::std::ios::app);
-		if(!log_stream.good()) 
-			throw ::diagnostics::unittest::Test_System_Exception
-				("Could not open " "test/result.log");
-
 	   ::diagnostics::unittest::Stream_Test_System 
 			 test_system(static_cast< ::diagnostics::Level_t>(DEBUG__LEVEL__), 
-						 argc,argv,"test/test.dat", ::std::cin, ::std::cout,
-						 log_stream);
+						 argc,argv,"test/test.dat", 
+						 "test/result.log",
+						 ::std::cin, ::std::cout);
 	   test_system.add(::diagnostics::unittest::build_test_suite()); 
 	   test_system.run(); 
 	   return 0; 

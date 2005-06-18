@@ -10,7 +10,7 @@
  * @file diagnostics/unittest/stream_test_system.hpp
  * @brief [LEVEL: alpha] Stream_Test_System Class
  *
- * $Id: stream_test_system.hpp,v 1.3 2005/06/18 19:38:40 schallha Exp $
+ * $Id: stream_test_system.hpp,v 1.4 2005/06/18 21:00:14 schallha Exp $
  * 
  * @author Christian Schallhart
  *
@@ -78,16 +78,23 @@ public:
      * for a default test database (@a default_test_data_file_name),
      * the current @a build_level, a number of arguments in terms of a
      * @a argc, @a argv pair, and three streams for user-interaction:
-     * @a in for user input, @a out to prompt the user, and @a log for
-     * permanent logging.
+     * @a in for user input and @a out to prompt the user. In addition
+     * a log file with name (@a default_test_data_file_name) is opened
+     * for permanent logging.
      *
 	 * @pre @a build_level < @ref LEVEL_TEST
-	 * @pre @a default_test_data_file_name is a test data file in proper format, 
-	 * or does not exist but can be created
 	 * @pre @a argc / @a argv contain either nothing, or a
 	 * run-command, or a list-command: "run 'mask' 'level'" or 
 	 * "list 'mask' 'level'" with mask_adheres_convention('mask') and 
 	 * 0<='level'<=LEVEL_TES=3.
+	 * @pre TEST_DATA_FILE_NAME is a test data file in proper format, 
+	 * or does not exist but can be created
+	 * @pre RESULT_LOG_FILE_NAME can be opened for appending
+	 *
+	 * @note current TEST_DATA_FILE_NAME = @a default_test_data_file_name
+	 *       and RESULT_LOG_FILE_NAME = @a default_result_log_file_name
+	 *       but it is planed to make them subject to @a argc / @a argv 
+	 *       options.
      *
      * @throw Test_System_Exception
      */
@@ -95,9 +102,9 @@ public:
 					   int const argc,
 					   char const * const * argv,
 					   ::std::string const & default_test_data_file_name,
+					   ::std::string const & default_result_log_file_name,
 					   ::std::istream & in,
-					   ::std::ostream & out,
-					   ::std::ostream & log);
+					   ::std::ostream & out);
     
     /**
      * @brief Save the current test data into @a default_test_data_file_name.
@@ -133,6 +140,10 @@ public:
 	 * interaction. In non interactive mode, the Test_Data is never
 	 * modified (typically causing the corresponding @ref Test_Case to
 	 * fail).
+	 *
+	 * @note Future enhancements of run: An non-interactive mode, that
+	 * allows every change to test_data. Changing the logfile and the
+	 * file with the test_data. Silent exeuction -- only log-output.
 	 * 
      * @throw never
      */
