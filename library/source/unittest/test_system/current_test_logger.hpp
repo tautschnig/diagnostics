@@ -28,41 +28,143 @@ class Run_Test_Suite_Traversal;
 INTERNAL_NAMESPACE_BEGIN;
 
 /**
- * @brief this is for internal test purposes -- to switch testing on
- * and off to test testing.
+ * @brief this is for internal test purposes -- to switch on/off the
+ * test logger.
+ *
+ * @attention To use this library, it is not necessary to understand
+ * this. You only need this if you intend to use diagnostics to test
+ * diagnostics.
+ *
+ * @attention This class is only allowd to be used by @ref
+ * Test_Run_Result and @ref No_Implicit_Test_Logging_Guard. If you use
+ * this, make sure you really need it. The user interface is @ref
+ * TEST_NO_IMPLICIT_LOGGING_ENTER and @ref
+ * TEST_NO_IMPLICIT_LOGGING_EXIT.
+ *
+ * More precisely, when testing the testing facilities, it is
+ * sometimes necessary to remove the @ref Test_Logger from the @ref
+ * Record stream, since the occuring records are test-relevant -- but
+ * their occurence is PART OF CURRENT TESTING and does NOT DEAL WITH
+ * THE TESTCASE at hand. 
+ *
+ * Therefore, we need a possibilty to remove the logger temporarily
+ * from the stream; the records occuring in the meantime are not
+ * included in the final assessment of the testcase (since they are
+ * not logged by the correpsonding @ref Test_Logger).
+ *
+ * To make things worse, if we test a @ref Run_Test_Suite_Traversal
+ * (directly or indirectly) with this framework, the following situation arises:
+ *
+ * Run_Test_Suite_Traversal.traverse()  
+ *    Testing Code
+ *       Tested Code
+ *        Run_Test_Suite_Traversal.traverse()
+ *          Testing Code (for testing the testing)
+ *             Tested Code (for testing the testing)
+ *
+ * In this case, both calls to @ref Run_Test_Suite_Traversal::traverse
+ * will install their own @ref Test_Logger.
+ *
+ * But we would like to remove the first, while the second one stays
+ * in place to be tested.
+ * 
+ * Therefore, Current_Test_Logger contains a stack of @ref
+ * Test_Logger. The calls to @ref unregister_logger and @ref
+ * register_logger disable/enable the last installed logger.
+ *
+ * The occuring calling sequence to resolve the above example:
+ * Run_Test_Suite_Traversal.traverse()  
+ *    Run_Test_Suite_Traversal calls push_logger(logger1)
+ *    Testing Code
+ *       unregister_logger()
+ *       Tested Code
+ *        Run_Test_Suite_Traversal.traverse()
+ *          Run_Test_Suite_Traversal calls push_logger(logger2)
+ *          Testing Code (for testing the testing)
+ *             Tested Code (for testing the testing)
+ *          Run_Test_Suite_Traversal calls pop_logger()
+ *       register_logger()
+ *    Run_Test_Suite_Traversal calls pop_logger()
+ *
+ * @note long distance friend ship (to @ref Run_Test_Suite_Traversal)
+ * is used, since this should not be part of the interface, the common
+ * user relies on.
  */
 struct Current_Test_Logger
 {
+	/**
+     * @brief switches on the current top-level @ref Test_Logger. If
+     * the current top-level @ref Test_Logger is already switched on,
+     * this is a noop.
+	 *
+	 * @post the last pushed @ref Test_Logger is active
+	 *
+	 * @throw never
+     */ 
     static void unregister_logger();
+
+	/**
+     * @brief switches off the current top-level @ref Test_Logger. If
+     * the current top-level @ref Test_Logger is already switched off,
+     * this is a noop.
+	 *
+	 * @post the last pushed @ref Test_Logger is passive
+	 *
+	 * @throw never
+     */
     static void register_logger();
 
 private:
     friend class ::diagnostics::unittest::Run_Test_Suite_Traversal;
     /** 
-     * @brief only @ref Run_Test_Suite_Traversal is allowed to set the
-     * currently used @ref Test_Logger -- but NOT to READ it.
+     * @brief Set the current top-level @ref Test_Logger and activates
+     * it.
+	 *
+	 * throw @never
      */
-    static void set_logger(Logger * const logger);
+    static void push_logger(Logger * const logger);
+
+	/**
+     * @brief Deactivates the current top-level @ref Test_Logger and
+     * removes it from the stack.
+	 *
+	 * @pre for each call to pop, there must be a call to push beforehand.
+	 *
+	 * @attention: not meeting the precondition means undefined behavior.
+	 *
+	 * throw never
+     */ 
+    static void pop_logger();
 };
 
 
+/**
+ * @class No_Implicit_Test_Logging_Guard
+ *
+ * @brief A guard for calling @ref
+ * Current_Test_Logger::unregister_logger and later @ref
+ * Current_Test_Logger::register_logger.
+ *
+ * @nosubgrouping
+ */
 struct No_Implicit_Test_Logging_Guard
 {
-    No_Implicit_Test_Logging_Guard()
+    inline No_Implicit_Test_Logging_Guard()
     {
-	Current_Test_Logger::unregister_logger();
+		Current_Test_Logger::unregister_logger();
     }
     
-    ~No_Implicit_Test_Logging_Guard()
+    inline ~No_Implicit_Test_Logging_Guard()
     {
-	Current_Test_Logger::register_logger();
+		Current_Test_Logger::register_logger();
     }
 };
 
 /**
- * @brief A block with no implicit test logging. The test logger is
- * removed from the @ref diagnostics::Logging_Config. Use with extreme care. Only
- * provided internally, to test some test facilities.
+ * @brief A block with no implicit test logging. The current top-level
+ * @ref Test_Logger is removed from the @ref
+ * ::diagnostics::Logging_Config during the block.  Use with extreme
+ * care. Only provided internally, to test some test facilities.
  */
 #define TEST_NO_IMPLICIT_LOGGING_ENTER { ::diagnostics::unittest::internal::No_Implicit_Test_Logging_Guard guard; {
 #define TEST_NO_IMPLICIT_LOGGING_EXIT  }}

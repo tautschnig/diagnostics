@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Suite class
  *
- * $Id: test_suite.hpp,v 1.12 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_suite.hpp,v 1.13 2005/06/19 13:10:22 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -107,7 +107,7 @@ public:
      * DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR or a @ref
      * DIAGNOSTICS_UNITTEST_TEST_DATA_NAME_SEPARATOR
      */
-    Test_Suite(::std::string const & name);
+    explicit Test_Suite(::std::string const & name);
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////

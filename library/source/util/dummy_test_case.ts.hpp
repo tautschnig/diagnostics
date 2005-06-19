@@ -29,6 +29,14 @@ public:
 		    bool const testable_at_audit);
 
     virtual void run(::diagnostics::unittest::Test_Data & test_data) const;
+
+	inline int run_count() 
+	{
+		return m_run_count;
+	}
+
+private:
+	mutable int m_run_count;
 };
 
 class Stupid_Test_Case :

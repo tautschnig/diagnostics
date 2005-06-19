@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Stream_Test_System Class
  *
- * $Id: stream_test_system.cpp,v 1.8 2005/06/18 21:00:14 schallha Exp $
+ * $Id: stream_test_system.cpp,v 1.9 2005/06/19 13:10:22 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -207,8 +207,10 @@ void Stream_Test_System_Implementation::p_run(::std::string const & mask,
 	{
 		::std::ostringstream buffer;
 		buffer << "\n********************************************************************************\n" 
-			   << "Started RUN with mask " << mask << " and level " << level_to_string(level) << '\n'
-			   << "--------------------------------------------------------------------------------\n";
+			   << "Started RUN with mask " << mask 
+			   << "\n            and level " << level_to_string(level) 
+			   << "\n     with build Level " << level_to_string(m_build_level) 
+			   << "\n--------------------------------------------------------------------------------\n";
 		m_out << buffer.str();
 		m_log << buffer.str();
 	}
@@ -261,7 +263,9 @@ void Stream_Test_System_Implementation::p_run(::std::string const & mask,
 	{
 		::std::ostringstream buffer;
 		buffer << "--------------------------------------------------------------------------------\n"
-			   << "Finished RUN with mask " << mask << " and level " << level_to_string(level)
+			   << "Finished RUN with mask " << mask 
+			   << "\n             and level " << level_to_string(level) 
+			   << "\n      with build Level " << level_to_string(m_build_level) 
 			   << "\nSUCCESS       " << p_fraction_to_string(success,total)
 			   << "\nFAILURES      " << p_fraction_to_string(failed,total) 
 			   << "\nINVALIDATIONS " << p_fraction_to_string(invalid,total)
@@ -299,7 +303,7 @@ void Stream_Test_System_Implementation::p_list(::std::string const & mask,
 
 		buffer << "\n********************************************************************************\n" 
 			   << "Started LIST with mask " << mask << " and level " << level_to_string(level) 
-			   << "\n--------------------------------------------------------------------------------\n";
+			   << "\n--------------------------------------------------------------------------------";
 		
 		m_out << buffer.str() << ::std::endl;
 		m_log << buffer.str() << ::std::endl;
@@ -356,6 +360,7 @@ void Stream_Test_System_Implementation::interactive_run()
 {
     m_out << "Test Data is taken from: " << m_test_data_file_name  
 		  << "\nResult Log is writen to: " << m_result_log_file_name  
+		  << "\nBuild Level            : " << level_to_string(m_build_level)
 		  << ::std::endl;
 
     for(;;) try {
@@ -364,6 +369,8 @@ void Stream_Test_System_Implementation::interactive_run()
 		int level;
 		m_out << "> ";
 		m_in >> command;
+		if(m_in.eof())
+			break;
 	
 		if(command=="interactive") {
 			bool value;

@@ -12,7 +12,7 @@
  * @brief [LEVEL: pre-alpha] Implementation @ref
  * diagnostics::unittest::Run_Test_Suite_Traversal class
  *
- * $Id: run_test_suite_traversal.cpp,v 1.20 2005/06/18 19:38:40 schallha Exp $
+ * $Id: run_test_suite_traversal.cpp,v 1.21 2005/06/19 13:10:22 schallha Exp $
  * 
  * @author Christian Schallhart
  *
@@ -105,8 +105,8 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
     Test_Logger internal_logger(m_build_level,target_level,m_results);
     Test_Logger_Wrapper logger;
     logger.attach(&internal_logger);
-    internal::Current_Test_Logger::set_logger(&logger);
-    Logging_Config::register_logger(&logger);
+    internal::Current_Test_Logger::push_logger(&logger);
+    //Logging_Config::register_logger(&logger); -- moved into push_logger
 	
     DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"case=\""+test_case_path+"\"");
     try {
@@ -114,8 +114,8 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
     }
     catch(Test_System_Exception & e){
 		DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_EXIT,0,"case=\""+test_case_path+"\"");
-		Logging_Config::unregister_logger(&logger);
-		internal::Current_Test_Logger::set_logger(NULL);
+		// Logging_Config::unregister_logger(&logger); -- moved into pop_logger
+		internal::Current_Test_Logger::pop_logger();
 		throw; // ok, that's our problem -- handled at a higher level
     }
     catch(Exception & e) {
@@ -143,8 +143,8 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
 							 "at the end of CASE=\"" + test_case_path+"\"");
     }
     DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_EXIT,0,test_case_path);
-    Logging_Config::unregister_logger(&logger);
-    internal::Current_Test_Logger::set_logger(NULL);
+    // Logging_Config::unregister_logger(&logger); -- moved into pop_logger
+    internal::Current_Test_Logger::pop_logger();
 }
 
 

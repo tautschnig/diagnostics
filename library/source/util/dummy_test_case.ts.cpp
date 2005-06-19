@@ -14,23 +14,26 @@ UNITTEST_NAMESPACE_BEGIN;
 TEST_NAMESPACE_BEGIN;
 
 Dummy_Test_Case::Dummy_Test_Case(::std::string const & name,
-				 int const timeout,
-				 bool const is_rerunable,
-				 bool const testable_at_prod,
-				 bool const testable_at_debug,
-				 bool const testable_at_audit) 
+								 int const timeout,
+								 bool const is_rerunable,
+								 bool const testable_at_prod,
+								 bool const testable_at_debug,
+								 bool const testable_at_audit) 
     : Super(name,
-	    timeout,
-	    is_rerunable,
-	    testable_at_prod,
-	    testable_at_debug,
-	    testable_at_audit)
+			timeout,
+			is_rerunable,
+			testable_at_prod,
+			testable_at_debug,
+			testable_at_audit),
+	  m_run_count(0)
+
 {
 }
 
 
 void Dummy_Test_Case::run(::diagnostics::unittest::Test_Data & test_data) const 
 {
+	++m_run_count;
 }
 
 

@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Interactive_Test_Data_Adaptor
  *
- * $Id: stream_test_system.t.cpp,v 1.2 2005/06/18 21:00:14 schallha Exp $
+ * $Id: stream_test_system.t.cpp,v 1.3 2005/06/19 13:10:21 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -19,6 +19,10 @@
 #include <diagnostics/unittest.hpp>
 
 #include <diagnostics/unittest/test_system/stream_test_system.hpp>
+
+#include "library/source/util/dummy_test_case.ts.hpp"
+#include "library/source/unittest/test_system/current_test_logger.hpp"
+#include "library/source/util/blind_test_run_result.ts.hpp"
 
 #include <sstream>
 
@@ -43,13 +47,13 @@ void incorrect_construction(Test_Data & test_data)
 		::std::istringstream in;
 		::std::ostringstream out;
 		argv[0]="NAME";
-		Stream_Test_System(LEVEL_PROD,
-						   1,
-						   argv,
-						   "test/scratch/blub.dat",
-						   "test/scratch/result_log_file",
-						   in,
-						   out);
+		Stream_Test_System s(LEVEL_PROD,
+							 1,
+							 argv,
+							 "test/scratch/blub.dat",
+							 "test/scratch/result_log_file",
+							 in,
+							 out);
 	}
 
 	
@@ -58,26 +62,26 @@ void incorrect_construction(Test_Data & test_data)
 	::std::istringstream in;
 	::std::ostringstream out;
 	argv[0]="NAME";
-	Stream_Test_System(LEVEL_TEST, // <-
-					   1,
-					   argv,
-					   "test/scratch/blub.dat",
-					   "test/scratch/result_log_file",
-					   in,
-					   out);
+	Stream_Test_System s(LEVEL_TEST, // <-
+						 1,
+						 argv,
+						 "test/scratch/blub.dat",
+						 "test/scratch/result_log_file",
+						 in,
+						 out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
 	TEST_THROWING_BLOCK_ENTER;
 	::std::istringstream in;
 	::std::ostringstream out;
 	argv[0]="NAME";
-	Stream_Test_System(LEVEL_SYSTEM, // <-
-					   1,
-					   argv,
-					   "test/scratch/blub.dat",
-					   "test/scratch/result_log_file",
-					   in,
-					   out);
+	Stream_Test_System s(LEVEL_SYSTEM, // <-
+						 1,
+						 argv,
+						 "test/scratch/blub.dat",
+						 "test/scratch/result_log_file",
+						 in,
+						 out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
 	// invalid test_data file name ///////////////////////////////////
@@ -85,13 +89,13 @@ void incorrect_construction(Test_Data & test_data)
 	::std::istringstream in;
 	::std::ostringstream out;
 	argv[0]="NAME";
-	Stream_Test_System(LEVEL_AUDIT,
-					   1,
-					   argv,
-					   "A_DIRECTORY_THAT_DOES_NOT_EXIST/AND_A_FILE_YOU_CANNOT_OPEN", // <-
-					   "test/scratch/result_log_file",
-					   in,
-					   out);
+	Stream_Test_System s(LEVEL_AUDIT,
+						 1,
+						 argv,
+						 "A_DIRECTORY_THAT_DOES_NOT_EXIST/AND_A_FILE_YOU_CANNOT_OPEN", // <-
+						 "test/scratch/result_log_file",
+						 in,
+						 out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
 	// invalid result_log_file file name ///////////////////////////////////
@@ -99,13 +103,13 @@ void incorrect_construction(Test_Data & test_data)
 	::std::istringstream in;
 	::std::ostringstream out;
 	argv[0]="NAME";
-	Stream_Test_System(LEVEL_AUDIT,
-					   1,
-					   argv,
-					   "test/scratch/blub.dat",
-					   "A_DIRECTORY_THAT_DOES_NOT_EXIST/AND_A_FILE_YOU_CANNOT_OPEN", // <-
-					   in,
-					   out);
+	Stream_Test_System s(LEVEL_AUDIT,
+						 1,
+						 argv,
+						 "test/scratch/blub.dat",
+						 "A_DIRECTORY_THAT_DOES_NOT_EXIST/AND_A_FILE_YOU_CANNOT_OPEN", // <-
+						 in,
+						 out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
 	
@@ -117,13 +121,13 @@ void incorrect_construction(Test_Data & test_data)
 		argv[1]="run";
 		argv[2]="/*";
 		argv[3]="2";
-		Stream_Test_System(LEVEL_AUDIT,
-						   4,
-						   argv,
-						   "test/scratch/blub.dat",
-						   "test/scratch/result_log_file",
-						   in,
-						   out);
+		Stream_Test_System s(LEVEL_AUDIT,
+							 4,
+							 argv,
+							 "test/scratch/blub.dat",
+							 "test/scratch/result_log_file",
+							 in,
+							 out);
 	}
 	
 	// wronge number of arguments /////////////////////////////////////////
@@ -135,13 +139,13 @@ void incorrect_construction(Test_Data & test_data)
 	argv[1]="run";
 	argv[2]="/*";
 	argv[3]="2";
-	Stream_Test_System(LEVEL_AUDIT,
-					   2, // <-
-					   argv,
-					   "test/scratch/blub.dat",
-					   "test/scratch/result_log_file",
-					   in,
-					   out);
+	Stream_Test_System s(LEVEL_AUDIT,
+						 2, // <-
+						 argv,
+						 "test/scratch/blub.dat",
+						 "test/scratch/result_log_file",
+						 in,
+						 out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
 	TEST_THROWING_BLOCK_ENTER;
@@ -151,13 +155,13 @@ void incorrect_construction(Test_Data & test_data)
 	argv[1]="run";
 	argv[2]="/*";
 	argv[3]="2";
-	Stream_Test_System(LEVEL_AUDIT,
-					   3, // <-
-					   argv,
-					   "test/scratch/blub.dat",
-					   "test/scratch/result_log_file",
-					   in,
-					   out);
+	Stream_Test_System s(LEVEL_AUDIT,
+						 3, // <-
+						 argv,
+						 "test/scratch/blub.dat",
+						 "test/scratch/result_log_file",
+						 in,
+						 out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
 	// unknown argument /////////////////////////////////////////////////////
@@ -169,13 +173,13 @@ void incorrect_construction(Test_Data & test_data)
 	argv[1]="run1"; // <-
 	argv[2]="/*";
 	argv[3]="2";
-	Stream_Test_System(LEVEL_AUDIT,
-					   4,
-					   argv,
-					   "test/scratch/blub.dat",
-					   "test/scratch/result_log_file",
-					   in,
-					   out);
+	Stream_Test_System s(LEVEL_AUDIT,
+						 4,
+						 argv,
+						 "test/scratch/blub.dat",
+						 "test/scratch/result_log_file",
+						 in,
+						 out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
 	TEST_THROWING_BLOCK_ENTER;
@@ -185,13 +189,13 @@ void incorrect_construction(Test_Data & test_data)
 	argv[1]="bla"; // <-
 	argv[2]="/*";
 	argv[3]="2";
-	Stream_Test_System(LEVEL_AUDIT,
-					   4,
-					   argv,
-					   "test/scratch/blub.dat",
-					   "test/scratch/result_log_file",
-					   in,
-					   out);
+	Stream_Test_System s(LEVEL_AUDIT,
+						 4,
+						 argv,
+						 "test/scratch/blub.dat",
+						 "test/scratch/result_log_file",
+						 in,
+						 out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
 	
@@ -204,13 +208,13 @@ void incorrect_construction(Test_Data & test_data)
 	argv[1]="run"; 
 	argv[2]="----"; // <-
 	argv[3]="2";
-	Stream_Test_System(LEVEL_AUDIT,
-					   4,
-					   argv,
-					   "test/scratch/blub.dat",
-					   "test/scratch/result_log_file",
-					   in,
-					   out);
+	Stream_Test_System s(LEVEL_AUDIT,
+						 4,
+						 argv,
+						 "test/scratch/blub.dat",
+						 "test/scratch/result_log_file",
+						 in,
+						 out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 
 	// invalid level for the command 
@@ -222,15 +226,219 @@ void incorrect_construction(Test_Data & test_data)
 	argv[1]="run"; 
 	argv[2]="/*";
  	argv[3]="10"; // <-
-	Stream_Test_System(LEVEL_AUDIT,
-					   4,
-					   argv,
-					   "test/scratch/blub.dat",
-					   "test/scratch/result_log_file",
-					   in,
-					   out);
+	Stream_Test_System s(LEVEL_AUDIT,
+						 4,
+						 argv,
+						 "test/scratch/blub.dat",
+						 "test/scratch/result_log_file",
+						 in,
+						 out);
 	TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
 	
+}
+
+
+
+
+
+void call_by_commandline(Test_Data & test_data, 
+						 ::std::string const & arg1,
+						 ::std::string const & arg2,
+						 ::std::string const & arg3,
+						 int const calls1,
+						 int const calls2)
+{
+	using ::diagnostics::unittest::testing::blind_test_run_result;
+
+	char const * argv[5];
+
+	::std::istringstream in;
+	::std::ostringstream out;
+		
+	argv[0]="NAME";
+	argv[1]=arg1.c_str();
+	argv[2]=arg2.c_str();
+	argv[3]=arg3.c_str();
+		
+	::std::string const test_data_key(arg1+" "+arg2+" "+arg3);
+
+	Stream_Test_System s(LEVEL_DEBUG,  // test case 2 has target level DEBUG
+						 4,
+						 argv,
+						 "test/scratch/blub.dat",
+						 "test/scratch/result_log_file",
+						 in,
+						 out);
+		
+	Dummy_Test_Case * const tc1(new Dummy_Test_Case("test_case_1",3,true,true,true,true));
+	Dummy_Test_Case * const tc2(new Dummy_Test_Case("test_case_2",3,true,false,true,true));
+	s.add(tc1);
+	s.add(tc2);
+
+	// one run
+	TEST_NO_IMPLICIT_LOGGING_ENTER;
+	s.run();
+	TEST_NO_IMPLICIT_LOGGING_EXIT;
+	TEST_ASSERT_RELATION(tc1->run_count(),==,calls1);
+	TEST_ASSERT_RELATION(tc2->run_count(),==,calls2);
+	TEST_ASSERT(test_data.compare(test_data_key, blind_test_run_result(out.str())));
+
+	// a second run
+	TEST_NO_IMPLICIT_LOGGING_ENTER;
+	s.run();
+	TEST_NO_IMPLICIT_LOGGING_EXIT;
+	TEST_ASSERT_RELATION(tc1->run_count(),==,calls1*2);
+	TEST_ASSERT_RELATION(tc2->run_count(),==,calls1*2);
+	TEST_ASSERT(test_data.compare(test_data_key+" repeated", blind_test_run_result(out.str())));
+}
+
+
+/**
+ * @brief [PROD] Testing the run() method when controlled by argc/argv
+ */ 
+void calling_by_commandline(Test_Data & test_data)
+{
+	// note -- invalid arguments are already handled by 
+	// incorrect_construction
+	call_by_commandline(test_data,"run","/*","3",1,1);
+	call_by_commandline(test_data,"run","/*","1",1,1);
+	call_by_commandline(test_data,"list","/*","3",0,0);
+	call_by_commandline(test_data,"list","/*","2",0,0);
+	call_by_commandline(test_data,"list","/*","1",0,0);
+	call_by_commandline(test_data,"list","/*","0",0,0);
+
+	call_by_commandline(test_data,"list","/test_case_1","3",0,0);
+	call_by_commandline(test_data,"list","/test_case_1","2",0,0);
+	call_by_commandline(test_data,"list","/test_case_1","1",0,0);
+	call_by_commandline(test_data,"list","/test_case_1","0",0,0);
+
+	call_by_commandline(test_data,"list","/test_case_2","3",0,0);
+	call_by_commandline(test_data,"list","/test_case_2","2",0,0);
+	call_by_commandline(test_data,"list","/test_case_2","1",0,0);
+	call_by_commandline(test_data,"list","/test_case_2","0",0,0);
+
+	call_by_commandline(test_data,"list","/noop","3",0,0);
+}
+
+
+/**
+ * @brief [PROD] Testing the run() method when interactively
+ */
+void calling_by_interactively(Test_Data & test_data)
+{
+	using ::diagnostics::unittest::testing::blind_test_run_result;
+	
+	char const * argv[1];
+	argv[0]="NAME";
+	{
+		Dummy_Test_Case * const tc1(new Dummy_Test_Case("test_case_1",3,true,true,true,true));
+		Dummy_Test_Case * const tc2(new Dummy_Test_Case("test_case_2",3,true,false,true,true));
+		::std::istringstream in("list /* 3\n"
+								"run /* 3\n"
+								"interactive 0\n"
+								"interactive 1\n"
+								"run /test_case_1 0\n"
+								"run /test_case_2 0\n"
+								"run /* 0\n");
+		::std::ostringstream out;
+		Stream_Test_System s(LEVEL_DEBUG,1,argv,"test/scratch/blub.dat","test/scratch/result_log_file",in,out);
+		s.add(tc1);
+		s.add(tc2);
+		
+		TEST_NO_IMPLICIT_LOGGING_ENTER;
+		s.run();
+		TEST_NO_IMPLICIT_LOGGING_EXIT;
+		
+		TEST_ASSERT_RELATION(tc1->run_count(),==,1+1+1);
+		TEST_ASSERT_RELATION(tc2->run_count(),==,1+0+0);
+		TEST_ASSERT(test_data.compare("interactive1", blind_test_run_result(out.str())));
+	}
+
+
+	{
+		Dummy_Test_Case * const tc1(new Dummy_Test_Case("test_case_1",3,true,true,true,true));
+		Dummy_Test_Case * const tc2(new Dummy_Test_Case("test_case_2",3,true,false,true,true));
+		::std::istringstream in("list /* 3\n"
+								"quit\n"
+								"run /* 3\n");
+		::std::ostringstream out;
+		Stream_Test_System s(LEVEL_DEBUG,1,argv,"test/scratch/blub.dat","test/scratch/result_log_file",in,out);
+		s.add(tc1);
+		s.add(tc2);
+		
+		TEST_NO_IMPLICIT_LOGGING_ENTER;
+		s.run();
+		TEST_NO_IMPLICIT_LOGGING_EXIT;
+		
+		TEST_ASSERT_RELATION(tc1->run_count(),==,0);
+		TEST_ASSERT_RELATION(tc2->run_count(),==,0);
+		TEST_ASSERT(test_data.compare("interactive2", blind_test_run_result(out.str())));
+	}
+
+
+	{   
+		Dummy_Test_Case * const tc1(new Dummy_Test_Case("test_case_1",3,true,true,true,true));
+		Dummy_Test_Case * const tc2(new Dummy_Test_Case("test_case_2",3,true,false,true,true));
+		::std::istringstream in("list /* 3\n"
+								"thiscommanddoesnotexist\n"
+								"run /* 3\n");
+		::std::ostringstream out;
+		Stream_Test_System s(LEVEL_DEBUG,1,argv,"test/scratch/blub.dat","test/scratch/result_log_file",in,out);
+		s.add(tc1);
+		s.add(tc2);
+		
+		TEST_NO_IMPLICIT_LOGGING_ENTER;
+		s.run();
+		TEST_NO_IMPLICIT_LOGGING_EXIT;
+		
+		TEST_ASSERT_RELATION(tc1->run_count(),==,1);
+		TEST_ASSERT_RELATION(tc2->run_count(),==,1);
+		TEST_ASSERT(test_data.compare("interactive3", blind_test_run_result(out.str())));
+	}
+	
+
+	{   
+		Dummy_Test_Case * const tc1(new Dummy_Test_Case("test_case_1",3,true,true,true,true));
+		Dummy_Test_Case * const tc2(new Dummy_Test_Case("test_case_2",3,true,false,true,true));
+		::std::istringstream in("list /* 3\n"
+								"run /* 33\n"
+								"run /* 3\n");
+		::std::ostringstream out;
+		Stream_Test_System s(LEVEL_DEBUG,1,argv,"test/scratch/blub.dat","test/scratch/result_log_file",in,out);
+		s.add(tc1);
+		s.add(tc2);
+		
+		TEST_NO_IMPLICIT_LOGGING_ENTER;
+		s.run();
+		TEST_NO_IMPLICIT_LOGGING_EXIT;
+		
+		TEST_ASSERT_RELATION(tc1->run_count(),==,1);
+		TEST_ASSERT_RELATION(tc2->run_count(),==,1);
+		TEST_ASSERT(test_data.compare("interactive4", blind_test_run_result(out.str())));
+	}
+
+
+
+	{   
+		Dummy_Test_Case * const tc1(new Dummy_Test_Case("test_case_1",3,true,true,true,true));
+		Dummy_Test_Case * const tc2(new Dummy_Test_Case("test_case_2",3,true,false,true,true));
+		::std::istringstream in("list /* 3\n"
+								"run /*h 3\n"
+								"run /* 3\n");
+		::std::ostringstream out;
+		Stream_Test_System s(LEVEL_DEBUG,1,argv,"test/scratch/blub.dat","test/scratch/result_log_file",in,out);
+		s.add(tc1);
+		s.add(tc2);
+		
+		TEST_NO_IMPLICIT_LOGGING_ENTER;
+		s.run();
+		TEST_NO_IMPLICIT_LOGGING_EXIT;
+		
+		TEST_ASSERT_RELATION(tc1->run_count(),==,1);
+		TEST_ASSERT_RELATION(tc2->run_count(),==,1);
+		TEST_ASSERT(test_data.compare("interactive5", blind_test_run_result(out.str())));
+	}	
+
 }
 
 
@@ -241,6 +449,8 @@ DIAGNOSTICS_NAMESPACE_END;
 
 TEST_SUITE_BEGIN;
 TEST_NORMAL_CASE(&incorrect_construction,LEVEL_PROD);
+TEST_NORMAL_CASE(&calling_by_commandline,LEVEL_PROD);
+TEST_NORMAL_CASE(&calling_by_interactively,LEVEL_PROD);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
