@@ -120,7 +120,7 @@ private:
      * @brief Set the current top-level @ref Test_Logger and activates
      * it.
 	 *
-	 * throw @never
+	 * @throw never
      */
     static void push_logger(Logger * const logger);
 
@@ -162,7 +162,7 @@ struct No_Implicit_Test_Logging_Guard
 
 /**
  * @brief A block with no implicit test logging. The current top-level
- * @ref Test_Logger is removed from the @ref
+ * @ref ::diagnostics::unittest::Test_Logger is removed from the @ref
  * ::diagnostics::Logging_Config during the block.  Use with extreme
  * care. Only provided internally, to test some test facilities.
  */
