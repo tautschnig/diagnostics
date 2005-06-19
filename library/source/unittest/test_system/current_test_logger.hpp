@@ -55,12 +55,12 @@ INTERNAL_NAMESPACE_BEGIN;
  * To make things worse, if we test a @ref Run_Test_Suite_Traversal
  * (directly or indirectly) with this framework, the following situation arises:
  *
- * Run_Test_Suite_Traversal.traverse()  
- *    Testing Code
- *       Tested Code
- *        Run_Test_Suite_Traversal.traverse()
- *          Testing Code (for testing the testing)
- *             Tested Code (for testing the testing)
+ * @arg Run_Test_Suite_Traversal.traverse()  
+ * @arg ... Testing Code
+ * @arg ... ... Tested Code
+ * @arg ... ... ... Run_Test_Suite_Traversal.traverse()
+ * @arg ... ... ... ... Testing Code (for testing the testing)
+ * @arg ... ... ... ... ... Tested Code (for testing the testing)
  *
  * In this case, both calls to @ref Run_Test_Suite_Traversal::traverse
  * will install their own @ref Test_Logger.
@@ -73,18 +73,19 @@ INTERNAL_NAMESPACE_BEGIN;
  * register_logger disable/enable the last installed logger.
  *
  * The occuring calling sequence to resolve the above example:
- * Run_Test_Suite_Traversal.traverse()  
- *    Run_Test_Suite_Traversal calls push_logger(logger1)
- *    Testing Code
- *       unregister_logger()
- *       Tested Code
- *        Run_Test_Suite_Traversal.traverse()
- *          Run_Test_Suite_Traversal calls push_logger(logger2)
- *          Testing Code (for testing the testing)
- *             Tested Code (for testing the testing)
- *          Run_Test_Suite_Traversal calls pop_logger()
- *       register_logger()
- *    Run_Test_Suite_Traversal calls pop_logger()
+
+ * @arg Run_Test_Suite_Traversal.traverse()  
+ * @arg ... Run_Test_Suite_Traversal calls push_logger(logger1)
+ * @arg ... Testing Code
+ * @arg ... ... unregister_logger()
+ * @arg ... ... Tested Code
+ * @arg ... ... ... Run_Test_Suite_Traversal.traverse()
+ * @arg ... ... ... ... Run_Test_Suite_Traversal calls push_logger(logger2)
+ * @arg ... ... ... ... Testing Code (for testing the testing)
+ * @arg ... ... ... ... ... Tested Code (for testing the testing)
+ * @arg ... ... ... ... Run_Test_Suite_Traversal calls pop_logger()
+ * @arg ... ... register_logger()
+ * @arg ... Run_Test_Suite_Traversal calls pop_logger()
  *
  * @note long distance friend ship (to @ref Run_Test_Suite_Traversal)
  * is used, since this should not be part of the interface, the common
