@@ -28,12 +28,12 @@ class Run_Test_Suite_Traversal;
 INTERNAL_NAMESPACE_BEGIN;
 
 /**
- * @brief this is for internal test purposes -- to switch on/off the
- * test logger.
+ * @brief This class is for internal test purposes -- to switch on/off
+ * the test logger.
  *
  * @attention To use this library, it is not necessary to understand
- * this. You only need this if you intend to use diagnostics to test
- * diagnostics.
+ * this clss. You only need this class if you intend to use
+ * diagnostics to test diagnostics.
  *
  * @attention This class is only allowd to be used by @ref
  * Test_Run_Result and @ref No_Implicit_Test_Logging_Guard. If you use
@@ -44,7 +44,7 @@ INTERNAL_NAMESPACE_BEGIN;
  * More precisely, when testing the testing facilities, it is
  * sometimes necessary to remove the @ref Test_Logger from the @ref
  * Record stream, since the occuring records are test-relevant -- but
- * their occurence is PART OF CURRENT TESTING and does NOT DEAL WITH
+ * their occurence is PART OF CURRENT TESTCASE and does NOT DESCRIBE 
  * THE TESTCASE at hand. 
  *
  * Therefore, we need a possibilty to remove the logger temporarily
