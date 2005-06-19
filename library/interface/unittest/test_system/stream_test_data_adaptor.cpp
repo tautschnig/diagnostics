@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] implementation of @ref
  * diagnostics::unittest::Stream_Test_Data_Adaptor class
  *
- * $Id: stream_test_data_adaptor.cpp,v 1.4 2005/06/18 19:38:40 schallha Exp $
+ * $Id: stream_test_data_adaptor.cpp,v 1.5 2005/06/19 21:31:39 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -32,26 +32,27 @@ Stream_Test_Data_Adaptor::Stream_Test_Data_Adaptor(::std::istream & input,
 												   ::std::ostream & output) 
 	: m_input(input),
 	  m_output(output),
-	  m_interactive(true)
+	  m_mode(MODE_INTERACTIVE)
 {
 }
 
-bool Stream_Test_Data_Adaptor::is_interactive() const
+Stream_Test_Data_Adaptor::Mode_t Stream_Test_Data_Adaptor::mode() const
 {
-	return m_interactive;
+	return m_mode;
 }
 
-void Stream_Test_Data_Adaptor::interactive(bool const val)
+void Stream_Test_Data_Adaptor::mode(Mode_t const mode)
 {
-	m_interactive=val;
+	m_mode=mode;
 }
 
 
 bool Stream_Test_Data_Adaptor::p_missing_test_data(::std::string const & id, 
 												   ::std::string & data) const
 {
-	if(!m_interactive) return false;
-	
+	if(m_mode==MODE_ACCEPT) return true;
+	if(m_mode==MODE_REJECT) return false;
+		
 	m_output << "MISSING ENTRY: ID='" << id << "'" << "proceed ?\n"
 			 << data
 			 << ::std::endl;
@@ -64,7 +65,8 @@ bool Stream_Test_Data_Adaptor::p_mismatching_test_data(::std::string const & id,
 													   ::std::string const & data,
 													   ::std::string & new_data) const
 {
-	if(!m_interactive) return false;
+	if(m_mode==MODE_ACCEPT) return true;
+	if(m_mode==MODE_REJECT) return false;
 
 	m_output << "MISSMATCHING ENTRY: ID='" << id << "'" << "proceed ?\n"
 			 << data

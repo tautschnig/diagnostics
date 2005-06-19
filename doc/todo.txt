@@ -16,7 +16,7 @@ M0-4 DONE take over improvements from syneight
        - DONE TEST_ASSERT does not require explicit naming of Test_Exception
        - DONE TEST_REALTION(a,==,b) and the like
 
-M0-5 add a accept all non-interactive mode to Stream_Test_Data_Adaptor
+M0-5 DONE add a accept all non-interactive mode to Stream_Test_Data_Adaptor
        - adapt Stream_Test_System appropriately
 
 ---------------------------

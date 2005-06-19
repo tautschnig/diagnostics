@@ -11,9 +11,11 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Interactive_Test_Data_Adaptor
  *
- * $Id: stream_test_system.t.cpp,v 1.3 2005/06/19 13:10:21 schallha Exp $
+ * $Id: stream_test_system.t.cpp,v 1.4 2005/06/19 21:31:39 schallha Exp $
  *
  * @author Christian Schallhart
+ *
+ * @todo more tests
  *
  */
 #include <diagnostics/unittest.hpp>
@@ -337,6 +339,7 @@ void calling_by_interactively(Test_Data & test_data)
 								"run /* 3\n"
 								"interactive 0\n"
 								"interactive 1\n"
+								"interactive 2\n"
 								"run /test_case_1 0\n"
 								"run /test_case_2 0\n"
 								"run /* 0\n");

@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Stream_Test_System Class
  *
- * $Id: stream_test_system.cpp,v 1.9 2005/06/19 13:10:22 schallha Exp $
+ * $Id: stream_test_system.cpp,v 1.10 2005/06/19 21:31:39 schallha Exp $
  * 
  * @author Christian Schallhart
  */
@@ -348,7 +348,7 @@ void Stream_Test_System_Implementation::run()
     if(m_argc==1) 
 		interactive_run();
     else {
-		m_interactive_test_data.interactive(false);
+		m_interactive_test_data.mode(Stream_Test_Data_Adaptor::MODE_REJECT);
 		if(!::std::strcmp(m_argv[1],"list"))
 			p_list(m_argv[2],static_cast<Level_t>(from_string<int>(m_argv[3])));
 		else // if(!::std::strcmp(m_argv[1],"run"))
@@ -373,9 +373,9 @@ void Stream_Test_System_Implementation::interactive_run()
 			break;
 	
 		if(command=="interactive") {
-			bool value;
+			int value;
 			m_in >> value;
-			m_interactive_test_data.interactive(value);
+			m_interactive_test_data.mode(static_cast<Stream_Test_Data_Adaptor::Mode_t>(value));
 		}
 		else if(command=="run") {
 			m_in >> mask;
@@ -393,7 +393,7 @@ void Stream_Test_System_Implementation::interactive_run()
 			m_out << "Commands: " << ::std::endl 
 				  << "run <mask> <level>" << ::std::endl
 				  << "list <mask> <level>" << ::std::endl
-				  << "interactive <bool>" << ::std::endl
+				  << "interactive <mode>" << ::std::endl
 				  << "quit" << ::std::endl;
 		}
     }

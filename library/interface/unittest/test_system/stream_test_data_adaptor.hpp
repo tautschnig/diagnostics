@@ -13,7 +13,7 @@
  * @brief [LEVEL: alpha] @ref
  * diagnostics::unittest::Stream_Test_Data_Adaptor class
  *
- * $Id: stream_test_data_adaptor.hpp,v 1.3 2005/06/17 13:13:23 schallha Exp $
+ * $Id: stream_test_data_adaptor.hpp,v 1.4 2005/06/19 21:31:39 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -34,10 +34,9 @@ UNITTEST_NAMESPACE_BEGIN;
  *
  * @brief Adapts a @ref Test_Data_Source to a @ref Test_Data while
  * using stream-based user-interaction to optionally update the
- * testdata database in case of missing entries or mismachtes.
- *
- * The user-interaction can be switched on/off using the calls
- * is_interactive() and interactive(bool).
+ * testdata database in case of missing entries or mismachtes.  The
+ * user-interaction can be also switched off in order to silently
+ * accept or reject any missing or mismachting entiries.
  *
  * @test library/source/unittest/test_system/stream_test_data_adaptor.t.cpp
  *
@@ -99,21 +98,36 @@ public:
      * @{
      */
 public:
+	typedef enum {
+		/**
+		 * @brief prompts the user in case of mismatching or missing entries
+		 */ 
+		MODE_INTERACTIVE=0,
+		/**
+		 * @brief rejects all mismatching or mismatching entries silently
+		 */ 
+		MODE_REJECT=1,
+		/**
+		 * @brief accepts all mismatching or mismatching entries silently
+		 */ 
+		MODE_ACCEPT=2
+	} Mode_t;
+	
 	/**
-     * @brief returns true iff this is currently in interactive mode.
+     * @brief returns the current interaction mode
 	 *
 	 * throw never
      */ 
-	bool is_interactive() const;
+	Mode_t mode() const;
 
 	/**
-     * @brief allows to switch the interactive mode on/off
+     * @brief set the interaction mode
 	 *
-	 * post is_interactive()==@a val
+	 * post mode()==@a val
 	 *
 	 * throw never
      */
-	void interactive(bool const val);
+	void mode(Mode_t const val);
 	// @}
 
 	////////////////////////////////////////////////////////////////////////////////
@@ -123,8 +137,10 @@ public:
      */
 protected:
 	/**
-     * @brief if is_interactive()==false, it returns false. Otherwise,
-     * the user asked whether to accept @a id / @a data as new entry. 
+     * @brief If mode()==MODE_INTERACTIVE, the user is asked whether
+     * to accept @a id / @a data as new entry (@a data can be
+     * modified). Otherwise, it returns true/false if
+     * mode==MODE_ACCEPT/MODE_REJECT.
 	 *
 	 * @throw never
      */ 
@@ -132,9 +148,10 @@ protected:
 									 ::std::string & data) const;
 	
 	/**
-     * @brief if is_interactive()==false, it returns false. Otherwise,
-     * the user asked whether to accept @a new_data as new value for
-     * @a id instead of @a data. @a new_data can be modified too.
+     * @brief If mode()==MODE_INTERACTIVE, the user is asked whether
+     * to accept @a new_data as new value for @a id instead of @a
+     * data. @a new_data can be modified too. Otherwise, it returns
+     * true/false if mode==MODE_ACCEPT/MODE_REJECT.
 	 *
 	 * @throw never
      */
@@ -151,7 +168,7 @@ protected:
 private:
 	::std::istream & m_input;
 	::std::ostream & m_output;
-	bool m_interactive;
+	Mode_t m_mode;
 	// @}
 };
 
