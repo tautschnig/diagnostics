@@ -13,7 +13,7 @@
  * @brief [LEVEL: alpha] @ref
  * diagnostics::unittest::Stream_Test_Data_Adaptor class
  *
- * $Id: stream_test_data_adaptor.hpp,v 1.4 2005/06/19 21:31:39 schallha Exp $
+ * $Id: stream_test_data_adaptor.hpp,v 1.5 2005/06/19 21:39:22 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -75,7 +75,7 @@ public:
      * @brief @a input is used for user input, @a output is used for
      * reporting to the user.
 	 *
-	 * @post is_interactive()=true
+	 * @post @ref mode() == @ref MODE_INTERACTIVE
 	 *
      * @throw never
      */
@@ -98,6 +98,9 @@ public:
      * @{
      */
 public:
+	/**
+     * @brief The interation mode of Stream_Test_Data_Adaptor.
+     */ 
 	typedef enum {
 		/**
 		 * @brief prompts the user in case of mismatching or missing entries
@@ -137,10 +140,10 @@ public:
      */
 protected:
 	/**
-     * @brief If mode()==MODE_INTERACTIVE, the user is asked whether
-     * to accept @a id / @a data as new entry (@a data can be
-     * modified). Otherwise, it returns true/false if
-     * mode==MODE_ACCEPT/MODE_REJECT.
+     * @brief If @ref mode()== @ref MODE_INTERACTIVE, the user is
+     * asked whether to accept @a id / @a data as new entry (@a data
+     * can be modified). Otherwise, it returns true (false) if 
+     * @ref mode()==@ref MODE_ACCEPT (@ref MODE_REJECT).
 	 *
 	 * @throw never
      */ 
@@ -148,10 +151,11 @@ protected:
 									 ::std::string & data) const;
 	
 	/**
-     * @brief If mode()==MODE_INTERACTIVE, the user is asked whether
-     * to accept @a new_data as new value for @a id instead of @a
-     * data. @a new_data can be modified too. Otherwise, it returns
-     * true/false if mode==MODE_ACCEPT/MODE_REJECT.
+     * @brief If @ref mode()== @ref MODE_INTERACTIVE, the user is
+     * asked whether to accept @a new_data as new value for @a id
+     * instead of @a data. @a new_data can be modified too. Otherwise,
+     * it returns true (false) if @ref mode()== @ref MODE_ACCEPT 
+	 * (@ref MODE_REJECT).
 	 *
 	 * @throw never
      */
