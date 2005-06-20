@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Record
  *
- * $Id: record.t.cpp,v 1.13 2005/06/18 13:59:47 schallha Exp $
+ * $Id: record.t.cpp,v 1.14 2005/06/20 16:08:46 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -98,11 +98,11 @@ void stream_operator(Test_Data & test_data)
     using ::diagnostics::internal::to_string;
     RECORD_1;
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
     
     RECORD_2;
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r2)));
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r2)));
 }
 
 
@@ -114,31 +114,31 @@ void copy_cstr_and_assignment(Test_Data & test_data)
     using ::diagnostics::internal::to_string;
     RECORD_1;
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
     
     RECORD_2;
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r2)));
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r2)));
 
     // copy r1->r3
     Record r3(r1);
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r3)));
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r3)));
 
     // copy r2->r4
     Record r4(r2);
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r4)));    
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r4)));    
 
     // assign r2->r3
     r3=r2;
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r3)));
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r3)));
 
     // assign r1->r4
     r3=r2;
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r4)));
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r4)));
 }
 
 /**
