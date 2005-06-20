@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/frame/platform_config.hpp
  *
- * $Id: platform_config.hpp,v 1.2 2005/06/20 15:54:45 esdentem Exp $
+ * $Id: platform_config.hpp,v 1.3 2005/06/20 15:55:54 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -72,12 +72,12 @@ typedef long Sec_t;
 typedef long Usec_t;
 DIAGNOSTICS_NAMESPACE_END;
 
-#  else
+#  else // DIAGNOSTICS_HAVE_ACE == 1 
 #    define DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE 0
 #    error some portability library is necessary to support system calls!
 #  endif
 
-#else
+#else // DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1 
 #  define DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE 0
 #endif
 
