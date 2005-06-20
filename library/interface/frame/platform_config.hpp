@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/frame/platform_config.hpp
  *
- * $Id: platform_config.hpp,v 1.1 2005/06/17 22:03:17 schallha Exp $
+ * $Id: platform_config.hpp,v 1.2 2005/06/20 15:54:45 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -77,6 +77,8 @@ DIAGNOSTICS_NAMESPACE_END;
 #    error some portability library is necessary to support system calls!
 #  endif
 
+#else
+#  define DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE 0
 #endif
 
 
