@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Record
  *
- * $Id: record.t.cpp,v 1.15 2005/06/21 12:45:55 schallha Exp $
+ * $Id: record.t.cpp,v 1.16 2005/06/21 17:57:51 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -23,7 +23,7 @@
 #include <diagnostics/util/to_string.hpp>
 
 // test support
-#include "library/source/util/system_calls_enabled_str.ts.hpp"
+#include "library/source/util/compilation_mode.ts.hpp"
 
 #include "library/source/util/dummy_values_for_tid_pid.ts.hpp"
 
@@ -99,16 +99,14 @@ void assembly_cstr(Test_Data & test_data)
  */
 void stream_operator(Test_Data & test_data)
 {
-	char const * const tid_ptr(Dummy_Values_For_Tid::is_pointer ? "t" : "f");
-	char const * const pid_ptr(Dummy_Values_For_Pid::is_pointer ? "t" : "f");
     using ::diagnostics::internal::to_string;
     RECORD_1;
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1"+to_string(tid_ptr)+pid_ptr,to_string(r1)));
+		(DIAGNOSTICS_COMPILATION_MODE_ID+"r1",to_string(r1)));
     
     RECORD_2;
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2"+to_string(tid_ptr)+pid_ptr,to_string(r2)));
+		(DIAGNOSTICS_COMPILATION_MODE_ID+"r2",to_string(r2)));
 }
 
 
@@ -117,36 +115,34 @@ void stream_operator(Test_Data & test_data)
  */
 void copy_cstr_and_assignment(Test_Data & test_data)
 {
-	char const * const tid_ptr(Dummy_Values_For_Tid::is_pointer ? "t" : "f");
-	char const * const pid_ptr(Dummy_Values_For_Pid::is_pointer ? "t" : "f");
     using ::diagnostics::internal::to_string;
     RECORD_1;
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1"+to_string(tid_ptr)+pid_ptr,to_string(r1)));
+		(DIAGNOSTICS_COMPILATION_MODE_ID+"r1",to_string(r1)));
     
     RECORD_2;
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2"+to_string(tid_ptr)+pid_ptr,to_string(r2)));
+		(DIAGNOSTICS_COMPILATION_MODE_ID+"r2",to_string(r2)));
 
     // copy r1->r3
     Record r3(r1);
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1"+to_string(tid_ptr)+pid_ptr,to_string(r3)));
+		(DIAGNOSTICS_COMPILATION_MODE_ID+"r1",to_string(r3)));
 
     // copy r2->r4
     Record r4(r2);
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2"+to_string(tid_ptr)+pid_ptr,to_string(r4)));    
+		(DIAGNOSTICS_COMPILATION_MODE_ID+"r2",to_string(r4)));    
 
     // assign r2->r3
     r3=r2;
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2"+to_string(tid_ptr)+pid_ptr,to_string(r3)));
+		(DIAGNOSTICS_COMPILATION_MODE_ID+"r2",to_string(r3)));
 
     // assign r1->r4
     r3=r2;
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1"+to_string(tid_ptr)+pid_ptr,to_string(r4)));
+		(DIAGNOSTICS_COMPILATION_MODE_ID+"r1",to_string(r4)));
 }
 
 /**

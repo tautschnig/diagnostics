@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Interactive_Test_Data_Adaptor
  *
- * $Id: stream_test_system.t.cpp,v 1.5 2005/06/20 16:08:45 schallha Exp $
+ * $Id: stream_test_system.t.cpp,v 1.6 2005/06/21 17:57:51 schallha Exp $
  *
  * @author Christian Schallhart
  *
@@ -25,7 +25,7 @@
 #include "library/source/util/dummy_test_case.ts.hpp"
 #include "library/source/unittest/test_system/current_test_logger.hpp"
 #include "library/source/util/blind_test_run_result.ts.hpp"
-#include "library/source/util/system_calls_enabled_str.ts.hpp"
+#include "library/source/util/compilation_mode.ts.hpp"
 
 #include <sstream>
 
@@ -284,7 +284,7 @@ void call_by_commandline(Test_Data & test_data,
 	TEST_NO_IMPLICIT_LOGGING_EXIT;
 	TEST_ASSERT_RELATION(tc1->run_count(),==,calls1);
 	TEST_ASSERT_RELATION(tc2->run_count(),==,calls2);
-	TEST_ASSERT(test_data.compare(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR+test_data_key, 
+	TEST_ASSERT(test_data.compare(DIAGNOSTICS_COMPILATION_MODE_ID+test_data_key, 
 								  blind_test_run_result(out.str())));
 
 	// a second run
@@ -293,7 +293,7 @@ void call_by_commandline(Test_Data & test_data,
 	TEST_NO_IMPLICIT_LOGGING_EXIT;
 	TEST_ASSERT_RELATION(tc1->run_count(),==,calls1*2);
 	TEST_ASSERT_RELATION(tc2->run_count(),==,calls1*2);
-	TEST_ASSERT(test_data.compare(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR+test_data_key+" repeated", 
+	TEST_ASSERT(test_data.compare(DIAGNOSTICS_COMPILATION_MODE_ID+test_data_key+" repeated", 
 								  blind_test_run_result(out.str())));
 }
 
@@ -357,7 +357,7 @@ void calling_by_interactively(Test_Data & test_data)
 		
 		TEST_ASSERT_RELATION(tc1->run_count(),==,1+1+1);
 		TEST_ASSERT_RELATION(tc2->run_count(),==,1+0+0);
-		TEST_ASSERT(test_data.compare(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "interactive1",
+		TEST_ASSERT(test_data.compare(DIAGNOSTICS_COMPILATION_MODE_ID+"interactive1",
 									  blind_test_run_result(out.str())));
 	}
 
@@ -379,7 +379,7 @@ void calling_by_interactively(Test_Data & test_data)
 		
 		TEST_ASSERT_RELATION(tc1->run_count(),==,0);
 		TEST_ASSERT_RELATION(tc2->run_count(),==,0);
-		TEST_ASSERT(test_data.compare(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "interactive2", 
+		TEST_ASSERT(test_data.compare(DIAGNOSTICS_COMPILATION_MODE_ID+"interactive2", 
 									  blind_test_run_result(out.str())));
 	}
 
@@ -401,7 +401,7 @@ void calling_by_interactively(Test_Data & test_data)
 		
 		TEST_ASSERT_RELATION(tc1->run_count(),==,1);
 		TEST_ASSERT_RELATION(tc2->run_count(),==,1);
-		TEST_ASSERT(test_data.compare(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "interactive3", 
+		TEST_ASSERT(test_data.compare(DIAGNOSTICS_COMPILATION_MODE_ID+"interactive3", 
 									  blind_test_run_result(out.str())));
 	}
 	
@@ -423,7 +423,7 @@ void calling_by_interactively(Test_Data & test_data)
 		
 		TEST_ASSERT_RELATION(tc1->run_count(),==,1);
 		TEST_ASSERT_RELATION(tc2->run_count(),==,1);
-		TEST_ASSERT(test_data.compare(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "interactive4",
+		TEST_ASSERT(test_data.compare(DIAGNOSTICS_COMPILATION_MODE_ID+"interactive4",
 									  blind_test_run_result(out.str())));
 	}
 
@@ -446,7 +446,7 @@ void calling_by_interactively(Test_Data & test_data)
 		
 		TEST_ASSERT_RELATION(tc1->run_count(),==,1);
 		TEST_ASSERT_RELATION(tc2->run_count(),==,1);
-		TEST_ASSERT(test_data.compare(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "interactive5", 
+		TEST_ASSERT(test_data.compare(DIAGNOSTICS_COMPILATION_MODE_ID+"interactive5", 
 									  blind_test_run_result(out.str())));
 	}	
 
