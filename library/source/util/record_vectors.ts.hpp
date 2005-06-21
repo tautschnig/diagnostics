@@ -13,6 +13,8 @@
 #include <diagnostics/unittest/test_system/test_run_result.hpp>
 #include <diagnostics/unittest.hpp>
 
+#include "library/source/util/dummy_values_for_tid_pid.ts.hpp"
+
 #include <vector>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -51,7 +53,9 @@ struct Record_Vector
 		 TYPE, \
                  0, \
 		 STR_WHAT,"base","file",1, \
-		 10,100,1000,10000,"host" \
+		 ::diagnostics::testing::Dummy_Values_For_Pid::value2,\
+         ::diagnostics::testing::Dummy_Values_For_Tid::value3,\
+         1000,10000,"host" \
 		 )
 #else
 #  define CSTR_RECORD(STR_WHAT,LEVEL,TYPE) \

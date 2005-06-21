@@ -17,27 +17,6 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 TEST_NAMESPACE_BEGIN;
 
-#if 0
-
-#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-#  define CSTR_RECORD(STR_WHAT,LEVEL,TYPE) \
-	  Record(LEVEL, \
-		 TYPE, \
-                 0, \
-		 STR_WHAT,"base","file",1, \
-		 10,100,1000,10000,"host" \
-		 )
-#else
-#  define CSTR_RECORD(STR_WHAT,LEVEL,TYPE) \
-	  Record(LEVEL, \
-		 TYPE, \
-                 0, \
-		 STR_WHAT,"base","file",1 \
-		 )
-#endif
-
-#endif
-
 #define PUSH_RECORD(STR_WHAT,LEVEL,TYPE) result.push_back(CSTR_RECORD(STR_WHAT,LEVEL,TYPE))
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -94,7 +73,10 @@ Record_Vector* Empty_Trace_1sec_1usec_No_Carry::clone() const
 			    0,
 			    "empty_test_case_1sec_1usec_no_carry","base","file",1
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-			    ,10,100,1000,10000,"host"
+			    , \
+				::diagnostics::testing::Dummy_Values_For_Pid::value2,\
+				::diagnostics::testing::Dummy_Values_For_Tid::value3,\
+                1000,10000,"host"
 #endif
 			    ));
     
@@ -103,7 +85,10 @@ Record_Vector* Empty_Trace_1sec_1usec_No_Carry::clone() const
 			    0,
 			    "empty_test_case_1sec_1usec_no_carry","base","file",1
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-			    ,10,100,1001,10001,
+				,\
+			    ::diagnostics::testing::Dummy_Values_For_Pid::value2,\
+				::diagnostics::testing::Dummy_Values_For_Tid::value3,\
+                1001,10001,
 			    "host"
 #endif
 			    ));
@@ -147,7 +132,10 @@ Record_Vector* Empty_Trace_1sec_1usec_With_Carry::clone() const
 			    0,
 			    "empty_test_case_1sec_1usec_with_carry","base","file",1
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-			    ,10,100,1001,1000*1000-1,"host"
+				,\
+			    ::diagnostics::testing::Dummy_Values_For_Pid::value2,\
+				::diagnostics::testing::Dummy_Values_For_Tid::value3,\
+                1001,1000*1000-1,"host"
 #endif
 			    ));
     
@@ -156,7 +144,10 @@ Record_Vector* Empty_Trace_1sec_1usec_With_Carry::clone() const
 			    0,
 			    "empty_test_case_1sec_1usec_with_carry","base","file",1
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-			    ,10,100,1003,0,"host"
+				,\
+			    ::diagnostics::testing::Dummy_Values_For_Pid::value2,\
+				::diagnostics::testing::Dummy_Values_For_Tid::value3,\
+                1003,0,"host"
 #endif
 			    ));
     return result;

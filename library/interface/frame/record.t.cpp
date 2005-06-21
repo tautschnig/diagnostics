@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Record
  *
- * $Id: record.t.cpp,v 1.14 2005/06/20 16:08:46 schallha Exp $
+ * $Id: record.t.cpp,v 1.15 2005/06/21 12:45:55 schallha Exp $
  *
  * @author Christian Schallhart
  */
@@ -24,6 +24,8 @@
 
 // test support
 #include "library/source/util/system_calls_enabled_str.ts.hpp"
+
+#include "library/source/util/dummy_values_for_tid_pid.ts.hpp"
 
 #define TEST_COMPONENT_NAME Record
 #define TEST_COMPONENT_NAMESPACE diagnostics
@@ -38,9 +40,11 @@ using namespace unittest;
  */
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 #  define RECORD_1 \
-    Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"what","base","file",1,2,3,4,5,"host")
+    Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"what","base","file",1, \
+              Dummy_Values_For_Pid::value2,Dummy_Values_For_Tid::value3,4,5,"host")
 #  define RECORD_2 \
-    Record r2(LEVEL_AUDIT,TYPE_TESTCASE_EXIT,1,"what1","base1","file1",2,3,4,5,6,"host1")
+    Record r2(LEVEL_AUDIT,TYPE_TESTCASE_EXIT,1,"what1","base1","file1",2, \
+              Dummy_Values_For_Pid::value3,Dummy_Values_For_Tid::value2,5,6,"host1")
 #else 
 #  define RECORD_1 \
     Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"what","base","file",1)
@@ -62,8 +66,8 @@ void assembly_cstr(Test_Data & test_data)
     TEST_ASSERT(r1.file_name()=="file");
     TEST_ASSERT(r1.line()==1);
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-    TEST_ASSERT(r1.pid()==2);
-    TEST_ASSERT(r1.tid()==3);
+    TEST_ASSERT(r1.pid()==Dummy_Values_For_Pid::value2);
+    TEST_ASSERT(r1.tid()==Dummy_Values_For_Tid::value3);
     TEST_ASSERT(r1.sec()==4);
     TEST_ASSERT(r1.usec()==5);
     TEST_ASSERT(r1.hostname()=="host");
@@ -80,8 +84,8 @@ void assembly_cstr(Test_Data & test_data)
     TEST_ASSERT(r2.file_name()=="file1");
     TEST_ASSERT(r2.line()==2);
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-    TEST_ASSERT(r2.pid()==3);
-    TEST_ASSERT(r2.tid()==4);
+    TEST_ASSERT(r2.pid()==Dummy_Values_For_Pid::value3);
+    TEST_ASSERT(r2.tid()==Dummy_Values_For_Tid::value2);
     TEST_ASSERT(r2.sec()==5);
     TEST_ASSERT(r2.usec()==6);
     TEST_ASSERT(r2.hostname()=="host1");
@@ -95,14 +99,16 @@ void assembly_cstr(Test_Data & test_data)
  */
 void stream_operator(Test_Data & test_data)
 {
+	char const * const tid_ptr(Dummy_Values_For_Tid::is_pointer ? "t" : "f");
+	char const * const pid_ptr(Dummy_Values_For_Pid::is_pointer ? "t" : "f");
     using ::diagnostics::internal::to_string;
     RECORD_1;
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1"+to_string(tid_ptr)+pid_ptr,to_string(r1)));
     
     RECORD_2;
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r2)));
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2"+to_string(tid_ptr)+pid_ptr,to_string(r2)));
 }
 
 
@@ -111,34 +117,36 @@ void stream_operator(Test_Data & test_data)
  */
 void copy_cstr_and_assignment(Test_Data & test_data)
 {
+	char const * const tid_ptr(Dummy_Values_For_Tid::is_pointer ? "t" : "f");
+	char const * const pid_ptr(Dummy_Values_For_Pid::is_pointer ? "t" : "f");
     using ::diagnostics::internal::to_string;
     RECORD_1;
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r1)));
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1"+to_string(tid_ptr)+pid_ptr,to_string(r1)));
     
     RECORD_2;
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r2)));
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2"+to_string(tid_ptr)+pid_ptr,to_string(r2)));
 
     // copy r1->r3
     Record r3(r1);
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r3)));
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1"+to_string(tid_ptr)+pid_ptr,to_string(r3)));
 
     // copy r2->r4
     Record r4(r2);
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r4)));    
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2"+to_string(tid_ptr)+pid_ptr,to_string(r4)));    
 
     // assign r2->r3
     r3=r2;
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2",to_string(r3)));
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r2"+to_string(tid_ptr)+pid_ptr,to_string(r3)));
 
     // assign r1->r4
     r3=r2;
     TEST_ASSERT(test_data.compare
-		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1",to_string(r4)));
+		(DIAGNOSTICS_SYSTEM_CALLS_ENABLED_STR "r1"+to_string(tid_ptr)+pid_ptr,to_string(r4)));
 }
 
 /**
