@@ -9,7 +9,7 @@
 /**
  * @file library/source/util/dummy_values_for_tid_pid.ts.hpp
  *
- * $Id: dummy_values_for_tid_pid.ts.hpp,v 1.2 2005/06/21 14:45:10 schallha Exp $
+ * $Id: dummy_values_for_tid_pid.ts.hpp,v 1.3 2005/06/21 17:24:46 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -50,7 +50,7 @@ template<bool sw, typename A, typename B> struct If_Then_Else { typedef A Type_t
 template<typename A, typename B> struct If_Then_Else<false,A,B> { typedef B Type_t; };
 
 template<typename T> struct Dummy_Values_Pointer_Base
-{ 
+{
 	static T const value1;
 	static T const value2;
 	static T const value3;
@@ -61,14 +61,14 @@ template<typename T>
 T const Dummy_Values_Pointer_Base<T>::value1=NULL;
 
 template<typename T> 
-T const Dummy_Values_Pointer_Base<T>::value2=static_cast<T>(static_cast<void*>(0x00FF00FF));
+T const Dummy_Values_Pointer_Base<T>::value2=0x00FF00FF;
 
 template<typename T> 
-T const Dummy_Values_Pointer_Base<T>::value3=static_cast<T>(static_cast<void*>(0xFF00FF00));
+T const Dummy_Values_Pointer_Base<T>::value3=0xFF00FF00;
 
 
 template<typename T> struct Dummy_Values_Integer_Base
-{ 
+{
 	static T const value1;
 	static T const value2;
 	static T const value3;

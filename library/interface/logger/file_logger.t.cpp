@@ -10,7 +10,7 @@
  * @file "library/interface/logger/file_logger.t.cpp"
  * @brief [LEVEL: alpha] testing @ref diagnostics::File_Logger
  *
- * $Id: file_logger.t.cpp,v 1.13 2005/06/18 13:59:46 schallha Exp $
+ * $Id: file_logger.t.cpp,v 1.14 2005/06/21 17:24:46 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -25,6 +25,8 @@
 // test support
 #include <diagnostics/util/to_string.hpp>
 
+#include "library/source/util/dummy_values_for_tid_pid.ts.hpp"
+
 #include <sstream>
 
 #define TEST_COMPONENT_NAME File_Logger
@@ -35,9 +37,11 @@
  */
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 #  define RECORD_1 \
-    Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"what","base","file",1,2,3,4,5,"host")
+    Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"what","base","file",1, \
+              Dummy_Values_For_Pid::value2,Dummy_Values_For_Tid::value3,4,5,"host")
 #  define RECORD_2 \
-    Record r2(LEVEL_AUDIT,TYPE_TESTCASE_EXIT,1,"what1","base1","file1",2,3,4,5,6,"host1")
+    Record r2(LEVEL_AUDIT,TYPE_TESTCASE_EXIT,1,"what1","base1","file1",2, \
+              Dummy_Values_For_Pid::value3,Dummy_Values_For_Tid::value2,5,6,"host1")
 #else 
 #  define RECORD_1 \
     Record r1(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"what","base","file",1)
