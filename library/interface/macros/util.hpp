@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/marcos/util.hpp
  *
- * $Id: util.hpp,v 1.4 2005/06/10 13:39:57 schallha Exp $
+ * $Id: util.hpp,v 1.5 2005/06/23 09:54:23 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -29,3 +29,4 @@
 
 #endif
 
+// vim:ts=4:sw=4

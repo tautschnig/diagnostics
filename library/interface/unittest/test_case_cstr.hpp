@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: pre-alpha] Macros to construct Test_Suites. 
  *
- * $Id: test_case_cstr.hpp,v 1.25 2005/06/16 21:04:35 schallha Exp $
+ * $Id: test_case_cstr.hpp,v 1.26 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
  *
@@ -244,3 +244,4 @@ DIAGNOSTICS_NAMESPACE_END;
  */
 #define TEST_ADD_SUITE(FUNC) test_suite->add(FUNC)
 #endif
+// vim:ts=4:sw=4

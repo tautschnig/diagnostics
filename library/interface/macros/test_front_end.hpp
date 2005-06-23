@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/marcos/test_front_end.hpp
  *
- * $Id: test_front_end.hpp,v 1.20 2005/06/18 19:38:41 schallha Exp $
+ * $Id: test_front_end.hpp,v 1.21 2005/06/23 09:54:22 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -222,3 +222,5 @@
        DIAGNOSTICS_RELATION(TEST_ASSERT1,::diagnostics::unittest::Test_Exception,OP1,REL,OP2)
 
 #endif
+
+// vim:ts=4:sw=4

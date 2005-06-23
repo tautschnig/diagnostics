@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] The @ref diagnostics::Record class
  *
- * $Id: record.hpp,v 1.18 2005/06/17 22:03:17 schallha Exp $
+ * $Id: record.hpp,v 1.19 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -182,3 +182,5 @@ DIAGNOSTICS_NAMESPACE_END;
 ::std::ostream & operator<<(::std::ostream & stream, ::diagnostics::Record const & record);
 
 #endif
+
+// vim:ts=4:sw=4

@@ -9,7 +9,7 @@
 /**
  * @file "library/interface/frame/record.cpp"
  *
- * $Id: record.cpp,v 1.6 2005/06/17 20:33:05 schallha Exp $
+ * $Id: record.cpp,v 1.7 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -135,3 +135,5 @@ DIAGNOSTICS_NAMESPACE_END;
 	;
     return stream;
 }
+
+// vim:ts=4:sw=4

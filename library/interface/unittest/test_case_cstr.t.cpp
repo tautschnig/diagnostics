@@ -10,7 +10,7 @@
  * @file library/interface/unittest/test_case_cstr.t.cpp
  * @brief [LEVEL: alpha] testing test_case_cstr.hpp
  *
- * $Id: test_case_cstr.t.cpp,v 1.9 2005/06/18 12:28:35 schallha Exp $
+ * $Id: test_case_cstr.t.cpp,v 1.10 2005/06/23 09:54:24 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -146,3 +146,4 @@ TEST_ABNORMAL_CASE(&erronous_composition_attempts,LEVEL_PROD);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
+// vim:ts=4:sw=4

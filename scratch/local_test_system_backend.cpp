@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Local_Test_System_Backend
  *
- * $Id: local_test_system_backend.cpp,v 1.1 2005/06/16 21:20:56 schallha Exp $
+ * $Id: local_test_system_backend.cpp,v 1.2 2005/06/23 09:54:31 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -71,3 +71,4 @@ int Local_Test_System_Backend::main(int const argc,char const * const * const ar
 
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+// vim:ts=4:sw=4

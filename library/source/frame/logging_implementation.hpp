@@ -10,7 +10,7 @@
 /**
  * @file "library/source/frame/logging_implementation.hpp"
  *
- * $Id: logging_implementation.hpp,v 1.10 2005/06/17 20:33:04 schallha Exp $
+ * $Id: logging_implementation.hpp,v 1.11 2005/06/23 09:54:28 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -246,3 +246,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
+// vim:ts=4:sw=4

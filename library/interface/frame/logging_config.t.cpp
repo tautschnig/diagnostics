@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Logging_Config
  *
- * $Id: logging_config.t.cpp,v 1.15 2005/06/18 21:00:15 schallha Exp $
+ * $Id: logging_config.t.cpp,v 1.16 2005/06/23 09:54:19 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -201,3 +201,5 @@ catch(...)
 { 
     ::std::cerr << "An Error occurred -- caught an unknown exception" << ::std::endl;
 }
+
+// vim:ts=4:sw=4

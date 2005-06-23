@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] The @ref diagnostics::File_Logger class
  *
- * $Id: file_logger.hpp,v 1.11 2005/06/10 13:39:57 schallha Exp $
+ * $Id: file_logger.hpp,v 1.12 2005/06/23 09:54:21 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -101,3 +101,5 @@ private:
 DIAGNOSTICS_NAMESPACE_END;
 
 #endif
+
+// vim:ts=4:sw=4

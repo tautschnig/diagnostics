@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] Declaration of the @ref diagnostics::unittest::build_test_suite method.
  *
- * $Id: build_test_suite.hpp,v 1.3 2005/06/10 13:39:57 schallha Exp $
+ * $Id: build_test_suite.hpp,v 1.4 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -38,3 +38,5 @@ UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 #endif
+
+// vim:ts=4:sw=4

@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] The @ref diagnostics::Logging_Config_Exception class
  *
- * $Id: logging_config_exception.hpp,v 1.5 2005/06/10 13:39:58 schallha Exp $
+ * $Id: logging_config_exception.hpp,v 1.6 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -76,3 +76,5 @@ public:
 DIAGNOSTICS_NAMESPACE_END;
 
 #endif
+
+// vim:ts=4:sw=4

@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Record
  *
- * $Id: record.t.cpp,v 1.16 2005/06/21 17:57:51 schallha Exp $
+ * $Id: record.t.cpp,v 1.17 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -178,3 +178,5 @@ TEST_NORMAL_CASE(&comparison,LEVEL_PROD);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
+
+// vim:ts=4:sw=4

@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] Implementation of @ref diagnostics::unittest::Std_Test_Case
  *
- * $Id: std_test_case.cpp,v 1.7 2005/06/10 13:39:57 schallha Exp $
+ * $Id: std_test_case.cpp,v 1.8 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -77,3 +77,4 @@ UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 
+// vim:ts=4:sw=4

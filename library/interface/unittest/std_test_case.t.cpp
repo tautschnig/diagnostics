@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Std_Test_Case
  *
- * $Id: std_test_case.t.cpp,v 1.11 2005/06/18 13:59:45 schallha Exp $
+ * $Id: std_test_case.t.cpp,v 1.12 2005/06/23 09:54:24 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -180,3 +180,4 @@ TEST_ABNORMAL_CASE(&is_testable_at_LEVEL_TEST,LEVEL_PROD);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
+// vim:ts=4:sw=4

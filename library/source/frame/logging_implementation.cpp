@@ -9,7 +9,7 @@
 /**
  * @file "library/source/frame/logging_implementation.cpp"
  *
- * $Id: logging_implementation.cpp,v 1.10 2005/06/18 14:54:23 schallha Exp $
+ * $Id: logging_implementation.cpp,v 1.11 2005/06/23 09:54:28 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -178,3 +178,4 @@ void Logging_Implementation::panic_log(::std::string const & what,
 
 INTERNAL_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+// vim:ts=4:sw=4

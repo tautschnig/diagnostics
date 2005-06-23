@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Stream_Test_System_Main
  *
- * $Id: stream_test_system_main.cpp,v 1.4 2005/06/18 21:00:15 schallha Exp $
+ * $Id: stream_test_system_main.cpp,v 1.5 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -81,3 +81,5 @@ int Stream_Test_System_Main::main(int const argc,char const * const * const argv
 
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+
+// vim:ts=4:sw=4

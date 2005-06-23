@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] The @ref diagnostics::Logging_Facility facade
  *
- * $Id: logging_facility.hpp,v 1.17 2005/06/18 14:55:19 schallha Exp $
+ * $Id: logging_facility.hpp,v 1.18 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -155,3 +155,5 @@ __LINE__)
 
 
 #endif
+
+// vim:ts=4:sw=4

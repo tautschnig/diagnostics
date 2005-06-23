@@ -9,7 +9,7 @@
 /**
  * @file "library/source/frame/logging_mutex.hpp"
  *
- * $Id: logging_mutex.hpp,v 1.8 2005/06/17 22:03:16 schallha Exp $
+ * $Id: logging_mutex.hpp,v 1.9 2005/06/23 09:54:29 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -148,3 +148,4 @@ DIAGNOSTICS_NAMESPACE_END;
 #endif // DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING
 
 #endif
+// vim:ts=4:sw=4

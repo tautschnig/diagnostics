@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: pre-alpha] The @ref diagnostics::Intending_Stream_Logger class
  *
- * $Id: intending_stream_logger.hpp,v 1.3 2005/06/10 13:39:57 schallha Exp $
+ * $Id: intending_stream_logger.hpp,v 1.4 2005/06/23 09:54:21 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -100,3 +100,5 @@ private:
 DIAGNOSTICS_NAMESPACE_END;
 
 #endif
+
+// vim:ts=4:sw=4

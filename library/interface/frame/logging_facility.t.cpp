@@ -10,7 +10,7 @@
  * @file "library/interface/frame/logging_facility.t.cpp"
  * @brief [LEVEL: alpha] testing @ref diagnostics::Logging_Facility
  *
- * $Id: logging_facility.t.cpp,v 1.15 2005/06/18 12:28:37 schallha Exp $
+ * $Id: logging_facility.t.cpp,v 1.16 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -110,3 +110,5 @@ TEST_NONFCT_CASE(&log_1024_1024,30);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
+
+// vim:ts=4:sw=4

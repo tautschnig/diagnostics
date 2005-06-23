@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_System
  * interface
  *
- * $Id: test_system.hpp,v 1.7 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_system.hpp,v 1.8 2005/06/23 09:54:27 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -109,3 +109,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
+// vim:ts=4:sw=4

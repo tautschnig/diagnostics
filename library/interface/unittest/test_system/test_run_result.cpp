@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::unittest::Test_Run_Result class
  *
- * $Id: test_run_result.cpp,v 1.12 2005/06/18 13:59:44 schallha Exp $
+ * $Id: test_run_result.cpp,v 1.13 2005/06/23 09:54:27 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -389,3 +389,4 @@ DIAGNOSTICS_NAMESPACE_END;
     } // records
     return stream;
 }
+// vim:ts=4:sw=4

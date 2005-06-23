@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] Implementation of the @ref diagnostics::Stream_Logger class
  *
- * $Id: stream_logger.cpp,v 1.9 2005/06/18 13:59:46 schallha Exp $
+ * $Id: stream_logger.cpp,v 1.10 2005/06/23 09:54:21 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -52,3 +52,5 @@ void Stream_Logger::close()
 
 
 DIAGNOSTICS_NAMESPACE_END;
+
+// vim:ts=4:sw=4

@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] Implementation of @ref diagnostics::internal::Lock_Guard
  *
- * $Id: logging_mutex.cpp,v 1.5 2005/06/17 20:33:04 schallha Exp $
+ * $Id: logging_mutex.cpp,v 1.6 2005/06/23 09:54:29 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -40,3 +40,4 @@ int Lock_Guard::m_nesting_count=0;
 #  endif // DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING == 1
 #endif // DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING
 
+// vim:ts=4:sw=4

@@ -28,3 +28,4 @@
     TEST_ASSERT(current->str_what()==(STR_WHAT)); } while(false)
 
 #endif
+// vim:ts=4:sw=4

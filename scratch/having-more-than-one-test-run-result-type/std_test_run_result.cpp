@@ -419,3 +419,4 @@ DIAGNOSTICS_NAMESPACE_END;
     return stream;
 }
 
+// vim:ts=4:sw=4

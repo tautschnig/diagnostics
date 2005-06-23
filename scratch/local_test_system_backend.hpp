@@ -19,7 +19,7 @@
  * wrapers. If they do so, they can use another configuration for
  * their testing while providing complilte-time independence.
  *
- * $Id: local_test_system_backend.hpp,v 1.1 2005/06/16 21:20:56 schallha Exp $
+ * $Id: local_test_system_backend.hpp,v 1.2 2005/06/23 09:54:31 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -80,3 +80,4 @@ int main(int argc,char ** argv) \
 } \
 
 #endif
+// vim:ts=4:sw=4

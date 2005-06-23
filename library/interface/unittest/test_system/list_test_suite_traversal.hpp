@@ -10,7 +10,7 @@
  * @file diagnostics/unittest/test_system/list_test_suite_traversal.hpp
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::List_Test_Suite_Traversal class
  *
- * $Id: list_test_suite_traversal.hpp,v 1.11 2005/06/10 13:39:57 schallha Exp $
+ * $Id: list_test_suite_traversal.hpp,v 1.12 2005/06/23 09:54:26 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -118,3 +118,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 #endif
 
+// vim:ts=4:sw=4

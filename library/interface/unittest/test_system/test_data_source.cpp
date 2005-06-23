@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::unittest::Test_Data_Source interface
  *
- * $Id: test_data_source.cpp,v 1.4 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_data_source.cpp,v 1.5 2005/06/23 09:54:26 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -29,3 +29,4 @@ Test_Data_Source::~Test_Data_Source()
 
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+// vim:ts=4:sw=4

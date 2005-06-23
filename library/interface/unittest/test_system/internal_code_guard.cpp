@@ -12,7 +12,7 @@
  * @brief [LEVEL: pre-alpha] implementation of class @ref
  * diagnostics::unittest::internal::Internal_Code_Guard
  *
- * $Id: internal_code_guard.cpp,v 1.7 2005/06/17 20:33:04 schallha Exp $
+ * $Id: internal_code_guard.cpp,v 1.8 2005/06/23 09:54:25 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -34,3 +34,4 @@ INTERNAL_NAMESPACE_END;
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
+// vim:ts=4:sw=4

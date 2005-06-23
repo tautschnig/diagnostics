@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/marcos/front_end.hpp
  *
- * $Id: front_end.hpp,v 1.19 2005/06/18 13:59:46 schallha Exp $
+ * $Id: front_end.hpp,v 1.20 2005/06/23 09:54:22 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -476,3 +476,5 @@
 
 
 #endif
+
+// vim:ts=4:sw=4

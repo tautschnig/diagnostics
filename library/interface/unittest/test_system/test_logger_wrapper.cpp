@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::unittest::Test_Logger_Wrapper Class
  *
- * $Id: test_logger_wrapper.cpp,v 1.4 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_logger_wrapper.cpp,v 1.5 2005/06/23 09:54:27 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -67,3 +67,4 @@ void Test_Logger_Wrapper::close()
 
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+// vim:ts=4:sw=4

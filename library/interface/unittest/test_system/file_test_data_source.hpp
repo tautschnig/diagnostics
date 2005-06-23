@@ -10,7 +10,7 @@
  * @file diagnostics/unittest/test_system/file_test_data_source.hpp
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::File_Test_Data_Source class
  *
- * $Id: file_test_data_source.hpp,v 1.6 2005/06/18 19:38:40 schallha Exp $
+ * $Id: file_test_data_source.hpp,v 1.7 2005/06/23 09:54:25 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -239,3 +239,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
+// vim:ts=4:sw=4

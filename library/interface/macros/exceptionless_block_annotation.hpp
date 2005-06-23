@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/marcos/exceptionless_block_annotation.hpp
  *
- * $Id: exceptionless_block_annotation.hpp,v 1.8 2005/06/10 13:39:57 schallha Exp $
+ * $Id: exceptionless_block_annotation.hpp,v 1.9 2005/06/23 09:54:21 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -87,3 +87,4 @@
 
 #endif
 
+// vim:ts=4:sw=4

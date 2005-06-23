@@ -12,7 +12,7 @@
  * @brief [LEVEL: init] @ref diagnostics::unittest::Interactive_Test_Backend
  * interface
  *
- * $Id: interactive_test_backend.hpp,v 1.1 2005/06/17 01:02:10 schallha Exp $
+ * $Id: interactive_test_backend.hpp,v 1.2 2005/06/23 09:54:31 esdentem Exp $
  *
  * @todo check file
  * 
@@ -112,3 +112,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
+// vim:ts=4:sw=4

@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] Implementation of the @ref ::diagnostics::Intending_File_Logger class
  *
- * $Id: intending_file_logger.cpp,v 1.3 2005/06/17 13:40:53 schallha Exp $
+ * $Id: intending_file_logger.cpp,v 1.4 2005/06/23 09:54:21 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -47,3 +47,5 @@ void Intending_File_Logger::close()
 
 
 DIAGNOSTICS_NAMESPACE_END;
+
+// vim:ts=4:sw=4

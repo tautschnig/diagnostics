@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/marcos/throwing_block_annotation.hpp
  *
- * $Id: throwing_block_annotation.hpp,v 1.10 2005/06/10 13:39:57 schallha Exp $
+ * $Id: throwing_block_annotation.hpp,v 1.11 2005/06/23 09:54:22 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -123,3 +123,5 @@
     } } while(false)
 
 #endif
+
+// vim:ts=4:sw=4

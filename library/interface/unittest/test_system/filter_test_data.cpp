@@ -10,7 +10,7 @@
  * @file library/interface/unittest/test_system/filter_test_data.cpp
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Filter_Test_Data class
  *
- * $Id: filter_test_data.cpp,v 1.8 2005/06/17 11:16:49 schallha Exp $
+ * $Id: filter_test_data.cpp,v 1.9 2005/06/23 09:54:25 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -58,3 +58,4 @@ bool Filter_Test_Data::compare(::std::string const & id,::std::string const & da
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
+// vim:ts=4:sw=4

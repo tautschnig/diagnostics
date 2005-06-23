@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/frame/pp_config.hpp
  *
- * $Id: pp_config.hpp,v 1.2 2005/06/10 13:39:57 schallha Exp $
+ * $Id: pp_config.hpp,v 1.3 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -34,3 +34,5 @@
 #endif
 
 #endif
+
+// vim:ts=4:sw=4

@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Read_Only_Test_Data_Adaptor class
  *
- * $Id: read_only_test_data_adaptor.hpp,v 1.1 2005/06/16 19:12:38 schallha Exp $
+ * $Id: read_only_test_data_adaptor.hpp,v 1.2 2005/06/23 09:54:31 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -128,3 +128,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
+// vim:ts=4:sw=4

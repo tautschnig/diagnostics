@@ -10,7 +10,7 @@
  * @file diagnostics/unittest/testing_namespaces.hpp
  * @brief [LEVEL: alpha] the namespaces for test code
  *
- * $Id: testing_namespaces.hpp,v 1.3 2005/06/10 13:39:57 schallha Exp $
+ * $Id: testing_namespaces.hpp,v 1.4 2005/06/23 09:54:25 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -42,3 +42,4 @@
 #define TEST_COMPONENT_TEST_NAMESPACE_END } 
 
 #endif
+// vim:ts=4:sw=4

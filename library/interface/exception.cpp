@@ -9,7 +9,7 @@
 /**
  * @file "library/interface/exception.cpp"
  *
- * $Id: exception.cpp,v 1.4 2005/06/10 13:39:58 schallha Exp $
+ * $Id: exception.cpp,v 1.5 2005/06/23 09:54:18 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -26,3 +26,5 @@ Exception::~Exception() DIAGNOSTICS_EXCEPTIONS_THROW_DECL
 
 
 DIAGNOSTICS_NAMESPACE_END;
+
+// vim:ts=4:sw=4

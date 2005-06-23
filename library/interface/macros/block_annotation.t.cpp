@@ -11,7 +11,7 @@
  * [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_BLOCK_EXIT
  *
- * $Id: block_annotation.t.cpp,v 1.11 2005/06/18 12:28:36 schallha Exp $
+ * $Id: block_annotation.t.cpp,v 1.12 2005/06/23 09:54:21 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -215,3 +215,4 @@ TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
 
+// vim:ts=4:sw=4

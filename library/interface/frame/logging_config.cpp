@@ -8,7 +8,7 @@
 
 /**
  * @file "library/interface/frame/logging_config.cpp"
- * $Id: logging_config.cpp,v 1.5 2005/06/18 19:38:42 schallha Exp $
+ * $Id: logging_config.cpp,v 1.6 2005/06/23 09:54:19 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -63,3 +63,5 @@ void Logging_Config::init()
 
 
 DIAGNOSTICS_NAMESPACE_END;
+
+// vim:ts=4:sw=4

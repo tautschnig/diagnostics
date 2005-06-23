@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/marcos/relation_modifier.hpp
  *
- * $Id: relation_modifier.hpp,v 1.1 2005/06/18 13:59:45 schallha Exp $
+ * $Id: relation_modifier.hpp,v 1.2 2005/06/23 09:54:22 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -44,3 +44,5 @@
 
 
 #endif
+
+// vim:ts=4:sw=4

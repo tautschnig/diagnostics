@@ -54,3 +54,4 @@ bool Dummy_Test_Data::compare(::std::string const & id,::std::string const & dat
 TEST_NAMESPACE_END;
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+// vim:ts=4:sw=4

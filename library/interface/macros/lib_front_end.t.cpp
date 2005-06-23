@@ -10,7 +10,7 @@
  * @file library/interface/macros/lib_front_end.t.cpp
  * @brief [LEVEL: alpha] testing lib_front_end.hpp
  *
- * $Id: lib_front_end.t.cpp,v 1.5 2005/06/18 13:59:45 schallha Exp $
+ * $Id: lib_front_end.t.cpp,v 1.6 2005/06/23 09:54:22 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -58,3 +58,4 @@ TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
 
+// vim:ts=4:sw=4

@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] unittest namespace
  *
- * $Id: namespace.hpp,v 1.4 2005/06/10 13:39:57 schallha Exp $
+ * $Id: namespace.hpp,v 1.5 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -24,3 +24,4 @@
 #define UNITTEST_NAMESPACE_END }
 
 #endif
+// vim:ts=4:sw=4

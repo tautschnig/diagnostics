@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] diagnostics::unittest::Func_Test_Case class and @ref
  * diagnostics::unittest::create_func_test_case builder.
  *
- * $Id: func_test_case.hpp,v 1.12 2005/06/10 13:39:57 schallha Exp $
+ * $Id: func_test_case.hpp,v 1.13 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -192,3 +192,5 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
+
+// vim:ts=4:sw=4

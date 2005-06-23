@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] The @ref diagnostics::set_initial_loggers static hook
  *
- * $Id: set_initial_loggers.hpp,v 1.3 2005/06/10 13:39:57 schallha Exp $
+ * $Id: set_initial_loggers.hpp,v 1.4 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -52,3 +52,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 #endif
 
+// vim:ts=4:sw=4

@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::unittest::Test_List_Result class
  *
- * $Id: test_list_result.cpp,v 1.6 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_list_result.cpp,v 1.7 2005/06/23 09:54:26 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -98,3 +98,4 @@ DIAGNOSTICS_NAMESPACE_END;
 	   << r.test_case_path();
     return stream;
 }
+// vim:ts=4:sw=4

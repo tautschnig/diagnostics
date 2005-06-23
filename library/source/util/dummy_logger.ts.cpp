@@ -33,3 +33,4 @@ void Dummy_Logger::close()
 
 TEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+// vim:ts=4:sw=4

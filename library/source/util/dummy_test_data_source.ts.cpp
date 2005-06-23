@@ -63,3 +63,4 @@ void Dummy_Test_Data_Source::set_entry(::std::string const & id,::std::string co
 TEST_NAMESPACE_END;
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+// vim:ts=4:sw=4

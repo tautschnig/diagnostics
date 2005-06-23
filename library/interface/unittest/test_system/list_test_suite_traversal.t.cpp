@@ -10,7 +10,7 @@
  * @file library/interface/unittest/test_system/list_test_suite_traversal.t.cpp
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::List_Test_Suite_Traversal
  *
- * $Id: list_test_suite_traversal.t.cpp,v 1.12 2005/06/18 12:28:34 schallha Exp $
+ * $Id: list_test_suite_traversal.t.cpp,v 1.13 2005/06/23 09:54:26 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -124,3 +124,4 @@ TEST_NORMAL_CASE(&dump_and_traverse_simple_test_suite_twice,LEVEL_PROD);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
+// vim:ts=4:sw=4

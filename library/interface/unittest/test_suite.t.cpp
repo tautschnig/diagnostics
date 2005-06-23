@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] testing @ref
  * diagnostics::unittest::Test_Suite
  *
- * $Id: test_suite.t.cpp,v 1.11 2005/06/18 13:59:45 schallha Exp $
+ * $Id: test_suite.t.cpp,v 1.12 2005/06/23 09:54:25 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -196,3 +196,4 @@ TEST_ABNORMAL_CASE(&data_seperator,LEVEL_PROD);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
+// vim:ts=4:sw=4

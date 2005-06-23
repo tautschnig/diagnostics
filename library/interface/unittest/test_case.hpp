@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Case interface 
  *
- * $Id: test_case.hpp,v 1.19 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_case.hpp,v 1.20 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -124,3 +124,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
+// vim:ts=4:sw=4

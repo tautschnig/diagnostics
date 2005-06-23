@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Data_Adaptor interface
  *
- * $Id: test_data_adaptor.hpp,v 1.10 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_data_adaptor.hpp,v 1.11 2005/06/23 09:54:26 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -90,3 +90,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
+// vim:ts=4:sw=4

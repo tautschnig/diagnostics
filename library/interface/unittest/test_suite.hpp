@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Suite class
  *
- * $Id: test_suite.hpp,v 1.13 2005/06/19 13:10:22 schallha Exp $
+ * $Id: test_suite.hpp,v 1.14 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -186,3 +186,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
+// vim:ts=4:sw=4

@@ -12,7 +12,7 @@
  * @brief [LEVEL: init] implementation of @ref
  * diagnostics::unittest::Stream_Test_Data_Interaction class
  *
- * $Id: stream_test_data_interaction.cpp,v 1.1 2005/06/17 11:17:29 schallha Exp $
+ * $Id: stream_test_data_interaction.cpp,v 1.2 2005/06/23 09:54:31 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -87,3 +87,4 @@ UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 
+// vim:ts=4:sw=4

@@ -10,7 +10,7 @@
  * @file diagnostics/unittest/stream_test_system.hpp
  * @brief [LEVEL: alpha] Stream_Test_System Class
  *
- * $Id: stream_test_system.hpp,v 1.4 2005/06/18 21:00:14 schallha Exp $
+ * $Id: stream_test_system.hpp,v 1.5 2005/06/23 09:54:26 esdentem Exp $
  * 
  * @author Christian Schallhart
  *
@@ -165,3 +165,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
+// vim:ts=4:sw=4

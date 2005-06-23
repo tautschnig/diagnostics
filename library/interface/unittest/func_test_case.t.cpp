@@ -10,7 +10,7 @@
  * @file library/interface/test/func_test_case.t.cpp
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Func_Test_Case
  *
- * $Id: func_test_case.t.cpp,v 1.8 2005/06/16 21:20:58 schallha Exp $
+ * $Id: func_test_case.t.cpp,v 1.9 2005/06/23 09:54:24 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -92,3 +92,5 @@ TEST_NORMAL_CASE(&composition_from_object,LEVEL_PROD);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
+
+// vim:ts=4:sw=4

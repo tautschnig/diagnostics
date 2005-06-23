@@ -12,7 +12,7 @@
  * @brief [LEVEL: init] @ref
  * diagnostics::unittest::Interactive_Test_Data_Adaptor class
  *
- * $Id: interactive_test_data_adaptor.hpp,v 1.6 2005/06/17 13:40:52 schallha Exp $
+ * $Id: interactive_test_data_adaptor.hpp,v 1.7 2005/06/23 09:54:25 esdentem Exp $
  *
  * @todo better testing.
  * 
@@ -186,3 +186,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
+// vim:ts=4:sw=4

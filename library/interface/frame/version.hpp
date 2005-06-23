@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] @ref diagnostics::diagnostics_library_version
  *
- * $Id: version.hpp,v 1.5 2005/06/10 13:39:57 schallha Exp $
+ * $Id: version.hpp,v 1.6 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -34,3 +34,5 @@ char const * diagnostics_library_version(bool const cvs_version=false);
 DIAGNOSTICS_NAMESPACE_END;
 
 #endif
+
+// vim:ts=4:sw=4

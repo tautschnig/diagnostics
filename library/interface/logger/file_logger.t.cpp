@@ -10,7 +10,7 @@
  * @file "library/interface/logger/file_logger.t.cpp"
  * @brief [LEVEL: alpha] testing @ref diagnostics::File_Logger
  *
- * $Id: file_logger.t.cpp,v 1.14 2005/06/21 17:24:46 esdentem Exp $
+ * $Id: file_logger.t.cpp,v 1.15 2005/06/23 09:54:21 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -176,3 +176,5 @@ TEST_NONFCT_CASE(&log_1024_1024,30);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
+
+// vim:ts=4:sw=4

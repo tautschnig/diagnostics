@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] @ref
  * diagnostics::unittest::Stdio_Interactive_Test_Data_Adaptor class
  *
- * $Id: stdio_interactive_test_data_adaptor.hpp,v 1.1 2005/06/16 18:59:40 schallha Exp $
+ * $Id: stdio_interactive_test_data_adaptor.hpp,v 1.2 2005/06/23 09:54:31 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -151,3 +151,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
+// vim:ts=4:sw=4

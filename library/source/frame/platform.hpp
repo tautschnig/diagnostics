@@ -9,7 +9,7 @@
 /**
  * @file library/source/frame/platform.hpp
  *
- * $Id: platform.hpp,v 1.7 2005/06/17 22:03:16 schallha Exp $
+ * $Id: platform.hpp,v 1.8 2005/06/23 09:54:29 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -54,3 +54,4 @@ DIAGNOSTICS_NAMESPACE_END;
 #endif
 
 #endif
+// vim:ts=4:sw=4

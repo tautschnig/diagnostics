@@ -10,7 +10,7 @@
  * @file diagnostics/unittest/test_system/filter_test_data.hpp
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Filter_Test_Data class
  *
- * $Id: filter_test_data.hpp,v 1.8 2005/06/17 11:16:49 schallha Exp $
+ * $Id: filter_test_data.hpp,v 1.9 2005/06/23 09:54:25 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -135,3 +135,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
+// vim:ts=4:sw=4

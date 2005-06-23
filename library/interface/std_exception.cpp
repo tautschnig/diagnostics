@@ -9,7 +9,7 @@
 /**
  * @file "library/interface/std_exception.cpp"
  *
- * $Id: std_exception.cpp,v 1.5 2005/06/10 13:39:58 schallha Exp $
+ * $Id: std_exception.cpp,v 1.6 2005/06/23 09:54:18 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -32,3 +32,5 @@ char const * Std_Exception::what() const DIAGNOSTICS_EXCEPTIONS_THROW_DECL
 
 
 DIAGNOSTICS_NAMESPACE_END;
+
+// vim:ts=4:sw=4

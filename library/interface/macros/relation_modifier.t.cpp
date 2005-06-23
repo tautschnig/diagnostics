@@ -10,7 +10,7 @@
  * @file library/interface/macros/relation_modifier.t.cpp
  * @brief [LEVEL: alpha] testing lib_front_end.hpp
  *
- * $Id: relation_modifier.t.cpp,v 1.1 2005/06/18 13:59:45 schallha Exp $
+ * $Id: relation_modifier.t.cpp,v 1.2 2005/06/23 09:54:22 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -108,3 +108,4 @@ TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
 
+// vim:ts=4:sw=4

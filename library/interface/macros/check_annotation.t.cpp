@@ -10,7 +10,7 @@
  * @file library/interface/macros/check_annotation.t.cpp
  * @brief [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_CHECK
  *
- * $Id: check_annotation.t.cpp,v 1.10 2005/06/18 12:28:36 schallha Exp $
+ * $Id: check_annotation.t.cpp,v 1.11 2005/06/23 09:54:21 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -187,3 +187,4 @@ TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
 
+// vim:ts=4:sw=4

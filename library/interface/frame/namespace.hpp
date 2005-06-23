@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] The used namespaces as macros: diagnostics, internal and unnamed
  *
- * $Id: namespace.hpp,v 1.6 2005/06/10 13:39:57 schallha Exp $
+ * $Id: namespace.hpp,v 1.7 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -42,3 +42,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 #endif
 
+// vim:ts=4:sw=4

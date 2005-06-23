@@ -10,7 +10,7 @@
  * @file diagnostics/interface/unittest/test_system/file_test_data_source.cpp
  * @brief [LEVEL: alpha] Implementation @ref diagnostics::unittest::File_Test_Data_Source class
  *
- * $Id: file_test_data_source.cpp,v 1.6 2005/06/18 19:38:40 schallha Exp $
+ * $Id: file_test_data_source.cpp,v 1.7 2005/06/23 09:54:25 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -154,3 +154,4 @@ void File_Test_Data_Source::set_entry(::std::string const & id, ::std::string co
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
+// vim:ts=4:sw=4

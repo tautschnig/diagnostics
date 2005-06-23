@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Exception
  * and @ref diagnostics::unittest::Test_System_Exception classes
  *
- * $Id: test_exception.hpp,v 1.10 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_exception.hpp,v 1.11 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -103,3 +103,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 #endif
 
+// vim:ts=4:sw=4

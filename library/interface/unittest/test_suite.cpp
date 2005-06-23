@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] implementation of @ref
  * diagnostics::unittest::Test_Suite class
  *
- * $Id: test_suite.cpp,v 1.5 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_suite.cpp,v 1.6 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -81,3 +81,4 @@ void Test_Suite::add(Test_Suite* const test_suite)
 
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+// vim:ts=4:sw=4

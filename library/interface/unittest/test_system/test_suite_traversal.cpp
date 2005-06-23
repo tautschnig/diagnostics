@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::unittest::Test_Suite_Traversal middle-class
  *
- * $Id: test_suite_traversal.cpp,v 1.8 2005/06/14 18:59:51 schallha Exp $
+ * $Id: test_suite_traversal.cpp,v 1.9 2005/06/23 09:54:27 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -171,3 +171,4 @@ void Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
 
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+// vim:ts=4:sw=4

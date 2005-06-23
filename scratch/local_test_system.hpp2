@@ -10,7 +10,7 @@
  * @file diagnostics/unittest/local_test_system.hpp
  * @brief [LEVEL: alpha] Local_Test_System Class
  *
- * $Id: local_test_system.hpp2,v 1.1 2005/06/16 21:20:56 schallha Exp $
+ * $Id: local_test_system.hpp2,v 1.2 2005/06/23 09:54:31 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -123,3 +123,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
+// vim:ts=4:sw=4

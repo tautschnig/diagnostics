@@ -10,7 +10,7 @@
  * @file library/interface/unittest/test_system/list_test_suite_traversal.cpp
  * @brief [LEVEL: alpha] Implementation of @ref diagnostics::unittest::List_Test_Suite_Traversal class
  *
- * $Id: list_test_suite_traversal.cpp,v 1.6 2005/06/10 13:39:57 schallha Exp $
+ * $Id: list_test_suite_traversal.cpp,v 1.7 2005/06/23 09:54:26 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -59,3 +59,4 @@ void List_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
 
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+// vim:ts=4:sw=4

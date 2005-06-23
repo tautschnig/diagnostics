@@ -42,3 +42,5 @@ int main()
     return 0;
     DIAGNOSTICS_AUDIT_PROCEDURE_EXIT;
 }
+
+// vim:ts=4:sw=4

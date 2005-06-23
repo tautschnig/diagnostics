@@ -8,7 +8,7 @@
 
 /**
  * @file "library/interface/frame/logging_config_exception.cpp"
- * $Id: logging_config_exception.cpp,v 1.5 2005/06/10 13:39:58 schallha Exp $
+ * $Id: logging_config_exception.cpp,v 1.6 2005/06/23 09:54:19 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -30,3 +30,5 @@ char const * Logging_Config_Exception::name() const
 }
 
 DIAGNOSTICS_NAMESPACE_END;
+
+// vim:ts=4:sw=4

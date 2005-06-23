@@ -10,7 +10,7 @@
  * @file "library/interface/frame/type.t.cpp"
  * @brief [LEVEL: alpha] testing type.hpp
  *
- * $Id: type.t.cpp,v 1.9 2005/06/18 12:28:37 schallha Exp $
+ * $Id: type.t.cpp,v 1.10 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -45,3 +45,5 @@ TEST_NORMAL_CASE(&test_type_to_string,LEVEL_PROD);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
+
+// vim:ts=4:sw=4

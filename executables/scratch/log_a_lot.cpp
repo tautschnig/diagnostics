@@ -39,3 +39,5 @@ catch(::diagnostics::Exception & e){
 		<< e.what() << ::std::endl;
 }
 
+
+// vim:ts=4:sw=4

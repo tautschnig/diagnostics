@@ -13,7 +13,7 @@
  * diagnostics::unittest::Test_Exception and @ref
  * diagnostics::unittest::Test_System_Exception classes
  *
- * $Id: test_exception.cpp,v 1.7 2005/06/10 13:39:57 schallha Exp $
+ * $Id: test_exception.cpp,v 1.8 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -45,3 +45,4 @@ char const * Test_System_Exception::name() const
 
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+// vim:ts=4:sw=4

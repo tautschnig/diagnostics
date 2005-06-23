@@ -14,7 +14,7 @@
  * diagnostics::unittest::path_adheres_convention, and @ref
  * diagnostics::unittest::mask_adheres_convention
  *
- * $Id: name_separators.cpp,v 1.4 2005/06/10 13:39:57 schallha Exp $
+ * $Id: name_separators.cpp,v 1.5 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -110,3 +110,5 @@ bool mask_adheres_convention(::std::string const & mask)
 
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+
+// vim:ts=4:sw=4

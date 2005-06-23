@@ -13,7 +13,7 @@
  * diagnostics::unittest::name_adheres_convention and @ref
  * diagnostics::unittest::path_adheres_convention
  *
- * $Id: name_separators.t.cpp,v 1.7 2005/06/18 12:28:35 schallha Exp $
+ * $Id: name_separators.t.cpp,v 1.8 2005/06/23 09:54:24 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -200,3 +200,5 @@ TEST_IMPL_CASE(&case_seperator_twice_is_data_seperator);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
+
+// vim:ts=4:sw=4

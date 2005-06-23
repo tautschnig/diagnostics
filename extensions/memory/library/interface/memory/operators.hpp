@@ -58,3 +58,5 @@ void operator delete[](void * const p)
 }
 
 #endif
+
+// vim:ts=4:sw=4

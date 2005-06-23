@@ -9,7 +9,7 @@
 /**
  * @file "library/interface/frame/logging_facility.cpp"
  *
- * $Id: logging_facility.cpp,v 1.7 2005/06/18 13:59:47 schallha Exp $
+ * $Id: logging_facility.cpp,v 1.8 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -73,3 +73,5 @@ catch(...)
 
 
 DIAGNOSTICS_NAMESPACE_END;
+
+// vim:ts=4:sw=4

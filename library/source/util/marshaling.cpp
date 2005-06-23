@@ -96,3 +96,4 @@ void write(::std::ostream & stream, ::std::map< ::std::string, ::std::string> co
 
 INTERNAL_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+// vim:ts=4:sw=4

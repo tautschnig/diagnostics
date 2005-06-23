@@ -10,7 +10,7 @@
  * @file diagnostics/unittest/test_system/std_test_run_result.hpp
  * @brief [LEVEL: alpha] Test_Run_Result class
  *
- * $Id: std_test_run_result.hpp,v 1.2 2005/06/10 13:39:56 schallha Exp $
+ * $Id: std_test_run_result.hpp,v 1.3 2005/06/23 09:54:32 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -292,3 +292,4 @@ DIAGNOSTICS_NAMESPACE_END;
 ::std::ostream & operator<<(::std::ostream & stream, ::diagnostics::unittest::Test_Run_Result const & r);
 
 #endif
+// vim:ts=4:sw=4

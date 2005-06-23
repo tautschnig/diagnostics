@@ -19,7 +19,7 @@
  * wrapers. If they do so, they can use another configuration for
  * their testing while providing complilte-time independence.
  *
- * $Id: stream_test_system_main.hpp,v 1.3 2005/06/17 13:40:52 schallha Exp $
+ * $Id: stream_test_system_main.hpp,v 1.4 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -84,3 +84,4 @@ int main(int argc,char ** argv) \
 } \
 
 #endif
+// vim:ts=4:sw=4

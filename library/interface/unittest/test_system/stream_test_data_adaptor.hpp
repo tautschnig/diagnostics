@@ -13,7 +13,7 @@
  * @brief [LEVEL: alpha] @ref
  * diagnostics::unittest::Stream_Test_Data_Adaptor class
  *
- * $Id: stream_test_data_adaptor.hpp,v 1.5 2005/06/19 21:39:22 schallha Exp $
+ * $Id: stream_test_data_adaptor.hpp,v 1.6 2005/06/23 09:54:26 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -181,3 +181,5 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
+
+// vim:ts=4:sw=4

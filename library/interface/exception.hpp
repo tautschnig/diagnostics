@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/exception.hpp
  *
- * $Id: exception.hpp,v 1.14 2005/06/17 22:03:17 schallha Exp $
+ * $Id: exception.hpp,v 1.15 2005/06/23 09:54:18 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -86,3 +86,5 @@ public:
 DIAGNOSTICS_NAMESPACE_END;
 
 #endif
+
+// vim:ts=4:sw=4

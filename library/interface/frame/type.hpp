@@ -12,7 +12,7 @@
  * @brief [LEVEL:alpha] definition of the message and record types:
  * @ref diagnostics::Type_t
  *
- * $Id: type.hpp,v 1.14 2005/06/18 14:52:01 schallha Exp $
+ * $Id: type.hpp,v 1.15 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -224,3 +224,5 @@ inline char const * type_to_string(Type_t const type)
 DIAGNOSTICS_NAMESPACE_END;
 
 #endif
+
+// vim:ts=4:sw=4

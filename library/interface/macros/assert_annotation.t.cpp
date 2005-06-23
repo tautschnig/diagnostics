@@ -10,7 +10,7 @@
  * @file library/interface/macros/assert_annotation.t.cpp
  * @brief [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_ASSERT
  *
- * $Id: assert_annotation.t.cpp,v 1.9 2005/06/18 13:59:46 schallha Exp $
+ * $Id: assert_annotation.t.cpp,v 1.10 2005/06/23 09:54:21 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -185,4 +185,6 @@ TEST_NORMAL_CASE(&nothrow_fail,LEVEL_PROD);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
+
+// vim:ts=4:sw=4
 

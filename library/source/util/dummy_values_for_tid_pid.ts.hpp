@@ -9,7 +9,7 @@
 /**
  * @file library/source/util/dummy_values_for_tid_pid.ts.hpp
  *
- * $Id: dummy_values_for_tid_pid.ts.hpp,v 1.3 2005/06/21 17:24:46 esdentem Exp $
+ * $Id: dummy_values_for_tid_pid.ts.hpp,v 1.4 2005/06/23 09:54:30 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -121,3 +121,4 @@ TEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 #endif
+// vim:ts=4:sw=4

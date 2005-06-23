@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Test_Logger
  *
- * $Id: test_logger.t.cpp,v 1.10 2005/06/18 12:28:34 schallha Exp $
+ * $Id: test_logger.t.cpp,v 1.11 2005/06/23 09:54:27 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -602,3 +602,4 @@ TEST_IMPL_CASE(&level_odering);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
+// vim:ts=4:sw=4

@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Data Interface
  *
- * $Id: test_data.hpp,v 1.14 2005/06/17 11:16:49 schallha Exp $
+ * $Id: test_data.hpp,v 1.15 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -93,3 +93,4 @@ UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 #endif
+// vim:ts=4:sw=4

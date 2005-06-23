@@ -14,3 +14,5 @@
 #include <diagnostics/extensions/memory/annotation.hpp>
 
 #endif
+
+// vim:ts=4:sw=4

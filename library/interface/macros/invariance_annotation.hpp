@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/marcos/invariance_annotation.hpp
  *
- * $Id: invariance_annotation.hpp,v 1.11 2005/06/10 13:39:57 schallha Exp $
+ * $Id: invariance_annotation.hpp,v 1.12 2005/06/23 09:54:22 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -192,3 +192,5 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
+
+// vim:ts=4:sw=4

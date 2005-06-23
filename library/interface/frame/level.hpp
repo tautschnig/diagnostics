@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] definition of the diagnostic levels: @ref diagnostics::Level_t
  *
- * $Id: level.hpp,v 1.14 2005/06/10 13:39:58 schallha Exp $
+ * $Id: level.hpp,v 1.15 2005/06/23 09:54:19 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -117,3 +117,5 @@ inline char const * level_to_string(Level_t const level)
 DIAGNOSTICS_NAMESPACE_END;
 
 #endif
+
+// vim:ts=4:sw=4

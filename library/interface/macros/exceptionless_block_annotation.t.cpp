@@ -12,7 +12,7 @@
  * DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT
  *
- * $Id: exceptionless_block_annotation.t.cpp,v 1.13 2005/06/18 13:59:46 schallha Exp $
+ * $Id: exceptionless_block_annotation.t.cpp,v 1.14 2005/06/23 09:54:21 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -196,3 +196,4 @@ TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
 
+// vim:ts=4:sw=4

@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Logger Class 
  *
- * $Id: test_logger.hpp,v 1.11 2005/06/18 12:28:34 schallha Exp $
+ * $Id: test_logger.hpp,v 1.12 2005/06/23 09:54:27 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -243,3 +243,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 #endif
 
+// vim:ts=4:sw=4

@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] testing @ref
  * diagnostics::unittest::Test_Suite_Traversal
  *
- * $Id: test_suite_traversal.t.cpp,v 1.12 2005/06/18 12:28:33 schallha Exp $
+ * $Id: test_suite_traversal.t.cpp,v 1.13 2005/06/23 09:54:27 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -255,3 +255,4 @@ TEST_ABNORMAL_CASE(&incorrect_masks,LEVEL_PROD);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
+// vim:ts=4:sw=4

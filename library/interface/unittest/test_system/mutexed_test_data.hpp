@@ -10,7 +10,7 @@
  * @file diagnostics/unittest/test_system/mutexed_test_data.hpp
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Mutexed_Test_Data class
  *
- * $Id: mutexed_test_data.hpp,v 1.5 2005/06/17 11:16:48 schallha Exp $
+ * $Id: mutexed_test_data.hpp,v 1.6 2005/06/23 09:54:26 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -132,3 +132,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
+// vim:ts=4:sw=4

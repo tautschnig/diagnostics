@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/frame/platform_config.hpp
  *
- * $Id: platform_config.hpp,v 1.3 2005/06/20 15:55:54 schallha Exp $
+ * $Id: platform_config.hpp,v 1.4 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -83,3 +83,5 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 #endif
+
+// vim:ts=4:sw=4

@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Interactive_Test_Data_Adaptor
  *
- * $Id: stream_test_system.t.cpp,v 1.6 2005/06/21 17:57:51 schallha Exp $
+ * $Id: stream_test_system.t.cpp,v 1.7 2005/06/23 09:54:26 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -465,3 +465,4 @@ TEST_NORMAL_CASE(&calling_by_interactively,LEVEL_PROD);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
+// vim:ts=4:sw=4

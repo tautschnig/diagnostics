@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Test_List_Result
  *
- * $Id: test_list_result.t.cpp,v 1.10 2005/06/18 13:59:44 schallha Exp $
+ * $Id: test_list_result.t.cpp,v 1.11 2005/06/23 09:54:27 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -156,3 +156,4 @@ TEST_ABNORMAL_CASE(&assembly_cstr,LEVEL_PROD);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
+// vim:ts=4:sw=4

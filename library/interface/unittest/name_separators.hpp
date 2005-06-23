@@ -14,7 +14,7 @@
  * diagnostics::unittest::path_adheres_convention, and @ref
  * diagnostics::unittest::mask_adheres_convention
  *
- * $Id: name_separators.hpp,v 1.6 2005/06/17 13:40:52 schallha Exp $
+ * $Id: name_separators.hpp,v 1.7 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
  *
@@ -95,3 +95,4 @@ DIAGNOSTICS_NAMESPACE_END;
 
 #endif
 
+// vim:ts=4:sw=4

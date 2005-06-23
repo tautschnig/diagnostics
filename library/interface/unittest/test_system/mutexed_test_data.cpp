@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] implementation of @ref
  * diagnostics::unittest::Mutexed_Test_Data class
  *
- * $Id: mutexed_test_data.cpp,v 1.5 2005/06/17 11:16:49 schallha Exp $
+ * $Id: mutexed_test_data.cpp,v 1.6 2005/06/23 09:54:26 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -67,3 +67,4 @@ bool Mutexed_Test_Data::compare(::std::string const & id,::std::string const & d
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
+// vim:ts=4:sw=4

@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] The @ref diagnostics::Logging_Config facade
  *
- * $Id: logging_config.hpp,v 1.15 2005/06/18 21:09:08 schallha Exp $
+ * $Id: logging_config.hpp,v 1.16 2005/06/23 09:54:19 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -124,3 +124,5 @@ public:
 DIAGNOSTICS_NAMESPACE_END;
 
 #endif
+
+// vim:ts=4:sw=4

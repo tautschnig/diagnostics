@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest.hpp
  *
- * $Id: unittest.hpp,v 1.11 2005/06/16 21:21:00 schallha Exp $
+ * $Id: unittest.hpp,v 1.12 2005/06/23 09:54:19 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -27,3 +27,4 @@
 #include <diagnostics/unittest/stream_test_system_main.hpp>
 
 #endif
+// vim:ts=4:sw=4

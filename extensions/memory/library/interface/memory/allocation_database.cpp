@@ -244,4 +244,4 @@ Tick_t Allocation_Database::creation_tick()
 MEMORY_NAMESAPCE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
-
+// vim:ts=4:sw=4

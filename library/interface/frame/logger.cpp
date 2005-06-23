@@ -9,7 +9,7 @@
 /**
  * @file "library/interface/frame/logger.cpp"
  *
- * $Id: logger.cpp,v 1.2 2005/06/10 13:39:58 schallha Exp $
+ * $Id: logger.cpp,v 1.3 2005/06/23 09:54:19 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -25,3 +25,5 @@ Logger::~Logger()
 }
 
 DIAGNOSTICS_NAMESPACE_END;
+
+// vim:ts=4:sw=4

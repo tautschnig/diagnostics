@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Test_Run_Result
  *
- * $Id: test_run_result.t.cpp,v 1.17 2005/06/21 17:57:51 schallha Exp $
+ * $Id: test_run_result.t.cpp,v 1.18 2005/06/23 09:54:27 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -658,3 +658,4 @@ TEST_IMPL_CASE(&level_odering);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
+// vim:ts=4:sw=4

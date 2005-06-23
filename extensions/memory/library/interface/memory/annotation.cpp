@@ -204,3 +204,5 @@ void Allocation_Balance_Guard_Base::log_total_balance(Level_t const level,int co
 INTERNAL_NAMESPACE_END;
 MEMORY_NAMESAPCE_END;
 DIAGNOSTICS_NAMESPACE_END;
+
+// vim:ts=4:sw=4

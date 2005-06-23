@@ -24,3 +24,5 @@ NORMAL_TEST_CASE(test_function1,test_prod);
 ABNORMAL_TEST_CASE(test_function1,test_debug);
 NONFCT_TEST_CASE(Test_Class(),15);
 TEST_SUITE_END;
+
+// vim:ts=4:sw=4

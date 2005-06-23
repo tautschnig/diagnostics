@@ -44,7 +44,7 @@
  *   DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
  * }
  *
- * $Id: internal_code_guard.hpp,v 1.11 2005/06/17 22:03:16 schallha Exp $
+ * $Id: internal_code_guard.hpp,v 1.12 2005/06/23 09:54:26 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -192,3 +192,4 @@ DIAGNOSTICS_NAMESPACE_END;
 #define DIAGNOSTICS_UNITTEST_INTERNAL_CODE_IS_NESTED (::diagnostics::unittest::internal::Internal_Code_Guard::is_in_internal_code())
 
 #endif
+// vim:ts=4:sw=4

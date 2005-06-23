@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: pre-alpha] testing @ref diagnostics::unittest::Stdio_Interactive_Test_Data_Adaptor
  *
- * $Id: stdio_interactive_test_data_adaptor.t.cpp,v 1.1 2005/06/16 18:59:40 schallha Exp $
+ * $Id: stdio_interactive_test_data_adaptor.t.cpp,v 1.2 2005/06/23 09:54:31 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -96,3 +96,4 @@ TEST_NORMAL_CASE(Test_Data_Adaptor_Compliance(new Stdio_Interactive_Test_Data_Ad
 TEST_SUITE_END;
 
 LOCAL_TEST_SYSTEM_BACKEND;
+// vim:ts=4:sw=4

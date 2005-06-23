@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/configuration.hpp
  *
- * $Id: configuration.hpp,v 1.9 2005/06/10 13:39:58 schallha Exp $
+ * $Id: configuration.hpp,v 1.10 2005/06/23 09:54:18 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -24,3 +24,5 @@
 #include <diagnostics/frame/set_initial_loggers.hpp>
 
 #endif
+
+// vim:ts=4:sw=4

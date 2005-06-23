@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] Implementation of the compliance test for
  * @ref diagnostics::unittest::Test_Data_Source
  *
- * $Id: test_data_source.ts.cpp,v 1.5 2005/06/18 12:28:34 schallha Exp $
+ * $Id: test_data_source.ts.cpp,v 1.6 2005/06/23 09:54:26 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -107,3 +107,4 @@ void Test_Data_Source_Compliance::operator()(Test_Data & test_data) const
 TEST_NAMESPACE_END;
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+// vim:ts=4:sw=4

@@ -10,7 +10,7 @@
  * @file library/interface/unittest/test_system/file_test_data_source.t.cpp
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::File_Test_Data_Source
  *
- * $Id: file_test_data_source.t.cpp,v 1.10 2005/06/18 19:38:40 schallha Exp $
+ * $Id: file_test_data_source.t.cpp,v 1.11 2005/06/23 09:54:25 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -256,3 +256,4 @@ TEST_NORMAL_CASE(Test_Data_Source_Compliance(source, new File_Test_Data_Source),
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
+// vim:ts=4:sw=4

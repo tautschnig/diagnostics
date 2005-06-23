@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::diagnostics_library_version
  *
- * $Id: version.cpp,v 1.4 2005/06/10 13:39:57 schallha Exp $
+ * $Id: version.cpp,v 1.5 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
  */
@@ -24,9 +24,11 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 char const * diagnostics_library_version(bool const cvs_version)
 {
     if(cvs_version)
-	return "$Id: version.cpp,v 1.4 2005/06/10 13:39:57 schallha Exp $";
+	return "$Id: version.cpp,v 1.5 2005/06/23 09:54:20 esdentem Exp $";
     else
 	return "0.0.0";
 }
 
 DIAGNOSTICS_NAMESPACE_END;
+
+// vim:ts=4:sw=4

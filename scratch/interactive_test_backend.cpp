@@ -12,7 +12,7 @@
  * @brief [LEVEL: init] Implementation of @ref
  * diagnostics::unittest::Interactive_Test_Backend interface
  *
- * $Id: interactive_test_backend.cpp,v 1.1 2005/06/17 01:02:10 schallha Exp $
+ * $Id: interactive_test_backend.cpp,v 1.2 2005/06/23 09:54:31 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -230,3 +230,4 @@ run(::std::string const & mask,Level_t const level,
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
+// vim:ts=4:sw=4

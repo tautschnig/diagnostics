@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/marcos/check_annotation.hpp
  *
- * $Id: check_annotation.hpp,v 1.7 2005/06/10 13:39:57 schallha Exp $
+ * $Id: check_annotation.hpp,v 1.8 2005/06/23 09:54:21 esdentem Exp $
  *
  * @author Christian Schallhart
  *
@@ -45,3 +45,5 @@
 
 
 #endif
+
+// vim:ts=4:sw=4
