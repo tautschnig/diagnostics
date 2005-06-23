@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Stream_Test_System Class
  *
- * $Id: stream_test_system.cpp,v 1.11 2005/06/23 09:54:26 esdentem Exp $
+ * $Id: stream_test_system.cpp,v 1.12 2005/06/23 09:56:44 esdentem Exp $
  * 
  * @author Christian Schallhart
  */
@@ -210,6 +210,7 @@ void Stream_Test_System_Implementation::p_run(::std::string const & mask,
 			   << "Started RUN with mask " << mask 
 			   << "\n            and level " << level_to_string(level) 
 			   << "\n     with build Level " << level_to_string(m_build_level) 
+			   << "\n  in test application " << m_argv[0]
 			   << "\n--------------------------------------------------------------------------------\n";
 		m_out << buffer.str();
 		m_log << buffer.str();
@@ -266,6 +267,7 @@ void Stream_Test_System_Implementation::p_run(::std::string const & mask,
 			   << "Finished RUN with mask " << mask 
 			   << "\n             and level " << level_to_string(level) 
 			   << "\n      with build Level " << level_to_string(m_build_level) 
+			   << "\n   in test application " << m_argv[0]
 			   << "\nSUCCESS       " << p_fraction_to_string(success,total)
 			   << "\nFAILURES      " << p_fraction_to_string(failed,total) 
 			   << "\nINVALIDATIONS " << p_fraction_to_string(invalid,total)
@@ -449,6 +451,5 @@ void Stream_Test_System::run()
 
 UNITTEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
-
 
 // vim:ts=4:sw=4
