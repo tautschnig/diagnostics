@@ -8,7 +8,7 @@
 
 #include <diagnostics/configuration.hpp>
 #include <diagnostics/extensions/memory.hpp>
-#include <diagnostics/unittest/local_test_system_backend.hpp>
+#include <diagnostics/unittest/stream_test_system_main.hpp>
 
 #include <diagnostics/macros/test_front_end.hpp>
 
@@ -26,7 +26,7 @@ using namespace memory::internal;
 DIAGNOSTICS_NAMESPACE_BEGIN;
 void set_initial_loggers(::std::vector<Logger *> & loggers)
 {
-    ::diagnostics::unittest::Local_Test_System_Backend::set_initial_loggers(loggers);
+    ::diagnostics::unittest::Stream_Test_System_Main::set_initial_loggers(loggers);
 }
 
 DIAGNOSTICS_NAMESPACE_END;
