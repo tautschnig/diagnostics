@@ -7,7 +7,8 @@
  */
 
 /**
- * @file "library/interface/frame/logging_config.cpp"
+ * @file diagnostics/frame/logging_config.cpp
+ *
  * $Id: logging_config.cpp,v 1.6 2005/06/23 09:54:19 esdentem Exp $
  *
  * @author Christian Schallhart

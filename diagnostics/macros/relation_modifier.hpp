@@ -7,7 +7,7 @@
  */
 
 /**
- * @file diagnostics/marcos/relation_modifier.hpp
+ * @file diagnostics/macros/relation_modifier.hpp
  *
  * $Id: relation_modifier.hpp,v 1.2 2005/06/23 09:54:22 esdentem Exp $
  *

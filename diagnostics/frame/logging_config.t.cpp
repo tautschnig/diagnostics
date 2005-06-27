@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/frame/logging_config.t.cpp
+ * @file diagnostics/frame/logging_config.t.cpp
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Logging_Config
  *

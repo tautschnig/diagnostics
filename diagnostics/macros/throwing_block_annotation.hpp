@@ -7,7 +7,7 @@
  */
 
 /**
- * @file diagnostics/marcos/throwing_block_annotation.hpp
+ * @file diagnostics/macros/throwing_block_annotation.hpp
  *
  * $Id: throwing_block_annotation.hpp,v 1.11 2005/06/23 09:54:22 esdentem Exp $
  *

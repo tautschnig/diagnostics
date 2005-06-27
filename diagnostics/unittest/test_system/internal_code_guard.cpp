@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/unittest/test_system/internal_code_guard.cpp
+ * @file diagnostics/unittest/test_system/internal_code_guard.cpp
  *
  * @brief [LEVEL: pre-alpha] implementation of class @ref
  * diagnostics::unittest::internal::Internal_Code_Guard

@@ -7,7 +7,7 @@
  */
 
 /**
- * @file "library/interface/frame/record.cpp"
+ * @file diagnostics/frame/record.cpp
  *
  * $Id: record.cpp,v 1.7 2005/06/23 09:54:20 esdentem Exp $
  *

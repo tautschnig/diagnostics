@@ -7,7 +7,7 @@
  */
 
 /**
- * @file "library/interface/frame/record.t.cpp"
+ * @file diagnostics/frame/record.t.cpp
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Record
  *

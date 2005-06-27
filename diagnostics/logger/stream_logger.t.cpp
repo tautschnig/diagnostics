@@ -7,7 +7,7 @@
  */
 
 /**
- * @file "library/interface/logger/stream_logger.t.cpp"
+ * @file diagnostics/logger/stream_logger.t.cpp
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Stream_Logger
  *

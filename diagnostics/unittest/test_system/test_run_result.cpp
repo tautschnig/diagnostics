@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/unittest/test_system/test_run_result.cpp
+ * @file diagnostics/unittest/test_system/test_run_result.cpp
  *
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::unittest::Test_Run_Result class

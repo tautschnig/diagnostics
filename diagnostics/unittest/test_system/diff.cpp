@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/unittest/test_system/diff.cpp
+ * @file diagnostics/unittest/test_system/diff.cpp
  *
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::unittest::Diff

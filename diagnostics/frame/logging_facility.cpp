@@ -7,7 +7,7 @@
  */
 
 /**
- * @file "library/interface/frame/logging_facility.cpp"
+ * @file diagnostics/frame/logging_facility.cpp
  *
  * $Id: logging_facility.cpp,v 1.8 2005/06/23 09:54:20 esdentem Exp $
  *

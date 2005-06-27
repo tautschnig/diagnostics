@@ -7,7 +7,8 @@
  */
 
 /**
- * @file "library/interface/frame/type.t.cpp"
+ * @file diagnostics/frame/type.t.cpp
+ *
  * @brief [LEVEL: alpha] testing type.hpp
  *
  * $Id: type.t.cpp,v 1.10 2005/06/23 09:54:20 esdentem Exp $

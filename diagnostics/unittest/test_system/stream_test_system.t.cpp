@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/unittest/test_system/interactive_test_data_adaptor.t.cpp
+ * @file diagnostics/unittest/test_system/stream_test_data_adaptor.t.cpp
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Interactive_Test_Data_Adaptor
  *

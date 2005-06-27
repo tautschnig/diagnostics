@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/unittest/test_system/test_data_source.ts.cpp
+ * @file diagnostics/unittest/test_system/test_data_source.ts.cpp
  *
  * @brief [LEVEL: alpha] Implementation of the compliance test for
  * @ref diagnostics::unittest::Test_Data_Source

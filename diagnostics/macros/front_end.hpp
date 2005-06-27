@@ -7,7 +7,7 @@
  */
 
 /**
- * @file diagnostics/marcos/front_end.hpp
+ * @file diagnostics/macros/front_end.hpp
  *
  * $Id: front_end.hpp,v 1.20 2005/06/23 09:54:22 esdentem Exp $
  *

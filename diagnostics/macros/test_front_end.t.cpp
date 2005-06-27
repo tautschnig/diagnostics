@@ -7,7 +7,8 @@
  */
 
 /**
- * @file library/interface/macros/test_front_end.t.cpp
+ * @file diagnostics/macros/test_front_end.t.cpp
+ *
  * @brief [LEVEL: alpha] testing test_front_end.hpp
  *
  * $Id: test_front_end.t.cpp,v 1.2 2005/06/23 09:54:22 esdentem Exp $

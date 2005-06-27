@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/unittest/test_system/test_logger_wrapper.cpp
+ * @file diagnostics/unittest/test_system/test_logger_wrapper.cpp
  *
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::unittest::Test_Logger_Wrapper Class

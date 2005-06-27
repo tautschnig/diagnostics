@@ -7,7 +7,7 @@
  */
 
 /**
- * @file diagnostics/marcos/check_annotation.hpp
+ * @file diagnostics/macros/check_annotation.hpp
  *
  * $Id: check_annotation.hpp,v 1.8 2005/06/23 09:54:21 esdentem Exp $
  *

@@ -7,7 +7,8 @@
  */
 
 /**
- * @file library/interface/unittest/test_system/list_test_suite_traversal.t.cpp
+ * @file diagnostics/unittest/test_system/list_test_suite_traversal.t.cpp
+ *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::List_Test_Suite_Traversal
  *
  * $Id: list_test_suite_traversal.t.cpp,v 1.13 2005/06/23 09:54:26 esdentem Exp $

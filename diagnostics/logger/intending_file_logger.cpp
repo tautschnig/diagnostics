@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/logger/intending_file_logger.hpp
+ * @file diagnostics/logger/intending_file_logger.hpp
  *
  * @brief [LEVEL: alpha] Implementation of the @ref ::diagnostics::Intending_File_Logger class
  *

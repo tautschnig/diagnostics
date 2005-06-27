@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/source/frame/platform.hpp
+ * @file diagnostics/frame/platform.hpp
  *
  * $Id: platform.hpp,v 1.8 2005/06/23 09:54:29 esdentem Exp $
  *

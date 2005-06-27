@@ -7,7 +7,8 @@
  */
 
 /**
- * @file library/interface/macros/exceptionless_block_annotation.t.cpp
+ * @file diagnostics/macros/exceptionless_block_annotation.t.cpp
+ *
  * @brief [LEVEL: alpha] testing @ref
  * DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT

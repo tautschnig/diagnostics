@@ -7,7 +7,7 @@
  */
 
 /**
- * @file "library/source/frame/logging_mutex.cpp"
+ * @file diagnostics/frame/logging_mutex.cpp
  *
  * @brief [LEVEL: alpha] Implementation of @ref diagnostics::internal::Lock_Guard
  *

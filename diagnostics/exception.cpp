@@ -7,7 +7,7 @@
  */
 
 /**
- * @file "library/interface/exception.cpp"
+ * @file diagnostics/exception.cpp
  *
  * $Id: exception.cpp,v 1.5 2005/06/23 09:54:18 esdentem Exp $
  *

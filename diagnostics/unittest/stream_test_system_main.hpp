@@ -10,7 +10,7 @@
  * @file diagnostics/unittest/stream_test_system_main.hpp
  *
  * @brief [LEVEL: pre-alpha] Macro to start a @ref
- * diagnostics::unittest::Local_Test_System and to initialize the @ref
+ * diagnostics::unittest::Stream_Test_System and to initialize the @ref
  * diagnostics::Logging_Config with a @ref
  * diagnostics::Intending_File_Logger. Provides insulation from all
  * involved interfaces.

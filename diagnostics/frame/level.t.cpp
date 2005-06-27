@@ -7,7 +7,8 @@
  */
 
 /**
- * @file library/interface/frame/level.t.cpp
+ * @file diagnostics/frame/level.t.cpp
+ *
  * @brief [LEVEL: alpha] testing level.hpp
  *
  * $Id: level.t.cpp,v 1.11 2005/06/23 09:54:19 esdentem Exp $

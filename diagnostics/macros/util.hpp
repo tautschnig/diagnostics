@@ -7,7 +7,7 @@
  */
 
 /**
- * @file diagnostics/marcos/util.hpp
+ * @file diagnostics/macros/util.hpp
  *
  * $Id: util.hpp,v 1.5 2005/06/23 09:54:23 esdentem Exp $
  *

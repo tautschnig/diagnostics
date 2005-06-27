@@ -7,7 +7,8 @@
  */
 
 /**
- * @file library/interface/macros/throwing_block_annotation.t.cpp
+ * @file diagnostics/macros/throwing_block_annotation.t.cpp
+ *
  * @brief [LEVEL: alpha] testing @ref
  * DIAGNOSTICS_BASE_THROWING_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT

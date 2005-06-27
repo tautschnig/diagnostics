@@ -7,7 +7,8 @@
  */
 
 /**
- * @file "library/interface/frame/logging_facility.t.cpp"
+ * @file diagnostics/frame/logging_facility.t.cpp
+ *
  * @brief [LEVEL: alpha] testing @ref diagnostics::Logging_Facility
  *
  * $Id: logging_facility.t.cpp,v 1.16 2005/06/23 09:54:20 esdentem Exp $

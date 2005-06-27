@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/unittest/test_system/mutexed_test_data.cpp
+ * @file diagnostics/unittest/test_system/mutexed_test_data.cpp
  *
  * @brief [LEVEL: alpha] implementation of @ref
  * diagnostics::unittest::Mutexed_Test_Data class

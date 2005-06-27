@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/unittest/std_test_case.cpp
+ * @file diagnostics/unittest/std_test_case.cpp
  *
  * @brief [LEVEL: alpha] Implementation of @ref diagnostics::unittest::Std_Test_Case
  *

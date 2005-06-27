@@ -7,7 +7,8 @@
  */
 
 /**
- * @file diagnostics/interface/unittest/test_system/file_test_data_source.cpp
+ * @file diagnostics/unittest/test_system/file_test_data_source.cpp
+ *
  * @brief [LEVEL: alpha] Implementation @ref diagnostics::unittest::File_Test_Data_Source class
  *
  * $Id: file_test_data_source.cpp,v 1.7 2005/06/23 09:54:25 esdentem Exp $

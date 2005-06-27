@@ -7,7 +7,7 @@
  */
 
 /**
- * @file diagnostics/marcos/exceptionless_block_annotation.hpp
+ * @file diagnostics/macros/exceptionless_block_annotation.hpp
  *
  * $Id: exceptionless_block_annotation.hpp,v 1.9 2005/06/23 09:54:21 esdentem Exp $
  *

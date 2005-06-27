@@ -7,7 +7,7 @@
  */
 
 /**
- * @file "library/interface/unittest/std_test_case.t.cpp"
+ * @file diagnostics/unittest/std_test_case.t.cpp
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Std_Test_Case
  *

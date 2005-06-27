@@ -7,7 +7,8 @@
  */
 
 /**
- * @file library/interface/macros/assert_annotation.t.cpp
+ * @file diagnostics/macros/assert_annotation.t.cpp
+ *
  * @brief [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_ASSERT
  *
  * $Id: assert_annotation.t.cpp,v 1.10 2005/06/23 09:54:21 esdentem Exp $

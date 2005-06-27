@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/unittest/name_separators.cpp 
+ * @file diagnostics/unittest/name_separators.cpp 
  *
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::unittest::name_adheres_convention, @ref

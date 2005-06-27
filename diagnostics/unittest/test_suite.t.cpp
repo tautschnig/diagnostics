@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/unittest/test_suite.t.cpp
+ * @file diagnostics/unittest/test_suite.t.cpp
  *
  * @brief [LEVEL: alpha] testing @ref
  * diagnostics::unittest::Test_Suite

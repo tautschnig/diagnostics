@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/unittest/test_system/test_list_result.t.cpp
+ * @file diagnostics/unittest/test_system/test_list_result.t.cpp
  *
  * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Test_List_Result
  *

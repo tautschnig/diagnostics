@@ -7,7 +7,7 @@
  */
 
 /**
- * @file "library/source/frame/logging_mutex.hpp"
+ * @file diagnostics/frame/logging_mutex.hpp
  *
  * $Id: logging_mutex.hpp,v 1.9 2005/06/23 09:54:29 esdentem Exp $
  *

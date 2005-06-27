@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/logger/file_logger.hpp
+ * @file diagnostics/logger/file_logger.hpp
  *
  * @brief [LEVEL: alpha] Implementation of the @ref ::diagnostics::File_Logger class
  *

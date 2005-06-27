@@ -7,7 +7,7 @@
  */
 
 /**
- * @file diagnostics/marcos/invariance_annotation.hpp
+ * @file diagnostics/macros/invariance_annotation.hpp
  *
  * $Id: invariance_annotation.hpp,v 1.12 2005/06/23 09:54:22 esdentem Exp $
  *

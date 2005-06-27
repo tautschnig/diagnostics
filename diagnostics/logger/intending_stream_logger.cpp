@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/logger/intending_stream_logger.cpp
+ * @file diagnostics/logger/intending_stream_logger.cpp
  *
  * @brief [LEVEL: alpha] Implementation of the @ref diagnostics::Intending_Stream_Logger class
  *

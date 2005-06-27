@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/unittest/test_system/interactive_test_data_adaptor.cpp
+ * @file diagnostics/unittest/test_system/interactive_test_data_adaptor.cpp
  *
  * @brief [LEVEL: init] implementation of @ref
  * diagnostics::unittest::Interactive_Test_Data_Adaptor class

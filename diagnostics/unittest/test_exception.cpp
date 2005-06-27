@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/unittest/test_exception.cpp
+ * @file diagnostics/unittest/test_exception.cpp
  *
  * @brief [LEVEL: alpha] implementation of @ref
  * diagnostics::unittest::Test_Exception and @ref

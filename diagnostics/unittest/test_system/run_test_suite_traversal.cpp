@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/unittest/test_system/run_test_suite_traversal.cpp
+ * @file diagnostics/unittest/test_system/run_test_suite_traversal.cpp
  *
  * @brief [LEVEL: pre-alpha] Implementation @ref
  * diagnostics::unittest::Run_Test_Suite_Traversal class

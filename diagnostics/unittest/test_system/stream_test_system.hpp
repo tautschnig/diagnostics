@@ -7,7 +7,8 @@
  */
 
 /**
- * @file diagnostics/unittest/stream_test_system.hpp
+ * @file diagnostics/unittest/test_system/stream_test_system.hpp
+ *
  * @brief [LEVEL: alpha] Stream_Test_System Class
  *
  * $Id: stream_test_system.hpp,v 1.5 2005/06/23 09:54:26 esdentem Exp $
@@ -40,7 +41,7 @@ UNITTEST_NAMESPACE_BEGIN;
 class Stream_Test_System_Implementation;
 
 /**
- * @class Stream_Test_System diagnostics/unittest/stream_test_system.hpp
+ * @class Stream_Test_System diagnostics/unittest/test_system/stream_test_system.hpp
  *
  * @brief Uses cin/cout for communication with the user. 
  *

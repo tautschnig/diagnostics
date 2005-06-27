@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/logger/stream_logger.cpp
+ * @file diagnostics/logger/stream_logger.cpp
  *
  * @brief [LEVEL: alpha] Implementation of the @ref diagnostics::Stream_Logger class
  *

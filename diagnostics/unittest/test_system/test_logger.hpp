@@ -39,7 +39,7 @@ UNITTEST_NAMESPACE_BEGIN;
 class Test_Run_Result;
 
 /**
- * @class Test_Logger "library/source/unittest/test_system/test_logger.hpp"
+ * @class Test_Logger diagnostics/unittest/test_system/test_logger.hpp
  *
  * This class is used to fill a vector of Test_Run_Results. For each
  * @ref Test_Case which is executed while this logger is registered

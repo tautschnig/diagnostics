@@ -8,7 +8,7 @@
 
 
 /**
- * @file "library/source/frame/logging_implementation.hpp"
+ * @file diagnostics/frame/logging_implementation.hpp
  *
  * $Id: logging_implementation.hpp,v 1.11 2005/06/23 09:54:28 esdentem Exp $
  *

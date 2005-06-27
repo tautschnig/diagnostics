@@ -7,7 +7,7 @@
  */
 
 /**
- * @file "library/interface/frame/version.cpp"
+ * @file diagnostics/frame/version.cpp
  *
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::diagnostics_library_version

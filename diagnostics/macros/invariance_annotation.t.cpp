@@ -7,7 +7,8 @@
  */
 
 /**
- * @file library/interface/macros/invariance_annotation.t.cpp
+ * @file diagnostics/macros/invariance_annotation.t.cpp
+ *
  * @brief [LEVEL: alpha] testing @ref
  * DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER and @ref
  * DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT

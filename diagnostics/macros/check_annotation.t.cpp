@@ -7,7 +7,8 @@
  */
 
 /**
- * @file library/interface/macros/check_annotation.t.cpp
+ * @file diagnostics/macros/check_annotation.t.cpp
+ *
  * @brief [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_CHECK
  *
  * $Id: check_annotation.t.cpp,v 1.11 2005/06/23 09:54:21 esdentem Exp $

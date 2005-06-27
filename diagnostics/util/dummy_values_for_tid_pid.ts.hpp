@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/source/util/dummy_values_for_tid_pid.ts.hpp
+ * @file diagnostics/util/dummy_values_for_tid_pid.ts.hpp
  *
  * $Id: dummy_values_for_tid_pid.ts.hpp,v 1.4 2005/06/23 09:54:30 esdentem Exp $
  *

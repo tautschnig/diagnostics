@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/unittest/test_system/test_suite_traversal.cpp
+ * @file diagnostics/unittest/test_system/test_suite_traversal.cpp
  *
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::unittest::Test_Suite_Traversal middle-class

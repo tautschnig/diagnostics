@@ -7,7 +7,7 @@
  */
 
 /**
- * @file library/interface/unittest/test_system/stream_test_system.cpp
+ * @file diagnostics/unittest/test_system/stream_test_system.cpp
  *
  * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Stream_Test_System Class
  *
