@@ -41,7 +41,7 @@ CONFIG_EXTERNAL_LIBS=ace-dynamic
 
 # DOC_DIR=doc
 
-# LIB_INTERFACE_DIR=library/interface
+LIB_INTERFACE_DIR=diagnostics
 # LIB_SOURCE_DIR=library/source
 
 # EXEC_DIR=executables
