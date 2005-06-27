@@ -1,0 +1,17 @@
+#------------------------------------------------------------------------------
+# Syneight - A soft-realtime transaction monitor
+# Copyright (C) 2003-2004 The Syneight Group
+#
+# TODO: License.
+#------------------------------------------------------------------------------
+
+# Files which should be removed by 'make clean'.
+clean-local:
+	-rm -f *~ *.log *.dvi *.bit *.aux *.out
+	-rm -f *.toc *.lof *.lot *.idx *.glo *.bbl *.blg *.ind *.ilg
+	-rm -f doxygen.conf doxygen.log
+
+# Files which should be removed by 'make maintainer-clean'.
+maintainer-clean-local:
+	-rm -f Makefile.in
+
