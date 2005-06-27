@@ -20,6 +20,7 @@
 #include <diagnostics/unittest/test_system/stream_test_data_adaptor.hpp>
 
 #include <diagnostics/unittest/test_exception.hpp>
+#include <diagnostics/unittest/test_system/diff.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
@@ -65,13 +66,13 @@ bool Stream_Test_Data_Adaptor::p_mismatching_test_data(::std::string const & id,
 													   ::std::string const & data,
 													   ::std::string & new_data) const
 {
+	Diff diff;
 	if(m_mode==MODE_ACCEPT) return true;
 	if(m_mode==MODE_REJECT) return false;
 
-	m_output << "MISSMATCHING ENTRY: ID='" << id << "'" << "proceed ?\n"
-			 << data
-			 << "\n---------------------------------------------------------\n"
-			 << new_data << ::std::endl;
+	m_output << "MISSMATCHING ENTRY: ID='" << id << "'" << "proceed ?\n" 
+			 << diff.diff(data, new_data, true) << ::std::endl;
+
 	char c;
 	m_input >> c;
 	return (c=='Y' || c=='y');
