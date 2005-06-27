@@ -42,7 +42,8 @@ CONFIG_EXTERNAL_LIBS=ace-dynamic
 # DOC_DIR=doc
 
 LIB_INTERFACE_DIR=diagnostics
-# LIB_SOURCE_DIR=library/source
+LIB_SOURCE_DIR=test/scratch # that's a heck -- to silent the makefiles
+# we need some directory for scanning
 
 # EXEC_DIR=executables
 
