@@ -1,5 +1,6 @@
 AAL_CXXFLAGS = XXX
 AAL_CXXFLAGS = -DDEBUG__LEVEL__=2
+AAL_CXXFLAGS = -D__GNUG__
 
 AAL_AM_CPPFLAGS = -I$(top_srcdir) -I$(top_builddir) -I$(top_srcdir)/build/include
 
