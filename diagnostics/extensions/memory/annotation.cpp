@@ -13,11 +13,13 @@
 
 #include <diagnostics/frame/logging_facility.hpp>
 
-#include "library/source/to_string.hpp"
+#include <diagnostics/util/to_string.hpp>
 
 #include <diagnostics/unittest/test_system/internal_code_guard.hpp>
 
 #include <algorithm>
+
+using ::diagnostics::internal::to_string;
 
 UNNAMED_NAMESPACE_BEGIN;
 

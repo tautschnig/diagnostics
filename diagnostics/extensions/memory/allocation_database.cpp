@@ -12,9 +12,9 @@
 #include <diagnostics/frame/logging_facility.hpp>
 #include <diagnostics/unittest/test_system/internal_code_guard.hpp>
 
-#include "library/source/allocation_record.hpp"
+#include <diagnostics/extensions/memory/allocation_record.hpp>
 
-#include "library/source/to_string.hpp"
+#include <diagnostics/util/to_string.hpp>
 
 #include <map>
 
@@ -23,7 +23,7 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 MEMORY_NAMESAPCE_BEGIN;
 
-using ::diagnostics::memory::internal::to_string;
+using ::diagnostics::internal::to_string;
 
 #define MEMORY_LOG(TYPE,STR_WHAT) Logging_Facility::log(LEVEL_AUDIT,TYPE,0,STR_WHAT,"","",0)
 #define MEMORY_LOG_SYS(TYPE,STR_WHAT) Logging_Facility::log(LEVEL_SYSTEM,TYPE,0,STR_WHAT,"","",0)

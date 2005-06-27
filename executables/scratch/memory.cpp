@@ -15,12 +15,14 @@
 #include <iostream>
 #include <vector>
 
-#include "library/source/to_string.hpp"
+#include <diagnostics/util/to_string.hpp>
 
 using namespace std;
 using namespace diagnostics;
 using namespace memory;
 using namespace memory::internal;
+
+using ::diagnostics::internal::to_string;
 
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
