@@ -41,6 +41,7 @@ int main()
     int * q(new int[40]);
     p=new(int[2]);
     delete[] p;
+	p=q; // to avoid a warning on not using q
     TEST_MEMORY_BALANCE_EXIT;
     TEST_MEMORY_LOG_EXIT;
 
@@ -51,6 +52,7 @@ int main()
     int * q(new int[40]);
     p=new(int[2]);
     delete[] p;
+	p=q; // to avoid a warning on not using q
     TEST_MEMORY_BALANCE_EXIT;
 
     TEST_TRACE("*************");
@@ -61,6 +63,7 @@ int main()
     int * q(new int[40]);
     p=new(int[2]);
     delete[] p;
+	p=q; // to avoid a warning on not using q
     TEST_BLOCK_EXIT;
     TEST_MEMORY_LOG_EXIT;
 
@@ -72,7 +75,9 @@ int main()
     
     TEST_MEMORY_BALANCE_ENTER;
     TEST_MEMORY_LOG_BALANCE;
+	int *q1;
     int *q(new int[20]);
+	q1=q; // to avoid a warning on not using q
     TEST_MEMORY_LOG_BALANCE;
     delete p;
     TEST_MEMORY_BALANCE_EXIT;
@@ -85,7 +90,9 @@ int main()
     int *p(new int);
     TEST_MEMORY_BALANCE_ENTER;
     TEST_MEMORY_LOG_BALANCE;
+	int *q1;
     int *q(new int[20]);
+	q1=q; // to avoid a warning on not using q
     TEST_MEMORY_LOG_BALANCE;
     TEST_MEMORY_LOG_TOTAL_BALANCE;
     delete p;
