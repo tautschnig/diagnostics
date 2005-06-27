@@ -34,7 +34,13 @@ touch ChangeLog
 
 # Recursively create Makefile.am's.
 echo "bootstrap: creating Makefile.am's"
+
+# Uncomment the following lines, if AutoAAL is installed in ~/loc.
+# export PATH="$PATH:~/loc/bin"
+# export RUBYLIB="~/loc/local/lib/site_ruby/1.8"
+
 autoaal
+
 if [ "$?" != 0 ]; then
 	echo "bootstrap: error occured while executing autoaal"
 	exit
