@@ -135,14 +135,14 @@ public:
      * a commands.
      *
 	 * The commands: run and list as described above. And "interactive
-	 * '0/1'" to switch on/off the interactive mode. In interactive
-	 * mode, missing or mismatching entries are resolved with user
-	 * interaction. In non interactive mode, the Test_Data is never
-	 * modified (typically causing the corresponding @ref Test_Case to
-	 * fail).
+	 * '0/1/2'" to switch on the interactive mode, or to switch it off
+	 * while rejecting (1)/ accepting (2) all missing/mismatching
+	 * entries. In interactive mode, missing or mismatching entries
+	 * are resolved with user interaction. In non interactive mode,
+	 * the Test_Data is never modified (typically causing the
+	 * corresponding @ref Test_Case to fail) or always modified.
 	 *
-	 * @note Future enhancements of run: An non-interactive mode, that
-	 * allows every change to test_data. Changing the logfile and the
+	 * @note Future enhancements of run: Changing the logfile and the
 	 * file with the test_data. Silent exeuction -- only log-output.
 	 * 
      * @throw never
