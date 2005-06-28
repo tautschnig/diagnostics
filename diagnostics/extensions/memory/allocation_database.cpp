@@ -47,6 +47,7 @@ private:
 	   m_allocations(),
 	   m_size(0)
     {
+		Logging_Facility::log(LEVEL_SYSTEM,TYPE_TRACE,0,"MEM: Allocation_Database initialized","","",0);
     }
 
     static Self * m_instance;
