@@ -79,15 +79,16 @@ void Diff_Generator::textb(::std::string const & textb)
 /* Private methods */
 void Diff_Generator::p_split(VText_t & vtext, ::std::string const &text)
 {
-	unsigned int i;
+	::std::string::const_iterator begin(text.begin());
+	::std::string::const_iterator const end(text.end());
 
+	// @todo slow loop -- improve
 	vtext.push_back(::std::string());
-	for(i=0; i<text.size(); i++){
-		if(text[i]=='\n'){
+	for(;begin!=end;++begin) {
+		if(*begin=='\n')
 			vtext.push_back(::std::string());
-		}else{
-			vtext[vtext.size()-1] += text[i];
-		}
+		else
+			vtext[vtext.size()-1] += *begin;
 	}
 }
 
@@ -101,14 +102,17 @@ void Diff_Generator::p_split(VText_t & vtext, ::std::string const &text)
  */
 void Diff_Generator::p_hashmap_gen(Hash_t & hashmap, VText_t const & text)
 {
-	unsigned int i, j;
-	
+	unsigned long int i(0);
+	VText_t::const_iterator begin(text.begin());
+	VText_t::const_iterator const end(text.end());
+
 	hashmap.resize(text.size());
-	for(i=0; i<text.size(); i++){
-		for(j=0; j<text[i].size(); j++){
-			hashmap[i] += static_cast<unsigned long int>(text[i][j]) * 
-						  static_cast<unsigned long int>(j);
-		}
+	for(;begin!=end;++begin,++i){
+		unsigned long int j(1);
+		::std::string::const_iterator b(begin->begin());
+		::std::string::const_iterator const e(begin->end());
+		for(;b!=e;++b,++j)
+			hashmap[i] += static_cast<unsigned long int>(*b) *j;
 	}
 }
 
@@ -136,43 +140,44 @@ void Diff_Generator::p_do_diff() const
 	int i, j, k;
 	int const m(m_hasha.size());
 	int const n(m_hashb.size());
-	bool * const bit_matrix(new bool[(m+2)*(n+2)]);
+	int const size((m+2)*(n+2)); // isn't it (m+1)*(n+1) ?
+	bool * const bit_matrix(new bool[size]);
 	::std::vector<unsigned int> ci, ci1;
 
+	
 	// Prepare the bit_matrix
-	for(i=0; i<=m; i++){
-		for(j=0; j<=n; j++){
-			// bit_matrix[i+j*(n+2)] = true; // m+n*(n+2)
-			bit_matrix[i+j*(m+2)] = true; // m+n*(m+2)
-		}
-	}
+	// for(i=0; i<=m; i++){
+	// 	for(j=0; j<=n; j++){
+	// 		// bit_matrix[i+j*(n+2)] = true; // m+n*(n+2)
+	// 		bit_matrix[i+j*(m+2)] = true; // m+n*(m+2)
+	// 	}
+	// }
+
+	// Prepare the bit_matrix
+	for(i=0; i<size; ++i) bit_matrix[i] = true;
 
 	// Prepare two rows of a virtual matrix to save memory
-	for(k=0; k<=n; k++){
+	for(k=0; k<=n; ++k){
 		ci.push_back(0);
 		ci1.push_back(0);
 	}
 
 	// Prepare LCS matrix
-	for(i=m; i>=0; i--){
+	for(i=m; i>=0; --i){
 		// Move one row down in the virtual matrix
-		for(k=0; k<=n; k++){
-			ci1[k] = ci[k];
-		}
+		for(k=0; k<=n; ++k) ci1[k] = ci[k];
 
-		for(k=0; k<=n; k++){
-			ci[k] = 0;
-		}
+		for(k=0; k<=n; ++k) ci[k] = 0;
 
 		// Populate the bit_matrix
-		for(j=n; j>=0; j--){
-			if(m_hasha[i] == m_hashb[j]){
+		for(j=n; j>=0; --j) {
+			if(m_hasha[i] == m_hashb[j]) 
 				ci[j] = 1 + ci1[j+1];
-			}else{
-				if(ci1[j] > ci[j+1]){
+			else {
+				if(ci1[j] > ci[j+1]) {
 					bit_matrix[i+j*(m+2)] = true;
 					ci[j] = ci1[j];
-				}else{
+				} else {
 					bit_matrix[i+j*(m+2)] = false;
 					ci[j] = ci1[j+1];
 				}
@@ -184,17 +189,16 @@ void Diff_Generator::p_do_diff() const
 	i=0;
 	j=0;
 	
-	while(i<m && j<n){
-		if(m_hasha[i] == m_hashb[j]){
+	while(i<m && j<n) {
+		if(m_hasha[i] == m_hashb[j]) {
 			m_diff_tupel.push_back( ::std::pair<unsigned int, unsigned int>(i, j));
-			i++;
-			j++;
-		}else{
-			if(bit_matrix[i+j*(m+2)]){
-				i++;
-			}else{
-				j++;
-			}
+			++i;
+			++j;
+		} else {
+			if(bit_matrix[i+j*(m+2)]) 
+				++i;
+			else
+				++j;
 		}
 	}
 	delete[] bit_matrix;
@@ -220,8 +224,8 @@ void Diff_Generator::diff_text(::std::string & diff_text, bool const use_color) 
 	 * files we still get a diff
 	 */
 	first = second = 0;
-	first--;
-	second--;
+	--first;
+	--second;
 
 	/*
 	 * Check if the first line is matching, if not then print it.
