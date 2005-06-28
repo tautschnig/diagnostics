@@ -277,6 +277,10 @@ dnl the build level to the preprocessor directly.
 CFLAGS="$CFLAGS -DDEBUG__LEVEL__=$build_level"
 CXXFLAGS="$CXXFLAGS -DDEBUG__LEVEL__=$build_level"
 
+dnl This definitions are needed for ACE
+dnl This should be incorporated in config.h as soon as we use that header in diagnostics
+CFLAGS="$CFLAGS -D_POSIX_THREADS -D_POSIX_THREAD_SAFE_FUNCTIONS -D_REENTRANT -DACE_HAS_AIO_CALLS"
+CXXFLAGS="$CXXFLAGS -D_POSIX_THREADS -D_POSIX_THREAD_SAFE_FUNCTIONS -D_REENTRANT -DACE_HAS_AIO_CALLS"
 
 dnl ---------------------------------------------------------------------------
 dnl Generate output files.
