@@ -9,7 +9,11 @@
 /**
  * @file diagnostics/util/diff.hpp
  *
- * @brief [LEVEL: alpha] @ref diagnostics::internal::Diff
+ * @brief [LEVEL: alpha] @ref diagnostics::internal::diff_text
+ *
+ * This component ment to contain various interfaces for diffing
+ * strings. Currently, there are only methods for generating a string
+ * which describes the diff.
  *
  * $Id:$
  * 
@@ -20,46 +24,32 @@
 #define DIAGNOSTICS__UTIL_DIFF_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
-#include <diagnostics/unittest/namespace.hpp>
 
-// Needed for the interface
-#include <vector>
+// used by reference in the interface
 #include <string>
-#include <utility>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;
 
-class Diff {
-public:
-	Diff();
-	~Diff();
+/**
+ * @brief
+ *
+ * @todo document
+ */ 
+void diff_text(::std::string const & texta,
+			   ::std::string const & textb, 
+			   ::std::string & result,
+			   bool const use_color);
 
-	::std::string diff(::std::string const &texta, ::std::string const &textb, bool const use_color);
-	
-private:
-	::std::vector< ::std::string> vtexta;
-	::std::vector< ::std::string> vtextb;
-	::std::vector<unsigned long int> hasha;
-	::std::vector<unsigned long int> hashb;
-	::std::vector< ::std::pair<int,int> > diff_tupel;
-	::std::string const static ansi_red;
-	::std::string const static ansi_green;
-	::std::string const static ansi_reset;
-	::std::string diff_text;
 
-	/* the diff algorithm itself */
-	void do_diff(bool const use_color);
-
-	/* diff file genetation */
-	void do_diff_text(bool const use_color);
-
-	/* helper functions */
-	void split(::std::vector< ::std::string> &vtext, ::std::string const &text);
-	void hashmap_gen(::std::vector<unsigned long int> &hashmap, ::std::vector< ::std::string> const &text);
-	void append_composed_line(::std::string &target, char prefix, ::std::string const &line, bool const use_color);
-	
-};
+/**
+ * @brief
+ *
+ * @todo document
+ */
+::std::string diff_text(::std::string const & texta,
+						::std::string const &textb,
+						bool const use_color);
 
 INTERNAL_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;

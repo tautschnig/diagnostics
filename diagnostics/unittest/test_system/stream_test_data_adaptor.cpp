@@ -66,12 +66,11 @@ bool Stream_Test_Data_Adaptor::p_mismatching_test_data(::std::string const & id,
 													   ::std::string const & data,
 													   ::std::string & new_data) const
 {
-	internal::Diff diff;
 	if(m_mode==MODE_ACCEPT) return true;
 	if(m_mode==MODE_REJECT) return false;
 
 	m_output << "MISSMATCHING ENTRY: ID='" << id << "'" << "proceed ?\n" 
-			 << diff.diff(data, new_data, true) << ::std::endl;
+			 << internal::diff_text(data, new_data, true) << ::std::endl;
 
 	char c;
 	m_input >> c;
