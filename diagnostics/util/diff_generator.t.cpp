@@ -1,0 +1,353 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
+/**
+ * @file diagnostics/util/diff_generator.t.cpp
+ *
+ * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Diff_Generator
+ *
+ * $Id:$
+ *
+ * @author Piotr Esden-Tempski
+ */
+
+#include <diagnostics/unittest.hpp>
+
+#include <diagnostics/unittest/std_test_case.hpp>
+
+// used components
+#include <diagnostics/util/diff_generator.hpp>
+
+#define TEST_COMPONENT_NAME Std_Test_Case
+#define TEST_COMPONENT_NAMESPACE diagnostics::unittest
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+INTERNAL_NAMESPACE_BEGIN;
+TEST_NAMESPACE_BEGIN;
+TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
+
+/**
+ * @brief [PRO] fct/normal: testing what happens when we do not initialize
+ * text[a|b] but want a result
+ */
+void no_init(Test_Data & test_data){
+
+	// color
+	{
+		Diff_Generator dg;
+		::std::string result;
+
+		dg.diff_text(result, true);
+
+		TEST_ASSERT(test_data.compare("color",
+					result));
+	}
+
+	// no color
+	{
+		Diff_Generator dg;
+		::std::string result;
+
+		dg.diff_text(result, false);
+		
+		TEST_ASSERT(test_data.compare("no color",
+					result));
+	}
+}
+
+/**
+ * @brief [PRO] fct/normal: testing what happens when we initialize text[a|b]
+ * with empty strings
+ */
+void init_empty(Test_Data & test_data){
+
+	// color
+	{
+		Diff_Generator dg;
+		::std::string result;
+
+		dg.texta("");
+		dg.textb("");
+		dg.diff_text(result, true);
+
+		TEST_ASSERT(test_data.compare("color",
+					result));
+	}
+
+	// no color
+	{
+		Diff_Generator dg;
+		::std::string result;
+
+		dg.texta("");
+		dg.textb("");
+		dg.diff_text(result, false);
+		
+		TEST_ASSERT(test_data.compare("no color",
+					result));
+	}
+}
+
+/**
+ * @brief [PRO] fct/normal: testing one line diffs
+ */
+void one_line(Test_Data & test_data){
+
+// match
+
+	// color
+	{
+		Diff_Generator dg;
+		::std::string result;
+
+		dg.texta("This is a very intelligent text!");
+		dg.textb("This is a very intelligent text!");
+		dg.diff_text(result, true);
+
+		TEST_ASSERT(test_data.compare("match color",
+					result));
+	}
+
+	// no color
+	{
+		Diff_Generator dg;
+		::std::string result;
+
+		dg.texta("This is a very intelligent text!");
+		dg.textb("This is a very intelligent text!");
+		dg.diff_text(result, false);
+		
+		TEST_ASSERT(test_data.compare("match no color",
+					result));
+	}
+
+// delete
+	
+	// color
+	{
+		Diff_Generator dg;
+		::std::string result;
+
+		dg.texta("This is a very intelligent text!");
+		dg.textb("");
+		dg.diff_text(result, true);
+
+		TEST_ASSERT(test_data.compare("delete color",
+					result));
+	}
+
+	// no color
+	{
+		Diff_Generator dg;
+		::std::string result;
+
+		dg.texta("This is a very intelligent text!");
+		dg.textb("");
+		dg.diff_text(result, false);
+		
+		TEST_ASSERT(test_data.compare("delete no color",
+					result));
+	}
+
+// add
+	
+	// color
+	{
+		Diff_Generator dg;
+		::std::string result;
+
+		dg.texta("");
+		dg.textb("This is a very intelligent text!");
+		dg.diff_text(result, true);
+
+		TEST_ASSERT(test_data.compare("add color",
+					result));
+	}
+
+	// no color
+	{
+		Diff_Generator dg;
+		::std::string result;
+
+		dg.texta("");
+		dg.textb("This is a very intelligent text!");
+		dg.diff_text(result, false);
+		
+		TEST_ASSERT(test_data.compare("add no color",
+					result));
+	}
+}
+
+/**
+ * @brief [PRO] fct/normal: testing multiple calls of the same diff class
+ * instance
+ */
+void multi_call(Test_Data & test_data){
+	Diff_Generator dg;
+	::std::string result;
+
+	dg.texta("");
+	dg.textb("This is a very intelligent text!");
+	dg.diff_text(result, true);
+
+	TEST_ASSERT(test_data.compare("color",
+				result));
+	
+	dg.diff_text(result, false);
+	
+	TEST_ASSERT(test_data.compare("no color",
+				result));
+
+	dg.texta("This is a very intelligent text!");
+	dg.textb("");
+	
+	dg.diff_text(result, true);
+	
+	TEST_ASSERT(test_data.compare("changed color",
+				result));
+	
+	dg.diff_text(result, false);
+	
+	TEST_ASSERT(test_data.compare("changed no color",
+				result));
+}
+
+/**
+ * @brief [PRO] fct/normal: testing mult line diffs
+ */
+void multi_line(Test_Data & test_data){
+	Diff_Generator dg;
+	::std::string result;
+
+// added
+	dg.texta("Row1\nRow2\nRow3\nRow4");
+	dg.textb("RowX\nRowX\nRow1\nRow2\nRow3\nRow4");
+	dg.diff_text(result, true);
+
+	TEST_ASSERT(test_data.compare("block added beginning",
+				result));
+	
+	dg.texta("Row1\nRow2\nRow3\nRow4");
+	dg.textb("Row1\nRow2\nRowX\nRowX\nRow3\nRow4");
+	dg.diff_text(result, true);
+	
+	TEST_ASSERT(test_data.compare("block added center",
+				result));
+	
+	dg.texta("Row1\nRow2\nRow3\nRow4");
+	dg.textb("Row1\nRow2\nRow3\nRow4\nRowX\nRowX");
+	dg.diff_text(result, true);
+	
+	TEST_ASSERT(test_data.compare("block added end",
+				result));
+
+// deleted
+	dg.texta("RowX\nRowX\nRow1\nRow2\nRow3\nRow4");
+	dg.textb("Row1\nRow2\nRow3\nRow4");
+	dg.diff_text(result, true);
+
+	TEST_ASSERT(test_data.compare("block deleted beginning",
+				result));
+	
+	dg.texta("Row1\nRow2\nRowX\nRowX\nRow3\nRow4");
+	dg.textb("Row1\nRow2\nRow3\nRow4");
+	dg.diff_text(result, true);
+	
+	TEST_ASSERT(test_data.compare("block deleted center",
+				result));
+	
+	dg.texta("Row1\nRow2\nRow3\nRow4\nRowX\nRowX");
+	dg.textb("Row1\nRow2\nRow3\nRow4");
+	dg.diff_text(result, true);
+	
+	TEST_ASSERT(test_data.compare("block deleted end",
+				result));
+
+// changed
+	dg.texta("RowX\nRowX\nRow1\nRow2\nRow3\nRow4");
+	dg.textb("RowY\nRowY\nRow1\nRow2\nRow3\nRow4");
+	dg.diff_text(result, true);
+
+	TEST_ASSERT(test_data.compare("block changed beginning",
+				result));
+	
+	dg.texta("Row1\nRow2\nRowX\nRowX\nRow3\nRow4");
+	dg.textb("Row1\nRow2\nRowY\nRowY\nRow3\nRow4");
+	dg.diff_text(result, true);
+	
+	TEST_ASSERT(test_data.compare("block changed center",
+				result));
+	
+	dg.texta("Row1\nRow2\nRow3\nRow4\nRowX\nRowX");
+	dg.textb("Row1\nRow2\nRow3\nRow4\nRowY\nRowY");
+	dg.diff_text(result, true);
+	
+	TEST_ASSERT(test_data.compare("block changed end",
+				result));
+
+// changed+added
+	dg.texta("RowX\nRowX\nRow1\nRow2\nRow3\nRow4");
+	dg.textb("RowY\nRowY\nRowY\nRow1\nRow2\nRow3\nRow4");
+	dg.diff_text(result, true);
+
+	TEST_ASSERT(test_data.compare("block changed+added beginning",
+				result));
+	
+	dg.texta("Row1\nRow2\nRowX\nRowX\nRow3\nRow4");
+	dg.textb("Row1\nRow2\nRowY\nRowY\nRowY\nRow3\nRow4");
+	dg.diff_text(result, true);
+	
+	TEST_ASSERT(test_data.compare("block changed+added center",
+				result));
+	
+	dg.texta("Row1\nRow2\nRow3\nRow4\nRowX\nRowX");
+	dg.textb("Row1\nRow2\nRow3\nRow4\nRowY\nRowY\nRowY");
+	dg.diff_text(result, true);
+	
+	TEST_ASSERT(test_data.compare("block changed+added end",
+				result));
+
+// changed+deleted
+	dg.texta("RowX\nRowX\nRowX\nRow1\nRow2\nRow3\nRow4");
+	dg.textb("RowY\nRowY\nRow1\nRow2\nRow3\nRow4");
+	dg.diff_text(result, true);
+
+	TEST_ASSERT(test_data.compare("block changed+deleted beginning",
+				result));
+	
+	dg.texta("Row1\nRow2\nRowX\nRowX\nRowX\nRow3\nRow4");
+	dg.textb("Row1\nRow2\nRowY\nRowY\nRow3\nRow4");
+	dg.diff_text(result, true);
+	
+	TEST_ASSERT(test_data.compare("block changed+deleted center",
+				result));
+	
+	dg.texta("Row1\nRow2\nRow3\nRow4\nRowX\nRowX\nRowX");
+	dg.textb("Row1\nRow2\nRow3\nRow4\nRowY\nRowY");
+	dg.diff_text(result, true);
+	
+	TEST_ASSERT(test_data.compare("block changed+deleted end",
+				result));
+}
+
+TEST_COMPONENT_TEST_NAMESPACE_END;
+TEST_NAMESPACE_END;
+INTERNAL_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+
+
+TEST_SUITE_BEGIN;
+TEST_NORMAL_CASE(&no_init,LEVEL_PROD);
+TEST_NORMAL_CASE(&init_empty,LEVEL_PROD);
+TEST_NORMAL_CASE(&one_line,LEVEL_PROD);
+TEST_NORMAL_CASE(&multi_call,LEVEL_PROD);
+TEST_NORMAL_CASE(&multi_line,LEVEL_PROD);
+TEST_SUITE_END;
+
+STREAM_TEST_SYSTEM_MAIN;
+// vim:ts=4:sw=4

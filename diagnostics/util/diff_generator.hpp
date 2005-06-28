@@ -16,8 +16,8 @@
  * @author Piotr Esden-Tempski
  */
 
-#ifndef DIAGNOSTICS__UTIL_DIFF_GENERATOR_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__UTIL_DIFF_GENERATOR_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__UTIL__DIFF_GENERATOR_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UTIL__DIFF_GENERATOR_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
 
@@ -38,35 +38,35 @@ INTERNAL_NAMESPACE_BEGIN;
  *
  * @todo document
  */
-
 class Diff_Generator {
 public:
 	Diff_Generator();
 	~Diff_Generator();
 
-	::std::string diff(::std::string const &texta, ::std::string const &textb, bool const use_color);
+	void texta(::std::string const & texta);
+	void textb(::std::string const & textb);
+	void diff_text(::std::string & diff_text, bool const use_color);
 	
 private:
 	::std::vector< ::std::string> vtexta;
 	::std::vector< ::std::string> vtextb;
 	::std::vector<unsigned long int> hasha;
 	::std::vector<unsigned long int> hashb;
-	::std::vector< ::std::pair<int,int> > diff_tupel;
+	::std::vector< ::std::pair<unsigned int, unsigned int> > diff_tupel;
 	::std::string const static ansi_red;
 	::std::string const static ansi_green;
 	::std::string const static ansi_reset;
-	::std::string diff_text;
 
 	/* the diff algorithm itself */
-	void do_diff(bool const use_color);
+	void do_diff();
 
 	/* diff file genetation */
-	void do_diff_text(bool const use_color);
+	void do_diff_text(::std::string & diff_text, bool const use_color);
 
 	/* helper functions */
-	void split(::std::vector< ::std::string> &vtext, ::std::string const &text);
-	void hashmap_gen(::std::vector<unsigned long int> &hashmap, ::std::vector< ::std::string> const &text);
-	void append_composed_line(::std::string &target, char prefix, ::std::string const &line, bool const use_color);
+	void split(::std::vector< ::std::string> & vtext, ::std::string const & text);
+	void hashmap_gen(::std::vector<unsigned long int> & hashmap, ::std::vector< ::std::string> const & text);
+	void append_composed_line(::std::string & target, char prefix, ::std::string const & line, bool const use_color);
 	
 };
 

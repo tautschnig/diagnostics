@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/util/diff.hpp
  *
- * @brief [LEVEL: alpha] @ref diagnostics::internal::diff_text
+ * @brief [LEVEL: alpha] @ref diagnostics::internal::Diff
  *
  * This component ment to contain various interfaces for diffing
  * strings. Currently, there are only methods for generating a string
@@ -20,8 +20,8 @@
  * @author Piotr Esden-Tempski
  */
 
-#ifndef DIAGNOSTICS__UTIL_DIFF_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__UTIL_DIFF_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__UTIL__DIFF_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UTIL__DIFF_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
 
@@ -35,12 +35,11 @@ INTERNAL_NAMESPACE_BEGIN;
  * @brief
  *
  * @todo document
- */ 
-void diff_text(::std::string const & texta,
+ */
+void diff_text(::std::string const & texta, 
 			   ::std::string const & textb, 
-			   ::std::string & result,
+			   ::std::string & result, 
 			   bool const use_color);
-
 
 /**
  * @brief
@@ -48,7 +47,7 @@ void diff_text(::std::string const & texta,
  * @todo document
  */
 ::std::string diff_text(::std::string const & texta,
-						::std::string const &textb,
+						::std::string const & textb, 
 						bool const use_color);
 
 INTERNAL_NAMESPACE_END;
