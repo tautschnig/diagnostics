@@ -18,6 +18,8 @@
 
 #include <diagnostics/unittest.hpp>
 
+#include <diagnostics/extensions/memory.hpp>
+
 #include <diagnostics/unittest/std_test_case.hpp>
 
 // used components
@@ -221,11 +223,15 @@ void multi_call(Test_Data & test_data){
 /**
  * @brief [PRO] fct/normal: testing mult line diffs
  */
-void multi_line(Test_Data & test_data){
+void multi_line(Test_Data & test_data)
+{
+	//TEST_MEMORY_LOG_ENTER;
+	TEST_MEMORY_BALANCE_ENTER;
+
 	Diff_Generator dg;
 	::std::string result;
 
-// added
+	// added
 	dg.texta("Row1\nRow2\nRow3\nRow4");
 	dg.textb("RowX\nRowX\nRow1\nRow2\nRow3\nRow4");
 	dg.diff_text(result, true);
@@ -246,8 +252,8 @@ void multi_line(Test_Data & test_data){
 	
 	TEST_ASSERT(test_data.compare("block added end",
 				result));
-
-// deleted
+	
+	// deleted
 	dg.texta("RowX\nRowX\nRow1\nRow2\nRow3\nRow4");
 	dg.textb("Row1\nRow2\nRow3\nRow4");
 	dg.diff_text(result, true);
@@ -269,7 +275,7 @@ void multi_line(Test_Data & test_data){
 	TEST_ASSERT(test_data.compare("block deleted end",
 				result));
 
-// changed
+	// changed
 	dg.texta("RowX\nRowX\nRow1\nRow2\nRow3\nRow4");
 	dg.textb("RowY\nRowY\nRow1\nRow2\nRow3\nRow4");
 	dg.diff_text(result, true);
@@ -291,7 +297,7 @@ void multi_line(Test_Data & test_data){
 	TEST_ASSERT(test_data.compare("block changed end",
 				result));
 
-// changed+added
+	// changed+added
 	dg.texta("RowX\nRowX\nRow1\nRow2\nRow3\nRow4");
 	dg.textb("RowY\nRowY\nRowY\nRow1\nRow2\nRow3\nRow4");
 	dg.diff_text(result, true);
@@ -313,7 +319,7 @@ void multi_line(Test_Data & test_data){
 	TEST_ASSERT(test_data.compare("block changed+added end",
 				result));
 
-// changed+deleted
+	// changed+deleted
 	dg.texta("RowX\nRowX\nRowX\nRow1\nRow2\nRow3\nRow4");
 	dg.textb("RowY\nRowY\nRow1\nRow2\nRow3\nRow4");
 	dg.diff_text(result, true);
@@ -334,6 +340,8 @@ void multi_line(Test_Data & test_data){
 	
 	TEST_ASSERT(test_data.compare("block changed+deleted end",
 				result));
+	TEST_MEMORY_BALANCE_EXIT;
+	//TEST_MEMORY_LOG_EXIT;
 }
 
 TEST_COMPONENT_TEST_NAMESPACE_END;

@@ -12,7 +12,7 @@
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::internal::Diff_Generator
  *
- * $Id:$
+ * $Id$
  * 
  * @author Piotr Esden-Tempski
  */
@@ -24,62 +24,61 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;
 
-Diff_Generator::Diff_Generator(){
-	vtexta.clear();
-	vtextb.clear();
-	hasha.clear();
-	hashb.clear();
+Diff_Generator::Diff_Generator()
+	: m_diff_done(false)
+{
 }
 
-Diff_Generator::~Diff_Generator(){
+Diff_Generator::~Diff_Generator()
+{
 }
 
 /* Interface methods */
-void Diff_Generator::texta(::std::string const & texta){
+void Diff_Generator::texta(::std::string const & texta)
+{
+	m_diff_done=false;
+
 	/* Preparing texta */
-	vtexta.clear();
-	split(vtexta, texta);
-	hasha.clear();
-	hashmap_gen(hasha, vtexta);
+	m_vtexta.clear();
+	m_hasha.clear();
+	p_split(m_vtexta, texta);
+	p_hashmap_gen(m_hasha, m_vtexta);
+
 #if 0
 	{
 		int i;
-		::std::cout << "# vtexta #################" << ::std::endl;
-		for(i=0; i<vtexta.size(); i++){
-			::std::cout << vtexta[i] << ::std::endl;
+		::std::cout << "# m_vtexta #################" << ::std::endl;
+		for(i=0; i<m_vtexta.size(); i++){
+			::std::cout << m_vtexta[i] << ::std::endl;
 		}
 	}
 #endif
 }
 
-void Diff_Generator::textb(::std::string const & textb){
+void Diff_Generator::textb(::std::string const & textb)
+{
+	m_diff_done=false;
+
 	/* Preparing textb */
-	vtextb.clear();
-	split(vtextb, textb);
-	hashb.clear();
-	hashmap_gen(hashb, vtextb);
+	m_vtextb.clear();
+	m_hashb.clear();
+	p_split(m_vtextb, textb);
+	p_hashmap_gen(m_hashb, m_vtextb);
+
 #if 0
 	{
 		int i;
-		::std::cout << "# vtextb #################" << ::std::endl;
-		for(i=0; i<vtextb.size(); i++){
-			::std::cout << vtextb[i] << ::std::endl;
+		::std::cout << "# m_vtextb #################" << ::std::endl;
+		for(i=0; i<m_vtextb.size(); i++){
+			::std::cout << m_vtextb[i] << ::std::endl;
 		}
 	}
 #endif
 }
-
-void Diff_Generator::diff_text(::std::string & diff_text, bool const use_color){
-	/* Create diff data */
-	do_diff();
-	
-	/* Create diff text */
-	do_diff_text(diff_text, use_color);
-}
-
 
 /* Private methods */
-void Diff_Generator::split(::std::vector< ::std::string> &vtext, ::std::string const &text){
+void Diff_Generator::p_split(VText_t & vtext, ::std::string const &text)
+{
 	unsigned int i;
 
 	vtext.push_back(::std::string());
@@ -100,7 +99,8 @@ void Diff_Generator::split(::std::vector< ::std::string> &vtext, ::std::string c
  * We may have to use a better hashing algorithm for future?
  * hashpjw for example
  */
-void Diff_Generator::hashmap_gen(::std::vector<unsigned long int> &hashmap, ::std::vector< ::std::string> const &text){
+void Diff_Generator::p_hashmap_gen(Hash_t & hashmap, VText_t const & text)
+{
 	unsigned int i, j;
 	
 	hashmap.resize(text.size());
@@ -115,28 +115,35 @@ void Diff_Generator::hashmap_gen(::std::vector<unsigned long int> &hashmap, ::st
 /* Use Largest Common Subsequence algorithm to create a diff
  * aka vdiff
  */
-void Diff_Generator::do_diff(){
-	int i, j, k;
-	int m = hasha.size();
-	int n = hashb.size();
-	bool *bit_matrix = new bool[(m+2)*(n+2)];
-	::std::vector<unsigned int> ci, ci1;
+void Diff_Generator::p_do_diff() const 
+{
+	if(m_diff_done) return;
 
+	// reset data immediately
+	m_diff_tupel.clear();
+	
+	// @todo THIS IS A BUG -- I DO NOT KNOW WHAT TO DO FOR THE NEXT 2 RETURNS
+	m_diff_done=true;
+	
 	/* 
 	 * Check if we have something to diff
 	 * Stop if we have nothing to check
 	 */
-	if(vtexta.size() == 0){
-		return;
-	}
-	if(vtextb.size() == 0){
-		return;
-	}
+	if(m_vtexta.size() == 0) return;
+	if(m_vtextb.size() == 0) return;
+
+
+	int i, j, k;
+	int const m(m_hasha.size());
+	int const n(m_hashb.size());
+	bool * const bit_matrix(new bool[(m+2)*(n+2)]);
+	::std::vector<unsigned int> ci, ci1;
 
 	// Prepare the bit_matrix
 	for(i=0; i<=m; i++){
 		for(j=0; j<=n; j++){
-			bit_matrix[i+j*(n+2)] = true;
+			// bit_matrix[i+j*(n+2)] = true; // m+n*(n+2)
+			bit_matrix[i+j*(m+2)] = true; // m+n*(m+2)
 		}
 	}
 
@@ -159,14 +166,14 @@ void Diff_Generator::do_diff(){
 
 		// Populate the bit_matrix
 		for(j=n; j>=0; j--){
-			if(hasha[i] == hashb[j]){
+			if(m_hasha[i] == m_hashb[j]){
 				ci[j] = 1 + ci1[j+1];
 			}else{
 				if(ci1[j] > ci[j+1]){
-					bit_matrix[i+j*(n+2)] = true;
+					bit_matrix[i+j*(m+2)] = true;
 					ci[j] = ci1[j];
 				}else{
-					bit_matrix[i+j*(n+2)] = false;
+					bit_matrix[i+j*(m+2)] = false;
 					ci[j] = ci1[j+1];
 				}
 			}
@@ -174,27 +181,29 @@ void Diff_Generator::do_diff(){
 	}
 
 	// Create diff tupel
-	diff_tupel.clear();
 	i=0;
 	j=0;
 	
 	while(i<m && j<n){
-		if(hasha[i] == hashb[j]){
-			diff_tupel.push_back( ::std::pair<unsigned int, unsigned int>(i, j));
+		if(m_hasha[i] == m_hashb[j]){
+			m_diff_tupel.push_back( ::std::pair<unsigned int, unsigned int>(i, j));
 			i++;
 			j++;
 		}else{
-			if(bit_matrix[i+j*(n+2)]){
+			if(bit_matrix[i+j*(m+2)]){
 				i++;
 			}else{
 				j++;
 			}
 		}
 	}
-
+	delete[] bit_matrix;
 }
 
-void Diff_Generator::do_diff_text(::std::string & diff_text, bool const use_color){
+void Diff_Generator::diff_text(::std::string & diff_text, bool const use_color) const
+{
+	p_do_diff();
+
 	unsigned int i, j;
 	unsigned int pre_first, pre_second;
 	unsigned int block_first, block_second, block_big;
@@ -220,12 +229,12 @@ void Diff_Generator::do_diff_text(::std::string & diff_text, bool const use_colo
 	 * We need it because the main loop prints out lines tupel+1.
 	 */
 
-	if(diff_tupel.size() > 0){
-		if(diff_tupel[0].first > 0){
-			append_composed_line(diff_text, '-', vtexta[0], use_color);
+	if(m_diff_tupel.size() > 0){
+		if(m_diff_tupel[0].first > 0){
+			p_append_composed_line(diff_text, '-', m_vtexta[0], use_color);
 		}
-		if(diff_tupel[0].second > 0){
-			append_composed_line(diff_text, '+', vtextb[0], use_color);
+		if(m_diff_tupel[0].second > 0){
+			p_append_composed_line(diff_text, '+', m_vtextb[0], use_color);
 		}
 	}
 
@@ -236,9 +245,9 @@ void Diff_Generator::do_diff_text(::std::string & diff_text, bool const use_colo
 	 * It is possible that this loop is not entered when there is no match
 	 * between the two files.
 	 */
-	for(i = 0; i < diff_tupel.size(); i++){
-		first = diff_tupel[i].first;
-		second = diff_tupel[i].second;
+	for(i = 0; i < m_diff_tupel.size(); i++){
+		first = m_diff_tupel[i].first;
+		second = m_diff_tupel[i].second;
 		block_first = first-pre_first;
 		block_second = second-pre_second;
 //::std::cout << "pre[" << pre_first << "," << pre_second << "] " 
@@ -248,12 +257,12 @@ void Diff_Generator::do_diff_text(::std::string & diff_text, bool const use_colo
 		// Added
 		if((block_first == 1) && (block_second > 1)){
 			for(j=1; j<block_second; j++){
-				append_composed_line(diff_text, '+', vtextb[j+pre_second], use_color);
+				p_append_composed_line(diff_text, '+', m_vtextb[j+pre_second], use_color);
 			}
 		// Deleted
 		}else if((block_first > 1) && (block_second == 1)){
 			for(j=1; j<block_first; j++){
-				append_composed_line(diff_text, '-', vtexta[j+pre_first], use_color);
+				p_append_composed_line(diff_text, '-', m_vtexta[j+pre_first], use_color);
 			}
 		// Big change
 		}else{
@@ -263,15 +272,15 @@ void Diff_Generator::do_diff_text(::std::string & diff_text, bool const use_colo
 				block_big = block_second;
 			}
 			for(j=1; j+pre_first<first; j++){
-				append_composed_line(diff_text, '-', vtexta[j+pre_first], use_color);
+				p_append_composed_line(diff_text, '-', m_vtexta[j+pre_first], use_color);
 			}
 			for(j=1; j+pre_second<second; j++){
-				append_composed_line(diff_text, '+', vtextb[j+pre_second], use_color);
+				p_append_composed_line(diff_text, '+', m_vtextb[j+pre_second], use_color);
 			}
 
 		}
 		
-		append_composed_line(diff_text, ' ', vtexta[first], use_color);
+		p_append_composed_line(diff_text, ' ', m_vtexta[first], use_color);
 
 		pre_first = first;
 		pre_second = second;
@@ -281,18 +290,23 @@ void Diff_Generator::do_diff_text(::std::string & diff_text, bool const use_colo
 	 * Finishing up. If there are still lines that we have not printed in one
 	 * of the files we do so.
 	 */
-	for(i=first+1; i<vtexta.size(); i++){
-		append_composed_line(diff_text, '-', vtexta[i], use_color);
+	for(i=first+1; i<m_vtexta.size(); i++){
+		p_append_composed_line(diff_text, '-', m_vtexta[i], use_color);
 	}
-	for(i=second+1; i<vtextb.size(); i++){
-		append_composed_line(diff_text, '+', vtextb[i], use_color);
+	for(i=second+1; i<m_vtextb.size(); i++){
+		p_append_composed_line(diff_text, '+', m_vtextb[i], use_color);
 	}
 	
 //::std::cout << "# do_diff_text end #################" << ::std::endl;
 	
 }
 
-void Diff_Generator::append_composed_line(::std::string &target, char prefix, ::std::string const &line, bool const use_color){
+void Diff_Generator::p_append_composed_line(::std::string &target, char prefix, ::std::string const &line, bool const use_color)
+{
+	char const * const ansi_red = "\033[31m";
+	char const * const ansi_green = "\033[32m";
+	char const * const ansi_reset = "\033[0m";
+
 	char prefixs[2];
 
 	prefixs[0] = prefix;
@@ -301,27 +315,26 @@ void Diff_Generator::append_composed_line(::std::string &target, char prefix, ::
 	if(use_color){
 		switch(prefix){
 			case '+':
-				target += ansi_green + prefixs + line + "\n" + ansi_reset;
-//::std::cout << ansi_green + prefixs + line + "\n" + ansi_reset << ::std::endl;
+				target += ansi_green;
+				target += prefixs + line + "\n" + ansi_reset;
+				//::std::cout << ansi_green + prefixs + line + "\n" + ansi_reset << ::std::endl;
 				break;
 			case '-':
-				target += ansi_red + prefixs + line + "\n" + ansi_reset;
-//::std::cout << ansi_red + prefixs + line + "\n" + ansi_reset << ::std::endl;
+				target += ansi_red;
+				target += prefixs + line + "\n" + ansi_reset;
+				//::std::cout << ansi_red + prefixs + line + "\n" + ansi_reset << ::std::endl;
 				break;
 			case ' ':
 				target += prefixs + line + "\n";
-//::std::cout << prefixs + line + "\n" << ::std::endl;
+				//::std::cout << prefixs + line + "\n" << ::std::endl;
 				break;
 		}
 	}else{
 		target += prefixs + line + "\n";
-//::std::cout << prefixs + line + "\n" << ::std::endl;
+		//::std::cout << prefixs + line + "\n" << ::std::endl;
 	}
 }
 
-::std::string const Diff_Generator::ansi_red = "\033[31m";
-::std::string const Diff_Generator::ansi_green = "\033[32m";
-::std::string const Diff_Generator::ansi_reset = "\033[0m";
 
 INTERNAL_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;

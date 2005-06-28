@@ -11,7 +11,7 @@
  *
  * @brief [LEVEL: alpha] @ref diagnostics::internal::Diff_Generator
  *
- * $Id:$
+ * $Id$
  * 
  * @author Piotr Esden-Tempski
  */
@@ -45,29 +45,28 @@ public:
 
 	void texta(::std::string const & texta);
 	void textb(::std::string const & textb);
-	void diff_text(::std::string & diff_text, bool const use_color);
+	void diff_text(::std::string & diff_text, bool const use_color) const;
 	
 private:
-	::std::vector< ::std::string> vtexta;
-	::std::vector< ::std::string> vtextb;
-	::std::vector<unsigned long int> hasha;
-	::std::vector<unsigned long int> hashb;
-	::std::vector< ::std::pair<unsigned int, unsigned int> > diff_tupel;
-	::std::string const static ansi_red;
-	::std::string const static ansi_green;
-	::std::string const static ansi_reset;
+	typedef ::std::vector< ::std::string> VText_t;
+	typedef ::std::vector<unsigned long int> Hash_t;
+	
+	VText_t m_vtexta;
+	VText_t m_vtextb;
+	Hash_t m_hasha;
+	Hash_t m_hashb;
+
+	mutable bool m_diff_done;
+
+	mutable ::std::vector< ::std::pair<unsigned int, unsigned int> > m_diff_tupel;
 
 	/* the diff algorithm itself */
-	void do_diff();
-
-	/* diff file genetation */
-	void do_diff_text(::std::string & diff_text, bool const use_color);
+	void p_do_diff() const; 
 
 	/* helper functions */
-	void split(::std::vector< ::std::string> & vtext, ::std::string const & text);
-	void hashmap_gen(::std::vector<unsigned long int> & hashmap, ::std::vector< ::std::string> const & text);
-	void append_composed_line(::std::string & target, char prefix, ::std::string const & line, bool const use_color);
-	
+	static void p_split(VText_t & vtext, ::std::string const & text);
+	static void p_hashmap_gen(Hash_t & hashmap, VText_t const & text);
+	static void p_append_composed_line(::std::string & target, char prefix, ::std::string const & line, bool const use_color);
 };
 
 INTERNAL_NAMESPACE_END;
