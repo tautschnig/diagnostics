@@ -23,7 +23,7 @@
 // used components
 #include <diagnostics/util/diff.hpp>
 
-#define TEST_COMPONENT_NAME Std_Test_Case
+#define TEST_COMPONENT_NAME diff
 #define TEST_COMPONENT_NAMESPACE diagnostics::internal
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
