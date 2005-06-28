@@ -7,17 +7,17 @@
  */
 
 /**
- * @file diagnostics/unittest/test_system/diff.hpp
+ * @file diagnostics/util/diff.hpp
  *
- * @brief [LEVEL: alpha] @ref diagnostics::unittest::Diff
+ * @brief [LEVEL: alpha] @ref diagnostics::internal::Diff
  *
  * $Id:$
  * 
  * @author Piotr Esden-Tempski
  */
 
-#ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__DIFF_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__DIFF_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__UTIL_DIFF_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UTIL_DIFF_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
 #include <diagnostics/unittest/namespace.hpp>
@@ -28,7 +28,7 @@
 #include <utility>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
-UNITTEST_NAMESPACE_BEGIN;
+INTERNAL_NAMESPACE_BEGIN;
 
 class Diff {
 public:
@@ -61,7 +61,7 @@ private:
 	
 };
 
-UNITTEST_NAMESPACE_END;
+INTERNAL_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 	
 #endif

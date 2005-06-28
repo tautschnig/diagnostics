@@ -7,7 +7,7 @@
  */
 
 /**
- * @file diagnostics/unittest/test_system/diff.cpp
+ * @file diagnostics/util/diff.cpp
  *
  * @brief [LEVEL: alpha] Implementation of @ref
  * diagnostics::unittest::Diff
@@ -17,12 +17,12 @@
  * @author Piotr Esden-Tempski
  */
 
-#include <diagnostics/unittest/test_system/diff.hpp>
+#include <diagnostics/util/diff.hpp>
 
 #include <iostream>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
-UNITTEST_NAMESPACE_BEGIN;
+INTERNAL_NAMESPACE_BEGIN;
 
 Diff::Diff()
 {
@@ -242,7 +242,7 @@ void Diff::append_composed_line(::std::string &target, char prefix, ::std::strin
 ::std::string const Diff::ansi_green = "\033[32m";
 ::std::string const Diff::ansi_reset = "\033[0m";
 
-UNITTEST_NAMESPACE_END;
+INTERNAL_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 // vim:ts=4:sw=4
