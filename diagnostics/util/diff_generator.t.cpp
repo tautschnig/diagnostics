@@ -9,9 +9,9 @@
 /**
  * @file diagnostics/util/diff_generator.t.cpp
  *
- * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Diff_Generator
+ * @brief [LEVEL: alpha] testing @ref diagnostics::internal::Diff_Generator
  *
- * $Id:$
+ * $Id$
  *
  * @author Piotr Esden-Tempski
  */
@@ -24,12 +24,13 @@
 #include <diagnostics/util/diff_generator.hpp>
 
 #define TEST_COMPONENT_NAME Std_Test_Case
-#define TEST_COMPONENT_NAMESPACE diagnostics::unittest
+#define TEST_COMPONENT_NAMESPACE diagnostics::internal
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;
 TEST_NAMESPACE_BEGIN;
 TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
+using namespace unittest;
 
 /**
  * @brief [PRO] fct/normal: testing what happens when we do not initialize

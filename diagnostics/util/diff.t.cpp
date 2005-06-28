@@ -9,9 +9,9 @@
 /**
  * @file diagnostics/util/diff.t.cpp
  *
- * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::diff
+ * @brief [LEVEL: alpha] testing @ref diagnostics::internal::diff
  *
- * $Id:$
+ * $Id$
  *
  * @author Piotr Esden-Tempski
  */
@@ -24,12 +24,13 @@
 #include <diagnostics/util/diff.hpp>
 
 #define TEST_COMPONENT_NAME Std_Test_Case
-#define TEST_COMPONENT_NAMESPACE diagnostics::unittest
+#define TEST_COMPONENT_NAMESPACE diagnostics::internal
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;
 TEST_NAMESPACE_BEGIN;
 TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
+using namespace unittest;
 
 /**
  * @brief [PRO] fct/normal: test the call by value interface
