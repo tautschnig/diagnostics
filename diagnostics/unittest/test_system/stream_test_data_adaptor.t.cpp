@@ -187,7 +187,7 @@ void get_compare_mode_interactive(Test_Data & test_data)
 	// used to control the Stream_Test_Data_Adaptor in the interactive
 	// mode. Each character represents a yes/no decision. The decision
 	// points are marked with in-feed below.
-	::std::istringstream in("nnnnyny");
+	::std::istringstream in("r\nr\nr\nr\na\nr\na\n");
 	::std::ostringstream out;
 
     Dummy_Test_Data_Source source;
