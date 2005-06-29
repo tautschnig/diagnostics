@@ -26,6 +26,8 @@
 #include <string>
 #include <utility>
 
+#define HASH_PRIME 211
+
 DIAGNOSTICS_NAMESPACE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;
 

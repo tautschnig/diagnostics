@@ -72,25 +72,28 @@ void Diff_Generator::p_split(VText_t & vtext, ::std::string const &text)
 
 /* Creating very simple string hashes.
  *
- * note that ABC != ACB due to
- * 'A'*1+'B'*2+'C'*3 != 'A'*1+'C'*2+'B'*3
- *
- * We may have to use a better hashing algorithm for future?
- * hashpjw for example
+ * Using hashpjw algorithm by P. J. Weinberg
  */
 void Diff_Generator::p_hashmap_gen(Hash_t & hashmap, VText_t const & text)
 {
 	unsigned long int i(0);
+	unsigned long int h, g;
 	VText_t::const_iterator begin(text.begin());
 	VText_t::const_iterator const end(text.end());
 
 	hashmap.resize(text.size());
 	for(;begin!=end;++begin,++i){
-		unsigned long int j(1);
 		::std::string::const_iterator b(begin->begin());
 		::std::string::const_iterator const e(begin->end());
-		for(;b!=e;++b,++j)
-			hashmap[i] += static_cast<unsigned long int>(*b) *j;
+		h = 0;
+		for(;b!=e;++b){
+			h = (h << 4) + *b;
+			if((g=h&0xF0000000)){
+				h ^= g>>24;
+				h ^= g;
+			}
+		}
+		hashmap[i] = h%HASH_PRIME;
 	}
 }
 
