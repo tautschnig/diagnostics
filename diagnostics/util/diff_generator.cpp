@@ -140,19 +140,10 @@ void Diff_Generator::p_do_diff() const
 	int i, j, k;
 	int const m(m_hasha.size());
 	int const n(m_hashb.size());
-	int const size((m+2)*(n+2)); // isn't it (m+1)*(n+1) ?
+	int const size((m+1)*(n+1));
 	bool * const bit_matrix(new bool[size]);
 	::std::vector<unsigned int> ci, ci1;
-
 	
-	// Prepare the bit_matrix
-	// for(i=0; i<=m; i++){
-	// 	for(j=0; j<=n; j++){
-	// 		// bit_matrix[i+j*(n+2)] = true; // m+n*(n+2)
-	// 		bit_matrix[i+j*(m+2)] = true; // m+n*(m+2)
-	// 	}
-	// }
-
 	// Prepare the bit_matrix
 	for(i=0; i<size; ++i) bit_matrix[i] = true;
 
@@ -175,10 +166,10 @@ void Diff_Generator::p_do_diff() const
 				ci[j] = 1 + ci1[j+1];
 			else {
 				if(ci1[j] > ci[j+1]) {
-					bit_matrix[i+j*(m+2)] = true;
+					bit_matrix[i+j*(m+1)] = true;
 					ci[j] = ci1[j];
 				} else {
-					bit_matrix[i+j*(m+2)] = false;
+					bit_matrix[i+j*(m+1)] = false;
 					ci[j] = ci1[j+1];
 				}
 			}
@@ -195,7 +186,7 @@ void Diff_Generator::p_do_diff() const
 			++i;
 			++j;
 		} else {
-			if(bit_matrix[i+j*(m+2)]) 
+			if(bit_matrix[i+j*(m+1)]) 
 				++i;
 			else
 				++j;
