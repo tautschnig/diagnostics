@@ -3,6 +3,8 @@ categories -- add Milestone
 
 documentation -- drag in some stuff from syneight
 
+memory boundry checker
+
 ---------------------------------
 M0 clean ups and small extensions
 ---------------------------------
