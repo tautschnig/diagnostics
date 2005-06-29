@@ -69,6 +69,15 @@ bool Stream_Test_Data_Adaptor::p_missing_test_data(::std::string const & id,
 	for(;;){
 		c_prev = c;
 		m_input.get(c);
+		
+		// Remove all the newline trash that may stick in the input stream
+		if(first_run && c == '\n'){
+			m_input.get(c);
+			first_run = false;
+		}else if(first_run){
+			first_run = false;
+		}
+		
 		if(m_input.eof())
 			break;
 
@@ -82,7 +91,7 @@ bool Stream_Test_Data_Adaptor::p_missing_test_data(::std::string const & id,
 				m_output << "Rejecting. Data will not be saved to the database." << ::std::endl;
 				return false;
 			}
-		}else if(c_prev!='\n' && c=='\n'){
+		}else if(c=='\n'){
 			m_output << "Possible entries:\n" 
 					 << " 'a': Accept the difference and save.\n"
 					 << " 'r': Reject the difference and do not save.\n"
@@ -108,18 +117,22 @@ bool Stream_Test_Data_Adaptor::p_mismatching_test_data(::std::string const & id,
 			 << "--------------------------------------------------------------------------------"
 			 << ::std::endl;
     
-	m_output << "Possible entries:\n" 
-			 << " 'a': Accept the difference and save.\n"
-			 << " 'r': Reject the difference and do not save.\n"
-			 << " 'o': Print the old output.\n"
-			 << " 'n': Print the new output.\n"
-			 << " 'd': Print the diff between the old and new output\n"
-			 << "Proceed? [a|r|o|n|d]: ";
+	m_output << "Proceed? [a|r|o|n|d]: ";
     
 	char c_prev, c = '\n';
+	bool first_run = true;
 	for(;;){
 		c_prev = c;
 		m_input.get(c);
+	
+		// Remove all the newline trash that may stick in the input stream
+		if(first_run && c == '\n'){
+			m_input.get(c);
+			first_run = false;
+		}else if(first_run){
+			first_run = false;
+		}
+		
 		if(m_input.eof())
 			break;
 
@@ -172,7 +185,7 @@ bool Stream_Test_Data_Adaptor::p_mismatching_test_data(::std::string const & id,
 		    	
 				m_output << "Proceed? [a|r|o|n|d]: ";
 			}
-		}else if(c_prev!='\n' && c=='\n'){
+		}else if(c=='\n'){
 			m_output << "Possible entries:\n" 
 					 << " 'a': Accept the difference and save.\n"
 					 << " 'r': Reject the difference and do not save.\n"
