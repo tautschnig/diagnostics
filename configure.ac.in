@@ -1,10 +1,3 @@
-dnl ---------------------------------------------------------------------------
-dnl Syneight - A soft-realtime transaction monitor
-dnl Copyright (C) 2003-2004 The Syneight Group
-dnl
-dnl TODO: License.
-dnl ---------------------------------------------------------------------------
-
 dnl Process this file with autoconf to produce a configure script.
 
 dnl ---------------------------------------------------------------------------
@@ -20,26 +13,26 @@ dnl The input parameters are: Full package name, version, email-address for
 dnl bug-reports and the base name for the *.tar.gz distribution file.
 dnl Defines the output variables PACKAGE_NAME, PACKAGE_TARNAME,
 dnl PACKAGE_VERSION, PACKAGE_STRING and PACKAGE_BUGREPORT.
-AC_INIT([Diagnostics], [0.1], [syneight-devel@syneight.informatik.tu-muenchen.de],
+AC_INIT([Diagnostics], [0.1], [syneight-devel@lists.model.in.tum.de],
         [diagnostics])
 
 dnl State that, in addition to the Free Software Foundation's copyright on
 dnl the Autoconf macros, parts of our 'configure' script are covered by the
 dnl following copyright notice. Appears in 'configure' and 'configure --version'.
-AC_COPYRIGHT([Copyright (C) 2003-2004 The Syneight Group])
+AC_COPYRIGHT([Copyright (C) 2002-2005 Christian Schallhart])
 
 dnl This lets us put a revision stamp from 'configure.ac' into 'configure'
 dnl without RCS or CVS changing it when (if at all) we check in 'configure'.
 dnl Thus we can determine easily which revision of 'configure.ac' a particular
 dnl 'configure' script corresponds to.
 dnl TODO: Do we really need this? Probably not...
-AC_REVISION($Revision: 0.1$)
+dnl AC_REVISION($Revision: 0.1$)
 
 dnl 'configure' checks for this file's existence to make sure that the
 dnl directory that it's told contains the source code in fact does.
 dnl Occasionally people might specify the wrong directory with '--srcdir'.
 dnl This is a safety check.
-AC_CONFIG_SRCDIR([configure.ac])
+AC_CONFIG_SRCDIR([license.txt])
 
 dnl The name of the file where all automatically generated #defines are stored.
 dnl Note: This *should* be M4-quoted, but older autoconf versions have
@@ -72,7 +65,7 @@ dnl Note: All these options are applied globally to all processed 'Makefiles'.
 dnl       If you want to set options for a specific Makefile, use the variable
 dnl       AUTOMAKE_OPTIONS in the respective Makefile.am.
 dnl AM_INIT_AUTOMAKE([1.7 foreign check-news dist-bzip2 -Wall])
-AM_INIT_AUTOMAKE([1.7 foreign check-news dist-bzip2])
+AM_INIT_AUTOMAKE([1.7 foreign dist-bzip2])
 
 dnl ...
 dnl AM_MAINTAINER_MODE
@@ -100,7 +93,7 @@ dnl ---------------------------------------------------------------------------
 
 dnl ...
 dnl This macro must be called *before* 'AC_PROG_LIBTOOL'.
-AC_LIBTOOL_DLOPEN
+dnl AC_LIBTOOL_DLOPEN
 
 dnl ...
 AC_PROG_LIBTOOL
@@ -135,33 +128,33 @@ dnl ...
 AC_PROG_LN_S
 
 dnl ...
-AC_PATH_PROG([LATEX], latex, no)
+dnl AC_PATH_PROG([LATEX], latex, no)
 dnl if test "$LATEX" = "no"; then
 dnl   AC_MSG_ERROR(Could not find the 'latex' program)
 dnl fi
 
 dnl ...
-AC_PATH_PROG([PDFLATEX], pdflatex, no)
+dnl AC_PATH_PROG([PDFLATEX], pdflatex, no)
 
 dnl ...
-AC_PATH_PROG([DVIPS], dvips, no)
+dnl AC_PATH_PROG([DVIPS], dvips, no)
 
 dnl ...
-AC_PATH_PROG([MAKEINDEX], makeindex, no)
+dnl AC_PATH_PROG([MAKEINDEX], makeindex, no)
 
 dnl ...
-AC_PATH_PROG([BIBTEX], bibtex, no)
+dnl AC_PATH_PROG([BIBTEX], bibtex, no)
 
 dnl ...
-AC_PATH_PROG([PSNUP], psnup, no)
+dnl AC_PATH_PROG([PSNUP], psnup, no)
 
 dnl ...
-AC_PATH_PROG([A2PS], a2ps, no)
+dnl AC_PATH_PROG([A2PS], a2ps, no)
 
 dnl Check for Doxygen.
 BB_ENABLE_DOXYGEN
 
-# Perl.
+# Perl (needed for Doxygen).
 AC_PATH_PROGS([PERL], perl perl5, no)
 
 
@@ -178,8 +171,9 @@ dnl   AC_MSG_ERROR([Couldn't find Boost! Please get it from http://www.boost.org
 dnl ])
 
 dnl Check for ACE.
-AC_CHECK_LIB([ACE],[main],[],
+AC_CHECK_LIB([ACE], [main], [],
 	     [AC_MSG_ERROR([libACE.so needed but not found.])])
+
 
 dnl ---------------------------------------------------------------------------
 dnl Checks for header files.
@@ -277,10 +271,12 @@ dnl the build level to the preprocessor directly.
 CFLAGS="$CFLAGS -DDEBUG__LEVEL__=$build_level"
 CXXFLAGS="$CXXFLAGS -DDEBUG__LEVEL__=$build_level"
 
-dnl This definitions are needed for ACE
-dnl This should be incorporated in config.h as soon as we use that header in diagnostics
+dnl These definitions are needed for ACE.
+dnl TODO: This should be incorporated in config.h as soon as we use that
+dnl header in diagnostics.
 CFLAGS="$CFLAGS -D_POSIX_THREADS -D_POSIX_THREAD_SAFE_FUNCTIONS -D_REENTRANT -DACE_HAS_AIO_CALLS"
 CXXFLAGS="$CXXFLAGS -D_POSIX_THREADS -D_POSIX_THREAD_SAFE_FUNCTIONS -D_REENTRANT -DACE_HAS_AIO_CALLS"
+
 
 dnl ---------------------------------------------------------------------------
 dnl Generate output files.
@@ -310,11 +306,11 @@ else
   disabled_features="$disabled_features Doxygen"
 fi
 
-if test "x$BOOST_FOUND" = xyes; then
-  enabled_features="$enabled_features Boost"
-else
-  disabled_features="$disabled_features Boost"
-fi
+dnl if test "x$BOOST_FOUND" = xyes; then
+dnl   enabled_features="$enabled_features Boost"
+dnl else
+dnl   disabled_features="$disabled_features Boost"
+dnl fi
 
 
 cat <<EOF

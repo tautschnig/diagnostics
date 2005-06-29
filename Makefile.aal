@@ -10,22 +10,9 @@ AAL_SUBDIRS = diagnostics
 
 AAL_CONDITIONAL_JUMPS = false
 
-##------------------------------------------------------------------------------
-## Syneight - A soft-realtime transaction monitor
-## Copyright (C) 2003-2004 The Syneight Group
-##
-## TODO: License.
-##------------------------------------------------------------------------------
-
 ## Extra files which should be included in the distribution.
 EXTRA_DIST = \
-AUTHORS \
-BUGS \
-INSTALL \
-LICENSE \
-NEWS \
-README \
-TODO
+license.txt
 
 ## Subdirectories to process.
 SUBDIRS = diagnostics m4
