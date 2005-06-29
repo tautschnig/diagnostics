@@ -32,7 +32,7 @@ dnl 'configure' checks for this file's existence to make sure that the
 dnl directory that it's told contains the source code in fact does.
 dnl Occasionally people might specify the wrong directory with '--srcdir'.
 dnl This is a safety check.
-AC_CONFIG_SRCDIR([license.txt])
+AC_CONFIG_SRCDIR([diagnostics/configuration.hpp])
 
 dnl The name of the file where all automatically generated #defines are stored.
 dnl Note: This *should* be M4-quoted, but older autoconf versions have
