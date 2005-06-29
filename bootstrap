@@ -46,7 +46,7 @@ fi
 # Note: The given paths must be absolute, hence the 'pwd'.
 #./tool/doxydoc `pwd`/$PROJECT `pwd`/doc/api
 
-# Generate configure.ac from configure.ac.in supplying it with all Makefiles
+# Generate configure.ac from configure.ac.aal supplying it with all Makefiles
 # which need to be created by configure.
 echo "bootstrap: creating configure.ac"
 subdirs=`find $PROJECT -type d ! -path "*/.svn*" ! -path "*/CVS*" ! -path "*/.deps*" ! -path "*/.libs*"  -print`
@@ -57,7 +57,7 @@ makefiles="Makefile\\$nl"
 for subdir in $subdirs; do
 	makefiles="$makefiles$subdir/Makefile\\$nl"
 done
-sed "s'@AAL_MAKEFILES@'$makefiles'" configure.ac.in > configure.ac
+sed "s'@AAL_MAKEFILES@'$makefiles'" configure.ac.aal > configure.ac
 
 # Append common Makefile snippets to every Makefile.am.
 makefileams=`find $PROJECT -name Makefile.am`
