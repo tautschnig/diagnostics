@@ -66,6 +66,7 @@ bool Stream_Test_Data_Adaptor::p_missing_test_data(::std::string const & id,
 			 << "Proceed? [a|r]: ";
 
 	char c_prev, c = '\n';
+	bool first_run = true;
 	for(;;){
 		c_prev = c;
 		m_input.get(c);
