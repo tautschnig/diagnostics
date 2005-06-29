@@ -57,7 +57,7 @@ makefiles="Makefile\\$nl"
 for subdir in $subdirs; do
 	makefiles="$makefiles$subdir/Makefile\\$nl"
 done
-sed "s'__SYNEIGHT_MAKEFILES__'$makefiles'" configure.ac.in > configure.ac
+sed "s'@AAL_MAKEFILES@'$makefiles'" configure.ac.in > configure.ac
 
 # Append common Makefile snippets to every Makefile.am.
 makefileams=`find $PROJECT -name Makefile.am`

@@ -284,7 +284,7 @@ dnl ---------------------------------------------------------------------------
 
 dnl List all files which 'configure' should generate.
 AC_CONFIG_FILES([
-__SYNEIGHT_MAKEFILES__
+@AAL_MAKEFILES@
 ])
 
 dnl Write output files.
@@ -313,7 +313,7 @@ dnl fi
 
 cat <<EOF
 
-Syneight $VERSION configuration successfully completed.
+Diagnostics $VERSION configuration successfully completed.
 
 Build level ........................ : $build_level_string
 Host ............................... : $host
