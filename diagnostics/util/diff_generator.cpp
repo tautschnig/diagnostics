@@ -19,8 +19,6 @@
 
 #include <diagnostics/util/diff_generator.hpp>
 
-#include <iostream>
-
 DIAGNOSTICS_NAMESPACE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;
 
@@ -43,16 +41,6 @@ void Diff_Generator::texta(::std::string const & texta)
 	m_hasha.clear();
 	p_split(m_vtexta, texta);
 	p_hashmap_gen(m_hasha, m_vtexta);
-
-#if 0
-	{
-		int i;
-		::std::cout << "# m_vtexta #################" << ::std::endl;
-		for(i=0; i<m_vtexta.size(); i++){
-			::std::cout << m_vtexta[i] << ::std::endl;
-		}
-	}
-#endif
 }
 
 void Diff_Generator::textb(::std::string const & textb)
@@ -64,16 +52,6 @@ void Diff_Generator::textb(::std::string const & textb)
 	m_hashb.clear();
 	p_split(m_vtextb, textb);
 	p_hashmap_gen(m_hashb, m_vtextb);
-
-#if 0
-	{
-		int i;
-		::std::cout << "# m_vtextb #################" << ::std::endl;
-		for(i=0; i<m_vtextb.size(); i++){
-			::std::cout << m_vtextb[i] << ::std::endl;
-		}
-	}
-#endif
 }
 
 /* Private methods */
@@ -117,7 +95,6 @@ void Diff_Generator::p_hashmap_gen(Hash_t & hashmap, VText_t const & text)
 }
 
 /* Use Largest Common Subsequence algorithm to create a diff
- * aka vdiff
  */
 void Diff_Generator::p_do_diff() const 
 {
@@ -204,8 +181,6 @@ void Diff_Generator::diff_text(::std::string & diff_text, bool const use_color) 
 	unsigned int block_first, block_second, block_big;
 	unsigned int first, second;
 
-//::std::cout << "# do_diff_text #################" << ::std::endl;
-
 	diff_text = "";
 
 	pre_first = pre_second = 0;
@@ -240,23 +215,20 @@ void Diff_Generator::diff_text(::std::string & diff_text, bool const use_color) 
 	 * It is possible that this loop is not entered when there is no match
 	 * between the two files.
 	 */
-	for(i = 0; i < m_diff_tupel.size(); i++){
+	for(i = 0; i < m_diff_tupel.size(); ++i){
 		first = m_diff_tupel[i].first;
 		second = m_diff_tupel[i].second;
 		block_first = first-pre_first;
 		block_second = second-pre_second;
-//::std::cout << "pre[" << pre_first << "," << pre_second << "] " 
-//			<< "tupel[" << first << "," << second << "] " 
-//			<< "block[" << block_first << "," << block_second << "]" << ::std::endl;
 
 		// Added
 		if((block_first == 1) && (block_second > 1)){
-			for(j=1; j<block_second; j++){
+			for(j=1; j<block_second; ++j){
 				p_append_composed_line(diff_text, '+', m_vtextb[j+pre_second], use_color);
 			}
 		// Deleted
 		}else if((block_first > 1) && (block_second == 1)){
-			for(j=1; j<block_first; j++){
+			for(j=1; j<block_first; ++j){
 				p_append_composed_line(diff_text, '-', m_vtexta[j+pre_first], use_color);
 			}
 		// Big change
@@ -266,10 +238,10 @@ void Diff_Generator::diff_text(::std::string & diff_text, bool const use_color) 
 			}else{
 				block_big = block_second;
 			}
-			for(j=1; j+pre_first<first; j++){
+			for(j=1; j+pre_first<first; ++j){
 				p_append_composed_line(diff_text, '-', m_vtexta[j+pre_first], use_color);
 			}
-			for(j=1; j+pre_second<second; j++){
+			for(j=1; j+pre_second<second; ++j){
 				p_append_composed_line(diff_text, '+', m_vtextb[j+pre_second], use_color);
 			}
 
@@ -285,17 +257,15 @@ void Diff_Generator::diff_text(::std::string & diff_text, bool const use_color) 
 	 * Finishing up. If there are still lines that we have not printed in one
 	 * of the files we do so.
 	 */
-	for(i=first+1; i<m_vtexta.size(); i++){
+	for(i=first+1; i<m_vtexta.size(); ++i){
 		p_append_composed_line(diff_text, '-', m_vtexta[i], use_color);
 	}
-	for(i=second+1; i<m_vtextb.size(); i++){
+	for(i=second+1; i<m_vtextb.size(); ++i){
 		p_append_composed_line(diff_text, '+', m_vtextb[i], use_color);
 	}
 
 	// Remove the last newline in the text. It is one too much
 	if(!diff_text.empty()) diff_text.erase(diff_text.size()-1,1);
-	
-//::std::cout << "# do_diff_text end #################" << ::std::endl;
 	
 }
 
@@ -315,21 +285,17 @@ void Diff_Generator::p_append_composed_line(::std::string &target, char prefix, 
 			case '+':
 				target += ansi_green;
 				target += prefixs + line + ansi_reset + "\n";
-				//::std::cout << ansi_green + prefixs + line + "\n" + ansi_reset << ::std::endl;
 				break;
 			case '-':
 				target += ansi_red;
 				target += prefixs + line + ansi_reset + "\n";
-				//::std::cout << ansi_red + prefixs + line + "\n" + ansi_reset << ::std::endl;
 				break;
 			case ' ':
 				target += prefixs + line + "\n";
-				//::std::cout << prefixs + line + "\n" << ::std::endl;
 				break;
 		}
 	}else{
 		target += prefixs + line + "\n";
-		//::std::cout << prefixs + line + "\n" << ::std::endl;
 	}
 }
 
