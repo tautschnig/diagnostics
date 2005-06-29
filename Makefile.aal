@@ -4,7 +4,9 @@ AAL_CXXFLAGS = -D__GNUG__
 
 AAL_AM_CPPFLAGS = -I$(top_srcdir) -I$(top_builddir) -I$(top_srcdir)/build/include
 
+# TODO: Allow multiple subdirs in one AAL_SUBDIRS line.
 AAL_SUBDIRS = diagnostics
+AAL_SUBDIRS = m4
 
 # AAL_CREATE_MAKEFILE_AM = false
 

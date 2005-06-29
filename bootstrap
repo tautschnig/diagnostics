@@ -1,6 +1,7 @@
 #!/bin/sh
 
-PROJECT=diagnostics
+# TODO: Hack!
+PROJECT="diagnostics m4"
 
 # Read command line options.
 while [ $# -ge 1 ]; do
@@ -49,7 +50,10 @@ fi
 # which need to be created by configure.
 echo "bootstrap: creating configure.ac"
 subdirs=`find $PROJECT -type d ! -path "*/.svn*" ! -path "*/CVS*" ! -path "*/.deps*" ! -path "*/.libs*"  -print`
-makefiles=
+
+# TODO: This is a hack. The top-level Makefile should be no special case.
+makefiles="Makefile\\$nl"
+
 for subdir in $subdirs; do
 	makefiles="$makefiles$subdir/Makefile\\$nl"
 done
