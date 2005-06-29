@@ -34,6 +34,3 @@ stamp-h.in
 ## Set the path to our own aclocal macros.
 ACLOCAL_AMFLAGS = -I m4
 
-# Include some common Makefile targets.
-include $(top_srcdir)/Makefile.common
-
