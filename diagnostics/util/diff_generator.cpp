@@ -105,14 +105,13 @@ void Diff_Generator::p_do_diff() const
 
 	// reset data immediately
 	m_diff_tupel.clear();
-	
-	// @todo THIS IS A BUG -- I DO NOT KNOW WHAT TO DO FOR THE NEXT 2 RETURNS
+
+	// at the end of this procedure, the diff will be done
 	m_diff_done=true;
 	
-	/* 
-	 * Check if we have something to diff
-	 * Stop if we have nothing to check
-	 */
+	// in either case, m_diff_tupel must be empty:
+	// m_diff_tupel contains matches and in these two cases,
+	// there are no matches.
 	if(m_vtexta.size() == 0) return;
 	if(m_vtextb.size() == 0) return;
 
