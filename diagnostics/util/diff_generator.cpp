@@ -300,6 +300,9 @@ void Diff_Generator::diff_text(::std::string & diff_text, bool const use_color) 
 	for(i=second+1; i<m_vtextb.size(); i++){
 		p_append_composed_line(diff_text, '+', m_vtextb[i], use_color);
 	}
+
+	// Remove the last newline in the text. It is one too much
+	if(!diff_text.empty()) diff_text.erase(diff_text.size()-1,1);
 	
 //::std::cout << "# do_diff_text end #################" << ::std::endl;
 	
@@ -320,12 +323,12 @@ void Diff_Generator::p_append_composed_line(::std::string &target, char prefix, 
 		switch(prefix){
 			case '+':
 				target += ansi_green;
-				target += prefixs + line + "\n" + ansi_reset;
+				target += prefixs + line + ansi_reset + "\n";
 				//::std::cout << ansi_green + prefixs + line + "\n" + ansi_reset << ::std::endl;
 				break;
 			case '-':
 				target += ansi_red;
-				target += prefixs + line + "\n" + ansi_reset;
+				target += prefixs + line + ansi_reset + "\n";
 				//::std::cout << ansi_red + prefixs + line + "\n" + ansi_reset << ::std::endl;
 				break;
 			case ' ':
