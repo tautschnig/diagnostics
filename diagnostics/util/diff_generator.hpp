@@ -26,8 +26,6 @@
 #include <string>
 #include <utility>
 
-#define HASH_PRIME 211
-
 DIAGNOSTICS_NAMESPACE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;
 
@@ -52,6 +50,8 @@ public:
 private:
 	typedef ::std::vector< ::std::string> VText_t;
 	typedef ::std::vector<unsigned long int> Hash_t;
+	typedef ::std::pair<unsigned int, unsigned int> Match_t;
+	typedef ::std::vector<Match_t> VMatch_t;
 	
 	VText_t m_vtexta;
 	VText_t m_vtextb;
@@ -60,7 +60,7 @@ private:
 
 	mutable bool m_diff_done;
 
-	mutable ::std::vector< ::std::pair<unsigned int, unsigned int> > m_diff_tupel;
+	mutable VMatch_t m_diff_tupel;
 
 	/* the diff algorithm itself */
 	void p_do_diff() const; 

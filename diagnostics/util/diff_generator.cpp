@@ -78,6 +78,7 @@ void Diff_Generator::p_hashmap_gen(Hash_t & hashmap, VText_t const & text)
 {
 	unsigned long int i(0);
 	unsigned long int h, g;
+	unsigned long int const hash_prime(211);
 	VText_t::const_iterator begin(text.begin());
 	VText_t::const_iterator const end(text.end());
 
@@ -93,7 +94,7 @@ void Diff_Generator::p_hashmap_gen(Hash_t & hashmap, VText_t const & text)
 				h ^= g;
 			}
 		}
-		hashmap[i] = h%HASH_PRIME;
+		hashmap[i] = h%hash_prime;
 	}
 }
 
@@ -115,7 +116,7 @@ void Diff_Generator::p_do_diff() const
 	if(m_vtexta.size() == 0) return;
 	if(m_vtextb.size() == 0) return;
 
-
+	// local variables
 	int i, j, k;
 	int const m(m_hasha.size());
 	int const n(m_hashb.size());
@@ -124,7 +125,9 @@ void Diff_Generator::p_do_diff() const
 	::std::vector<unsigned int> ci, ci1;
 	
 	// Prepare the bit_matrix
-	for(i=0; i<size; ++i) bit_matrix[i] = true;
+	bool * bmi_begin = bit_matrix;
+	bool * const bmi_end = &bit_matrix[size];
+	for(; bmi_begin!=bmi_end; ++bmi_begin) *bmi_begin = true;
 
 	// Prepare two rows of a virtual matrix to save memory
 	for(k=0; k<=n; ++k){
@@ -132,16 +135,29 @@ void Diff_Generator::p_do_diff() const
 		ci1.push_back(0);
 	}
 
-	// Prepare LCS matrix
-	for(i=m; i>=0; --i){
-		// Move one row down in the virtual matrix
-		for(k=0; k<=n; ++k) ci1[k] = ci[k];
+	// Create ci and ci1 iterators
+	::std::vector<unsigned int>::iterator cib;
+	::std::vector<unsigned int>::const_iterator const cie(ci.end());
+	::std::vector<unsigned int>::iterator ci1b;
 
-		for(k=0; k<=n; ++k) ci[k] = 0;
+	// Create hash map iterators
+	Hash_t::const_iterator hasha_e(m_hasha.end());
+	Hash_t::const_iterator hashb_e;
+
+	// Prepare LCS matrix
+	for(i=m; i>=0; --i, --hasha_e){
+		// Move one row down in the virtual matrix
+		cib = ci.begin();
+		ci1b = ci1.begin();
+		for(; cib!=cie; ++cib, ++ci1b){
+			*ci1b = *cib;
+			*cib = 0;
+		}
 
 		// Populate the bit_matrix
-		for(j=n; j>=0; --j) {
-			if(m_hasha[i] == m_hashb[j]) 
+		hashb_e = m_hashb.end();
+		for(j=n; j>=0; --j, --hashb_e) {
+			if(*hasha_e == *hashb_e) 
 				ci[j] = 1 + ci1[j+1];
 			else {
 				if(ci1[j] > ci[j+1]) {
@@ -158,19 +174,26 @@ void Diff_Generator::p_do_diff() const
 	// Create diff tupel
 	i=0;
 	j=0;
+	Hash_t::const_iterator hasha_b(m_hasha.begin());
+	hasha_e = m_hasha.end();
+	Hash_t::const_iterator hashb_b(m_hashb.begin());
+	hashb_e = m_hashb.end();
 	
-	while(i<m && j<n) {
-		if(m_hasha[i] == m_hashb[j]) {
-			m_diff_tupel.push_back( ::std::pair<unsigned int, unsigned int>(i, j));
-			++i;
-			++j;
+	while(hasha_b != hasha_e && hashb_b != hashb_e) {
+		if(*hasha_b == *hashb_b) {
+			m_diff_tupel.push_back(Match_t(i, j));
+			++i; ++hasha_b;
+			++j; ++hashb_b;
 		} else {
-			if(bit_matrix[i+j*(m+1)]) 
-				++i;
-			else
-				++j;
+			if(bit_matrix[i+j*(m+1)]) {
+				++i; ++hasha_b;
+			} else {
+				++j; ++hashb_b;
+			}
 		}
 	}
+
+	// Cleanup
 	delete[] bit_matrix;
 }
 
@@ -217,9 +240,11 @@ void Diff_Generator::diff_text(::std::string & diff_text, bool const use_color) 
 	 * It is possible that this loop is not entered when there is no match
 	 * between the two files.
 	 */
-	for(i = 0; i < m_diff_tupel.size(); ++i){
-		first = m_diff_tupel[i].first;
-		second = m_diff_tupel[i].second;
+	VMatch_t::const_iterator dt_b(m_diff_tupel.begin());
+	VMatch_t::const_iterator const dt_e(m_diff_tupel.end());
+	for(; dt_b!=dt_e; ++dt_b){
+		first = dt_b->first;
+		second = dt_b->second;
 		block_first = first-pre_first;
 		block_second = second-pre_second;
 
