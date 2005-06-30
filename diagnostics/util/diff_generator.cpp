@@ -200,100 +200,53 @@ void Diff_Generator::p_do_diff() const
 void Diff_Generator::diff_text(::std::string & diff_text, bool const use_color) const
 {
 	p_do_diff();
-
-	unsigned int i, j;
-	unsigned int pre_first, pre_second;
-	unsigned int block_first, block_second, block_big;
+	
 	unsigned int first, second;
+	VMatch_t::const_iterator dt_b(m_diff_tupel.begin());
+	VMatch_t::const_iterator const dt_e(m_diff_tupel.end());
+	VText_t::const_iterator vta_b(m_vtexta.begin());
+	VText_t::const_iterator const vta_e(m_vtexta.end());
+	VText_t::const_iterator vtb_b(m_vtextb.begin());
+	VText_t::const_iterator const vtb_e(m_vtextb.end());
 
 	diff_text = "";
 
-	pre_first = pre_second = 0;
-
-	/* 
-	 * Here doing some magic so that when there is no match between the two
-	 * files we still get a diff
-	 */
-	first = second = 0;
-	--first;
-	--second;
-
 	/*
-	 * Check if the first line is matching, if not then print it.
-	 *
-	 * We need it because the main loop prints out lines tupel+1.
-	 */
-
-	if(m_diff_tupel.size() > 0){
-		if(m_diff_tupel[0].first > 0){
-			p_append_composed_line(diff_text, '-', m_vtexta[0], use_color);
-		}
-		if(m_diff_tupel[0].second > 0){
-			p_append_composed_line(diff_text, '+', m_vtextb[0], use_color);
-		}
-	}
-
-	/*
-	 * Main loop running through the matches and generating the appropriate +
-	 * and - lines.
+	 * Main loop running through the matches and generating the appropriate
+	 * '+', '-' and ' ' lines.
 	 * 
 	 * It is possible that this loop is not entered when there is no match
 	 * between the two files.
 	 */
-	VMatch_t::const_iterator dt_b(m_diff_tupel.begin());
-	VMatch_t::const_iterator const dt_e(m_diff_tupel.end());
-	for(; dt_b!=dt_e; ++dt_b){
+	for(;dt_b!=dt_e; ++dt_b){
 		first = dt_b->first;
 		second = dt_b->second;
-		block_first = first-pre_first;
-		block_second = second-pre_second;
+		VText_t::const_iterator vta_block(&m_vtexta[first]);
+		VText_t::const_iterator vtb_block(&m_vtextb[second]);
 
-		// Added
-		if((block_first == 1) && (block_second > 1)){
-			for(j=1; j<block_second; ++j){
-				p_append_composed_line(diff_text, '+', m_vtextb[j+pre_second], use_color);
-			}
-		// Deleted
-		}else if((block_first > 1) && (block_second == 1)){
-			for(j=1; j<block_first; ++j){
-				p_append_composed_line(diff_text, '-', m_vtexta[j+pre_first], use_color);
-			}
-		// Big change
-		}else{
-			if(block_first>block_second){
-				block_big = block_first;
-			}else{
-				block_big = block_second;
-			}
-			for(j=1; j+pre_first<first; ++j){
-				p_append_composed_line(diff_text, '-', m_vtexta[j+pre_first], use_color);
-			}
-			for(j=1; j+pre_second<second; ++j){
-				p_append_composed_line(diff_text, '+', m_vtextb[j+pre_second], use_color);
-			}
+		for(;vta_b!=vta_block; ++vta_b)
+			p_append_composed_line(diff_text, '-', *vta_b, use_color);
 
-		}
-		
-		p_append_composed_line(diff_text, ' ', m_vtexta[first], use_color);
+		for(;vtb_b!=vtb_block; ++vtb_b)
+			p_append_composed_line(diff_text, '+', *vtb_b, use_color);
 
-		pre_first = first;
-		pre_second = second;
+		p_append_composed_line(diff_text, ' ', *vta_b, use_color);
+		++vta_b;
+		++vtb_b;
 	}
 
 	/*
 	 * Finishing up. If there are still lines that we have not printed in one
 	 * of the files we do so.
 	 */
-	for(i=first+1; i<m_vtexta.size(); ++i){
-		p_append_composed_line(diff_text, '-', m_vtexta[i], use_color);
-	}
-	for(i=second+1; i<m_vtextb.size(); ++i){
-		p_append_composed_line(diff_text, '+', m_vtextb[i], use_color);
-	}
+	for(;vta_b!=vta_e; ++vta_b)
+		p_append_composed_line(diff_text, '-', *vta_b, use_color);
+
+	for(;vtb_b!=vtb_e; ++vtb_b)
+		p_append_composed_line(diff_text, '+', *vtb_b, use_color);
 
 	// Remove the last newline in the text. It is one too much
 	if(!diff_text.empty()) diff_text.erase(diff_text.size()-1,1);
-	
 }
 
 void Diff_Generator::p_append_composed_line(::std::string &target, char prefix, ::std::string const &line, bool const use_color)
