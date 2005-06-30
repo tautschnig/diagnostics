@@ -66,8 +66,7 @@ private:
 	void p_do_diff() const; 
 
 	/* helper functions */
-	static void p_split(VText_t & vtext, ::std::string const & text);
-	static void p_hashmap_gen(Hash_t & hashmap, VText_t const & text);
+	static void p_split_hash(VText_t & vtext, Hash_t & hashmap, ::std::string const & text);
 	static void p_append_composed_line(::std::string & target, char prefix, ::std::string const & line, bool const use_color);
 };
 

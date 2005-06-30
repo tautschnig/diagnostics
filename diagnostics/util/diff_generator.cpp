@@ -39,8 +39,7 @@ void Diff_Generator::texta(::std::string const & texta)
 	/* Preparing texta */
 	m_vtexta.clear();
 	m_hasha.clear();
-	p_split(m_vtexta, texta);
-	p_hashmap_gen(m_hasha, m_vtexta);
+	p_split_hash(m_vtexta, m_hasha, texta);
 }
 
 void Diff_Generator::textb(::std::string const & textb)
@@ -50,52 +49,50 @@ void Diff_Generator::textb(::std::string const & textb)
 	/* Preparing textb */
 	m_vtextb.clear();
 	m_hashb.clear();
-	p_split(m_vtextb, textb);
-	p_hashmap_gen(m_hashb, m_vtextb);
+	p_split_hash(m_vtextb, m_hashb, textb);
 }
 
 /* Private methods */
-void Diff_Generator::p_split(VText_t & vtext, ::std::string const &text)
+/* Splitting the input text around '\n' and
+ * generating hashes for every line using
+ * hashpjw algorithm by P. J. Weinberg
+ */
+void Diff_Generator::p_split_hash(VText_t & vtext, Hash_t & hashmap, ::std::string const &text)
 {
+	unsigned long int h(0), g;
+	unsigned long int const hash_prime(211);
 	::std::string::const_iterator begin(text.begin());
 	::std::string::const_iterator const end(text.end());
+	::std::string line;
+
+	// If text is empty leave vtext and hashmap empty
+	if(text.size()==0){
+		return;
+	}
 
 	// @todo slow loop -- improve
-	vtext.push_back(::std::string());
 	for(;begin!=end;++begin) {
-		if(*begin=='\n')
-			vtext.push_back(::std::string());
-		else
-			vtext[vtext.size()-1] += *begin;
-	}
-}
+		if(*begin=='\n'){
+			// insert a new string
+			vtext.push_back(line);
+			line.clear();
+			// insert string hashvalue and reset hash algorithm
+			hashmap.push_back(h%hash_prime);
+			h = 0;
+		}else{
+			line += *begin;
 
-/* Creating very simple string hashes.
- *
- * Using hashpjw algorithm by P. J. Weinberg
- */
-void Diff_Generator::p_hashmap_gen(Hash_t & hashmap, VText_t const & text)
-{
-	unsigned long int i(0);
-	unsigned long int h, g;
-	unsigned long int const hash_prime(211);
-	VText_t::const_iterator begin(text.begin());
-	VText_t::const_iterator const end(text.end());
-
-	hashmap.resize(text.size());
-	for(;begin!=end;++begin,++i){
-		::std::string::const_iterator b(begin->begin());
-		::std::string::const_iterator const e(begin->end());
-		h = 0;
-		for(;b!=e;++b){
-			h = (h << 4) + *b;
+			// hash calculation
+			h = (h << 4) + *begin;
 			if((g=h&0xF0000000)){
 				h ^= g>>24;
 				h ^= g;
 			}
 		}
-		hashmap[i] = h%hash_prime;
 	}
+
+	vtext.push_back(line);
+	hashmap.push_back(h%hash_prime);
 }
 
 /* Use Largest Common Subsequence algorithm to create a diff
