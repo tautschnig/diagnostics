@@ -19,21 +19,36 @@
 
 #include <diagnostics/util/diff_generator.hpp>
 
+#if 0
+#	include <diagnostics/macros/front_end.hpp>
+#	define DIFF_GENERATOR_AUDIT 1
+#	define DIFF_GENERATOR_AUDIT_BLOCK_GUARD(TXT) DIAGNOSTICS_AUDIT_BLOCK_GUARD(TXT)
+#	define DIFF_GENERATOR_AUDIT_TRACE(TXT) DIAGNOSTICS_AUDIT_TRACE(TXT)
+#else
+#	define DIFF_GERERATOR_AUDIT 0
+#	define DIFF_GENERATOR_AUDIT_BLOCK_GUARD(TXT)
+#	define DIFF_GENERATOR_AUDIT_TRACE(TXT)
+#endif
+
 DIAGNOSTICS_NAMESPACE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;
 
 Diff_Generator::Diff_Generator()
 	: m_diff_done(false)
 {
+	DIFF_GENERATOR_AUDIT_BLOCK_GUARD("Diff_Generator");
 }
 
 Diff_Generator::~Diff_Generator()
 {
+	DIFF_GENERATOR_AUDIT_BLOCK_GUARD("~Diff_Generator");
 }
 
 /* Interface methods */
 void Diff_Generator::texta(::std::string const & texta)
 {
+	DIFF_GENERATOR_AUDIT_BLOCK_GUARD("texta");
+
 	m_diff_done=false;
 
 	/* Preparing texta */
@@ -44,6 +59,8 @@ void Diff_Generator::texta(::std::string const & texta)
 
 void Diff_Generator::textb(::std::string const & textb)
 {
+	DIFF_GENERATOR_AUDIT_BLOCK_GUARD("textb");
+
 	m_diff_done=false;
 
 	/* Preparing textb */
@@ -59,6 +76,7 @@ void Diff_Generator::textb(::std::string const & textb)
  */
 void Diff_Generator::p_split_hash(VText_t & vtext, Hash_t & hashmap, ::std::string const &text)
 {
+	DIFF_GENERATOR_AUDIT_BLOCK_GUARD("p_split_hash");
 	unsigned long int h(0), g;
 	unsigned long int const hash_prime(211);
 	::std::string::const_iterator begin(text.begin());
@@ -66,13 +84,16 @@ void Diff_Generator::p_split_hash(VText_t & vtext, Hash_t & hashmap, ::std::stri
 	::std::string line;
 
 	// If text is empty leave vtext and hashmap empty
+	DIFF_GENERATOR_AUDIT_TRACE("check if input empty");
 	if(text.size()==0){
 		return;
 	}
 
 	// @todo slow loop -- improve
+	DIFF_GENERATOR_AUDIT_TRACE("main loop");
 	for(;begin!=end;++begin) {
 		if(*begin=='\n'){
+			DIFF_GENERATOR_AUDIT_TRACE("adding line: \"" + line + "\"");
 			// insert a new string
 			vtext.push_back(line);
 			line.clear();
@@ -99,6 +120,8 @@ void Diff_Generator::p_split_hash(VText_t & vtext, Hash_t & hashmap, ::std::stri
  */
 void Diff_Generator::p_do_diff() const 
 {
+	DIFF_GENERATOR_AUDIT_BLOCK_GUARD("p_do_diff");
+
 	if(m_diff_done) return;
 
 	// reset data immediately
@@ -134,35 +157,44 @@ void Diff_Generator::p_do_diff() const
 
 	// Create ci and ci1 iterators
 	::std::vector<unsigned int>::iterator cib;
-	::std::vector<unsigned int>::const_iterator const cie(ci.end());
+	::std::vector<unsigned int>::const_iterator const cie_const(ci.end());
+	::std::vector<unsigned int>::iterator cie;
 	::std::vector<unsigned int>::iterator ci1b;
+	::std::vector<unsigned int>::iterator ci1e;
 
 	// Create hash map iterators
 	Hash_t::const_iterator hasha_e(m_hasha.end());
 	Hash_t::const_iterator hashb_e;
+	Hash_t::const_iterator hasha_b(m_hasha.begin());
+	bool * bmi_e_i = &bit_matrix[size-1];
 
 	// Prepare LCS matrix
-	for(i=m; i>=0; --i, --hasha_e){
+	DIFF_GENERATOR_AUDIT_TRACE("main loop");
+	for(; hasha_e >= hasha_b; --hasha_e, bmi_e_i-=(n+1)){
 		// Move one row down in the virtual matrix
 		cib = ci.begin();
 		ci1b = ci1.begin();
-		for(; cib!=cie; ++cib, ++ci1b){
+		for(; cib!=cie_const; ++cib, ++ci1b){
 			*ci1b = *cib;
 			*cib = 0;
 		}
 
 		// Populate the bit_matrix
+		Hash_t::const_iterator const hashb_b(m_hashb.begin());
 		hashb_e = m_hashb.end();
-		for(j=n; j>=0; --j, --hashb_e) {
+		bool * bmi_e_j = bmi_e_i;
+		cie = ci.end() - 1;
+		ci1e = ci1.end() - 1;
+		for(; hashb_e >= hashb_b; --hashb_e, --cie, --ci1e, --bmi_e_j) {
 			if(*hasha_e == *hashb_e) 
-				ci[j] = 1 + ci1[j+1];
+				*cie = 1 + *(ci1e+1);
 			else {
-				if(ci1[j] > ci[j+1]) {
-					bit_matrix[i+j*(m+1)] = true;
-					ci[j] = ci1[j];
+				if(*ci1e > *(cie+1)) {
+					*bmi_e_j = true;
+					*cie = *ci1e;
 				} else {
-					bit_matrix[i+j*(m+1)] = false;
-					ci[j] = ci1[j+1];
+					*bmi_e_j = false;
+					*cie = *(ci1e+1);
 				}
 			}
 		}
@@ -171,21 +203,30 @@ void Diff_Generator::p_do_diff() const
 	// Create diff tupel
 	i=0;
 	j=0;
-	Hash_t::const_iterator hasha_b(m_hasha.begin());
+	hasha_b = m_hasha.begin();
 	hasha_e = m_hasha.end();
 	Hash_t::const_iterator hashb_b(m_hashb.begin());
 	hashb_e = m_hashb.end();
 	
+	DIFF_GENERATOR_AUDIT_TRACE("tupel loop");
+	bmi_begin = bit_matrix;
 	while(hasha_b != hasha_e && hashb_b != hashb_e) {
+#		if DIFF_GENERATOR_AUDIT
+		::std::stringstream diagnostics_audit_trace_output;
+		diagnostics_audit_trace_output << "processing hashes: " << "[" << *hasha_b << "," << *hashb_b << "]";
+#		endif
+		DIFF_GENERATOR_AUDIT_TRACE(diagnostics_audit_trace_output.str());
 		if(*hasha_b == *hashb_b) {
+			DIFF_GENERATOR_AUDIT_TRACE("match");
 			m_diff_tupel.push_back(Match_t(i, j));
-			++i; ++hasha_b;
-			++j; ++hashb_b;
+			bmi_begin+=(n+1); ++hasha_b; ++i;
+			++bmi_begin; ++hashb_b; ++j;
 		} else {
-			if(bit_matrix[i+j*(m+1)]) {
-				++i; ++hasha_b;
+			DIFF_GENERATOR_AUDIT_TRACE("no match");
+			if(*bmi_begin) {
+				bmi_begin+=(n+1); ++hasha_b; ++i;
 			} else {
-				++j; ++hashb_b;
+				++bmi_begin; ++hashb_b; ++j;
 			}
 		}
 	}
@@ -196,6 +237,8 @@ void Diff_Generator::p_do_diff() const
 
 void Diff_Generator::diff_text(::std::string & diff_text, bool const use_color) const
 {
+	DIFF_GENERATOR_AUDIT_BLOCK_GUARD("diff_text");
+
 	p_do_diff();
 	
 	unsigned int first, second;
@@ -218,6 +261,11 @@ void Diff_Generator::diff_text(::std::string & diff_text, bool const use_color) 
 	for(;dt_b!=dt_e; ++dt_b){
 		first = dt_b->first;
 		second = dt_b->second;
+#		if DIFF_GENERATOR_AUDIT
+		::std::stringstream diff_tupel_s;
+		diff_tupel_s << "[" << first << "," << second << "]";
+#		endif
+		DIFF_GENERATOR_AUDIT_TRACE("processing tupel: " + diff_tupel_s.str());
 		VText_t::const_iterator vta_block(&m_vtexta[first]);
 		VText_t::const_iterator vtb_block(&m_vtextb[second]);
 
@@ -236,6 +284,7 @@ void Diff_Generator::diff_text(::std::string & diff_text, bool const use_color) 
 	 * Finishing up. If there are still lines that we have not printed in one
 	 * of the files we do so.
 	 */
+	DIFF_GENERATOR_AUDIT_TRACE("finishing");
 	for(;vta_b!=vta_e; ++vta_b)
 		p_append_composed_line(diff_text, '-', *vta_b, use_color);
 
@@ -256,6 +305,8 @@ void Diff_Generator::p_append_composed_line(::std::string &target, char prefix, 
 
 	prefixs[0] = prefix;
 	prefixs[1] = '\0';
+	
+	DIFF_GENERATOR_AUDIT_TRACE(::std::string("p_append_composed_line: \"") + prefixs + line + "\"");
 
 	if(use_color){
 		switch(prefix){

@@ -231,6 +231,14 @@ void multi_line(Test_Data & test_data)
 	Diff_Generator dg;
 	::std::string result;
 
+	// equal
+	dg.texta("Row1\nRow2\nRow3\nRow4");
+	dg.textb("Row1\nRow2\nRow3\nRow4");
+	dg.diff_text(result, true);
+	
+	TEST_ASSERT(test_data.compare("match",
+				result));
+	
 	// added
 	dg.texta("Row1\nRow2\nRow3\nRow4");
 	dg.textb("RowX\nRowX\nRow1\nRow2\nRow3\nRow4");
@@ -340,7 +348,69 @@ void multi_line(Test_Data & test_data)
 	
 	TEST_ASSERT(test_data.compare("block changed+deleted end",
 				result));
+	
 	TEST_MEMORY_BALANCE_EXIT;
+	//TEST_MEMORY_LOG_EXIT;
+}
+
+/**
+ * @brief [PRO] fct/normal: testing big diffs, simulating real diff
+ */
+void big_data(Test_Data & test_data)
+{
+	//TEST_MEMORY_LOG_ENTER;
+	//TEST_MEMORY_BALANCE_ENTER; // FIXME: if this is enabled a bug in memory extention is triggered
+
+	int i;
+	Diff_Generator dg;
+	::std::string inputa;
+	::std::string inputb;
+	::std::string result;
+
+	for(i=0; i<1000; i++){
+		inputa += "A line\n";
+	}
+	inputb = inputa;
+
+	dg.texta(inputa);
+	dg.textb(inputb);
+	dg.diff_text(result, true);
+
+	TEST_ASSERT(test_data.compare("equal",
+				result));
+
+	inputb = "Blubbering ;)\n";
+	for(i=0; i<99; i++){
+		inputb += "A line\n";
+	}
+	for(i=0; i<100; i++){
+		inputb += "A different line\n";
+	}
+	for(i=0; i<100; i++){
+		inputb += "A line\n";
+	}
+	for(i=0; i<300; i++){
+		inputb += "A another different line\n";
+	}
+	for(i=0; i<150; i++){
+		inputb += "A line\n";
+	}
+	inputb += "A single line added\n";
+	for(i=0; i<150; i++){
+		inputb += "A line\n";
+	}
+	for(i=0; i<100; i++){
+		inputb += "another lines changed\n";
+	}
+	
+	dg.texta(inputa);
+	dg.textb(inputb);
+	dg.diff_text(result, true);
+
+	TEST_ASSERT(test_data.compare("differ",
+				result));
+
+	//TEST_MEMORY_BALANCE_EXIT;
 	//TEST_MEMORY_LOG_EXIT;
 }
 
@@ -356,6 +426,7 @@ TEST_NORMAL_CASE(&init_empty,LEVEL_PROD);
 TEST_NORMAL_CASE(&one_line,LEVEL_PROD);
 TEST_NORMAL_CASE(&multi_call,LEVEL_PROD);
 TEST_NORMAL_CASE(&multi_line,LEVEL_PROD);
+TEST_NORMAL_CASE(&big_data,LEVEL_PROD);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;
