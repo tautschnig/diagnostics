@@ -358,8 +358,8 @@ void multi_line(Test_Data & test_data)
  */
 void big_data(Test_Data & test_data)
 {
-	//TEST_MEMORY_LOG_ENTER;
-	//TEST_MEMORY_BALANCE_ENTER; // FIXME: if this is enabled a bug in memory extention is triggered
+	//TEST_MEMORY_LOG_ENTER; // @todo if this is enabled a bug in memory extention is triggered
+	TEST_MEMORY_BALANCE_ENTER; 
 
 	int i;
 	Diff_Generator dg;
@@ -410,7 +410,7 @@ void big_data(Test_Data & test_data)
 	TEST_ASSERT(test_data.compare("differ",
 				result));
 
-	//TEST_MEMORY_BALANCE_EXIT;
+	TEST_MEMORY_BALANCE_EXIT;
 	//TEST_MEMORY_LOG_EXIT;
 }
 
