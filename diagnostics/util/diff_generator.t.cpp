@@ -376,8 +376,7 @@ void big_data(Test_Data & test_data)
 	dg.textb(inputb);
 	dg.diff_text(result, true);
 
-	TEST_ASSERT(test_data.compare("equal",
-				result));
+	TEST_ASSERT(test_data.compare("equal",result));
 
 	inputb = "Blubbering ;)\n";
 	for(i=0; i<99; i++){
@@ -407,9 +406,8 @@ void big_data(Test_Data & test_data)
 	dg.textb(inputb);
 	dg.diff_text(result, true);
 
-	TEST_ASSERT(test_data.compare("differ",
-				result));
-
+	TEST_ASSERT(test_data.compare("differ",result));
+	
 	TEST_MEMORY_BALANCE_EXIT;
 	//TEST_MEMORY_LOG_EXIT;
 }
