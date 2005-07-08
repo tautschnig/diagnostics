@@ -85,9 +85,12 @@ public:
      *
 	 * @pre @a build_level < @ref LEVEL_TEST
 	 * @pre @a argc / @a argv contain either nothing, or a
-	 * run-command, or a list-command: "run 'mask' 'level'" or 
-	 * "list 'mask' 'level'" with mask_adheres_convention('mask') and 
-	 * 0<='level'<=LEVEL_TES=3.
+	 * run-command, or a list-command: "<opions> run 'mask' 'level'"
+	 * or "<options> list 'mask' 'level'" with
+	 * mask_adheres_convention('mask') and
+	 * 0<='level'<=LEVEL_TES=3. <options> equals either "", "-i",
+	 * "-a", or "-r".  "-i" for interactive mode, "-a" for accepting
+	 * mode, "-r" for rejecting mode. Default is rejecting mode.
 	 * @pre TEST_DATA_FILE_NAME is a test data file in proper format, 
 	 * or does not exist but can be created
 	 * @pre RESULT_LOG_FILE_NAME can be opened for appending

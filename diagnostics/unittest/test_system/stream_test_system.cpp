@@ -122,24 +122,29 @@ Stream_Test_System_Implementation(Level_t const build_level,
 
 	// checking arguments ///////////////////////////////////////////////
     if(m_argc!=1) {
-		if(!::std::strcmp(m_argv[1],"list") 
-		   || !::std::strcmp(m_argv[1],"run")) {
+		int cmd_offset(0);
+		if(!::std::strcmp(m_argv[1],"-i") 
+		   || !::std::strcmp(m_argv[1],"-a") 
+		   || !::std::strcmp(m_argv[1],"-r")){
+			cmd_offset=1;
+		}
+		if(!::std::strcmp(m_argv[1+cmd_offset],"list") 
+		   || !::std::strcmp(m_argv[1+cmd_offset],"run")) {
 			using ::diagnostics::internal::from_string;
 			using ::diagnostics::internal::to_string;
-			if(m_argc!=4)
-				throw Test_System_Exception(::std::string(m_argv[1])+" requires <mask> <level>");
-			if(!mask_adheres_convention(m_argv[2]))
-				throw Test_System_Exception(::std::string("Invalid mask '") + argv[2] + "'");
+			if(m_argc!=4+cmd_offset)
+				throw Test_System_Exception(::std::string(m_argv[1+cmd_offset])+" requires <mask> <level>");
+			if(!mask_adheres_convention(m_argv[2+cmd_offset]))
+				throw Test_System_Exception(::std::string("Invalid mask '") + argv[2+cmd_offset] + "'");
 			
-			int const level(from_string<int>(m_argv[3]));
+			int const level(from_string<int>(m_argv[3+cmd_offset]));
 			if(level<0 || level>LEVEL_TEST)
 				throw Test_System_Exception
 					(::std::string("Level '") 
 					 + level_to_string(static_cast<Level_t>(level)) + "' (numerically: " 
 					 + to_string(level) + ") failed to one of PRO,DEB,AUD, or TES");
 		}
-		else throw Test_System_Exception(::std::string("unkown command: '")+m_argv[1]+"'");
-		
+		else throw Test_System_Exception(::std::string("unkown command: '")+m_argv[1+cmd_offset]+"'");
 	}
 
 	// opening the result log /////////////////////////////////////////////////////////////
@@ -351,10 +356,25 @@ void Stream_Test_System_Implementation::run()
 		interactive_run();
     else {
 		m_interactive_test_data.mode(Stream_Test_Data_Adaptor::MODE_REJECT);
-		if(!::std::strcmp(m_argv[1],"list"))
-			p_list(m_argv[2],static_cast<Level_t>(from_string<int>(m_argv[3])));
-		else // if(!::std::strcmp(m_argv[1],"run"))
-			p_run(m_argv[2],static_cast<Level_t>(from_string<int>(m_argv[3])));
+
+		int cmd_offset(0);
+		if(!::std::strcmp(m_argv[1],"-i")) {
+			m_interactive_test_data.mode(Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
+			cmd_offset=1;
+		}
+		if(!::std::strcmp(m_argv[1],"-r")) {
+			m_interactive_test_data.mode(Stream_Test_Data_Adaptor::MODE_REJECT);
+			cmd_offset=1;
+		}
+		if(!::std::strcmp(m_argv[1],"-a")) {
+			m_interactive_test_data.mode(Stream_Test_Data_Adaptor::MODE_ACCEPT);
+			cmd_offset=1;
+		}
+
+		if(!::std::strcmp(m_argv[1+cmd_offset],"list"))
+			p_list(m_argv[2+cmd_offset],static_cast<Level_t>(from_string<int>(m_argv[3+cmd_offset])));
+		else // if(!::std::strcmp(m_argv[1+cmd_offset],"run"))
+			p_run(m_argv[2+cmd_offset],static_cast<Level_t>(from_string<int>(m_argv[3+cmd_offset])));
     }
 }
 
