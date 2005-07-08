@@ -154,8 +154,6 @@ void Diff_Generator::p_do_diff() const
 
 	// Create ci and ci1 iterators
 	::std::vector<unsigned int>::const_iterator const cie_const(ci.end());
-	::std::vector<unsigned int>::iterator cie;
-	::std::vector<unsigned int>::iterator ci1e;
 
 	// Create hash map iterators
 	Hash_t::const_iterator hasha_e(m_hasha.end());
@@ -168,32 +166,33 @@ void Diff_Generator::p_do_diff() const
 	for(; hasha_e >= hasha_b; --hasha_e, bmi_e_i-=(n+1)){
 		// Move one row down in the virtual matrix
 		{
-			
-		::std::vector<unsigned int>::iterator cib(ci.begin());
-		::std::vector<unsigned int>::iterator ci1b(ci1.begin());
-		for(; cib!=cie_const; ++cib, ++ci1b){
-			*ci1b = *cib;
-			*cib = 0;
-		}
+			::std::vector<unsigned int>::iterator cib(ci.begin());
+			::std::vector<unsigned int>::iterator ci1b(ci1.begin());
+			for(; cib!=cie_const; ++cib, ++ci1b){
+				*ci1b = *cib;
+				*cib = 0;
+			}
 		}
 		
 
 		// Populate the bit_matrix
-		Hash_t::const_iterator const hashb_b(m_hashb.begin());
-		hashb_e = m_hashb.end();
-		bool * bmi_e_j = bmi_e_i;
-		cie = ci.end() - 1;
-		ci1e = ci1.end() - 1;
-		for(; hashb_e >= hashb_b; --hashb_e, --cie, --ci1e, --bmi_e_j) {
-			if(*hasha_e == *hashb_e) 
-				*cie = 1 + *(ci1e+1);
-			else {
-				if(*ci1e > *(cie+1)) {
-					*bmi_e_j = true;
-					*cie = *ci1e;
-				} else {
-					*bmi_e_j = false;
-					*cie = *(ci1e+1);
+		{
+			Hash_t::const_iterator const hashb_b(m_hashb.begin());
+			hashb_e = m_hashb.end();
+			bool * bmi_e_j = bmi_e_i;
+			::std::vector<unsigned int>::iterator cie(ci.end() - 1);
+			::std::vector<unsigned int>::iterator ci1e(ci1.end() - 1);
+			for(; hashb_e >= hashb_b; --hashb_e, --cie, --ci1e, --bmi_e_j) {
+				if(*hasha_e == *hashb_e) 
+					*cie = 1 + *(ci1e+1);
+				else {
+					if(*ci1e > *(cie+1)) {
+						*bmi_e_j = true;
+						*cie = *ci1e;
+					} else {
+						*bmi_e_j = false;
+						*cie = *(ci1e+1);
+					}
 				}
 			}
 		}
