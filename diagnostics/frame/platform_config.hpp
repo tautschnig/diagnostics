@@ -18,6 +18,8 @@
  * to check against nested logging.  If ACE is used, then the records
  * contain the hostname, the process id, the thread id and a
  * time-stamp.
+ *
+ * @todo adapt documentation
  */
 
 #ifndef DIAGNOSTICS__FRAME__PLATFORM_CONFIG_HPP__INCLUDE_GUARD
@@ -31,6 +33,7 @@
 // Switches and Parameters
 // 
 
+
 /**
  * @brief set to 1 for platform support, i.e. process/thread/timing
  * information and thread safety.
@@ -39,6 +42,34 @@
 #  define DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED 1
 #endif
 
+/**
+ * @brief set to 1 to enable multithreading.
+ */
+#ifndef DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED 
+#  define DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED 1
+#endif
+
+/**
+ * @brief set to 1 for memory analysis, i.e., providing primitives
+ * which allow to monitor the memory allocation behavior of the
+ * application.
+ *
+ * On some systems, memory analysis does not work properly. In this
+ * case, use this switch to switch off memory analysis. 
+ */
+#ifndef DIAGNOSTICS_SWITCH_MEMORY_ANALYSIS_ENABLED
+#  define DIAGNOSTICS_SWITCH_MEMORY_ANALYSIS_ENABLED 1
+#endif
+
+/**
+ * @brief set to 1 to check against nested logging, i.e., whehter
+ * there is a recursive call to @ref ::diagnostics::Logging_Facility::log. This
+ * feature requires a recursive mutex, if @ref
+ * DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED ==1.
+ */
+#ifndef DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING
+#  define DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING 0
+#endif
 
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -60,26 +91,41 @@
 // Derived Configuration (Features matching up the Switches and Parameters)
 //
 
-#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
+#if DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED == 0
+#  if DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED == 1 || DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING == 1
+#    define DIAGNOSTICS_INTERNAL_SWITCH_MUTEX 3 // recursion check
+#  else
+#    define DIAGNOSTICS_INTERNAL_SWITCH_MUTEX 0 // no mutex
+#  endif
+#else
+#  if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 0
+#    error multithreading requires system callls 
+#  endif
+#  if DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED == 1 || DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING == 1
+#    define DIAGNOSTICS_INTERNAL_SWITCH_MUTEX 2 // recursive mutex
+#  else 
+#    define DIAGNOSTICS_INTERNAL_SWITCH_MUTEX 1 // non-recursive mutex
+#  endif
+#endif
 
+
+#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 #  if DIAGNOSTICS_HAVE_ACE == 1
 #    define DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE 1
-#    include <ace/OS.h> // for pid_t and ACE_thread_t
-DIAGNOSTICS_NAMESPACE_BEGIN;
-typedef pid_t Pid_t;
-typedef ACE_thread_t Tid_t;
-typedef long Sec_t;
-typedef long Usec_t;
-DIAGNOSTICS_NAMESPACE_END;
-
-#  else // DIAGNOSTICS_HAVE_ACE == 1 
+#  else
 #    define DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE 0
 #    error some portability library is necessary to support system calls!
 #  endif
-
-#else // DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1 
+#else 
 #  define DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE 0
 #endif
+
+
+// DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE set to 1 if ACE is used
+
+// DIAGNOSTICS_INTERNAL_SWITCH_MUTEX set to 0,1,2,3 for no mutex,
+// non-recursive mutex, recursive mutex, recursion check (without a
+// mutex), respectively
 
 
 #endif
