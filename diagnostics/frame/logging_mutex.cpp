@@ -18,26 +18,51 @@
 
 #include <diagnostics/frame/logging_mutex.hpp>
 
-#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 
-#  if DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE == 1
-
+////////////////////////////////////////////////////////////////////////////////
+//
+// check for recursion but no mutex
+//
+#if DIAGNOSTICS_INTERNAL_SWITCH_MUTEX == 3
 DIAGNOSTICS_NAMESPACE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;
-
-#    if DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING == 1
 int Lock_Guard::m_nesting_count=0;
-#    endif
-Lock_Guard::Mutex_t* Lock_Guard::m_mutex=NULL;
-
 INTERNAL_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
+#endif
 
-#  endif // DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE == 1
-#else 
-#  if DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING == 1
+
+
+
+#if DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE == 1
+
+////////////////////////////////////////////////////////////////////////////////
+//
+// Use ACE for non-recursive, multithreaded solution
+//
+#  if DIAGNOSTICS_INTERNAL_SWITCH_MUTEX == 1
+DIAGNOSTICS_NAMESPACE_BEGIN;
+INTERNAL_NAMESPACE_BEGIN;
+Lock_Guard::Mutex_t * Lock_Guard::m_mutex=NULL;
+INTERNAL_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+#  endif
+
+
+////////////////////////////////////////////////////////////////////////////////
+//
+// Use ACE for recursive, multithreaded solution
+//
+#  if DIAGNOSTICS_INTERNAL_SWITCH_MUTEX == 2
+DIAGNOSTICS_NAMESPACE_BEGIN;
+INTERNAL_NAMESPACE_BEGIN;
+Lock_Guard::Mutex_t * Lock_Guard::m_mutex=NULL;
 int Lock_Guard::m_nesting_count=0;
-#  endif // DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING == 1
-#endif // DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING
+INTERNAL_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+#  endif
+#endif
+
+
 
 // vim:ts=4:sw=4
