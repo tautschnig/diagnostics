@@ -10,6 +10,10 @@
 #ifndef DIAGNOSTICS__EXTENSIONS__MEMORY__OPERATORS__INCLUDE_GUARD
 #define DIAGNOSTICS__EXTENSIONS__MEMORY__OPERATORS__INCLUDE_GUARD
 
+#include <diagnostics/frame/platform_config.hpp>
+
+#if DIAGNOSTICS_SWITCH_MEMORY_ANALYSIS_ENABLED == 1
+
 #include <diagnostics/extensions/memory/allocation_database.hpp>
 
 #include <cstdlib>
@@ -56,6 +60,8 @@ void operator delete[](void * const p)
     ::diagnostics::memory::Allocation_Database::register_deallocation(p);
     free(p); 
 }
+
+#endif
 
 #endif
 

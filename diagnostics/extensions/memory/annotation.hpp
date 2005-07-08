@@ -9,12 +9,27 @@
 #ifndef DIAGNOSTICS__EXTENSIONS__MEMORY__ANNOTATION__INCLUDE_GUARD
 #define DIAGNOSTICS__EXTENSIONS__MEMORY__ANNOTATION__INCLUDE_GUARD
 
-#include <diagnostics/extensions/memory/tick.hpp>
+#include <diagnostics/frame/platform_config.hpp>
 
-#include <diagnostics/frame/level.hpp>
-#include <diagnostics/frame/pp_config.hpp>
+#if DIAGNOSTICS_SWITCH_MEMORY_ANALYSIS_ENABLED == 0
 
-#include <string>
+#  define DIAGNOSTICS_MEMORY_BASE_BALANCE_ENTER(LEVEL,LOG,CHECK) do { ((void)0)
+#  define DIAGNOSTICS_MEMORY_BASE_BALANCE_EXIT                   } while(false)
+
+#  define DIAGNOSTICS_MEMORY_BASE_LOG_BALANCE ((void)0)
+#  define DIAGNOSTICS_MEMORY_BASE_ASSERT_BALANCE ((void)0)
+#  define DIAGNOSTICS_MEMORY_BASE_LOG_TOTAL_BALANCE ((void)0)
+
+#else
+
+#  include <diagnostics/extensions/memory/tick.hpp>
+
+#  include <diagnostics/frame/level.hpp>
+#  include <diagnostics/frame/pp_config.hpp>
+
+#  include <string>
+
+
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 MEMORY_NAMESAPCE_BEGIN;
@@ -82,18 +97,22 @@ INTERNAL_NAMESPACE_END;
 MEMORY_NAMESAPCE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
-#define DIAGNOSTICS_MEMORY_BASE_BALANCE_ENTER(LEVEL,LOG,CHECK) \
+#  define DIAGNOSTICS_MEMORY_BASE_BALANCE_ENTER(LEVEL,LOG,CHECK) \
           do { ::DIAGNOSTICS_NAMESPACE::MEMORY_NAMESAPCE::INTERNAL_NAMESPACE::Allocation_Balance_Guard< \
                           LEVEL, \
                           __LINE__, \
                           LOG, \
                           CHECK > \
 			  diagnostics_internal_memory_guard(DIAGNOSTICS_BASE_FILE, __FILE__); { ((void)0)
-#define DIAGNOSTICS_MEMORY_BASE_BALANCE_EXIT } } while(false)
+#  define DIAGNOSTICS_MEMORY_BASE_BALANCE_EXIT } } while(false)
 
-#define DIAGNOSTICS_MEMORY_BASE_LOG_BALANCE diagnostics_internal_memory_guard.log_balance(__LINE__)
-#define DIAGNOSTICS_MEMORY_BASE_ASSERT_BALANCE diagnostics_internal_memory_guard.assert_balance(__LINE__)
-#define DIAGNOSTICS_MEMORY_BASE_LOG_TOTAL_BALANCE diagnostics_internal_memory_guard.log_total_balance(__LINE__)
+#  define DIAGNOSTICS_MEMORY_BASE_LOG_BALANCE diagnostics_internal_memory_guard.log_balance(__LINE__)
+#  define DIAGNOSTICS_MEMORY_BASE_ASSERT_BALANCE diagnostics_internal_memory_guard.assert_balance(__LINE__)
+#  define DIAGNOSTICS_MEMORY_BASE_LOG_TOTAL_BALANCE diagnostics_internal_memory_guard.log_total_balance(__LINE__)
+
+
+#endif
+
 
 /**
  * @brief This macro starts a block which turns on memory analysis --
