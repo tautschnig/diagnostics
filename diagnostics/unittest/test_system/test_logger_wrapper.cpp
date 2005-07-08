@@ -19,7 +19,6 @@
 
 #include <diagnostics/unittest/test_system/test_logger_wrapper.hpp>
 
-#include <diagnostics/unittest/test_system/internal_code_guard.hpp>
 #include <diagnostics/unittest/test_exception.hpp>
 
 // for DIAGNOSTICS_PANIC_LOG
@@ -46,22 +45,18 @@ void Test_Logger_Wrapper::attach(Logger * const backend)
 
 void Test_Logger_Wrapper::log(Record const & record)
 {
-    DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER;
     if(m_backend!=NULL)
-	m_backend->log(record);
+		m_backend->log(record);
     else 
-	DIAGNOSTICS_PANIC_LOG("backend==NULL in Test_Logger_Wrapper::log");
-    DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
+		DIAGNOSTICS_PANIC_LOG("backend==NULL in Test_Logger_Wrapper::log");
 }
 
 void Test_Logger_Wrapper::close()
 {
-    DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER;
     if(m_backend!=NULL)
-	m_backend->close();
+		m_backend->close();
     else 
-	DIAGNOSTICS_PANIC_LOG("backend==NULL in Test_Logger_Wrapper::close()");
-    DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
+		DIAGNOSTICS_PANIC_LOG("backend==NULL in Test_Logger_Wrapper::close()");
 }
 
 

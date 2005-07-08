@@ -20,7 +20,6 @@
 
 #include <diagnostics/unittest/test_exception.hpp>
 
-#include <diagnostics/unittest/test_system/internal_code_guard.hpp>
 #include <diagnostics/frame/logging_mutex.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -47,19 +46,15 @@ void Mutexed_Test_Data::attach(Test_Data * const backend)
 ::std::string const & Mutexed_Test_Data::get(::std::string const & id) const 
 {
     DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(lock_guard);
-    DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER;
-    if(m_backend==NULL) throw Test_System_Exception("backend==NULL");
+	if(m_backend==NULL) throw Test_System_Exception("backend==NULL");
     return m_backend->get(id);
-    DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
 }
 
 bool Mutexed_Test_Data::compare(::std::string const & id,::std::string const & data) const
 {
     DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(lock_guard);
-    DIAGNOSTICS_UNITTEST_INTERNAL_CODE_ENTER;
     if(m_backend==NULL) throw Test_System_Exception("backend==NULL");
     return m_backend->compare(id,data);
-    DIAGNOSTICS_UNITTEST_INTERNAL_CODE_EXIT;
 }
 
 

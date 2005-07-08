@@ -13,6 +13,7 @@
  * $Id: mutexed_test_data.hpp,v 1.6 2005/06/23 09:54:26 esdentem Exp $
  * 
  * @author Christian Schallhart
+ *
  */
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__MUTEXED_TEST_DATA_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__MUTEXED_TEST_DATA_HPP__INCLUDE_GUARD
@@ -32,10 +33,7 @@ UNITTEST_NAMESPACE_BEGIN;
  * as backend. The calls to @ref diagnostics::unittest::Test_Data::get
  * and @ref diagnostics::unittest::Test_Data::compare are delegated to
  * the backend, but these calls are all mutexed using @ref
- * diagnostics::internal::Lock_Guard. Moreover, this class ensures
- * that the @ref diagnostics::unittest::internal::Internal_Code_Guard
- * knows that the code executed within an invocation of get or compare
- * is internal to the test-environment.
+ * diagnostics::internal::Lock_Guard. 
  *
  * @test library/interface/unittest/test_system/mutexed_test_data.t.cpp
  *

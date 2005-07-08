@@ -39,9 +39,13 @@ UNITTEST_NAMESPACE_BEGIN;
  * @class Test_Logger_Wrapper
  *
  * @brief This class is used as a wrapper for any @a Logger which is
- * part of a test-environment. It ensures that the @ref
- * diagnostics::unittest::internal::Internal_Code_Guard knows that the code executed within an
- * invocation of log is internal to the test-environment.
+ * part of a test-environment. THIS CLASS IS NO LONGER NECESSARY -- TO
+ * BE REMOVED FROM THE SYSTEM SOON.
+ *
+ * It ensures that the @ref
+ * diagnostics::unittest::internal::Internal_Code_Guard knows that the
+ * code executed within an invocation of log is internal to the
+ * test-environment.
  *
  * @test library/interface/unittest/test_system/test_logger_wrapper.t.cpp
  */
