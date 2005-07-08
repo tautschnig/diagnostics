@@ -95,8 +95,8 @@ public:
      */
 public:
     /**
-     * @brief equivalent to backend().get(id) but also mutexed and
-     * guarded by @ref diagnostics::unittest::internal::Internal_Code_Guard
+     * @brief equivalent to backend().get(id) -- but the call is
+     * guarded by @ref DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD.
      *
      * @throw Test_System_Exception if the underlying backend throws it or 
      * if @ref backend()==NULL
@@ -105,8 +105,8 @@ public:
     virtual ::std::string const & get(::std::string const & id) const;
 
     /**
-     * @brief equivalent to backend().compare(id,data) but also mutexed and
-     * guarded by @ref diagnostics::unittest::internal::Internal_Code_Guard
+     * @brief equivalent to backend().compare(id,data) -- but the call
+     * is guarded by @ref DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD.
      *
      * @throw Test_System_Exception if the underlying backend throws it or 
      * if @ref backend()==NULL

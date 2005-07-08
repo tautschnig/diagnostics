@@ -9,13 +9,13 @@
 /**
  * @file diagnostics/util/diff.hpp
  *
- * @brief [LEVEL: alpha] @ref diagnostics::internal::Diff
+ * @brief [LEVEL: alpha] @ref diagnostics::internal::diff_text
  *
  * This component ment to contain various interfaces for diffing
  * strings. Currently, there are only methods for generating a string
  * which describes the diff.
  *
- * $Id:$
+ * $Id$
  * 
  * @author Piotr Esden-Tempski
  */

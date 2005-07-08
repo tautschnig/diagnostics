@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/util/diff.t.cpp
  *
- * @brief [LEVEL: alpha] testing @ref diagnostics::internal::diff
+ * @brief [LEVEL: alpha] testing @ref diagnostics::internal::diff_text
  *
  * $Id$
  *

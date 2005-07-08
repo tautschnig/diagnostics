@@ -10,9 +10,9 @@
  * @file diagnostics/util/diff.cpp
  *
  * @brief [LEVEL: alpha] Implementation of @ref
- * diagnostics::internal::Diff
+ * diagnostics::internal::diff_text
  *
- * $Id:$
+ * $Id$
  * 
  * @author Piotr Esden-Tempski
  */

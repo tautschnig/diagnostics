@@ -98,18 +98,14 @@ public:
      */
 public:
     /**
-     * @brief instantiates a @ref
-     * diagnostics::unittest::internal::Internal_Code_Guard and
-     * delegates the call to backend()
+     * @brief delegates the call to backend()
      *
      * @throw never
      */
     virtual void log(Record const & record);
 
     /**
-     * @brief instantiates a @ref
-     * diagnostics::unittest::internal::Internal_Code_Guard
-     * and delegates the call to backend()
+     * @brief delegates the call to backend()
      *
      * @throw never
      */
