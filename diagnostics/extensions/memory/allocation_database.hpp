@@ -39,6 +39,11 @@ public:
      * @brief switch on analysis -- the register calls are ignored
      * until the analysis is switched on. Afterwards, all calls are
      * registered. 
+	 *
+	 * @attention When using multiple threads: If other threads are
+	 * working in the meantime, some allocation will, some other will
+	 * not be registered. THUS, LET ALL OTHER THREADS WAIT WHILE
+	 * SWITCHING ON/OFF THE ANALYSIS.
      *
      * @a logging indicates whether the allocations/deallocations
      * should be reflected in the log. Multiple calls to analysis_on
@@ -49,6 +54,9 @@ public:
     /**
      * @brief switch off analysis -- the converse to analysis_on. The
      * calls must be symetric to analysis_on.
+	 *
+	 * @attention be aware of problems with multi-threading! see 
+	 * @ref analysis_on
      */
     static void analysis_off(bool const logging);
 
@@ -66,20 +74,20 @@ public:
      * of blocks.
      */
     static void balance(Tick_t const start_from,
-			::std::size_t & size,
-			Tick_t & number);
-
+						::std::size_t & size,
+						Tick_t & number);
+	
     /**
      * @brief sets @a size to the total number of bytes allocated
      * (precisely: returns the sum over all registered blocks). @a
      * number is corresponding number of blocks.
      */
     static void balance(::std::size_t & size,
-			Tick_t & number);
+						Tick_t & number);
 
     static Tick_t* unallocated_blocks(Tick_t const start_from,
-				      Tick_t * const b,
-				      Tick_t * const e);
+									  Tick_t * const b,
+									  Tick_t * const e);
 };
 
 

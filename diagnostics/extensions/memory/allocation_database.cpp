@@ -201,28 +201,33 @@ int Allocation_Database_Implementation::m_check_nesting=0;
 
 void Allocation_Database::register_allocation(void* const p, ::std::size_t const len) 
 {
-    if(Allocation_Database_Implementation::m_check_nesting==0) 
+	// this check MUST come before doing the guard:
+	// the guard might allocate its mutex -- and thus we had an 
+	// endless loop.
+	//
+	// This is NOT TOTALLY thread safe: m_check_nesting can only be
+	// changed while being in the critical section -- but it could
+	// change after this check. However, if a memory anlysis depends
+	// on a race condition, it is unusable anyhow.
+    if(Allocation_Database_Implementation::m_check_nesting==0) return;
+	
+	DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(lock_guard);
+	if(DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED(lock_guard))
 		return;
-	else {
-		DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(lock_guard);
-		if(DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED(lock_guard))
-			return;
-		else
-			Allocation_Database_Implementation::instance()->register_allocation(p,len);
-	}
+
+	Allocation_Database_Implementation::instance()->register_allocation(p,len);
 }
 
 bool Allocation_Database::register_deallocation(void* const p) 
 {
-    if(Allocation_Database_Implementation::m_check_nesting==0) 
+	// see above
+	if(Allocation_Database_Implementation::m_check_nesting==0) return true;
+	
+	DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(lock_guard);
+	if(DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED(lock_guard))
 		return true;
-	else {
-		DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(lock_guard);
-		if(DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED(lock_guard))
-			return true;
-		else
-			return Allocation_Database_Implementation::instance()->register_deallocation(p);
-	}
+
+	return Allocation_Database_Implementation::instance()->register_deallocation(p);
 }
 
 void Allocation_Database::balance(Tick_t const start_from,
