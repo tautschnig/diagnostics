@@ -20,7 +20,7 @@
 #define DIAGNOSTICS__FRAME__RECORD_HPP__INCLUDE_GUARD
 
 // used in the interface for system types and compile time switching
-#include <diagnostics/frame/platform_config.hpp>
+#include <diagnostics/frame/platform.hpp>
 
 // used in the interface by value
 #include <diagnostics/frame/level.hpp>
