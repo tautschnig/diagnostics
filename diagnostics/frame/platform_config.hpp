@@ -14,10 +14,15 @@
  * @author Christian Schallhart
  *
  * @brief [LEVEL: alpha] Platform Configuration for the logging
- * framework: there are two options -- to use ACE or not, and if yes,
- * to check against nested logging.  If ACE is used, then the records
- * contain the hostname, the process id, the thread id and a
- * time-stamp.
+ * framework: There are several switches:
+ *
+ * @arg @ref DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED
+ * @arg @ref DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED
+ * @arg @ref DIAGNOSTICS_SWITCH_MEMORY_ANALYSIS_ENABLED
+ * @arg @ref DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING
+ *
+ * Based on these swtiches and based on the available platform, this
+ * file determines the which libraries to use and how to use them.
  *
  * @todo adapt documentation
  */
