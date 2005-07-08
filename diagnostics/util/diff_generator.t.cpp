@@ -225,7 +225,7 @@ void multi_call(Test_Data & test_data){
  */
 void multi_line(Test_Data & test_data)
 {
-	//TEST_MEMORY_LOG_ENTER;
+	TEST_MEMORY_LOG_ENTER;
 	TEST_MEMORY_BALANCE_ENTER;
 
 	Diff_Generator dg;
@@ -350,7 +350,7 @@ void multi_line(Test_Data & test_data)
 				result));
 	
 	TEST_MEMORY_BALANCE_EXIT;
-	//TEST_MEMORY_LOG_EXIT;
+	TEST_MEMORY_LOG_EXIT;
 }
 
 /**

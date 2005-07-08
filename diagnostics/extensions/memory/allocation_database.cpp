@@ -20,8 +20,36 @@
 
 #include <cstdlib>
 
+#include <memory>
+
+
 DIAGNOSTICS_NAMESPACE_BEGIN;
 MEMORY_NAMESAPCE_BEGIN;
+
+/**
+ * @brief In order to avoid interferences with STL allocations, we use
+ * a simple and straight allocator. The choice of the used allocator
+ * depends on the used STL library.
+ *
+ * As an example of the problems, that can occur: 
+ *
+ * @arg STL container locks the global memory pool.
+ * @arg STL container requires memory beyond the available pool size
+ * @arg .. pool calls new
+ * @arg .. .. Allocation_Database_Implementation has to register the allocation
+ * @arg .. .. .. its underlying STL container have to allocate memory
+ * @arg .. .. .. .. attempts to _lock_ the global memory pool (DEADLOCK)
+ *
+ * @attention This problem cannot be solved completely! We do use
+ * strings with the standard allocator thorughout diagnostics: If you
+ * log during a memory alloction, you might end up in such a
+ * situation.
+ *
+ * Bottomline: We try to do this as good as possible, but not
+ * better. In most of our development environments, it works.
+ */
+typedef ::std::__allocator<void* , ::std::__new_alloc> Internal_STL_Allocator_t;
+
 
 using ::diagnostics::internal::to_string;
 
@@ -30,7 +58,9 @@ using ::diagnostics::internal::to_string;
 
 class Allocation_Database_Implementation
 {
-    typedef ::std::map<void*,Allocation_Record> Allocations_t;
+    typedef ::std::map<void*,Allocation_Record, ::std::less<void*>, 
+					   Internal_STL_Allocator_t> Allocations_t;
+
     typedef Allocation_Database_Implementation Self;
     
     int m_log_nesting;
