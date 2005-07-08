@@ -48,10 +48,7 @@ void Logging_Facility::log(Level_t const level,
 {
     DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(guard);
     if(DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED(guard)) {
-		//DIAGNOSTICS_RECORD(level,type,nr_what,str_what,base_file_name,file_name,line);
-		DIAGNOSTICS_PANIC_LOG_INTERNAL(::std::string("Recursive Lock: Logging_Facility::log(")
-									   //+ internal::to_string(record)
-									   + ")");
+		DIAGNOSTICS_PANIC_LOG_INTERNAL(::std::string("Recursive Lock: Logging_Facility::log()"));
 		return;
     }
 	
@@ -64,11 +61,7 @@ void Logging_Facility::log(Level_t const level,
 catch(...)
 {
     // if something goes wrong, i.e. a logger throwed, out of memory, we still try...
-
-    //DIAGNOSTICS_RECORD(level,type,nr_what,str_what,base_file_name,file_name,line);
-    DIAGNOSTICS_PANIC_LOG_INTERNAL(::std::string("Unexpected Exception during logging: Logging_Facility::log(")
-				   //+ internal::to_string(record)
-				   +")");
+    DIAGNOSTICS_PANIC_LOG_INTERNAL(::std::string("Unexpected Exception during logging: Logging_Facility::log()"));
 }
 
 
