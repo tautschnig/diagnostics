@@ -33,7 +33,7 @@
 #define DIAGNOSTICS__SOURCE__UTIL__DUMMY_VALUES_FOR_TID_PID_TS_HPP__INCLUDE_GUARD
 
 #include <diagnostics/unittest.hpp>
-#include <diagnostics/frame/platform_config.hpp>
+#include <diagnostics/frame/platform.hpp>
 
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
