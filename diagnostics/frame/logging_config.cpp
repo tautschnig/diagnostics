@@ -29,7 +29,7 @@ void Logging_Config::register_logger(Logger * const logger)
 {
     DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(guard);
     if(DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED(guard))
-	throw Logging_Config_Exception("Recursive Lock: in Logging_Config::register_logger");
+		throw Logging_Config_Exception("Recursive Lock: in Logging_Config::register_logger");
 
     // Aborts if instance fails (precisely, the internal cstr).
     // Throws Logging_Config_Exception if the logger is already registered.
@@ -43,7 +43,7 @@ void Logging_Config::unregister_logger(Logger * const logger)
 {
     DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(guard);
     if(DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED(guard))
-	throw Logging_Config_Exception("Recursive Lock: in Logging_Config::unregister_logger");
+		throw Logging_Config_Exception("Recursive Lock: in Logging_Config::unregister_logger");
 
     // Aborts if instance fails (precisely, the internal cstr).
     // Throws Logging_Config_Exception if the logger is not registered.
@@ -56,7 +56,7 @@ void Logging_Config::init()
 {
     DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(guard);
     if(DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED(guard))
-	throw Logging_Config_Exception("Recursive Lock: in Logging_Config::init");
+		throw Logging_Config_Exception("Recursive Lock: in Logging_Config::init");
 
     // Aborts if instance fails (precisely, the internal cstr).
     INTERNAL_NAMESPACE::Logging_Implementation::instance();
