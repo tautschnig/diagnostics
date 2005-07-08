@@ -225,8 +225,8 @@ void multi_call(Test_Data & test_data){
  */
 void multi_line(Test_Data & test_data)
 {
-	TEST_MEMORY_LOG_ENTER;
-	TEST_MEMORY_BALANCE_ENTER;
+	//TEST_MEMORY_LOG_ENTER;
+	//TEST_MEMORY_BALANCE_ENTER;
 
 	Diff_Generator dg;
 	::std::string result;
@@ -349,8 +349,8 @@ void multi_line(Test_Data & test_data)
 	TEST_ASSERT(test_data.compare("block changed+deleted end",
 				result));
 	
-	TEST_MEMORY_BALANCE_EXIT;
-	TEST_MEMORY_LOG_EXIT;
+	//TEST_MEMORY_BALANCE_EXIT;
+	//TEST_MEMORY_LOG_EXIT;
 }
 
 /**
