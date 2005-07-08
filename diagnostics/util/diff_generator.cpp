@@ -137,29 +137,24 @@ void Diff_Generator::p_do_diff() const
 	if(m_vtextb.size() == 0) return;
 
 	// local variables
-	int i, j, k;
+	int i, j;
 	int const m(m_hasha.size());
 	int const n(m_hashb.size());
 	int const size((m+1)*(n+1));
 	bool * const bit_matrix(new bool[size]);
-	::std::vector<unsigned int> ci, ci1;
 	
 	// Prepare the bit_matrix
 	bool * bmi_begin = bit_matrix;
 	bool * const bmi_end = &bit_matrix[size];
 	for(; bmi_begin!=bmi_end; ++bmi_begin) *bmi_begin = true;
 
-	// Prepare two rows of a virtual matrix to save memory
-	for(k=0; k<=n; ++k){
-		ci.push_back(0);
-		ci1.push_back(0);
-	}
+
+	::std::vector<unsigned int> ci(n+1,0);
+	::std::vector<unsigned int> ci1(n+1,0);
 
 	// Create ci and ci1 iterators
-	::std::vector<unsigned int>::iterator cib;
 	::std::vector<unsigned int>::const_iterator const cie_const(ci.end());
 	::std::vector<unsigned int>::iterator cie;
-	::std::vector<unsigned int>::iterator ci1b;
 	::std::vector<unsigned int>::iterator ci1e;
 
 	// Create hash map iterators
@@ -172,12 +167,16 @@ void Diff_Generator::p_do_diff() const
 	DIFF_GENERATOR_AUDIT_TRACE("main loop");
 	for(; hasha_e >= hasha_b; --hasha_e, bmi_e_i-=(n+1)){
 		// Move one row down in the virtual matrix
-		cib = ci.begin();
-		ci1b = ci1.begin();
+		{
+			
+		::std::vector<unsigned int>::iterator cib(ci.begin());
+		::std::vector<unsigned int>::iterator ci1b(ci1.begin());
 		for(; cib!=cie_const; ++cib, ++ci1b){
 			*ci1b = *cib;
 			*cib = 0;
 		}
+		}
+		
 
 		// Populate the bit_matrix
 		Hash_t::const_iterator const hashb_b(m_hashb.begin());
