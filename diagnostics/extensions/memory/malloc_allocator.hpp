@@ -14,6 +14,12 @@
 // malloc/free
 #include <cstdlib>
 
+// ::std::allocator
+#include <memory>
+
+// ::std::numeric_limits
+#include <limits>
+
 DIAGNOSTICS_NAMESPACE_BEGIN;
 MEMORY_NAMESAPCE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;

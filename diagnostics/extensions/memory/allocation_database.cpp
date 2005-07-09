@@ -9,17 +9,15 @@
 
 #include <diagnostics/extensions/memory/allocation_database.hpp>
 
+#include <diagnostics/extensions/memory/allocation_record.hpp>
+#include <diagnostics/extensions/memory/malloc_allocator.hpp>
+
 #include <diagnostics/frame/logging_implementation.hpp>
 #include <diagnostics/frame/logging_mutex.hpp>
-
-#include <diagnostics/extensions/memory/allocation_record.hpp>
-
-#include <diagnostics/extensions/memory/malloc_allocator.hpp>
 
 #include <diagnostics/util/to_string.hpp>
 
 #include <map>
-
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 MEMORY_NAMESAPCE_BEGIN;
