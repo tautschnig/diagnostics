@@ -36,7 +36,7 @@ DIAGNOSTICS_NAMESPACE_END;
 int main()
 {
     TEST_MEMORY_LOG_ENTER;
-    TEST_MEMORY_BALANCE_ENTER;
+    TEST_MEMORY_BALANCE_ENTER(TYPE_FAILED_ASSERTION);
     int * p(new int);
     int * q(new int[40]);
     p=new(int[2]);
@@ -47,7 +47,7 @@ int main()
 
     TEST_TRACE("*************");
 
-    TEST_MEMORY_BALANCE_ENTER;
+    TEST_MEMORY_BALANCE_ENTER(TYPE_FAILED_ASSERTION);
     int * p(new int);
     int * q(new int[40]);
     p=new(int[2]);
@@ -73,7 +73,7 @@ int main()
 
     int *p(new int);
     
-    TEST_MEMORY_BALANCE_ENTER;
+    TEST_MEMORY_BALANCE_ENTER(TYPE_FAILED_ASSERTION);
     TEST_MEMORY_LOG_BALANCE;
 	int *q1;
     int *q(new int[20]);
@@ -86,9 +86,9 @@ int main()
 
     TEST_TRACE("*******************************");
 
-    TEST_MEMORY_BALANCE_ENTER;
+    TEST_MEMORY_BALANCE_ENTER(TYPE_FAILED_ASSERTION);
     int *p(new int);
-    TEST_MEMORY_BALANCE_ENTER;
+    TEST_MEMORY_BALANCE_ENTER(TYPE_FAILED_ASSERTION);
     TEST_MEMORY_LOG_BALANCE;
 	int *q1;
     int *q(new int[20]);
@@ -115,7 +115,7 @@ int main()
     TEST_TRACE("*******************************");
 
     TEST_MEMORY_LOG_ENTER;
-    TEST_MEMORY_BALANCE_ENTER;
+    TEST_MEMORY_BALANCE_ENTER(TYPE_FAILED_ASSERTION);
 
     TEST_TRACE("hola"+to_string(1));
     
@@ -126,7 +126,7 @@ int main()
 
 
     TEST_MEMORY_LOG_ENTER;
-    TEST_MEMORY_BALANCE_ENTER;
+    TEST_MEMORY_BALANCE_ENTER(TYPE_FAILED_ASSERTION);
 
 	::std::vector<int> v;
 	
@@ -137,7 +137,7 @@ int main()
     TEST_MEMORY_LOG_EXIT;
 
 
-    TEST_MEMORY_BALANCE_ENTER;
+    TEST_MEMORY_BALANCE_ENTER(TYPE_FAILED_ASSERTION);
 
 	::std::vector<int> v;
 	
