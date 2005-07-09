@@ -30,11 +30,11 @@ UNNAMED_NAMESPACE_BEGIN;
 char const * block_name(bool const log,bool const check)
 {
     if(log) 
-	return "type=\"Memory_Logging\"";
+	return "MEMORY: Logging";
     else if(check)
-	return "type=\"Memory_Balance\"";
+	return "MEMORY: Balance";
     else 
-	return "type=\"Memory_Analysis\"";
+	return "MEMORY: Analysis";
 }
 
 UNNAMED_NAMESPACE_END;
@@ -43,15 +43,21 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 MEMORY_NAMESAPCE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;
 
-Allocation_Balance_Guard_Base::Allocation_Balance_Guard_Base
+Allocation_Balance_Guard::Allocation_Balance_Guard
 (char const * const base_file_name,
  char const * const file_name,
  Level_t const level,
  int const line,						     
  bool const log,
- bool const check) 
+ bool const check,
+ Type_t const type) 
     : m_base_file_name(base_file_name),
       m_file_name(file_name),
+	  m_line(line),
+	  m_level(level),
+	  m_log(log),
+	  m_check(check),
+	  m_type(type),
       m_creation_tick(Allocation_Database::creation_tick()+1)
     
 {
@@ -73,32 +79,25 @@ Allocation_Balance_Guard_Base::Allocation_Balance_Guard_Base
     Allocation_Database::analysis_on(log);
 }
 
-void Allocation_Balance_Guard_Base::close
-(Level_t const level,
- int const line,
- bool const log,
- bool const check) 
+Allocation_Balance_Guard::~Allocation_Balance_Guard()
 {
 	DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(lock_guard);
-    if(check) assert_balance(level,line,line);
-    Allocation_Database::analysis_off(log);
+    if(m_check) assert_balance(m_line,m_type);
+    Allocation_Database::analysis_off(m_log);
 
     // log the block exit
     Logging_Implementation::instance()->log
 		(::diagnostics::LEVEL_AUDIT,
 		 TYPE_BLOCK_EXIT,
 		 0,
-		 block_name(log,check),
+		 block_name(m_log,m_check),
 		 m_base_file_name,
 		 m_file_name,
-		 line);
+		 m_line);
 }
 
 
-void Allocation_Balance_Guard_Base::assert_balance
-(Level_t const level,
- int const line,
- int const base_line)
+void Allocation_Balance_Guard::assert_balance(int const line,Type_t const type)
 {
 	DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(lock_guard);
 
@@ -107,11 +106,11 @@ void Allocation_Balance_Guard_Base::assert_balance
     Allocation_Database::balance(m_creation_tick,size,number);
     if(number>0) {
 	Logging_Implementation::instance()->log
-	    (level,
-	     TYPE_FAILED_ASSERTION,
+	    (m_level,
+	     type,
 	     0,
-	     "error.name=\"Memory_Leak\" leaked.bytes="+
-	     to_string(size) + " leaked.blocks=" + to_string(number),
+	     "MEMORY: Leak: bytes="+
+	     to_string(size) + " blocks=" + to_string(number),
 	     m_base_file_name,
 	     m_file_name,
 	     line);
@@ -119,14 +118,14 @@ void Allocation_Balance_Guard_Base::assert_balance
 	Tick_t * ticks_begin(ticks);
 	Tick_t * const ticks_end(Allocation_Database::unallocated_blocks(m_creation_tick,ticks,ticks+128));
 	::std::sort(ticks_begin,ticks_end);
-	::std::string tick_report("Leaked Ticks:");
+	::std::string tick_report("MEMORY: Leak: ticks=");
 	for(;ticks_begin!=ticks_end;++ticks_begin){
 	    tick_report+=' ';
 	    tick_report+=to_string(*ticks_begin);
 	}
 	Logging_Implementation::instance()->log
-	    (level,
-	     TYPE_TRACE,
+	    (m_level,
+	     type,
 	     0,
 	     tick_report,
 	     m_base_file_name,
@@ -139,16 +138,16 @@ void Allocation_Balance_Guard_Base::assert_balance
     // compensating for leak
     total_size-=size; 
     total_number-=number; 
-    // total_number<=m_number_blocks (we do not assert -- but if
-    // this condition is not met something wired happened (we are
-    // single threaded)).
+    // total_number<=m_number_blocks (we do not assert -- but if this
+    // condition is not met something wired happened (probably,
+    // multi-threading)).
     if(total_number!=m_entering_total_number) {
 	Logging_Implementation::instance()->log
-	    (level,
-	     TYPE_FAILED_ASSERTION,
+	    (m_level,
+	     type,
 	     0,
-	     "error.name=\"Memory_Antileak\" antileak.bytes="
-	     + to_string(m_entering_total_size-total_size) + " antileak.blocks=" 
+	     "MEMORY: Antileak: bytes="
+	     + to_string(m_entering_total_size-total_size) + " blocks=" 
 	     + to_string(m_entering_total_number-total_number),
 	     m_base_file_name,
 	     m_file_name,
@@ -156,40 +155,40 @@ void Allocation_Balance_Guard_Base::assert_balance
     }
 }
 
-void Allocation_Balance_Guard_Base::log_balance(Level_t const level,int const line,int const base_line)
+void Allocation_Balance_Guard::log_balance(int const line)
 {
 	DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(lock_guard);
     ::std::size_t size;
     Tick_t number;
     Allocation_Database::balance(m_creation_tick,size,number);
     Logging_Implementation::instance()->log
-		(level,
+		(m_level,
 		 TYPE_TRACE,
 		 0,
-		 "type=\"Memory_Balance\" state.bytes="
-		 + to_string(size) + " state.blocks=" 
+		 "MEMORY: Balance: bytes="
+		 + to_string(size) + " blocks=" 
 		 + to_string(number),
 		 m_base_file_name,
 		 m_file_name,
-		 line);
-}
+		 line);}
 
-void Allocation_Balance_Guard_Base::log_total_balance(Level_t const level,int const line, int const base_line)
+
+void Allocation_Balance_Guard::log_total_balance(int const line)
 {
 	DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD(lock_guard);
     ::std::size_t size;
     Tick_t number;
     Allocation_Database::balance(size,number);
     Logging_Implementation::instance()->log
-		(level,
+		(m_level,
 		 TYPE_TRACE,
 		 0,
-		 "type=\"Memory_Total_Balance\" state.bytes="
-		 + to_string(size) + " state.blocks=" 
+		 "MEMORY: Total_Balance: bytes="
+		 + to_string(size) + " blocks=" 
 		 + to_string(number),
 		 m_base_file_name,
 		 m_file_name,
-		 line);
+		 m_line);
 }
 
 INTERNAL_NAMESPACE_END;

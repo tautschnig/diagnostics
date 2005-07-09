@@ -25,6 +25,7 @@
 #  include <diagnostics/extensions/memory/tick.hpp>
 
 #  include <diagnostics/frame/level.hpp>
+#  include <diagnostics/frame/type.hpp>
 #  include <diagnostics/frame/pp_config.hpp>
 
 #  include <string>
@@ -35,79 +36,52 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 MEMORY_NAMESAPCE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;
 
-class Allocation_Balance_Guard_Base
+class Allocation_Balance_Guard
 {
+private:
+	typedef Allocation_Balance_Guard Self;
+	Allocation_Balance_Guard(Self const & other);
+	Self & operator=(Self const & other);
 public:
-    Allocation_Balance_Guard_Base(char const * const base_file_name,
-				  char const * const file_name,
-				  Level_t const level,
-				  int const line,
-				  bool const log,
-				  bool const check);
+    Allocation_Balance_Guard(char const * const base_file_name,
+							 char const * const file_name,
+							 Level_t const level,
+							 int const line,
+							 bool const log,
+							 bool const check,
+							 Type_t const type);
+	~Allocation_Balance_Guard();
 
-    void close(Level_t const level, int const line,bool const log,bool const check);
-
-
-    void assert_balance   (Level_t const level,int const line,int const base_line);
-    void log_balance      (Level_t const level,int const line,int const base_line);
-    void log_total_balance(Level_t const level,int const line,int const base_line);
+	
+    void assert_balance   (int const line,Type_t const type);
+    void log_balance      (int const line);
+    void log_total_balance(int const line);
 
     
 private:
     char const * const m_base_file_name;
     char const * const m_file_name;
+	int const m_line;
+	Level_t const m_level;
+	bool const m_log;
+	bool const m_check;
+	Type_t const m_type;
     Tick_t const m_creation_tick;
     Tick_t m_entering_total_number;
     ::std::size_t m_entering_total_size;
-};
-
-template<Level_t LEVEL,int LINE,bool LOG,bool CHECK>
-class Allocation_Balance_Guard 
-    : private Allocation_Balance_Guard_Base
-{
-public:
-    inline Allocation_Balance_Guard(char const * const base_file_name,
-				     char const * const file_name) 
-	: Allocation_Balance_Guard_Base(base_file_name,file_name,LEVEL,LINE,LOG,CHECK)
-    {
-    }
-    inline ~Allocation_Balance_Guard()
-    {
-	Allocation_Balance_Guard_Base::close(LEVEL,LINE,LOG,CHECK);
-    }
-
-    inline void log_balance(int const line)
-    {
-	Allocation_Balance_Guard_Base::log_balance(LEVEL,line,LINE);
-    }
-
-    inline void log_total_balance(int const line)
-    {
-	Allocation_Balance_Guard_Base::log_total_balance(LEVEL,line,LINE);
-    }    
-
-    inline void assert_balance(int const line)
-    {
-	Allocation_Balance_Guard_Base::assert_balance(LEVEL,line,LINE);
-    }
-    
 };
 
 INTERNAL_NAMESPACE_END;
 MEMORY_NAMESAPCE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
-#  define DIAGNOSTICS_MEMORY_BASE_BALANCE_ENTER(LEVEL,LOG,CHECK) \
-          do { ::DIAGNOSTICS_NAMESPACE::MEMORY_NAMESAPCE::INTERNAL_NAMESPACE::Allocation_Balance_Guard< \
-                          LEVEL, \
-                          __LINE__, \
-                          LOG, \
-                          CHECK > \
-			  diagnostics_internal_memory_guard(DIAGNOSTICS_BASE_FILE, __FILE__); { ((void)0)
+#  define DIAGNOSTICS_MEMORY_BASE_BALANCE_ENTER(LEVEL,LOG,CHECK,TYPE) \
+          do { ::DIAGNOSTICS_NAMESPACE::MEMORY_NAMESAPCE::INTERNAL_NAMESPACE::Allocation_Balance_Guard \
+			  diagnostics_internal_memory_guard(DIAGNOSTICS_BASE_FILE, __FILE__, LEVEL, __LINE__, LOG, CHECK,TYPE); { ((void)0)
 #  define DIAGNOSTICS_MEMORY_BASE_BALANCE_EXIT } } while(false)
 
 #  define DIAGNOSTICS_MEMORY_BASE_LOG_BALANCE diagnostics_internal_memory_guard.log_balance(__LINE__)
-#  define DIAGNOSTICS_MEMORY_BASE_ASSERT_BALANCE diagnostics_internal_memory_guard.assert_balance(__LINE__)
+#  define DIAGNOSTICS_MEMORY_BASE_ASSERT_BALANCE diagnostics_internal_memory_guard.assert_balance(__LINE__, TYPE_TRACE)
 #  define DIAGNOSTICS_MEMORY_BASE_LOG_TOTAL_BALANCE diagnostics_internal_memory_guard.log_total_balance(__LINE__)
 
 
@@ -126,7 +100,8 @@ DIAGNOSTICS_NAMESPACE_END;
  * using @ref TEST_MEMORY_BALANCE_ENTER or a @ref
  * TEST_MEMORY_LOG_ENTER macro.
  */
-#define TEST_MEMORY_ANALYSIS_ENTER DIAGNOSTICS_MEMORY_BASE_BALANCE_ENTER(::diagnostics::LEVEL_TEST,false,false)
+#define TEST_MEMORY_ANALYSIS_ENTER \
+    DIAGNOSTICS_MEMORY_BASE_BALANCE_ENTER(::diagnostics::LEVEL_TEST,false,false, ::diagnostics::TYPE_TRACE)
 #define TEST_MEMORY_ANALYSIS_EXIT  DIAGNOSTICS_MEMORY_BASE_BALANCE_EXIT
 
 
@@ -137,15 +112,21 @@ DIAGNOSTICS_NAMESPACE_END;
  * block framed by these two macros must be completely neutral with
  * respect to memory consumption.
  *
+ * If this is not the case, a corresponding message is written to the
+ * log: Either a Leak (not freeing memory) or an Antileak (freeing too
+ * much memory) is reported. These messages come with type @param TYPE.
+ *
  */
-#define TEST_MEMORY_BALANCE_ENTER DIAGNOSTICS_MEMORY_BASE_BALANCE_ENTER(::diagnostics::LEVEL_TEST,false,true)
+#define TEST_MEMORY_BALANCE_ENTER(TYPE) \
+    DIAGNOSTICS_MEMORY_BASE_BALANCE_ENTER(::diagnostics::LEVEL_TEST,false,true, (TYPE))
 #define TEST_MEMORY_BALANCE_EXIT  DIAGNOSTICS_MEMORY_BASE_BALANCE_EXIT
 
 /**
  * @brief This macro starts a block which switches on memory logging
  * -- all allocations and deallocations are logged (LEVEL_AUDIT).
  */
-#define TEST_MEMORY_LOG_ENTER DIAGNOSTICS_MEMORY_BASE_BALANCE_ENTER(::diagnostics::LEVEL_TEST,true,false)
+#define TEST_MEMORY_LOG_ENTER \
+    DIAGNOSTICS_MEMORY_BASE_BALANCE_ENTER(::diagnostics::LEVEL_TEST,true,false, ::diagnostics::TYPE_TRACE)
 #define TEST_MEMORY_LOG_EXIT  DIAGNOSTICS_MEMORY_BASE_BALANCE_EXIT
 
 /**
