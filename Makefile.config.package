@@ -7,7 +7,7 @@
 
 # BUILD_PATH=$(ENV_LIB_ROOT)/../build
 BUILD_SOURCE=NO-DEPENDENCY
-BUILD_TARGET=iter-1
+BUILD_TARGET=rel-0.0
 
 ################################################################################
 #
