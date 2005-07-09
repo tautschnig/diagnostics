@@ -69,28 +69,28 @@ public:
 		m_size+=len;
 		if(m_log_nesting!=0)
 			MEMORY_LOG(TYPE_TRACE,
-					   "type=\"Memory_Allocation\" "
-					   "block.address=" + to_string(p)
-					   + " block.size=" + to_string(len)
-					   + " block.tick=" + to_string(m_creation_tick));
+					   "MEMORY: Allocation:   "
+					   "address=" + to_string(p)
+					   + " size=" + to_string(len)
+					   + " tick=" + to_string(m_creation_tick));
     }
     inline bool register_deallocation(void * const p) 
     {
 		Allocations_t::iterator const pos(m_allocations.find(p));
 		if(pos==m_allocations.end()) {
 			MEMORY_LOG(TYPE_FAILED_ASSERTION,
-					   "error=\"Memory_Unknown_Block_Deallocation\" "
-					   "block.address=" + to_string(p));
+					   "MEMORY: Unknown_Block_Deallocation: "
+					   "address=" + to_string(p));
 			return false;
 		}
 
 		// we know the block
 		m_size-=pos->second.m_len;
 		if(m_log_nesting!=0)
-			MEMORY_LOG(TYPE_TRACE,"type=\"Memory_Deallocation\" "
-					   "block.address=" + to_string(p)
-					   + " block.size=" + to_string(pos->second.m_len)
-					   + " block.tick=" + to_string(pos->second.m_creation_tick));
+			MEMORY_LOG(TYPE_TRACE,"MEMORY: Deallocation: "
+					   "address=" + to_string(p)
+					   + " size=" + to_string(pos->second.m_len)
+					   + " tick=" + to_string(pos->second.m_creation_tick));
 		m_allocations.erase(pos);
 	
 		return true;
@@ -138,10 +138,10 @@ public:
     inline void reset()
     {
 		MEMORY_LOG(TYPE_TRACE,
-				   "type=\"Memory_Reset\""
-				   " state.tick="+to_string(m_creation_tick)
-				   +" state.number="+to_string(m_allocations.size())
-				   +" state.size="+to_string(m_size));
+				   "MEMORY: Reset:"
+				   " tick="+to_string(m_creation_tick)
+				   +" number="+to_string(m_allocations.size())
+				   +" size="+to_string(m_size));
 		m_allocations=Allocations_t();
 		m_creation_tick=0;
 		m_size=0;
