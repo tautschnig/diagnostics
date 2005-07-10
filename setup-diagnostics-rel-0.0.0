@@ -1,0 +1,61 @@
+#!/bin/bash
+
+TARGET_BUILD_ROOT=/home/build
+
+TARGET_BUILD=$TARGET_BUILD_ROOT/diagnostics/rel-0.0.0
+
+echo
+echo "FETCH THE PACKAGES------------------------------------"
+echo 
+
+mkdir tmp-build
+cd tmp-build
+svn co -r 100 svn+ssh://shell.model.in.tum.de/home/svn/makefile-env/trunk
+mv trunk env
+mkdir -p source/tags
+cd source/tags
+svn co svn+ssh://shell.model.in.tum.de/home/svn/diagnostics/tags/rel-0.0.0
+
+echo
+echo "BUILD-------------------------------------------------"
+echo
+
+cd rel-0.0.0
+make -f Makefile.old -s bin doc
+
+
+echo
+echo "TEST--------------------------------------------------"
+echo
+
+make -f Makefile.old -s rega
+mv test/result.log test/result-audit.log
+
+make -f Makefile.old -s regd
+mv test/result.log test/result-debug.log
+
+make -f Makefile.old -s regb
+mv test/result.log test/result-binary.log
+
+
+echo
+echo "COPY--------------------------------------------------"
+echo
+
+mkdir -p $TARGET_BUILD/lib
+cp ../../../build/rel-0.0.0/bin/lib/libdiagnostics.* $TARGET_BUILD/lib
+
+mkdir -p $TARGET_BUILD/include
+cp -r ../../../build/rel-0.0.0/interface/diagnostics $TARGET_BUILD/include
+
+cp -r ../../../build/rel-0.0.0/doc $TARGET_BUILD/
+
+mkdir -p $TARGET_BUILD/source
+cp -r diagnostics $TARGET_BUILD/source/diagnostics
+cp -r executables $TARGET_BUILD/source/executables
+
+cp setup-diagnostics-rel-0.0.0 $TARGET_BUILD/
+
+mkdir -p $TARGET_BUILD/test
+cp -r test/result-*.log $TARGET_BUILD/test
+
