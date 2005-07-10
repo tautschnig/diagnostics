@@ -39,14 +39,24 @@ mv test/result.log test/result-binary.log
 
 
 echo
+echo "INTERFACE DETERMINATION------------------------------"
+echo
+
+g++ -MM -I. executables/interface.cpp | awk '{gsub("\\\\","",$0); print $0; } ' > .deps/interface-list.tmp
+for i in `cat .deps/interface-list ` ; do echo $i ; done | grep "diagnostics" > .deps/interface-list
+rm .deps/interface-list.tmp
+
+
+echo
 echo "COPY--------------------------------------------------"
 echo
 
 mkdir -p $TARGET_BUILD/lib
 cp ../../../build/rel-0.0.0/bin/lib/libdiagnostics.* $TARGET_BUILD/lib
 
+
 mkdir -p $TARGET_BUILD/include
-cp -r ../../../build/rel-0.0.0/interface/diagnostics $TARGET_BUILD/include
+for i in `cat .deps/interface-list` ; do cp --parents $i $TARGET_BUILD/include/$i ; done
 
 cp -r ../../../build/rel-0.0.0/doc $TARGET_BUILD/
 
