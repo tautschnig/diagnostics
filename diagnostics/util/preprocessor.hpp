@@ -7,7 +7,7 @@
  */
 
 /**
- * @file diagnostics/macros/util.hpp
+ * @file diagnostics/util/preprocessor.hpp
  *
  * $Id: util.hpp,v 1.5 2005/06/23 09:54:23 esdentem Exp $
  *
@@ -18,8 +18,8 @@
  *
  * @test none
  */
-#ifndef DIAGNOSTICS__MACROS__UTIL__INCLUDE_GUARD
-#define DIAGNOSTICS__MACROS__UTIL__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__UTIL__PREPROCESSOR__INCLUDE_GUARD
+#define DIAGNOSTICS__UTIL__PREPROCESSOR__INCLUDE_GUARD
 
 #define DIAGNOSTICS_INTERNAL_BASE_CONCAT(A,B) A ## B
 #define DIAGNOSTICS_BASE_CONCAT(A,B) DIAGNOSTICS_INTERNAL_BASE_CONCAT(A,B)

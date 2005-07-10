@@ -23,7 +23,7 @@
 #include <diagnostics/frame/logging_facility.hpp>
 
 // DIAGNOSTICS_BASE_CONCAT
-#include <diagnostics/macros/util.hpp>
+#include <diagnostics/util/preprocessor.hpp>
 
 ////////////////////////////////////////////////////////////////////////////////
 
