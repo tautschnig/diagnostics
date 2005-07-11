@@ -31,7 +31,7 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
  * svn_version==true  gives the cvs-Id of version.cpp. 
  * svn_version==false gives the overall library version.
  */
-char const * diagnostics_library_version(bool const cvs_version);
+char const * diagnostics_library_version(bool const svn_version);
 
 DIAGNOSTICS_NAMESPACE_END;
 
