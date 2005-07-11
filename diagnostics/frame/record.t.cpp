@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/frame/record.t.cpp
  *
- * @brief [LEVEL: alpha] testing @ref diagnostics::Record
+ * @brief [LEVEL: beta] testing @ref diagnostics::Record
  *
  * $Id: record.t.cpp,v 1.17 2005/06/23 09:54:20 esdentem Exp $
  *
@@ -24,7 +24,6 @@
 
 // test support
 #include <diagnostics/util/compilation_mode.ts.hpp>
-
 #include <diagnostics/util/dummy_values_for_tid_pid.ts.hpp>
 
 #define TEST_COMPONENT_NAME Record
@@ -33,7 +32,10 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 TEST_NAMESPACE_BEGIN;
 TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
+
 using namespace unittest;
+using ::diagnostics::internal::to_string;
+
 
 /**
  * @brief two records to play with -- assembly_cstr
@@ -99,7 +101,6 @@ void assembly_cstr(Test_Data & test_data)
  */
 void stream_operator(Test_Data & test_data)
 {
-    using ::diagnostics::internal::to_string;
     RECORD_1;
     TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_COMPILATION_MODE_ID+"r1",to_string(r1)));
@@ -115,7 +116,6 @@ void stream_operator(Test_Data & test_data)
  */
 void copy_cstr_and_assignment(Test_Data & test_data)
 {
-    using ::diagnostics::internal::to_string;
     RECORD_1;
     TEST_ASSERT(test_data.compare
 		(DIAGNOSTICS_COMPILATION_MODE_ID+"r1",to_string(r1)));

@@ -14,11 +14,11 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Interface of @ref diagnostics::internal::Logging_Implementation
+ * @brief [LEVEL: beta] Interface of @ref diagnostics::internal::Logging_Implementation
  */
 
-#ifndef DIAGNOSTICS__SOURCE__FRAME__LOGGING_IMPLEMENTATION_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__SOURCE__FRAME__LOGGING_IMPLEMENTATION_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__FRAME__LOGGING_IMPLEMENTATION_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__FRAME__LOGGING_IMPLEMENTATION_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/pp_config.hpp>
 
@@ -41,11 +41,14 @@ class AVOID_WARNING_FRIEND;
 /**
  * @brief The Implementation of @ref Logging_Config and @ref Logging_Facility
  *
- * This class implements both, the config and the facility. However,
- * it leaves the mutexing open -- it handled by the the methods of
- * these two classes directly with the help of the @ref
- * DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD and
- * @ref DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED.
+ * This class implements both, the config and the facility.
+ *
+ * However, it leaves the mutexing open -- it handled by the the
+ * methods of these two classes directly with the help of the @ref
+ * DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD and @ref
+ * DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED. Thus, this class can
+ * be used by components which live behind the @ref
+ * DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD to log. 
  *
  * @nosubgrouping
  */
@@ -128,17 +131,18 @@ public:
      * @throw never -- and if it throws, everything is lost. 
      */
     static void panic_log(::std::string const & what,
-			  char const * const base_file_name,
-			  char const * const file_name,
-			  int const line);
+						  char const * const base_file_name,
+						  char const * const file_name,
+						  int const line);
     
     /**
      * @brief Construts a @ref Record and sends to each register @ref
      * Logger. This method is the inner implementation of @ref
      * Logging_Facility::log.
      *
-     * It has no try/catch -- that's at the level of @ref Logging_Facility::log,
-     * i.e., a panic_log is wrapped around. All other specs are identical.
+     * It has no try/catch -- that's at the level of @ref
+     * Logging_Facility::log, i.e., a panic_log is wrapped around. The
+     * arguments are identical.
      *
      * @throw this method lets the exceptions of the loggers (WHICH
      * SHOULD NOT OCCUR) pass through
@@ -165,6 +169,12 @@ public:
     void unregister_logger(Logger * const logger);
 
     /* @} */
+
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name State
+     * @{
+     */
 private:
     typedef ::std::vector<Logger *> Loggers_t;
     /*
@@ -188,6 +198,7 @@ private:
     Sec_t m_startup_sec;
     Usec_t m_startup_usec;
 #endif
+	// @}
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -216,19 +227,16 @@ Logging_Implementation* Logging_Implementation::instance()
 
 
 void Logging_Implementation::log(Level_t const level,
-				 Type_t const type,
-				 int const nr_what,
-				 ::std::string const & str_what,
-				 char const * const base_file_name,
-				 char const * const file_name,
-				 int const line)
+								 Type_t const type,
+								 int const nr_what,
+								 ::std::string const & str_what,
+								 char const * const base_file_name,
+								 char const * const file_name,
+								 int const line)
 {
     DIAGNOSTICS_RECORD(level,type,nr_what,str_what,base_file_name,file_name,line);
-
     Loggers_t::iterator current(m_loggers.begin());
     Loggers_t::iterator const end(m_loggers.end());
-
-    // should not throw but might throw... handled in Logging_Facility::log
     for(;current!=end;++current) (*current)->log(record);
 }
 
@@ -236,7 +244,10 @@ void Logging_Implementation::log(Level_t const level,
 INTERNAL_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
-
+/**
+ * @brief For internal panic logs (i.e., logging behind the @ref
+ * DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD).
+ */ 
 #define DIAGNOSTICS_PANIC_LOG_INTERNAL(WHAT)\
   ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Logging_Implementation::panic_log( \
    WHAT, \

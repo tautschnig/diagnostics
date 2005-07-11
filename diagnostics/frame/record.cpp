@@ -13,7 +13,7 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Implementation of @ref diagnostics::Record
+ * @brief [LEVEL: beta] Implementation of @ref diagnostics::Record
  */
 
 #include <diagnostics/frame/record.hpp>

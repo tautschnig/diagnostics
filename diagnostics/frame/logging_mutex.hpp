@@ -13,15 +13,29 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] the two macros
+ * @brief [LEVEL: beta] the two macros
  * @ref DIAGNOSTICS_LOGGING_FACILITY_LOCK_GUARD
  * @ref DIAGNOSTICS_LOGGING_FACILITY_LOCK_IS_NESTED
  *
+ * These two macros come in four flavors:
+ *
+ * @arg DIAGNOSTICS_INTERNAL_SWITCH_MUTEX == 0 : Null-calls
+ *
+ * @arg DIAGNOSTICS_INTERNAL_SWITCH_MUTEX == 3 : Nesting is
+ * dectectable, but not mutexing happens.
+ *
+ * @arg DIAGNOSTICS_INTERNAL_SWITCH_MUTEX == 1 : Nesting is not
+ * detected, but the calls are mutexed. In particular, nested calls
+ * will result in a deadlock.
+ *
+ * @arg DIAGNOSTICS_INTERNAL_SWITCH_MUTEX == 2 : Nesting is
+ * dectectable and the calls are mutexed.
+ *
+ * @test none
  */
-#ifndef DIAGNOSTICS__SOURCE__FRAME__LOGGING_MUTEX_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__SOURCE__FRAME__LOGGING_MUTEX_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__FRAME__LOGGING_MUTEX_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__FRAME__LOGGING_MUTEX_HPP__INCLUDE_GUARD
 
-#include <diagnostics/frame/namespace.hpp>
 #include <diagnostics/frame/platform_config.hpp>
 
 

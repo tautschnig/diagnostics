@@ -13,7 +13,7 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Implementation of @ref diagnostics::Exception
+ * @brief [LEVEL: beta] Implementation of @ref diagnostics::Exception
  */
 
 #include <diagnostics/exception.hpp>

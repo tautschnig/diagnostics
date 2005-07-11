@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/frame/version.cpp
  *
- * @brief [LEVEL: alpha] Implementation of @ref
+ * @brief [LEVEL: beta] Implementation of @ref
  * diagnostics::diagnostics_library_version
  *
  * $Id: version.cpp,v 1.5 2005/06/23 09:54:20 esdentem Exp $
@@ -21,12 +21,12 @@
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
-char const * diagnostics_library_version(bool const cvs_version)
+char const * diagnostics_library_version(bool const svn_version)
 {
-    if(cvs_version)
-	return "$Id: version.cpp,v 1.5 2005/06/23 09:54:20 esdentem Exp $";
+    if(svn_version)
+		return "$Id: version.cpp,v 1.5 2005/06/23 09:54:20 esdentem Exp $";
     else
-	return "0.0.0";
+		return "0.0.1";
 }
 
 DIAGNOSTICS_NAMESPACE_END;

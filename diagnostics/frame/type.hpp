@@ -9,14 +9,14 @@
 /**
  * @file diagnostics/frame/type.hpp
  *
- * @brief [LEVEL:alpha] definition of the message and record types:
+ * @brief [LEVEL: beta] definition of the message and record types:
  * @ref diagnostics::Type_t
  *
  * $Id: type.hpp,v 1.15 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
  *
- * @test library/interface/frame/type.t.cpp
+ * @test diagnostics/frame/type.t.cpp
  */
 
 #ifndef DIAGNOSTICS__FRAME__TYPE_HPP__INCLUDE_GUARD
@@ -36,9 +36,7 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
  */
 typedef enum {
     /**
-     * Entering a block. Name and What are free to the user. Name
-     * should describe the block, what the value of the significant
-     * variables.
+     * Entering a block. What is free to the user.
      */
     TYPE_BLOCK_ENTER=0,
     /**
@@ -48,9 +46,9 @@ typedef enum {
     TYPE_BLOCK_EXIT=1,
 
     /**
-     * Entering a free procedure. Name is set to the
-     * procedure name. What is free to the user -- and should be used
-     * log the invocation parameters.
+     * Entering and leaving a free procedure. What contians the name of
+     * the method -- and can be use log the invocation parameters in
+     * addition.
      */
     TYPE_PROCEDURE_ENTER=2,
     /**
@@ -60,9 +58,9 @@ typedef enum {
     TYPE_PROCEDURE_EXIT=3,
 
     /**
-     * Entering and leaving a class method. Name is set to the
-     * method name. What is free to the user -- and should be used
-     * log the invocation parameters.
+     * Entering and leaving a class method. What contians the name of
+     * the method -- and can be use log the invocation parameters in
+     * addition.
      */
     TYPE_METHOD_ENTER=4,
     /**
@@ -72,24 +70,18 @@ typedef enum {
     TYPE_METHOD_EXIT=5,
 
     /**
-     * Human readable trace message -- name should be static to the trace point, 
-     * what should describe whatever dynamic content which is of interest.
+     * Human readable trace message.
      */
     TYPE_TRACE=6,
 
     /**
-     * Binary readable trace message -- name should be static to the
-     * trace point, what should describe whatever dynamic content
-     * which is of interest. Don't tell me that you do not want to log
-     * pictures at some strange day.
+     * Binary readable trace message.
      */
     TYPE_TRACE_BINARY=7,
 
     /**
      * A failed assertion, i.e., a error condition which was not
-     * expected to happen (at least in a @ref LEVEL_PROD build).  Name
-     * is set to the name of the corresponding exception and what to
-     * the what argument of this exception.
+     * expected to happen.
      *
      * This is always treated as an error by the unittest of
      * diagnostics (see unittest.hpp) independently of the @ref
@@ -102,58 +94,58 @@ typedef enum {
      * expected to happen due to unproper use of a module or due
      * to external circumstances (e.g. network down). 
      *
-     * This is not treated as an error by the unittest of diagnostics
-     * (see unittest.hpp). However, if such a message at level @ref
-     * LEVEL_TEST occurs, a test is treated as invalid, i.e., it was
-     * not possible to execute the test to come to a conclusive
-     * result.
+     * Whehter such an event is treated as an error or not by the
+     * unittest of diagnostics (see unittest.hpp) depends on the level
+     * of the event and the current build level (see @ref
+     * unittest::Run_Test_Suite_Traversal). However, if such a message
+     * at level @ref LEVEL_TEST occurs, a test is treated as invalid,
+     * i.e., it was not possible to execute the test to come to a
+     * conclusive result.
     */
     TYPE_FAILED_CHECK=9,
 
     /**
-     * An exception occured when none was expected -- Name is set to
-     * the name of the exception and what is set to the what field of
-     * the exception.
+     * An exception occured when none was expected. What described the
+     * unexpected exception.
      *
-     * Unittest treats this an error iff it occurs at @ref LEVEL_TEST.
+     * Unittest treats this an error, independently of the level.
      */
     TYPE_UNEXPECTED_EXCEPTION=10,
 
     /**
-     * An exception occured when another one was expected -- Name is
-     * set to the name of the exception and what is set to
-     * occured_exception.what()+expected_exception.name().
+     * An exception occured when another one was expected. The what 
      *
      * Unittest treats this an error iff it occurs at @ref LEVEL_TEST.
      */
     TYPE_WRONG_EXCEPTION=11,
 
     /**
-     * No exception occured when another one was expected -- Name is
-     * set to the name of the expected exception type.
+     * No exception occured when an exception was expected. The what
+     * string describes the expected exception.
      *
      * Unittest treats this an error iff it occurs at @ref LEVEL_TEST.
      */
     TYPE_MISSING_EXCEPTION=12,
 
     /**
-     * A testcase started. Name is set to its name. What is blank.
+     * A testcase started. What contains the testcase name.
      */
     TYPE_TESTCASE_ENTER=13,
     /**
-     * Leaving a testcase -- all values (including file_name, base_file_name and line)
-     * are identical to those of the corresponding TYPE_TESTCASE_ENTER.
+     * Leaving a testcase -- all values (including file_name,
+     * base_file_name and line) are identical to those of the
+     * corresponding TYPE_TESTCASE_ENTER.
      */
     TYPE_TESTCASE_EXIT=14,
 
     /**
      * Whenever a logger is registered, it first receives a message of
-     * this type at @ref LEVEL_PROD. All fields are blank with the
+     * this type at @ref LEVEL_SYSTEM. All fields are blank with the
      * exception of name, what and line.
      *
-     * If it the logger is one of the initial ones (set by
-     * @ref set_initial_loggers), then name says so, what
-     * contains a time stamp of the start up, and line is equal to 1.
+     * If the logger is one of the initial ones (set by @ref
+     * set_initial_loggers), then name says so, what contains a time
+     * stamp of the start up, and line is equal to 1.
      *
      * If the logger is not an initial one, then the name of message
      * says so, what contains two time stamps (framework activation
@@ -163,13 +155,10 @@ typedef enum {
     
     /**
      * Whenever a logger is unregistered, it receives beforehand such
-     * a message at @ref LEVEL_PROD. 
-     *
-     * Only name and line are supplied, identically to @ref
-     * TYPE_LOG_OPEN It is distinguished between manual unregistering
-     * and implicit shutdown (in the latter case, the logger is
-     * receiving this message before its @ref Logger::close method is
-     * invoked).
+     * a message at @ref LEVEL_SYSTEM. 
+	 *
+	 * The what field inidicates whether the whole framework is
+	 * shutting down or whether the logger is unregistered.
      */
     TYPE_LOG_CLOSE=16
 } Type_t;

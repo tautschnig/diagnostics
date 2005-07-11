@@ -9,11 +9,13 @@
 /**
  * @file diagnostics/frame/logging_config_exception.hpp
  *
- * @brief [LEVEL: alpha] The @ref diagnostics::Logging_Config_Exception class
+ * @brief [LEVEL: beta] The @ref diagnostics::Logging_Config_Exception class
  *
  * $Id: logging_config_exception.hpp,v 1.6 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
+ *
+ * @test none
  */
 
 #ifndef DIAGNOSTICS__FRAME__LOGGING_CONFIG_EXCEPTION_HPP__INCLUDE_GUARD
@@ -25,8 +27,13 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 /**
+ * @class Logging_Config_Exception
+ *
  * @brief The Logging_Config_Exception is thrown by @ref
- * Logging_Config if error conditions occur.
+ * Logging_Config and concrete implementations of @ref Logger if a
+ * configuration error occurs.
+ *
+ * @nosubgrouping
  */
 class Logging_Config_Exception :
     public Std_Exception
@@ -38,6 +45,7 @@ class Logging_Config_Exception :
      */
 private:
     typedef Std_Exception Super;
+    typedef Logging_Config_Exception Self;
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////
@@ -49,16 +57,27 @@ public:
     /**
      * @throw never
      */
-    inline Logging_Config_Exception(::std::string const & what) 
-	: Super(what)
-    {
-    }
-
+    explicit Logging_Config_Exception(::std::string const & what);
+	
+	/**
+     * @throw never
+     */ 
+	Logging_Config_Exception(Self const & ohter);
+	
     /**
      * @throw never
      */
     virtual ~Logging_Config_Exception() DIAGNOSTICS_EXCEPTIONS_THROW_DECL;
     // @}
+
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Disabled Creation
+     * @{
+     */
+private:
+	Self & operator=(Self const & other);
+	// @}
 
     ////////////////////////////////////////////////////////////////////////////////
     /**

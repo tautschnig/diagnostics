@@ -13,13 +13,28 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Implementation of @ref diagnostics::Std_Exception
+ * @brief [LEVEL: beta] Implementation of @ref diagnostics::Std_Exception
  */
 
 
 #include <diagnostics/std_exception.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
+
+Std_Exception::Std_Exception() 
+{
+}
+
+Std_Exception::Std_Exception(::std::string const & what) 
+	: m_what(what) 
+{
+}
+
+Std_Exception::Std_Exception(Std_Exception const & other)
+	: m_what(other.m_what)
+{
+}
+
 
 Std_Exception::~Std_Exception() DIAGNOSTICS_EXCEPTIONS_THROW_DECL
 {

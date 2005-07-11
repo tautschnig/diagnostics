@@ -13,9 +13,12 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Use-Case: The include-files for building test suites
- * and executing them. This file also serves as external include guard
- * wraper. 
+ * @brief [LEVEL: beta] Use-Case: The include-files for building test suites
+ * and executing them. 
+ *
+ * All headers which are necessary to build a unittest are included by
+ * this header. Do not use this header in production code, i.e., code
+ * which should be tested but which is not the testing code. 
  */
 #ifndef DIAGNOSTICS__UNITTEST_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST_HPP__INCLUDE_GUARD

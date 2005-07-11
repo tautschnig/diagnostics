@@ -13,9 +13,15 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Use-Case: The include-files for configuring the
- * diagnostics framework. This is also used to serve as an external
- * include guard.
+ * @brief [LEVEL: beta] Use-Case: The include-files for configuring
+ * the diagnostics framework. 
+ *
+ * Include this file only, if you have to configure the diagnostics
+ * framework (usually the case in the main-component of an
+ * executable). If you only use the diagnostics framework, include
+ * @ref diagnostics/macros/front_end.hpp (probably, you are not doing
+ * this directly, see the documentation of this file). If you are
+ * testing, include diagnostics/unittest.hpp.
  */
 #ifndef DIAGNOSTICS__CONFIGURATION_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__CONFIGURATION_HPP__INCLUDE_GUARD

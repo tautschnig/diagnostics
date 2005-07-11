@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/frame/level.t.cpp
  *
- * @brief [LEVEL: alpha] testing level.hpp
+ * @brief [LEVEL: beta] testing level.hpp
  *
  * $Id: level.t.cpp,v 1.11 2005/06/23 09:54:19 esdentem Exp $
  *
@@ -18,6 +18,7 @@
 
 #include <diagnostics/unittest.hpp>
 
+// tested component
 #include <diagnostics/frame/level.hpp>
 
 #include <sstream>

@@ -9,12 +9,13 @@
 /**
  * @file diagnostics/frame/logging_facility.hpp
  *
- * @brief [LEVEL: alpha] The @ref diagnostics::Logging_Facility facade
+ * @brief [LEVEL: beta] The @ref diagnostics::Logging_Facility facade
  *
  * $Id: logging_facility.hpp,v 1.18 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
  *
+ * @test diagnostics/frame/logging_facility.t.cpp
  */
 
 #ifndef DIAGNOSTICS__FRAME__LOGGING_FACILITY_HPP__INCLUDE_GUARD
@@ -42,10 +43,8 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
  *
  * The Logging_Facility is designed to be a minimal interface which
  * has to be known by a user of the diagnostic framework. The macros
- * and guards of the file annotations.hpp file are solely built atop
- * this class.
- *
- * @test library/interface/frame/logging_facility.t.cpp
+ * and guards of the files in macros/ are built atop Logging_Facility
+ * and do not use @ref Logging_Config. 
  *
  * @nosubgrouping 
  */
@@ -58,8 +57,14 @@ class Logging_Facility
      */
 public:
     /**
-     * @brief The main interface into the logging framework. 
+     * @brief The main interface into the logging framework: logging a
+     * message. Calls to @ref Logging_Config and to
+     * Logging_Facility::log are mutexed.
      *
+	 * @a level is the level of the log message.
+	 *
+	 * @a type is the type of log message.
+	 *
      * @a nr_what is a numerical field which is for unconstrained use
      * by the client. It is intended to allow the client quick
      * classification of the log-messages. I use it in most cases for
@@ -67,9 +72,9 @@ public:
      * and for encoding the packge which is generating the log-message. 
      * However, this is a personal convention.
      *
-     * @a str_what is string field which is for unconstrained use by
+     * @a str_what is a string field which is for unconstrained use by
      * the client. All components of this library produce str_what
-     * fields with entries of the form "field=\"content\"".  Again,
+     * fields with entries of the form "FIELD=\"content\"".  Again,
      * this is a convention -- which I personally adopted for other
      * packages, too.
      *
@@ -80,9 +85,12 @@ public:
      * line to __LINE__.
      *
      * These arguments are used to construct a @ref
-     * diagnostics::Record which is then presented to each @ref Logger
+     * Record which is then presented to each @ref Logger
      * which is registered to the logging framework (via @ref
      * Logging_Config::register_logger).
+	 *
+	 * The missing parts of the @ref Record, i.e., pid, tid, date, and
+	 * hostname are supplemented by the implementation of log. 
      *
      * @throw never -- internal errors are reported via
      * @a panic_log
@@ -106,6 +114,8 @@ public:
      * 
      * For the arguments, see @ref log. The effect of calling @ref
      * panic_log is simple: The arugments are printed via ::std::cerr. 
+	 *
+	 * @attention This call is not mutexed
      *
      * @throw never -- and if it throws, everything is lost. 
      */

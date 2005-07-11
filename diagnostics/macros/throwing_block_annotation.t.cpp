@@ -44,9 +44,9 @@ TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 using namespace unittest;
 using ::diagnostics::unittest::internal::Current_Test_Logger;
 
-#define STR_WHAT(e) (::std::string("excep.name=\"") + e.name() + "\" excep.what=\"" + e.what() +"\"")
+#define STR_WHAT(e) (::std::string("NAME=\"") + e.name() + "\" WHAT=\"" + e.what() +"\"")
 
-#define STR_WHAT_INT(e) (::std::string("excep.name=\"int\" excep.what=\"") + ::diagnostics::internal::to_string(e)+"\"")
+#define STR_WHAT_INT(e) (::std::string("NAME=\"int\" WHAT=\"") + ::diagnostics::internal::to_string(e)+"\"")
 
 #define PRED true
 #define EMTPY(e) ""
@@ -176,21 +176,21 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
     TEST_CHECK(current->type()==TYPE_LOG_OPEN);  \
     ++current; \
  \
-    TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_MISSING_EXCEPTION,20,"expected.name=\"int\" expected.predicate=\"true\""); \
+    TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_MISSING_EXCEPTION,20,"EXPECTED.NAME=\"int\" EXPECTED.PREDICATE=\"true\""); \
     ++current; \
-    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_WRONG_EXCEPTION,30,"expected.name=\"int\" expected.predicate=\"true\""); \
+    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_WRONG_EXCEPTION,30,"EXPECTED.NAME=\"int\" EXPECTED.PREDICATE=\"true\""); \
     ++current; \
-    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,40,"expected.name=\"int\" expected.predicate=\"true\" " \
-			"excep.name=\"Test_Exception\" excep.what=\"what\""); \
+    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,40,"EXPECTED.NAME=\"int\" EXPECTED.PREDICATE=\"true\" " \
+			"NAME=\"Test_Exception\" WHAT=\"what\""); \
     ++current; \
     if(EXPLICIT_TE==1) \
-      TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,50,"expected.name=\"int\" expected.predicate=\"true\" " \
-			  "excep.name=\"Test_Exception\" excep.what=\"huhu\""); \
+      TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,50,"EXPECTED.NAME=\"int\" EXPECTED.PREDICATE=\"true\" " \
+			  "NAME=\"Test_Exception\" WHAT=\"huhu\""); \
     else  \
-      TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,50,"expected.name=\"int\" expected.predicate=\"true\""); \
+      TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,50,"EXPECTED.NAME=\"int\" EXPECTED.PREDICATE=\"true\""); \
     ++current; \
-    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,60,"expected.name=\"Test_Exception\" " \
-			"expected.predicate=\"(e.what()==\"other\")\" excep.name=\"Test_Exception\" excep.what=\"what\""); \
+    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_WRONG_EXCEPTION,60,"EXPECTED.NAME=\"Test_Exception\" " \
+			"EXPECTED.PREDICATE=\"(e.what()==\"other\")\" NAME=\"Test_Exception\" WHAT=\"what\""); \
     ++current; \
  \
     TEST_CHECK(current->type()==TYPE_LOG_CLOSE); \

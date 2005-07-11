@@ -44,9 +44,9 @@ TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 using namespace unittest;
 using ::diagnostics::unittest::internal::Current_Test_Logger;
 
-#define STR_WHAT(e) (::std::string("excep.name=\"") + e.name() + "\" excep.what=\"" + e.what() +"\"")
+#define STR_WHAT(e) (::std::string("NAME=\"") + e.name() + "\" WHAT=\"" + e.what() +"\"")
 
-#define STR_WHAT_INT(e) (::std::string("excep.name=\"int\" excep.what=\"") + ::diagnostics::internal::to_string(e)+"\"")
+#define STR_WHAT_INT(e) (::std::string("NAME=\"int\" WHAT=\"") + ::diagnostics::internal::to_string(e)+"\"")
 
 #define TEST_CASE(EXPLICIT_TE) \
 { \
@@ -139,14 +139,14 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
     TEST_ASSERT(current->type()==TYPE_LOG_OPEN); \
     ++current; \
      \
-    TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,20,"excep.name=\"Test_Exception\" excep.what=\"what\""); \
+    TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,20,"NAME=\"Test_Exception\" WHAT=\"what\""); \
     ++current; \
     TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_UNEXPECTED_EXCEPTION,30,""); \
     ++current; \
-    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_UNEXPECTED_EXCEPTION,40,"excep.name=\"int\" excep.what=\"5\""); \
+    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_UNEXPECTED_EXCEPTION,40,"NAME=\"int\" WHAT=\"5\""); \
     ++current; \
     if(EXPLICIT_TE==1) \
-	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,50,"excep.name=\"Test_Exception\" excep.what=\"what1\""); \
+	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,50,"NAME=\"Test_Exception\" WHAT=\"what1\""); \
     else  \
 	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,50,""); \
     ++current; \

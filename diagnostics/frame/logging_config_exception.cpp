@@ -12,12 +12,24 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Implementation of @ref diagnostics::Logging_Config_Exception
+ * @brief [LEVEL: beta] Implementation of @ref diagnostics::Logging_Config_Exception
  */
 
 #include <diagnostics/frame/logging_config_exception.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
+
+Logging_Config_Exception::Logging_Config_Exception(::std::string const & what) 
+	: Super(what)
+{
+}
+
+Logging_Config_Exception::Logging_Config_Exception(Self const & other) 
+	: Super(other)
+{
+}
+
+
 
 Logging_Config_Exception::~Logging_Config_Exception() DIAGNOSTICS_EXCEPTIONS_THROW_DECL
 {

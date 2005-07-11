@@ -13,16 +13,17 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Contains the class @ref diagnostics::Platform
- * which wraps all system calls (with the execption of
- * logging_mutex.hpp and internal_code_guard.hpp).
+ * @brief [LEVEL: beta] Contains the class @ref diagnostics::Platform
+ * which wraps all system calls (with the execption of the muetexing
+ * logging_mutex.hpp).
+ *
+ * @test none
  */
 
 #ifndef DIAGNOSTICS__FRAME__PLATFORM_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__FRAME__PLATFORM_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/platform_config.hpp>
-
 
 #if DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE == 1
 

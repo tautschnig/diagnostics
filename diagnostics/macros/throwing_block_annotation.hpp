@@ -34,10 +34,10 @@
 
 
 #define DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER(EXCEP,PRED,TAIL) \
-                           (::std::string("expected.name=\"" #EXCEP "\" expected.predicate=\"" #PRED "\" ") + TAIL)
+                           (::std::string("EXPECTED.NAME=\"" #EXCEP "\" EXPECTED.PREDICATE=\"" #PRED "\" ") + TAIL)
 
 #define DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER1(EXCEP,PRED) \
-                           ("expected.name=\"" #EXCEP "\" expected.predicate=\"" #PRED "\"")
+                           ("EXPECTED.NAME=\"" #EXCEP "\" EXPECTED.PREDICATE=\"" #PRED "\"")
 
 
 #define DIAGNOSTICS_INTERNAL_THROWING_HANDLE_TE0(LEVEL,NR_WHAT,RETHROW,EXCEP,PRED) 
@@ -48,7 +48,7 @@
                            ::diagnostics::TYPE_WRONG_EXCEPTION, \
                            NR_WHAT, \
                            DIAGNOSTICS_INTERNAL_WHAT_STRING_BUILDER(EXCEP,PRED,\
-                           (::std::string("excep.name=\"") + e.name() + "\" excep.what=\"" + e.what() + "\""))); \
+                           (::std::string("NAME=\"") + e.name() + "\" WHAT=\"" + e.what() + "\""))); \
       if(RETHROW) throw; else internal__caught_exception=true;  \
     } 
 

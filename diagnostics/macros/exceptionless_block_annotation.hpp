@@ -39,9 +39,9 @@
 #define DIAGNOSTICS_INTERNAL_EXCEPTIONLESS_HANDLE_TE1(LEVEL,RETHROW,NR_WHAT) \
     catch(::diagnostics::unittest::Test_Exception & e) { \
       DIAGNOSTICS_BASE_LOG(LEVEL,::diagnostics::TYPE_UNEXPECTED_EXCEPTION,(NR_WHAT), \
-			   (::std::string("excep.name=\"") \
+			   (::std::string("NAME=\"") \
 			   + e.name() \
-			   + "\" excep.what=\"" \
+			   + "\" WHAT=\"" \
 			   + e.what() \
 			   + "\"")); \
       if(RETHROW) throw; \

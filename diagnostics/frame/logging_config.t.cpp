@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/frame/logging_config.t.cpp
  *
- * @brief [LEVEL: alpha] testing @ref diagnostics::Logging_Config
+ * @brief [LEVEL: beta] testing @ref diagnostics::Logging_Config
  *
  * $Id: logging_config.t.cpp,v 1.16 2005/06/23 09:54:19 esdentem Exp $
  *

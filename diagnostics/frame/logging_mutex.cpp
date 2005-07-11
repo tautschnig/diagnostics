@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/frame/logging_mutex.cpp
  *
- * @brief [LEVEL: alpha] Implementation of @ref diagnostics::internal::Lock_Guard
+ * @brief [LEVEL: beta] Implementation of @ref diagnostics::internal::Lock_Guard
  *
  * $Id: logging_mutex.cpp,v 1.6 2005/06/23 09:54:29 esdentem Exp $
  *
