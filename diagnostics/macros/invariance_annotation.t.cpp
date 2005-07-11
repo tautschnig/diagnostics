@@ -9,13 +9,16 @@
 /**
  * @file diagnostics/macros/invariance_annotation.t.cpp
  *
- * @brief [LEVEL: alpha] testing @ref
+ * @brief [LEVEL: beta] testing @ref
  * DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER and @ref
  * DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT
  *
  * $Id: invariance_annotation.t.cpp,v 1.14 2005/06/23 09:54:22 esdentem Exp $
  *
  * @author Christian Schallhart
+ * 
+ * @todo test @ref DIAGNOSTICS_BASE_CLASS_INVARIANCE_GUARD and @ref
+ * DIAGNOSTICS_BASE_CLASS_INVARIANCE_ASSERT
  */
 
 #include <diagnostics/unittest.hpp>
@@ -44,9 +47,9 @@ TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 using namespace unittest;
 using ::diagnostics::unittest::internal::Current_Test_Logger;
 
-#define STR_WHAT(e) (::std::string("excep.name=\"")+e.name()+"\" excep.what=\"" + e.what() + "\"")
+#define STR_WHAT(e) (::std::string("EXCEPTION=\"")+e.name()+"\" WHAT=\"" + e.what() + "\"")
 
-#define STR_WHAT_INT(e) (::std::string("excep.name=\"int\" excep.what=\"") + ::diagnostics::internal::to_string(e) +"\"")
+#define STR_WHAT_INT(e) (::std::string("EXCEPTION=\"int\" WHAT=\"") + ::diagnostics::internal::to_string(e) +"\"")
 
 class Dummy_Class_With_Invariance
 {
@@ -306,8 +309,8 @@ void throw_with_implicit_te(Test_Data & data)
     Iter_t current(records.begin());
     TEST_ASSERT(current->type()==TYPE_LOG_OPEN); 
     ++current;
-    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_TRACE,30,"type=\"dropped invariance exception\" "
-			"excep.name=\"Test_Exception\" excep.what=\"Invariance throwing\"");
+    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_TRACE,30,"dropped invariance exception "
+			"EXCEPTION=\"Test_Exception\" WHAT=\"Invariance throwing\"");
     ++current;
     TEST_ASSERT(current->type()==TYPE_LOG_CLOSE); 
     TEST_ASSERT(current+1==records.end());  
@@ -354,8 +357,8 @@ void throw_with_explicit_te(Test_Data & data)
     Iter_t current(records.begin());
     TEST_ASSERT(current->type()==TYPE_LOG_OPEN); 
     ++current;
-    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_TRACE,40,"type=\"dropped invariance exception\" "
-			"excep.name=\"Test_Exception\" excep.what=\"Invariance throwing\"");
+    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_TRACE,40,"dropped invariance exception "
+			"EXCEPTION=\"Test_Exception\" WHAT=\"Invariance throwing\"");
     ++current;
     TEST_ASSERT(current->type()==TYPE_LOG_CLOSE); 
     TEST_ASSERT(current+1==records.end());  
@@ -402,7 +405,7 @@ void throw_with_implicit_te_int_as_base(Test_Data & data)
     Iter_t current(records.begin());
     TEST_ASSERT(current->type()==TYPE_LOG_OPEN); 
     ++current;
-    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_TRACE,50,"type=\"dropped invariance exception\"");
+    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_TRACE,50,"dropped invariance exception");
     ++current;
     TEST_ASSERT(current->type()==TYPE_LOG_CLOSE); 
     TEST_ASSERT(current+1==records.end());  
