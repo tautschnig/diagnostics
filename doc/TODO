@@ -3,7 +3,6 @@ categories -- add Milestone
 
 documentation -- drag in some stuff from syneight
 
-memory boundry checker
 
 ---------------------------------
 M0 clean ups and small extensions
@@ -31,7 +30,7 @@ M1 get rid of old makefiles
 
 M1-1 use Uwe's build environmet
 
-M1-2 merge interface and source trees
+M1-2 DONE merge interface and source trees
          - check that doxygen can generate sane file documentation again
 
 M1-3 get ready: build and install
@@ -44,10 +43,10 @@ M1-4 restructure the final built libraries
 M2 design framework for extensions
 ----------------------------------
 
-M4-1 decide where to place extensions for diagnostics
+M4-1 DONE decide where to place extensions for diagnostics
          - use memory analyzer and planed stack analyzer as guiding examples
 
-M4-2 decide: each extension should be in its own build environment? 
+M4-2 DONE decide: each extension should be in its own build environment? 
 
 
 
@@ -55,12 +54,14 @@ M4-2 decide: each extension should be in its own build environment?
 M3 clean up memory analyzer
 ---------------------------
 
-M3-1 integrate memory analyzer into the overall frame
+M3-1 DONE integrate memory analyzer into the overall frame
 
 M3-2 add unittests for memory analysis
-     and replace the hacked code by something sane
+
+M3-3 refactor the hacked code into something sane
            - consider threading (might cause an interface change):
              one allocation database per thread??             
+                -> decision: one allocation for _all_ threads.
 
 ---------------------
 M4 add stack analyzer
@@ -76,6 +77,10 @@ M2-1 add a logger which maintains a stack
 
 M2-2 provide macros for dumping the stack
 
+M2-3 integrate memory boundary check 
+         - allocate larger chunks of memory and 
+           fill them with predefined patterns.
+         - then check whether the values are still there
 
 -------------------------------------------------
 M5 provide nicer interface for Stream_Test_System
@@ -169,3 +174,33 @@ M9-2 Consider a Diagnostics_Facility:
 
      the latter might allow the intelligent generation of monitors. 
 
+
+
+----------------------------------
+M10 Wrapper for a set of unittests
+----------------------------------
+
+M10-1 plan the user interface of such a wrapper:
+         
+         The Idea:
+
+          - executable in its own right, which scans
+            a directory recursively for unittest executables.
+          - it executes the tests to get a list of all test cases
+            and presents them as a single list, i.e, the wrapper
+            appears to be a unittest which contains all the test cases.
+          - provide the Stream_Test_System interface for this virutal
+            test suite.
+
+
+M10-2 decide on how to achieve protability
+          - it must be C++ in order to provide identical user interfaces.
+            (on the long run, this will only work with the same language)
+
+M10-3 write a simple version which scans the directory, and builds the virtual
+          test suite
+
+M10-4 allow to execute the testcases 
+
+M10-5 adapt output of the testcases such that they appear to come from the big
+          virutal test suite (if necessary?)
