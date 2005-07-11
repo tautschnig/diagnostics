@@ -131,20 +131,20 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 #define TEST_ASSERT(COND) \
-  DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_TEST, ::diagnostics::unittest::Test_Exception, \
+  DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_TEST, \
                           0,"CONDITION=\"" #COND "\" EXCEPTION=\"" "Test_Exception" "\"",COND,\
                           TEST_FAILED_ASSERT_ACTION(::diagnostics::unittest::Test_Exception,COND))
 #define TEST_ASSERT1(NAME,COND,EXCEP_WHAT) \
-  DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_TEST,NAME, \
+  DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_TEST, \
                           0,\
                           ::std::string("CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\" WHAT=\"") + (EXCEP_WHAT) + "\"",\
                           COND,TEST_FAILED_ASSERT_ACTION1(NAME,COND,EXCEP_WHAT))
 #define TEST_CHECK(COND) \
-  DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_TEST, ::diagnostics::unittest::Test_Exception, \
+  DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_TEST, \
                           0,"CONDITION=\"" #COND "\" EXCEPTION=\"" "Test_Exception" "\"",COND,\
                           TEST_FAILED_CHECK_ACTION(::diagnostics::unittest::Test_Exception,COND))
 #define TEST_CHECK1(NAME,COND,STR_WHAT) \
-  DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_TEST,NAME, \
+  DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_TEST, \
                          0,\
                          ::std::string("CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\" WHAT=\"") + (STR_WHAT) + "\"",\
                          COND,TEST_FAILED_CHECK_ACTION1(NAME,COND,STR_WHAT))
