@@ -13,7 +13,7 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Conditional Macros for logging and debuging
+ * @brief [LEVEL: beta] Conditional Macros for logging and debuging
  * specific for a library. This file is meant as a quick interface --
  * a library should come with its own front-end, such that it can be
  * used at a specific build level and with a specific configuration.

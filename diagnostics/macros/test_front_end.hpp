@@ -13,7 +13,7 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Macros for testing
+ * @brief [LEVEL: beta] Macros for testing
  *
  * @todo diagnostics/macros/test_front_end.t.hpp
  */

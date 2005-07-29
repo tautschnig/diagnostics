@@ -20,8 +20,8 @@
  * @test diagnostics/macros/relation_modifier.t.cpp
  */
 
-#ifndef DIAGNOSTICS__MACROS__RELATION_MODIFIER_HPP
-#define DIAGNOSTICS__MACROS__RELATION_MODIFIER_HPP
+#ifndef DIAGNOSTICS__MACROS__RELATION_MODIFIER_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__MACROS__RELATION_MODIFIER_HPP__INCLUDE_GUARD
 
 #include <diagnostics/util/to_string.hpp>
 

@@ -13,7 +13,7 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Conditional Macros for logging and debuging
+ * @brief [LEVEL: beta] Conditional Macros for logging and debuging
  * specific for a library. This file is meant as a template for a
  * library specific interface. Copy the this file and replace XXX with
  * the library name.
