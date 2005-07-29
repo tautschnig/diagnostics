@@ -9,15 +9,17 @@
 /**
  * @file diagnostics/logger/intending_stream_logger.hpp
  *
- * @brief [LEVEL: pre-alpha] The @ref diagnostics::Intending_Stream_Logger class
+ * @brief [LEVEL: beta] The @ref diagnostics::Intending_Stream_Logger class
  *
  * $Id: intending_stream_logger.hpp,v 1.4 2005/06/23 09:54:21 esdentem Exp $
+ *
+ * @test diagnostics/logger/intending_stream_logger.t.cpp
  *
  * @author Christian Schallhart
  */
 
-#ifndef DIAGNOSTICS__INTENDING_STREAM_LOGGER_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__INTENDING_STREAM_LOGGER_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__LOGGER__INTENDING_STREAM_LOGGER_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__LOGGER__INTENDING_STREAM_LOGGER_HPP__INCLUDE_GUARD
 
 // used as base class
 #include <diagnostics/frame/logger.hpp>
@@ -33,8 +35,6 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
  * @brief logs each @ref Record into a ::std::ostream. Only the level,
  * type, nr_what and str_what are logged. The records are intended
  * accordingly under the assumption that only thread is logging.
- *
- * @test library/interface/logger/intending_stream_logger.t.cpp
  *
  * @nosubgrouping
  */

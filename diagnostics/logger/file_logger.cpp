@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/logger/file_logger.hpp
  *
- * @brief [LEVEL: alpha] Implementation of the @ref ::diagnostics::File_Logger class
+ * @brief [LEVEL: beta] Implementation of the @ref ::diagnostics::File_Logger class
  *
  * $Id: file_logger.cpp,v 1.7 2005/06/23 09:54:21 esdentem Exp $
  *

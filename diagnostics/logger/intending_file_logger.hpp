@@ -9,14 +9,16 @@
 /**
  * @file diagnostics/logger/intending_file_logger.hpp
  *
- * @brief [LEVEL: alpha] The @ref diagnostics::Intending_File_Logger class
+ * @brief [LEVEL: beta] The @ref diagnostics::Intending_File_Logger class
  *
  * $Id: intending_file_logger.hpp,v 1.4 2005/06/23 09:54:21 esdentem Exp $
  *
+ * @test diagnostics/logger/intending_file_logger.t.cpp
+ *
  * @author Christian Schallhart
  */
-#ifndef DIAGNOSTICS__INTENDING_FILE_LOGGER_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__INTENDING_FILE_LOGGER_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__LOGGER__INTENDING_FILE_LOGGER_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__LOGGER__INTENDING_FILE_LOGGER_HPP__INCLUDE_GUARD
 
 // used as base class
 #include <diagnostics/logger/intending_stream_logger.hpp>
@@ -34,8 +36,6 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
  *
  * @brief logs each @ref Record into a file. The log is intended and
  * stripped (this is a functionality of @ref Stream_Logger).
- *
- * @test library/interface/logger/intending_file_logger.t.cpp
  *
  * @nosubgrouping
  */

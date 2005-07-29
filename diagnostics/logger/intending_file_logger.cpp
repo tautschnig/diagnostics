@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/logger/intending_file_logger.hpp
  *
- * @brief [LEVEL: alpha] Implementation of the @ref ::diagnostics::Intending_File_Logger class
+ * @brief [LEVEL: beta] Implementation of the @ref ::diagnostics::Intending_File_Logger class
  *
  * $Id: intending_file_logger.cpp,v 1.4 2005/06/23 09:54:21 esdentem Exp $
  *

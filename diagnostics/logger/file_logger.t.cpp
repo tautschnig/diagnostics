@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/logger/file_logger.t.cpp
  *
- * @brief [LEVEL: alpha] testing @ref diagnostics::File_Logger
+ * @brief [LEVEL: beta] testing @ref diagnostics::File_Logger
  *
  * $Id: file_logger.t.cpp,v 1.15 2005/06/23 09:54:21 esdentem Exp $
  *
