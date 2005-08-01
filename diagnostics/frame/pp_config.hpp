@@ -13,8 +13,11 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] The marcos used to reflect the code --
- * compiler dependent configuration.
+ * @brief [LEVEL: beta] The marcos used to reflect the code --
+ * compiler dependent configuration: @ref DIAGNOSTICS_BASE_FILE and
+ * @ref DIAGNOSTICS_FUNC_NAME.
+ *
+ * @test none
  */
 #ifndef DIAGNOSTICS__MACROS__PP_CONFIG_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__MACROS__PP_CONFIG_HPP__INCLUDE_GUARD

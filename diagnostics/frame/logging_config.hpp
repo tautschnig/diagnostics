@@ -9,11 +9,13 @@
 /**
  * @file diagnostics/frame/logging_config.hpp
  *
- * @brief [LEVEL: alpha] The @ref diagnostics::Logging_Config facade
+ * @brief [LEVEL: beta] The @ref diagnostics::Logging_Config facade
  *
  * $Id: logging_config.hpp,v 1.16 2005/06/23 09:54:19 esdentem Exp $
  *
  * @author Christian Schallhart
+ *
+ * @test library/interface/frame/logging_config.t.cpp
  */
 
 #ifndef DIAGNOSTICS__FRAME__LOGGING_CONFIG_HPP__INCLUDE_GUARD
@@ -28,12 +30,11 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 class Logger;
 
 /**
- * @brief The Logging_Config facade is used to configure the logging
- * framework. 
+ * @class Logging_Config
  *
- * It offers the client the possibility to register/unregister loggers
- * dynamically. It also provides the hook which is responsible for
- * building up the initial set of loggers.
+ * @brief The Logging_Config facade is used to configure the logging
+ * framework: It offers the client the possibility to
+ * register/unregister loggers dynamically.
  *
  * All calls to the Logging_Config and to @ref Logging_Facility::log
  * are mutexed. Nesting is not allowed, but is checked if @ref
@@ -42,14 +43,12 @@ class Logger;
  * Logging_Config.
  *
  * @attention The first call to one of the methods of Logging_Config
- * or to @ref Logging_Facility::log might cause a call to abort, if
- * the initialization of logging framework fails.
+ * or to @ref Logging_Facility::log causes the framework to
+ * initialize itself. If initialization fails, ABORT is called.
  *
  * @note The user of this library should call @ref init() at the
- * beginning of the main function to ensure that all necessary
- * resources can be allocated (or use @ref register_logger).
- *
- * @test library/interface/frame/logging_config.t.cpp
+ * beginning of the main function to ensure thast the framework is
+ * properly initialized.
  *
  * @nosubgrouping
  */
@@ -64,9 +63,10 @@ public:
     /**
      * @brief Registers a logger in the logging framework.
      *
-     * The @a logger receives a @ref TYPE_LOG_OPEN message
-     * immediately. If an exception occurs, @a logger is not
-     * registered. However, the message might be sent already.
+     * First, the @a logger receives a @ref TYPE_LOG_OPEN message
+     * immediately. If an exception occurs during logging this
+     * message, @a logger is not registered. However, the message
+     * might be sent already.
 	 *
 	 * @pre @a logger != NULL
 	 * @pre @a logger is not registered at the time of calling

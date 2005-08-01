@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/macros/relation_modifier.t.cpp
  *
- * @brief [LEVEL: alpha] testing lib_front_end.hpp
+ * @brief [LEVEL: beta] testing @ref DIAGNOSTICS_RELATION
  *
  * $Id: relation_modifier.t.cpp,v 1.2 2005/06/23 09:54:22 esdentem Exp $
  *

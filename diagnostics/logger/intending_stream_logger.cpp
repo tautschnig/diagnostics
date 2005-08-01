@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/logger/intending_stream_logger.cpp
  *
- * @brief [LEVEL: alpha] Implementation of the @ref diagnostics::Intending_Stream_Logger class
+ * @brief [LEVEL: beta] Implementation of the @ref diagnostics::Intending_Stream_Logger class
  *
  * $Id: intending_stream_logger.cpp,v 1.6 2005/06/23 09:54:21 esdentem Exp $
  *

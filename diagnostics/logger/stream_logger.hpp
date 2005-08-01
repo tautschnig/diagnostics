@@ -9,15 +9,17 @@
 /**
  * @file diagnostics/logger/stream_logger.hpp
  *
- * @brief [LEVEL: pre-alpha] The @ref diagnostics::Stream_Logger class
+ * @brief [LEVEL: beta] The @ref diagnostics::Stream_Logger class
  *
  * $Id: stream_logger.hpp,v 1.12 2005/06/23 09:54:21 esdentem Exp $
+ *
+ * @test diagnostics/logger/stream_logger.t.cpp
  *
  * @author Christian Schallhart
  */
 
-#ifndef DIAGNOSTICS__STREAM_LOGGER_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__STREAM_LOGGER_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__LOGGER__STREAM_LOGGER_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__LOGGER__STREAM_LOGGER_HPP__INCLUDE_GUARD
 
 // used as base class
 #include <diagnostics/frame/logger.hpp>
@@ -32,8 +34,6 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
  *
  * @brief logs each @ref Record into a ::std::ostream by using the
  * standard operator<< of @ref Record. 
- *
- * @test library/interface/logger/stream_logger.t.cpp
  *
  * @nosubgrouping
  */

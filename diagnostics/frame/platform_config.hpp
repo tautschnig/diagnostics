@@ -13,7 +13,7 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Platform Configuration for the logging
+ * @brief [LEVEL: beta] Platform Configuration for the logging
  * framework: There are several switches:
  *
  * @arg @ref DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED
@@ -24,7 +24,7 @@
  * Based on these swtiches and based on the available platform, this
  * file determines the which libraries to use and how to use them.
  *
- * @todo adapt documentation
+ * @test none
  */
 
 #ifndef DIAGNOSTICS__FRAME__PLATFORM_CONFIG_HPP__INCLUDE_GUARD
@@ -40,15 +40,16 @@
 
 
 /**
- * @brief set to 1 for platform support, i.e. process/thread/timing
- * information and thread safety.
+ * @brief set to 1 for platform support, i.e. process, thread, timing,
+ * and host information. 
  */
 #ifndef DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED
 #  define DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED 1
 #endif
 
 /**
- * @brief set to 1 to enable multithreading.
+ * @brief set to 1 to enable multithreading (require @ref
+ * DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED set to 1)
  */
 #ifndef DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED 
 #  define DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED 1
@@ -61,6 +62,11 @@
  *
  * On some systems, memory analysis does not work properly. In this
  * case, use this switch to switch off memory analysis. 
+ *
+ * Also, switching on memory analysis might degrade the performance of
+ * @ref ::diagnostics::Logging_Facility::log to a certain degree since
+ * recursive mutexing will be required (if
+ * DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED ==1).
  */
 #ifndef DIAGNOSTICS_SWITCH_MEMORY_ANALYSIS_ENABLED
 #  define DIAGNOSTICS_SWITCH_MEMORY_ANALYSIS_ENABLED 1
@@ -68,9 +74,10 @@
 
 /**
  * @brief set to 1 to check against nested logging, i.e., whehter
- * there is a recursive call to @ref ::diagnostics::Logging_Facility::log. This
- * feature requires a recursive mutex, if @ref
- * DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED ==1.
+ * there is a recursive call to @ref
+ * ::diagnostics::Logging_Facility::log. This feature requires a
+ * recursive mutex, if @ref DIAGNOSTICS_SWITCH_MEMORY_ANALYSIS_ENABLED
+ * ==1.
  */
 #ifndef DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING
 #  define DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING 0

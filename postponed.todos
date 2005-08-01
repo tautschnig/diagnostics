@@ -1,0 +1,9 @@
+
+X1 expand test case name with the namespace
+
+
+T1 move exceptions into frame
+
+T2 introduce a use-case header for memory
+
+T3 optimize the copying of basefilename and filename in Record??

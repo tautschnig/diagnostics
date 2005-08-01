@@ -13,7 +13,8 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Implementation of Logger
+ * @brief [LEVEL: beta] Implementation of @ref
+ * ::diagnostics::Logger Interface
  */
 
 #include <diagnostics/frame/logger.hpp>

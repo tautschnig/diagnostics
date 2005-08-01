@@ -13,7 +13,7 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] @ref diagnostics::Exception Interface
+ * @brief [LEVEL: beta] @ref diagnostics::Exception Interface
  */
 
 #ifndef DIAGNOSTICS__EXCEPTION_HPP__INCLUDE_GUARD
@@ -40,7 +40,15 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 /**
  * @class Exception diagnostics/exception.hpp
  *
- * @brief Abstract base class for all exceptions. 
+ * @brief Abstract base class for all exceptions of diagnostics. You
+ * _can_ use it as base class for you execeptions, too. 
+ *
+ * @attention If you do not use it as base class for your exception
+ * (and there is no problem with doing so), make sure the @ref
+ * DIAGNOSTICS_BASE_EXCEPTION_TYPE and @ref
+ * DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT are set suitable.
+ *
+ * @nosubgrouping
  */
 class Exception
     : public ::std::exception

@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/macros/lib_front_end.t.cpp
  *
- * @brief [LEVEL: alpha] testing lib_front_end.hpp
+ * @brief [LEVEL: beta] testing lib_front_end.hpp
  *
  * $Id: lib_front_end.t.cpp,v 1.6 2005/06/23 09:54:22 esdentem Exp $
  *

@@ -9,8 +9,9 @@
 /**
  * @file diagnostics/macros/block_annotation.t.cpp 
  *
- * @brief [LEVEL: alpha] testing @ref DIAGNOSTICS_BASE_BLOCK_ENTER and
- * @ref DIAGNOSTICS_BASE_BLOCK_EXIT
+ * @brief [LEVEL: beta] testing @ref DIAGNOSTICS_BASE_BLOCK_ENTER,
+ * @ref DIAGNOSTICS_BASE_BLOCK_EXIT, and @ref
+ * DIAGNOSTICS_BASE_BLOCK_GUARD
  *
  * $Id: block_annotation.t.cpp,v 1.12 2005/06/23 09:54:21 esdentem Exp $
  *

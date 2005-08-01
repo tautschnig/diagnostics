@@ -13,7 +13,9 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] @ref DIAGNOSTICS_BASE_CHECK
+ * @brief [LEVEL: beta] @ref DIAGNOSTICS_BASE_CHECK
+ *
+ * @test diagnostics/macros/check_annotation.t.cpp
  */
 #ifndef DIAGNOSTICS__MACROS__CHECK_ANNOTATION_INCLUDE_GUARD
 #define DIAGNOSTICS__MACROS__CHECK_ANNOTATION_INCLUDE_GUARD
@@ -25,7 +27,6 @@
  * @brief Stating a Check. 
  *
  * @param LEVEL is the level of the assertion of type @ref diagnostics::Level_t
- * @param ACTION_PARAM is an additional parameter for the @a ACTION parameter
  * @param NR_WHAT is a client-specific numerical field.
  * @param STR_WHAT is a client-specific string field.  
  * @param COND The condition which to be asserted. This condition will
@@ -33,10 +34,8 @@
  *
  * @param ACTION can be statement (not entailed by a semi-colon) which
  * has to be executed in the case of a failing assertion. 
- *
- * @test library/interface/macrs/check_annotation.t.cpp
  */
-#define DIAGNOSTICS_BASE_CHECK(LEVEL,ACTION_PARAM,NR_WHAT,STR_WHAT,COND,ACTION) \
+#define DIAGNOSTICS_BASE_CHECK(LEVEL,NR_WHAT,STR_WHAT,COND,ACTION) \
     do { if(!(COND)) { \
          DIAGNOSTICS_BASE_LOG((LEVEL),::diagnostics::TYPE_FAILED_CHECK,(NR_WHAT),(STR_WHAT)); \
          ACTION; \

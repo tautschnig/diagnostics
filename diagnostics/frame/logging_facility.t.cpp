@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/frame/logging_facility.t.cpp
  *
- * @brief [LEVEL: alpha] testing @ref diagnostics::Logging_Facility
+ * @brief [LEVEL: beta] testing @ref diagnostics::Logging_Facility
  *
  * $Id: logging_facility.t.cpp,v 1.16 2005/06/23 09:54:20 esdentem Exp $
  *
@@ -60,28 +60,28 @@ void register_send_unregister(Test_Data & test_data)
     Logging_Facility::log(LEVEL_AUDIT,TYPE_TRACE,10,"what","base","file",1);
     TEST_ASSERT(dummy_logger->records().size()==2);
     {
-	Record const & r(dummy_logger->records()[1]);
-	TEST_ASSERT(r.level()==LEVEL_AUDIT);
-	TEST_ASSERT(r.type()==TYPE_TRACE);
-	TEST_ASSERT(r.nr_what()==10);
-	TEST_ASSERT(r.str_what()== "what");
-	TEST_ASSERT(r.base_file_name()=="base");
-	TEST_ASSERT(r.file_name()=="file");
-	TEST_ASSERT(r.line()==1);
+		Record const & r(dummy_logger->records()[1]);
+		TEST_ASSERT(r.level()==LEVEL_AUDIT);
+		TEST_ASSERT(r.type()==TYPE_TRACE);
+		TEST_ASSERT(r.nr_what()==10);
+		TEST_ASSERT(r.str_what()== "what");
+		TEST_ASSERT(r.base_file_name()=="base");
+		TEST_ASSERT(r.file_name()=="file");
+		TEST_ASSERT(r.line()==1);
     }
     
 
     Logging_Facility::log(LEVEL_DEBUG,TYPE_TRACE_BINARY,1,"what1","base1","file1",2);
     TEST_ASSERT(dummy_logger->records().size()==3);
     {
-	Record const & r(dummy_logger->records()[2]);
-	TEST_ASSERT(r.level()==LEVEL_DEBUG);
-	TEST_ASSERT(r.type()==TYPE_TRACE_BINARY);
-	TEST_ASSERT(r.nr_what()==1);
-	TEST_ASSERT(r.str_what()== "what1");
-	TEST_ASSERT(r.base_file_name()=="base1");
-	TEST_ASSERT(r.file_name()=="file1");
-	TEST_ASSERT(r.line()==2);
+		Record const & r(dummy_logger->records()[2]);
+		TEST_ASSERT(r.level()==LEVEL_DEBUG);
+		TEST_ASSERT(r.type()==TYPE_TRACE_BINARY);
+		TEST_ASSERT(r.nr_what()==1);
+		TEST_ASSERT(r.str_what()== "what1");
+		TEST_ASSERT(r.base_file_name()=="base1");
+		TEST_ASSERT(r.file_name()=="file1");
+		TEST_ASSERT(r.line()==2);
     }
 
     Logging_Config::unregister_logger(dummy_logger);
@@ -97,7 +97,7 @@ void register_send_unregister(Test_Data & test_data)
 void log_1024_1024(Test_Data & data)
 {
     for(int i=0;i<1024*1024;++i)
-	DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_TRACE,0,"xxxYY");
+		DIAGNOSTICS_BASE_LOG(LEVEL_PROD,TYPE_TRACE,0,"xxxYY");
 }
 
 

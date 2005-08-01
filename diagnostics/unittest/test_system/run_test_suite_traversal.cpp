@@ -108,12 +108,12 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
     internal::Current_Test_Logger::push_logger(&logger);
     //Logging_Config::register_logger(&logger); -- moved into push_logger
 	
-    DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"case=\""+test_case_path+"\"");
+    DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"CASE=\""+test_case_path+"\"");
     try {
 		test_case.run(test_data);
     }
     catch(Test_System_Exception & e){
-		DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_EXIT,0,"case=\""+test_case_path+"\"");
+		DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_EXIT,0,"CASE=\""+test_case_path+"\"");
 		// Logging_Config::unregister_logger(&logger); -- moved into pop_logger
 		internal::Current_Test_Logger::pop_logger();
 		throw; // ok, that's our problem -- handled at a higher level

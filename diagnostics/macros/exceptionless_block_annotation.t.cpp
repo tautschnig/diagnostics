@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/macros/exceptionless_block_annotation.t.cpp
  *
- * @brief [LEVEL: alpha] testing @ref
+ * @brief [LEVEL: beta] testing @ref
  * DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_ENTER and @ref
  * DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT
  *
@@ -44,9 +44,9 @@ TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 using namespace unittest;
 using ::diagnostics::unittest::internal::Current_Test_Logger;
 
-#define STR_WHAT(e) (::std::string("excep.name=\"") + e.name() + "\" excep.what=\"" + e.what() +"\"")
+#define STR_WHAT(e) (::std::string("EXCEPTION=\"") + e.name() + "\" WHAT=\"" + e.what() +"\"")
 
-#define STR_WHAT_INT(e) (::std::string("excep.name=\"int\" excep.what=\"") + ::diagnostics::internal::to_string(e)+"\"")
+#define STR_WHAT_INT(e) (::std::string("EXCEPTION=\"int\" WHAT=\"") + ::diagnostics::internal::to_string(e)+"\"")
 
 #define TEST_CASE(EXPLICIT_TE) \
 { \
@@ -139,16 +139,16 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
     TEST_ASSERT(current->type()==TYPE_LOG_OPEN); \
     ++current; \
      \
-    TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,20,"excep.name=\"Test_Exception\" excep.what=\"what\""); \
+    TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_UNEXPECTED_EXCEPTION,20,"EXCEPTION=\"Test_Exception\" WHAT=\"what\""); \
     ++current; \
-    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_UNEXPECTED_EXCEPTION,30,""); \
+    TEST_ASSERT_RECORD1(LEVEL_DEBUG,TYPE_UNEXPECTED_EXCEPTION,30,"Unknown Exception"); \
     ++current; \
-    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_UNEXPECTED_EXCEPTION,40,"excep.name=\"int\" excep.what=\"5\""); \
+    TEST_ASSERT_RECORD1(LEVEL_AUDIT,TYPE_UNEXPECTED_EXCEPTION,40,"EXCEPTION=\"int\" WHAT=\"5\""); \
     ++current; \
     if(EXPLICIT_TE==1) \
-	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,50,"excep.name=\"Test_Exception\" excep.what=\"what1\""); \
+	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,50,"EXCEPTION=\"Test_Exception\" WHAT=\"what1\""); \
     else  \
-	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,50,""); \
+	TEST_ASSERT_RECORD1(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,50,"Unknown Exception"); \
     ++current; \
  \
     TEST_ASSERT(current->type()==TYPE_LOG_CLOSE); \

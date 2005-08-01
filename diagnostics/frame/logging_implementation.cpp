@@ -13,7 +13,8 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] Implementation of @ref diagnostics::internal::Logging_Implementation
+ * @brief [LEVEL: beta] Implementation of @ref
+ * diagnostics::internal::Logging_Implementation
  */
 
 #include <diagnostics/frame/logging_implementation.hpp>
@@ -29,6 +30,7 @@
 #include <sstream>
 #include <vector>
 #include <iostream>
+#include <exception>
 
 
 
@@ -54,6 +56,12 @@ Logging_Implementation::Logging_Implementation()
     try {
 		set_initial_loggers(m_loggers);
     }
+	catch(::std::exception & e){
+		DIAGNOSTICS_PANIC_LOG_INTERNAL
+			(::std::string("Unexpected ::std::exception while calling set_initial_loggers -- aborting: ")+
+			 e.what());
+		::std::abort();
+	}
     catch(...){
 		DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while calling set_initial_loggers -- aborting");
 		::std::abort();
@@ -67,6 +75,12 @@ Logging_Implementation::Logging_Implementation()
     try {
 		log(LEVEL_SYSTEM,TYPE_LOG_OPEN,0,"Starting Logging Framework: "+what.str(),"","",1);
     }
+	catch(::std::exception & e){
+		DIAGNOSTICS_PANIC_LOG_INTERNAL
+			(::std::string("Unexpected ::std::exception while sending log_open -- aborting: ")+
+			 e.what());
+		::std::abort();
+	}
     catch(...){
 		DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while sending log_open -- aborting");
 		::std::abort();
@@ -79,6 +93,11 @@ Logging_Implementation::~Logging_Implementation()
     try {
 		log(LEVEL_SYSTEM,TYPE_LOG_CLOSE,0,"Stopping Logging Framework","","",1);
     }
+	catch(::std::exception & e){
+		DIAGNOSTICS_PANIC_LOG_INTERNAL
+			(::std::string("Unexpected ::std::exception while sending log_close: ")+
+			 e.what());
+	}
     catch(...){
 		DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while sending log_close");
     }
@@ -89,6 +108,11 @@ Logging_Implementation::~Logging_Implementation()
     for(;current!=end;++current) {
 		try {
 			(*current)->close();
+		}
+		catch(::std::exception & e){
+			DIAGNOSTICS_PANIC_LOG_INTERNAL
+				(::std::string("Unexpected ::std::exception while closing logger: ")+
+				 e.what());
 		}
 		catch(...){
 			DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while closing logger");
@@ -125,9 +149,9 @@ void Logging_Implementation::register_logger(Logger * const logger)
     Loggers_t::iterator current(m_loggers.begin());
     Loggers_t::iterator const end(m_loggers.end());
 
-    for(;current!=end;++current) {
+    for(;current!=end;++current) 
 		if(*current==logger) throw Logging_Config_Exception("logger already registered");
-    }
+    
     // sending initial message
     ::std::ostringstream what;
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
@@ -135,7 +159,7 @@ void Logging_Implementation::register_logger(Logger * const logger)
 #endif
     DIAGNOSTICS_RECORD(LEVEL_SYSTEM,TYPE_LOG_OPEN,0,"Starting Logger "+what.str(),"","",0);
 
-    // if the logger throws for whatever reason, it is not registered.
+    // if the logger throws for whatever reason, it is not handled here.
     logger->log(record);
 
     m_loggers.push_back(logger);

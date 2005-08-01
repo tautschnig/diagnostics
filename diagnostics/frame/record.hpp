@@ -9,11 +9,13 @@
 /**
  * @file diagnostics/frame/record.hpp
  *
- * @brief [LEVEL: alpha] The @ref diagnostics::Record class
+ * @brief [LEVEL: beta] The @ref diagnostics::Record class
  *
  * $Id: record.hpp,v 1.19 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
+ *
+ * @test diagnostics/frame/record.t.cpp
  */
 
 #ifndef DIAGNOSTICS__FRAME__RECORD_HPP__INCLUDE_GUARD
@@ -29,7 +31,6 @@
 #include <diagnostics/frame/type.hpp>
 
 // used in the interface by reference
-// used in the implementation by value
 #include <string>
 
 // used in the interface by reference
@@ -44,14 +45,13 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
  * Logging_Facility::log. If @ref DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED ==
  * 1 then, in addition to the arguments of the log-method, a Record
  * has further fields, which contain the hostname, the process id, the
- * thread id and a time stamp.
+ * thread id, and a time stamp.
  *
- * This class is intentionally kept flat. It is a pure
- * data-carrier. Also, sub-classing is intentionally a non-option: It
- * would require the registration of record-types which would make the
- * start-up of the overall framework a relatively complex procedure.
- *
- * @test executables/unittest/frame/record.t.cpp
+ * This class is intentionally kept flat. It is a pure data-carrier
+ * with pretty printing. Also, sub-classing is intentionally a
+ * non-option: It would require the registration of record-types which
+ * would make the start-up of the overall framework a relatively
+ * complex procedure.
  *
  * @nosubgrouping
  */

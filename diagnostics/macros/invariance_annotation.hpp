@@ -13,17 +13,21 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] @ref DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
- * and @ref DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT
+ * @brief [LEVEL: beta] @ref DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER
+ * and @ref DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT, @ref
+ * DIAGNOSTICS_BASE_CLASS_INVARIANCE_GUARD, and @ref
+ * DIAGNOSTICS_BASE_CLASS_INVARIANCE_ASSERT.
+ *
+ * @test diagnostics/macros/invariance_annotation.t.cpp
  */
-#ifndef DIAGNOSTICS__MACROS__INVARIANCE_GUARD_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__MACROS__INVARIANCE_GUARD_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__MACROS__INVARIANCE_ANNOTATION_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__MACROS__INVARIANCE_ANNOTATION_HPP__INCLUDE_GUARD
 
 // ::diagnostics::logging_facility::log
 #include <diagnostics/frame/logging_facility.hpp>
 
 // DIAGNOSTICS_BASE_CONCAT
-#include <diagnostics/macros/util.hpp>
+#include <diagnostics/util/preprocessor.hpp>
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -40,9 +44,12 @@ template<typename CLASS>
 class Class_Invariance_Guard_Throw
 {
 public:
-   inline Class_Invariance_Guard_Throw(CLASS const * const object);
-   inline ~Class_Invariance_Guard_Throw();
-   inline void no_final_check() { m_final_check=false; }
+	explicit inline Class_Invariance_Guard_Throw(CLASS const * const object);
+	inline ~Class_Invariance_Guard_Throw();
+	inline void no_final_check() { m_final_check=false; }
+private:
+	Class_Invariance_Guard_Throw(Class_Invariance_Guard_Throw const & other);
+	Class_Invariance_Guard_Throw & operator=(Class_Invariance_Guard_Throw const & other);
     
 private:
     CLASS const & m_object;
@@ -73,8 +80,11 @@ template<typename CLASS>
 class Class_Invariance_Guard
 {
 public:
-   inline Class_Invariance_Guard(CLASS const * const object);
-   inline ~Class_Invariance_Guard();
+	explicit inline Class_Invariance_Guard(CLASS const * const object);
+	inline ~Class_Invariance_Guard();
+private:
+	Class_Invariance_Guard(Class_Invariance_Guard const & other);
+	Class_Invariance_Guard & operator=(Class_Invariance_Guard const & other);
     
 private:
     CLASS const & m_object;
@@ -121,6 +131,8 @@ DIAGNOSTICS_NAMESPACE_END;
  * an invariance check is accompanied by a corresponding log-message,
  * which indicates failure anyhow, this is acceptable.  BUT IT IS NOT
  * ACCEPTABLE TO EXPOSE SUCH A BEHAVIOR TO A CLIENT OF A MODULE.
+ *
+ * @attention THIS FEATURE MIGHT BE DELETED IN THE FUTURE
  */
 #define DIAGNOSTICS_BASE_CLASS_THROWING_INVARIANCE_ENTER \
           do { ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Class_Invariance_Guard_Throw<Self> \
@@ -132,9 +144,9 @@ DIAGNOSTICS_NAMESPACE_END;
 		  DIAGNOSTICS_BASE_LOG(LEVEL, \
 			    ::diagnostics::TYPE_TRACE, \
                             NR_WHAT, \
-			    ::std::string("type=\"dropped invariance exception\" excep.name=\"") \
+			    ::std::string("dropped invariance exception EXCEPTION=\"") \
 			    + e.name() \
-			    + "\" excep.what=\"" \
+			    + "\" WHAT=\"" \
 			    + e.what() \
 			    + "\""); \
 	      } 
@@ -152,14 +164,14 @@ DIAGNOSTICS_NAMESPACE_END;
 		  DIAGNOSTICS_BASE_LOG((LEVEL), \
 				       ::diagnostics::TYPE_TRACE, \
                                        (NR_WHAT), \
-				       ::std::string("type=\"dropped invariance exception\" ") \
+				       ::std::string("dropped invariance exception ") \
                                        + STR_WHAT(e)); \
 	      } \
 	      catch(...){ \
 		  DIAGNOSTICS_BASE_LOG((LEVEL), \
 				       ::diagnostics::TYPE_TRACE, \
                                        (NR_WHAT), \
-				       "type=\"dropped invariance exception\""); \
+				       "dropped invariance exception"); \
 	      } \
 	      throw; \
 	  } \
@@ -170,7 +182,7 @@ DIAGNOSTICS_NAMESPACE_END;
 
 
 /**
- * @brief an invariance block. The type Self must be defined in this
+ * @brief an invariance guard. The type Self must be defined in this
  * context and has to refer to the current class. Self must have a
  * public method void Self::m_class_invariance() const. This method
  * must implement the invariance check. A new block is opened.
@@ -181,14 +193,25 @@ DIAGNOSTICS_NAMESPACE_END;
             ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Class_Invariance_Guard<Self> \
 	    internal__invariance_guard(this)
 
+/**
+ * @brief an invariance block. Sets up a @ref
+ * DIAGNOSTICS_BASE_CLASS_INVARIANCE_GUARD within a new block.
+ *
+ * @attention if the invariance method throws, the behavior is undefined. 
+ */
 #define DIAGNOSTICS_BASE_CLASS_INVARIANCE_ENTER \
           do { DIAGNOSTICS_BASE_CLASS_INVARIANCE_GUARD; {
 
+/**
+ * @brief end of an invariance block.
+ */
 #define DIAGNOSTICS_BASE_CLASS_INVARIANCE_EXIT \
           } } while(false)
 
-
-#define DIAGNOSTICS_BASE_CLASS_INVARIANCE_ASSERT this->m_class_invariance()
+/**
+ * @brief Assert the current class invariance, i.e., calls the invariance.
+ */ 
+#define DIAGNOSTICS_BASE_CLASS_INVARIANCE_ASSERT (this->m_class_invariance())
 
 
 #endif

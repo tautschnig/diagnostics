@@ -13,7 +13,7 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] @ref diagnostics::Std_Exception middle-class
+ * @brief [LEVEL: beta] @ref diagnostics::Std_Exception middle-class
  */
 
 #ifndef DIAGNOSTICS__STD_EXCEPTION_HPP__INCLUDE_GUARD
@@ -29,6 +29,12 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
  *
  * @brief Middle class for exceptions -- just implementing the what
  * field and method
+ *
+ * The field is left accessible for manipulation by the
+ * subclasses. The constructors are all protected -- this class is not
+ * instantiated directly.
+ *
+ * @nosubgrouping
  */
 class Std_Exception :
     public Exception
@@ -40,18 +46,31 @@ class Std_Exception :
      */
 protected:
      /**
-      * @brief To be used as base class..
+      * @brief Empty initialization.
+	  *
+	  * @post what() == ""
       *
       * @throw never
       */
-     inline Std_Exception() : m_what() {}
+	Std_Exception();
 
      /**
-      * @brief To be used as base class..
+      * @brief Intialization with @a what
+	  *
+	  * @post what() == @a what
       *
       * @throw never
       */
-     inline Std_Exception(::std::string const & what) : m_what(what) {}
+	explicit Std_Exception(::std::string const & what);
+
+	/**
+     * @brief Standard Copy Constructor
+	 *
+	 * @post what() == @a other.what()
+	 *
+	 * @throw never
+     */ 
+	Std_Exception(Std_Exception const & other);
  public:
      /**
       * @brief noop 
@@ -61,16 +80,26 @@ protected:
     virtual ~Std_Exception() DIAGNOSTICS_EXCEPTIONS_THROW_DECL;
     // @}
 
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Disabled Creation/Assignment
+     * @{
+     */
+private:
+	/**
+     * @brief Is not necessary. And should not be generated -- thus
+     * the assignment is set private is left UNIMPLEMENTED.
+     */ 
+	Std_Exception & operator=(Std_Exception const & other);
+	//@}
+
 
     ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @name Accessors
+     * @name Partial Interface Implementation of Exception
      * @{
      */
 public:
-    /**
-     * @throw never
-     */
     virtual char const * what() const DIAGNOSTICS_EXCEPTIONS_THROW_DECL;
     // @}
 

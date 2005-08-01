@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/logger/stream_logger.t.cpp
  *
- * @brief [LEVEL: alpha] testing @ref diagnostics::Stream_Logger
+ * @brief [LEVEL: beta] testing @ref diagnostics::Stream_Logger
  *
  * $Id: stream_logger.t.cpp,v 1.13 2005/06/23 09:54:21 esdentem Exp $
  *

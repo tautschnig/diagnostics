@@ -9,11 +9,13 @@
 /**
  * @file diagnostics/frame/logger.hpp
  *
- * @brief [LEVEL: alpha] The @ref diagnostics::Logger Interface
+ * @brief [LEVEL: beta] The @ref diagnostics::Logger Interface
  *
  * $Id: logger.hpp,v 1.11 2005/06/23 09:54:19 esdentem Exp $
  *
  * @author Christian Schallhart
+ *
+ * @test no testing -- no compliance test
  */
 
 #ifndef DIAGNOSTICS__FRAME__LOGGER_HPP__INCLUDE_GUARD
@@ -51,36 +53,34 @@ class Record;
  * logging attempts are checked for and in case, a message is written
  * to the panic log (see @ref DIAGNOSTICS_PANIC_LOG).
  *
- * @note I think that no open method is necessary -- a logger should
- * be open after construction, at least before submitting it to the
- * framework -- the client should deal with possible problems during
- * the initialization.
- *
- * @test no testing -- no compliance test
- *
  * @nosubgrouping
  */
 class Logger
 {
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Creation
+     * @{
+     */
 public:
     /**
      * @throw never
      */
     virtual ~Logger();
+	// @}
     
     ////////////////////////////////////////////////////////////////////////////////
     /**
-     * @name Modifiers
+     * @name Logging Interface
      * @{
      */
 public:
     /**
-     * @brief Logs a record. 
+     * @brief Logs a @ref Record. 
      *
      * @throw never
      */
-    virtual void log(Record const & record)
-	=0;
+    virtual void log(Record const & record) =0;
     
     /** 
      * @brief Called by the framework, if the framework is shutting down,
@@ -93,8 +93,7 @@ public:
      *
      * @throw never
      */
-    virtual void close()
-	=0;
+    virtual void close() =0;
     // @}
 };
 

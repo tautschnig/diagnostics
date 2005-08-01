@@ -9,11 +9,13 @@
 /**
  * @file diagnostics/frame/namespace.hpp
  *
- * @brief [LEVEL: alpha] The used namespaces as macros: diagnostics, internal and unnamed
+ * @brief [LEVEL: beta] The used namespaces as macros: diagnostics, internal and unnamed
  *
  * $Id: namespace.hpp,v 1.7 2005/06/23 09:54:20 esdentem Exp $
  *
  * @author Christian Schallhart
+ *
+ * @test none
  */
 
 #ifndef DIAGNOSTICS__FRAME__NAMESPACE_HPP__INCLUDE_GUARD
@@ -35,9 +37,18 @@
 #endif
 
 /**
- * @brief the root namespace of the diagnostics package
+ * @brief The root namespace of the diagnostics package
  */
 DIAGNOSTICS_NAMESPACE_BEGIN;
+
+/**
+ * @brief Internals of the diagnostics package -- the interfaces
+ * occurring within this namespace are private to the diagnostics
+ * package.
+ */ 
+INTERNAL_NAMESPACE_BEGIN;
+INTERNAL_NAMESPACE_END;
+
 DIAGNOSTICS_NAMESPACE_END;
 
 #endif

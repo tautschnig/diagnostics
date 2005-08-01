@@ -13,11 +13,13 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: alpha] The @ref DIAGNOSTICS_BASE_BLOCK_ENTER and
+ * @brief [LEVEL: beta] The @ref DIAGNOSTICS_BASE_BLOCK_ENTER and
  * @ref DIAGNOSTICS_BASE_BLOCK_EXIT macros.
+ *
+ * @test diagnostics/macros/block_annotation.t.cpp
  */
-#ifndef DIAGNOSTICS__MACROS__BLOCK_GUARD_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__MACROS__BLOCK_GUARD_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__MACROS__BLOCK_ANNOTATION_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__MACROS__BLOCK_ANNOTATION_HPP__INCLUDE_GUARD
 
 // ::diagnostics::logging_facility::log
 #include <diagnostics/frame/logging_facility.hpp>
@@ -88,7 +90,6 @@ DIAGNOSTICS_NAMESPACE_END;
  * @param STR_WHAT the client specific str_what field to be used in
  * the entering/exit log message
  *
- * @test library/interface/macros/block_annotation.t.cpp
  */
 #define DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL,TYPE_ENTER,TYPE_EXIT,NR_WHAT,STR_WHAT) \
           ::DIAGNOSTICS_NAMESPACE::INTERNAL_NAMESPACE::Block_Guard< \
@@ -97,15 +98,13 @@ DIAGNOSTICS_NAMESPACE_END;
                           (LEVEL), \
                           (NR_WHAT), \
                           __LINE__ > \
-				diagnostics__internal__block_guard((STR_WHAT), DIAGNOSTICS_BASE_FILE, __FILE__)
+				diagnostics__internal__block_guard((STR_WHAT), (DIAGNOSTICS_BASE_FILE), __FILE__)
 
 
 /**
  * @brief Sets up block enter/exit combination. 
  *
  * Equivalent to { @ref DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL,TYPE_ENTER,TYPE_EXIT,NAME,WHAT) { ... } }
- *
- * @test library/interface/macros/block_annotation.t.cpp
  */
 #define DIAGNOSTICS_BASE_BLOCK_ENTER(LEVEL,TYPE_ENTER,TYPE_EXIT,NR_WHAT,STR_WHAT) \
           do { DIAGNOSTICS_BASE_BLOCK_GUARD((LEVEL),(TYPE_ENTER),(TYPE_EXIT),(NR_WHAT),(STR_WHAT)); { 
