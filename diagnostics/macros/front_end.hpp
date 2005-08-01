@@ -126,7 +126,7 @@
                                  ::std::string("MEHTOD=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 #  define DIAGNOSTICS_AUDIT_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #  define DIAGNOSTICS_AUDIT_METHOD_GUARD(STR_WHAT) \
-    DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_AUDIT, \
+    DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_AUDIT, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
                                  ::std::string("METHOD=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
@@ -208,7 +208,7 @@
 #  define DIAGNOSTICS_AUDIT_CLASS_INVARIANCE_ENTER do {
 #  define DIAGNOSTICS_AUDIT_CLASS_INVARIANCE_EXIT  } while(false)
 
-#  define DIAGNOSTICS_AUDIT_CLASS_INVARIANCE_EXIT  ((void)0)
+#  define DIAGNOSTICS_AUDIT_CLASS_INVARIANCE_ASSERT  ((void)0)
 
 
 #  define DIAGNOSTICS_AUDIT_EXCEPTIONLESS_BLOCK_ENTER do {
@@ -255,7 +255,7 @@
                                  ::std::string("MEHTOD=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 #  define DIAGNOSTICS_DEBUG_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #  define DIAGNOSTICS_DEBUG_METHOD_GUARD(STR_WHAT) \
-    DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_DEBUG, \
+    DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
                                  ::std::string("METHOD=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
@@ -390,7 +390,7 @@
                                  ::std::string("MEHTOD=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 #define DIAGNOSTICS_PROD_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #define DIAGNOSTICS_PROD_METHOD_GUARD(STR_WHAT) \
-    DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_PROD, \
+    DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
                                  ::std::string("METHOD=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
