@@ -7,3 +7,6 @@ T1 move exceptions into frame
 T2 introduce a use-case header for memory
 
 T3 optimize the copying of basefilename and filename in Record??
+
+T4 move front_end.hpp and lib_front_end.hpp into diagnostics
+   rename into logging.hpp and lib_logging.hpp
