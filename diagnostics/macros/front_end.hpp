@@ -143,6 +143,18 @@
                             ::std::string("CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\" WHAT=\"") + (EXCEP_WHAT) + "\"",\
                             (COND),\
                             DIAGNOSTICS_FAILED_ASSERT_ACTION1(::diagnostics::LEVEL_AUDIT,NAME,COND,EXCEP_WHAT))
+#  define DIAGNOSTICS_AUDIT_ASSERT_LOG(NAME,COND) \
+    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_AUDIT,NAME,\
+                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
+                            "CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\"",\
+                            (COND),\
+                            ((void)0))
+#  define DIAGNOSTICS_AUDIT_ASSERT_LOG1(NAME,COND,EXCEP_WHAT) \
+    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_AUDIT,NAME,\
+                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
+                            ::std::string("CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\" WHAT=\"") + (EXCEP_WHAT) + "\"",\
+                            (COND),\
+                            ((void)0))
 #  define DIAGNOSTICS_AUDIT_CHECK(NAME,COND) \
     DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_AUDIT,NAME,\
                            DIAGNOSTICS_NR_WHAT_DEFAULT,\
