@@ -6,8 +6,22 @@
  * contact the author (christian@schallhart.net). 
  */
 
-#ifndef DIAGNOSTICS__SOURCE__UTIL__RECORD_VECTORS_TS_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__SOURCE__UTIL__RECORD_VECTORS_TS_HPP__INCLUDE_GUARD
+/**
+ * @file diagnostics/util/record_vectors.ts.hpp
+ *
+ * $Id$
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: beta] various sequences of @ref
+ * ::diagnostics::Record s to test unittesting.
+ *
+ * @test none
+ */
+
+
+#ifndef DIAGNOSTICS__UTIL__RECORD_VECTORS_TS_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UTIL__RECORD_VECTORS_TS_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/record.hpp>
 #include <diagnostics/unittest/test_system/test_run_result.hpp>

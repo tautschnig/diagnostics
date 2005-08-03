@@ -6,8 +6,21 @@
  * contact the author (christian@schallhart.net). 
  */
 
-#ifndef DIAGNOSTICS__LIBRARY__SOURCE__UTIL__DUMMY_TEST_DATA_TS_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__LIBRARY__SOURCE__UTIL__DUMMY_TEST_DATA_TS_HPP__INCLUDE_GUARD
+/**
+ * @file diagnostics/util/dummy_test_data.ts.hpp
+ *
+ * $Id$
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: beta] @ref ::diagnostics::unittest::testing::Dummy_Test_Data
+ *
+ * @test none
+ */
+
+
+#ifndef DIAGNOSTICS__UTIL__DUMMY_TEST_DATA_TS_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UTIL__DUMMY_TEST_DATA_TS_HPP__INCLUDE_GUARD
 
 #include <diagnostics/unittest.hpp>
 
@@ -24,7 +37,7 @@ class Dummy_Test_Data
 {
 public:
     Dummy_Test_Data();
-
+    
     virtual ::std::string const & get(::std::string const & id) const;
     virtual bool compare(::std::string const & id,::std::string const & data) const;
 

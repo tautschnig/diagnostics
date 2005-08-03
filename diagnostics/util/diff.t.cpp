@@ -35,23 +35,20 @@ using namespace unittest;
 /**
  * @brief [PRO] fct/normal: test the call by value interface
  */
-void diff_call_by_value(Test_Data & test_data){
-
-	::std::string result;
-
-	diff_text("Blubb\nBlubber", "Blubb\nbalub\nBlubber", result, true);
-
-	TEST_ASSERT(test_data.compare("one line added",
-				result));
+void diff_call_by_value(Test_Data & test_data)
+{
+    ::std::string result;
+    diff_text("Blubb\nBlubber", "Blubb\nbalub\nBlubber", result, true);
+    TEST_ASSERT(test_data.compare("one line added",result));
 }
 
 /**
  * @brief [PRO] fct/normal: test the return value interface
  */
-void diff_return_value(Test_Data & test_data){
-
+void diff_return_value(Test_Data & test_data)
+{
 	TEST_ASSERT(test_data.compare("one line added",
-				diff_text("Blubb\nBlubber", "Blubb\nbalub\nBlubber", true)));
+				      diff_text("Blubb\nBlubber", "Blubb\nbalub\nBlubber", true)));
 }
 
 TEST_COMPONENT_TEST_NAMESPACE_END;

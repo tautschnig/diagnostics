@@ -6,8 +6,21 @@
  * contact the author (christian@schallhart.net). 
  */
 
-#ifndef DIAGNOSTICS__LIBRARY__SOURCE__UTIL__DUMMY_TEST_SUITE_TS_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__LIBRARY__SOURCE__UTIL__DUMMY_TEST_SUITE_TS_HPP__INCLUDE_GUARD
+/**
+ * @file diagnostics/util/dummy_test_suite_traversal.ts.hpp
+ *
+ * $Id$
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: beta] @ref ::diagnostics::unittest::testing::Dummy_Test_Suite_Traversal
+ *
+ * @test none
+ */
+
+
+#ifndef DIAGNOSTICS__UTIL__DUMMY_TEST_SUITE_TS_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UTIL__DUMMY_TEST_SUITE_TS_HPP__INCLUDE_GUARD
 
 #include <diagnostics/unittest.hpp>
 

@@ -6,7 +6,15 @@
  * contact the author (christian@schallhart.net). 
  */
 
-
+/**
+ * @file diagnostics/util/marshaling.cpp
+ *
+ * $Id$
+ *
+ * @author Christian Schallhart
+ *
+ * @brief implementation of read/write methods
+ */
 
 #include <diagnostics/util/marshaling.hpp>
 

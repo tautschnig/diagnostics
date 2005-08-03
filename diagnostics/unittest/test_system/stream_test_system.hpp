@@ -83,32 +83,32 @@ public:
      * a log file with name (@a default_test_data_file_name) is opened
      * for permanent logging.
      *
-	 * @pre @a build_level < @ref LEVEL_TEST
-	 * @pre @a argc / @a argv contain either nothing, or a
-	 * run-command, or a list-command: "<opions> run 'mask' 'level'"
-	 * or "<options> list 'mask' 'level'" with
-	 * mask_adheres_convention('mask') and
-	 * 0<='level'<=LEVEL_TES=3. <options> equals either "", "-i",
-	 * "-a", or "-r".  "-i" for interactive mode, "-a" for accepting
-	 * mode, "-r" for rejecting mode. Default is rejecting mode.
-	 * @pre TEST_DATA_FILE_NAME is a test data file in proper format, 
-	 * or does not exist but can be created
-	 * @pre RESULT_LOG_FILE_NAME can be opened for appending
-	 *
-	 * @note current TEST_DATA_FILE_NAME = @a default_test_data_file_name
-	 *       and RESULT_LOG_FILE_NAME = @a default_result_log_file_name
-	 *       but it is planed to make them subject to @a argc / @a argv 
-	 *       options.
+     * @pre @a build_level < @ref LEVEL_TEST
+     * @pre @a argc / @a argv contain either nothing, or a
+     * run-command, or a list-command: "<opions> run 'mask' 'level'"
+     * or "<options> list 'mask' 'level'" with
+     * mask_adheres_convention('mask') and
+     * 0<='level'<=LEVEL_TES=3. <options> equals either "", "-i",
+     * "-a", or "-r".  "-i" for interactive mode, "-a" for accepting
+     * mode, "-r" for rejecting mode. Default is rejecting mode.
+     * @pre TEST_DATA_FILE_NAME is a test data file in proper format, 
+     * or does not exist but can be created
+     * @pre RESULT_LOG_FILE_NAME can be opened for appending
+     *
+     * @note current TEST_DATA_FILE_NAME = @a default_test_data_file_name
+     *       and RESULT_LOG_FILE_NAME = @a default_result_log_file_name
+     *       but it is planed to make them subject to @a argc / @a argv 
+     *       options.
      *
      * @throw Test_System_Exception
      */
     Stream_Test_System(Level_t const build_level,
-					   int const argc,
-					   char const * const * argv,
-					   ::std::string const & default_test_data_file_name,
-					   ::std::string const & default_result_log_file_name,
-					   ::std::istream & in,
-					   ::std::ostream & out);
+		       int const argc,
+		       char const * const * argv,
+		       ::std::string const & default_test_data_file_name,
+		       ::std::string const & default_result_log_file_name,
+		       ::std::istream & in,
+		       ::std::ostream & out);
     
     /**
      * @brief Save the current test data into @a default_test_data_file_name.
@@ -138,17 +138,17 @@ public:
      * mismatching Test_Data entries. Otherwise the user prompted for
      * a commands.
      *
-	 * The commands: run and list as described above. And "interactive
-	 * '0/1/2'" to switch on the interactive mode, or to switch it off
-	 * while rejecting (1)/ accepting (2) all missing/mismatching
-	 * entries. In interactive mode, missing or mismatching entries
-	 * are resolved with user interaction. In non interactive mode,
-	 * the Test_Data is never modified (typically causing the
-	 * corresponding @ref Test_Case to fail) or always modified.
-	 *
-	 * @note Future enhancements of run: Changing the logfile and the
-	 * file with the test_data. Silent exeuction -- only log-output.
-	 * 
+     * The commands: run and list as described above. And "interactive
+     * '0/1/2'" to switch on the interactive mode, or to switch it off
+     * while rejecting (1)/ accepting (2) all missing/mismatching
+     * entries. In interactive mode, missing or mismatching entries
+     * are resolved with user interaction. In non interactive mode,
+     * the Test_Data is never modified (typically causing the
+     * corresponding @ref Test_Case to fail) or always modified.
+     *
+     * @note Future enhancements of run: Changing the logfile and the
+     * file with the test_data. Silent exeuction -- only log-output.
+     * 
      * @throw never
      */
     virtual void run();

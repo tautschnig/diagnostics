@@ -6,8 +6,23 @@
  * contact the author (christian@schallhart.net). 
  */
 
-#ifndef DIAGNOSTICS__LIBRARY__UTIL__TO_STRING_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__LIBRARY__UTIL__TO_STRING_HPP__INCLUDE_GUARD
+/**
+ * @file diagnostics/util/to_string.hpp
+ *
+ * $Id$
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: beta] @ref ::diagnostics::internal::to_string -- is
+ * only used internally but must be available in the interface for
+ * some inlined code. Do not use directly.
+ *
+ * @test none
+ */
+
+
+#ifndef DIAGNOSTICS__UTIL__TO_STRING_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UTIL__TO_STRING_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
 
@@ -27,7 +42,7 @@ template<typename T>
 
 template<typename T0,typename T1> 
 ::std::string to_string(T0 const & t0,
-						T1 const & t1)
+			T1 const & t1)
 {
     ::std::ostringstream os;
     os << t0 << t1;
@@ -36,8 +51,8 @@ template<typename T0,typename T1>
 
 template<typename T0,typename T1,typename T2> 
 ::std::string to_string(T0 const & t0,
-						T1 const & t1,
-						T2 const & t2)
+			T1 const & t1,
+			T2 const & t2)
 {
     ::std::ostringstream os;
     os << t0 << t1 << t2;
@@ -46,9 +61,9 @@ template<typename T0,typename T1,typename T2>
 
 template<typename T0,typename T1,typename T2,typename T3> 
 ::std::string to_string(T0 const & t0,
-						T1 const & t1,
-						T2 const & t2,
-						T3 const & t3)
+			T1 const & t1,
+			T2 const & t2,
+			T3 const & t3)
 {
     ::std::ostringstream os;
     os << t0 << t1 << t2 << t3;
@@ -57,10 +72,10 @@ template<typename T0,typename T1,typename T2,typename T3>
 
 template<typename T0,typename T1,typename T2,typename T3, typename T4> 
 ::std::string to_string(T0 const & t0,
-						T1 const & t1,
-						T2 const & t2,
-						T3 const & t3,
-						T4 const & t4)
+			T1 const & t1,
+			T2 const & t2,
+			T3 const & t3,
+			T4 const & t4)
 {
     ::std::ostringstream os;
     os << t0 << t1 << t2 << t3 << t4;
@@ -69,11 +84,11 @@ template<typename T0,typename T1,typename T2,typename T3, typename T4>
 
 template<typename T0,typename T1,typename T2,typename T3, typename T4,typename T5> 
 ::std::string to_string(T0 const & t0,
-						T1 const & t1,
-						T2 const & t2,
-						T3 const & t3,
-						T4 const & t4,
-						T5 const & t5)
+			T1 const & t1,
+			T2 const & t2,
+			T3 const & t3,
+			T4 const & t4,
+			T5 const & t5)
 {
     ::std::ostringstream os;
     os << t0 << t1 << t2 << t3 << t4 << t5;

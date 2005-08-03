@@ -108,14 +108,16 @@ typedef enum {
     /**
      * All annotation which are written for testing only, i.e.,
      * test_cases, should use this diagnostic level.
-	 *
-	 * While LEVEL_PROD, LEVEL_DEBUG, and LEVEL_AUDIT are ment for
-	 * code which is to be tested and ultimately deployed, LEVEL_TEST
-	 * is used by code which tests the code to be tested.
-	 *
-	 * All messages which have LEVEL_TEST are test-relevant, i.e., if
-	 * such a record occurs during a @ref unitest::Test_Case, it will be part of the
-	 * test report (represented by @ref unitest::Test_Run_Result).
+     *
+     * While LEVEL_PROD, LEVEL_DEBUG, and LEVEL_AUDIT are ment for
+     * code which is to be tested and ultimately deployed, LEVEL_TEST
+     * is used by code which tests the code to be tested.
+     *
+     * All messages which have LEVEL_TEST are test-relevant, i.e., if
+     * such a record occurs during a @ref
+     * ::diagnostics::unittest::Test_Case, it will be part of the test
+     * report (represented by @ref
+     * ::diagnostics::unittest::Test_Run_Result).
      */
     LEVEL_TEST=3,
     /**

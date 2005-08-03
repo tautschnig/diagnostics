@@ -25,22 +25,22 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;
 
 void diff_text(::std::string const & texta,
-			   ::std::string const & textb, 
-			   ::std::string & result, 
-			   bool const use_color){
-	Diff_Generator dg;
-	dg.texta(texta);
-	dg.textb(textb);
-	dg.diff_text(result, use_color);
+	       ::std::string const & textb, 
+	       ::std::string & result, 
+	       bool const use_color){
+    Diff_Generator dg;
+    dg.texta(texta);
+    dg.textb(textb);
+    dg.diff_text(result, use_color);
 };
 
 
 ::std::string diff_text(::std::string const & texta,
-						::std::string const & textb, 
-						bool const use_color){
-	::std::string result;
-	diff_text(texta, textb, result, use_color);
-	return result; // one extra copy
+			::std::string const & textb, 
+			bool const use_color){
+    ::std::string result;
+    diff_text(texta, textb, result, use_color);
+    return result; // one extra copy
 };
 
 INTERNAL_NAMESPACE_END;

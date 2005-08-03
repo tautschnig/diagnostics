@@ -6,6 +6,16 @@
  * contact the author (christian@schallhart.net). 
  */
 
+/**
+ * @file diagnostics/util/dump_test_suite.ts.cpp
+ *
+ * $Id$
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: beta]
+ */
+
 
 #include <diagnostics/util/dump_test_suite.ts.hpp>
 

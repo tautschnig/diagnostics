@@ -6,9 +6,21 @@
  * contact the author (christian@schallhart.net). 
  */
 
+/**
+ * @file diagnostics/util/assert_record.ts.hpp
+ *
+ * $Id$
+ *
+ * @author Christian Schallhart
+ *
+ * @brief @ref TEST_ASSERT_RECORD and @ref TEST_ASSERT_RECORD1
+ *
+ * @test none
+ */
 
-#ifndef DIAGNOSTICS__SOURCE__UTIL__ASSERT_RECORD_TS___INCLUDE_GUARD
-#define DIAGNOSTICS__SOURCE__UTIL__ASSERT_RECORD_TS___INCLUDE_GUARD
+
+#ifndef DIAGNOSTICS__UTIL__ASSERT_RECORD_TS___INCLUDE_GUARD
+#define DIAGNOSTICS__UTIL__ASSERT_RECORD_TS___INCLUDE_GUARD
 
 #include <diagnostics/frame/record.hpp>
 

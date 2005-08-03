@@ -6,8 +6,22 @@
  * contact the author (christian@schallhart.net). 
  */
 
-#ifndef DIAGNOSTICS__LIBRARY__SOURCE__UTIL__DUMMY_TEST_CASE_TS_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__LIBRARY__SOURCE__UTIL__DUMMY_TEST_CASE_TS_HPP__INCLUDE_GUARD
+/**
+ * @file diagnostics/util/dummy_test_case.ts.hpp
+ *
+ * $Id$
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: beta] @ref
+ * ::diagnostics::unittest::testing::Dummy_Test_Case and @ref
+ * ::diagnostics::unittest::testing::Stupid_Test_Case
+ *
+ * @test none
+ */
+
+#ifndef DIAGNOSTICS__UTIL__DUMMY_TEST_CASE_TS_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UTIL__DUMMY_TEST_CASE_TS_HPP__INCLUDE_GUARD
 
 #include <diagnostics/unittest.hpp>
 #include <diagnostics/unittest/std_test_case.hpp>
@@ -27,16 +41,16 @@ public:
 		    bool const testable_at_prod,
 		    bool const testable_at_debug,
 		    bool const testable_at_audit);
-
+    
     virtual void run(::diagnostics::unittest::Test_Data & test_data) const;
-
-	inline int run_count() 
-	{
-		return m_run_count;
-	}
-
+    
+    inline int run_count() 
+    {
+	return m_run_count;
+    }
+    
 private:
-	mutable int m_run_count;
+    mutable int m_run_count;
 };
 
 class Stupid_Test_Case :

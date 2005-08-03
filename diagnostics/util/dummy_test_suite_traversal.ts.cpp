@@ -6,6 +6,16 @@
  * contact the author (christian@schallhart.net). 
  */
 
+/**
+ * @file diagnostics/util/dummy_test_suite_traversal.ts.cpp
+ *
+ * $Id$
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: beta]
+ */
+
 
 #include <diagnostics/util/dummy_test_suite_traversal.ts.hpp>
 

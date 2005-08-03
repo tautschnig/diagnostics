@@ -114,7 +114,9 @@ DIAGNOSTICS_NAMESPACE_END;
  *
  * If this is not the case, a corresponding message is written to the
  * log: Either a Leak (not freeing memory) or an Antileak (freeing too
- * much memory) is reported. These messages come with type @param TYPE.
+ * much memory) is reported. These messages come with type @param TYPE
+ * -- usually it is set to @ref ::diagnostics::TYPE_FAILED_ASSERTION
+ * or @ref ::diagnostics::TYPE_TRACE.
  *
  */
 #define TEST_MEMORY_BALANCE_ENTER(TYPE) \

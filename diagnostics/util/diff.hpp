@@ -11,13 +11,15 @@
  *
  * @brief [LEVEL: alpha] @ref diagnostics::internal::diff_text
  *
- * This component ment to contain various interfaces for diffing
- * strings. Currently, there are only methods for generating a string
- * which describes the diff.
+ * This component contains interfaces for diffing strings. Currently,
+ * there are only methods for generating a string which describes the
+ * diff in a human-readable form.
  *
  * $Id$
  * 
  * @author Piotr Esden-Tempski
+ *
+ * @test diagnostics/util/diff.t.cpp
  */
 
 #ifndef DIAGNOSTICS__UTIL__DIFF_HPP__INCLUDE_GUARD
@@ -37,9 +39,9 @@ INTERNAL_NAMESPACE_BEGIN;
  * @todo document
  */
 void diff_text(::std::string const & texta, 
-			   ::std::string const & textb, 
-			   ::std::string & result, 
-			   bool const use_color);
+	       ::std::string const & textb, 
+	       ::std::string & result, 
+	       bool const use_color);
 
 /**
  * @brief
@@ -47,8 +49,8 @@ void diff_text(::std::string const & texta,
  * @todo document
  */
 ::std::string diff_text(::std::string const & texta,
-						::std::string const & textb, 
-						bool const use_color);
+			::std::string const & textb, 
+			bool const use_color);
 
 INTERNAL_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;

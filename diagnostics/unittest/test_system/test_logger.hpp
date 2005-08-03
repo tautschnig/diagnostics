@@ -56,8 +56,8 @@ class Test_Run_Result;
  * becomes active (@ref STATE_ACTIVE) until a @ref TYPE_TESTCASE_EXIT
  * occurs to bring the logger back into a passive state (@ref STATE_PASSIVE).
  *
- * Each such @ref * Test_Run_Result is initialized with build-level of
- * the test-code * (which must be supplied to the logger in its
+ * Each such @ref Test_Run_Result is initialized with build-level of
+ * the test-code (which must be supplied to the logger in its
  * constructor).
  *
  * @test library/interface/unittest/test_system/test_logger.t.cpp

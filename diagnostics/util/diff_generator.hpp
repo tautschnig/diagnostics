@@ -10,10 +10,13 @@
  * @file diagnostics/util/diff_generator.hpp
  *
  * @brief [LEVEL: alpha] @ref diagnostics::internal::Diff_Generator
+ * implements a diff algorithm.
  *
  * $Id$
  * 
  * @author Piotr Esden-Tempski
+ *
+ * @test diagnostics/util/diff_generator.t.cpp
  */
 
 #ifndef DIAGNOSTICS__UTIL__DIFF_GENERATOR_HPP__INCLUDE_GUARD
@@ -38,36 +41,42 @@ INTERNAL_NAMESPACE_BEGIN;
  *
  * @todo document
  */
-class Diff_Generator {
+class Diff_Generator 
+{
 public:
-	Diff_Generator();
-	~Diff_Generator();
-
-	void texta(::std::string const & texta);
-	void textb(::std::string const & textb);
-	void diff_text(::std::string & diff_text, bool const use_color) const;
-	
+    Diff_Generator();
+    ~Diff_Generator();
+    
+    void texta(::std::string const & texta);
+    void textb(::std::string const & textb);
+    void diff_text(::std::string & diff_text, bool const use_color) const;
+    
 private:
-	typedef ::std::vector< ::std::string> VText_t;
-	typedef ::std::vector<unsigned long int> Hash_t;
-	typedef ::std::pair<unsigned int, unsigned int> Match_t;
-	typedef ::std::vector<Match_t> VMatch_t;
-	
-	VText_t m_vtexta;
-	VText_t m_vtextb;
-	Hash_t m_hasha;
-	Hash_t m_hashb;
+    typedef ::std::vector< ::std::string> VText_t;
+    typedef ::std::vector<unsigned long int> Hash_t;
+    typedef ::std::pair<unsigned int, unsigned int> Match_t;
+    typedef ::std::vector<Match_t> VMatch_t;
+    
+    VText_t m_vtexta;
+    VText_t m_vtextb;
+    Hash_t m_hasha;
+    Hash_t m_hashb;
+    
+    mutable bool m_diff_done;
+    
+    mutable VMatch_t m_diff_tupel;
 
-	mutable bool m_diff_done;
-
-	mutable VMatch_t m_diff_tupel;
-
-	/* the diff algorithm itself */
-	void p_do_diff() const; 
-
-	/* helper functions */
-	static void p_split_hash(VText_t & vtext, Hash_t & hashmap, ::std::string const & text);
-	static void p_append_composed_line(::std::string & target, char prefix, ::std::string const & line, bool const use_color);
+    /* the diff algorithm itself */
+    void p_do_diff() const; 
+    
+    /* helper functions */
+    static void p_split_hash(VText_t & vtext, 
+			     Hash_t & hashmap, 
+			     ::std::string const & text);
+    static void p_append_composed_line(::std::string & target, 
+				       char prefix, 
+				       ::std::string const & line, 
+				       bool const use_color);
 };
 
 INTERNAL_NAMESPACE_END;

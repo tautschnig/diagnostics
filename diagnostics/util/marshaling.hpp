@@ -6,8 +6,23 @@
  * contact the author (christian@schallhart.net). 
  */
 
-#ifndef DIAGNOSTICS__LIBRARY__UTIL__MARSHALING_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__LIBRARY__UTIL__MARSHALING_HPP__INCLUDE_GUARD
+/**
+ * @file diagnostics/util/marshaling.hpp
+ *
+ * $Id$
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: beta] @ref ::diagnostics::internal::read and @ref
+ * ::diagnostics::internal::write -- is only used internally. Do not
+ * use directly. This methods are used to read and write some data
+ * structures platform-independently.
+ *
+ * @test none
+ */
+
+#ifndef DIAGNOSTICS__UTIL__MARSHALING_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UTIL__MARSHALING_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
 

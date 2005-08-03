@@ -6,6 +6,17 @@
  * contact the author (christian@schallhart.net). 
  */
 
+/**
+ * @file diagnostics/util/dummy_test_data_source.ts.cpp
+ *
+ * $Id$
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: beta]
+ */
+
+
 
 #include <diagnostics/util/dummy_test_data_source.ts.hpp>
 

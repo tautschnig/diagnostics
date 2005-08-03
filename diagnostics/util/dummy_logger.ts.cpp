@@ -6,6 +6,16 @@
  * contact the author (christian@schallhart.net). 
  */
 
+/**
+ * @file diagnostics/util/dummy_logger.ts.cpp
+ *
+ * $Id$
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: beta] @ref ::diagnostics::testing::Dummy_Logger
+ */
+
 
 #include <diagnostics/util/dummy_logger.ts.hpp>
 
