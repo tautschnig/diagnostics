@@ -9,13 +9,11 @@
 /**
  * @file diagnostics/unittest/test_data.cpp
  *
- * @brief [LEVEL: alpha] implementation @ref diagnostics::unittest::Test_Data interface 
+ * @brief [LEVEL: beta] implementation @ref diagnostics::unittest::Test_Data interface 
  *
  * $Id: test_data.cpp,v 1.7 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
- *
- * @todo what about thread saveness?????
  */
 
 #include <diagnostics/unittest/test_data.hpp>

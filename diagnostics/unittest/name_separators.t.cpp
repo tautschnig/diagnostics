@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/name_separators.t.cpp
  *
- * @brief [LEVEL: alpha] testing @ref
+ * @brief [LEVEL: beta] testing @ref
  * diagnostics::unittest::name_adheres_convention and @ref
  * diagnostics::unittest::path_adheres_convention
  *

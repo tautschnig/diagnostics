@@ -9,11 +9,13 @@
 /**
  * @file diagnostics/unittest/build_test_suite.hpp
  *
- * @brief [LEVEL: alpha] Declaration of the @ref diagnostics::unittest::build_test_suite method.
+ * @brief [LEVEL: beta] Declaration of the @ref diagnostics::unittest::build_test_suite method.
  *
  * $Id: build_test_suite.hpp,v 1.4 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
+ *
+ * @test none
  */
 #ifndef DIAGNOSTICS__UNITTEST__BUILD_TEST_SUITE_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__BUILD_TEST_SUITE_HPP__INCLUDE_GUARD
@@ -30,7 +32,7 @@ class Test_Suite;
 
 /**
  * @brief This method is used by test backends to obtain the tests of
- * the current test-driver.
+ * the current test-driver (the cpp file, which contains the unittest).
  */
 Test_Suite* build_test_suite();
 

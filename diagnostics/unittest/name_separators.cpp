@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/name_separators.cpp 
  *
- * @brief [LEVEL: alpha] Implementation of @ref
+ * @brief [LEVEL: beta] Implementation of @ref
  * diagnostics::unittest::name_adheres_convention, @ref
  * diagnostics::unittest::path_adheres_convention, and @ref
  * diagnostics::unittest::mask_adheres_convention
