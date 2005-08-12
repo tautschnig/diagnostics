@@ -28,6 +28,8 @@ M0-5 DONE add a accept all non-interactive mode to Stream_Test_Data_Adaptor
 M1 get rid of old makefiles
 ---------------------------
 
+(depends on autoaal, on hold)
+
 M1-1 use Uwe's build environmet
 
 M1-2 DONE merge interface and source trees
@@ -61,7 +63,12 @@ M3-2 add unittests for memory analysis
 M3-3 refactor the hacked code into something sane
            - consider threading (might cause an interface change):
              one allocation database per thread??             
-                -> decision: one allocation for _all_ threads.
+                -> decision: one allocation database for _all_ threads.
+
+M2-4 integrate memory boundary check 
+         - allocate larger chunks of memory and 
+           fill them with predefined patterns.
+         - then check whether the values are still there
 
 ---------------------
 M4 add stack analyzer
@@ -76,11 +83,6 @@ M2-1 add a logger which maintains a stack
                           (event-wise and as string)
 
 M2-2 provide macros for dumping the stack
-
-M2-3 integrate memory boundary check 
-         - allocate larger chunks of memory and 
-           fill them with predefined patterns.
-         - then check whether the values are still there
 
 -------------------------------------------------
 M5 provide nicer interface for Stream_Test_System
