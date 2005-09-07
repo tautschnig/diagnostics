@@ -9,12 +9,16 @@
 /**
  * @file diagnostics/unittest/test_system/test_logger_wrapper.hpp
  *
- * @brief [LEVEL: alpha] @ref
+ * @brief [LEVEL: beta] @ref
  * diagnostics::unittest::Test_Logger_Wrapper Class
  *
  * $Id: test_logger_wrapper.hpp,v 1.4 2005/06/23 09:54:27 esdentem Exp $
  * 
  * @author Christian Schallhart
+ *
+ * @test none
+ *
+ * @todo add test
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_LOGGER_WRAPPER_HPP__INCLUDE_GUARD
@@ -47,7 +51,7 @@ UNITTEST_NAMESPACE_BEGIN;
  * code executed within an invocation of log is internal to the
  * test-environment.
  *
- * @test library/interface/unittest/test_system/test_logger_wrapper.t.cpp
+ * @nosubgrouping
  */
 class Test_Logger_Wrapper :
     public Logger
