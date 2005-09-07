@@ -9,11 +9,13 @@
 /**
  * @file diagnostics/unittest/test_suite.hpp
  *
- * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Suite class
+ * @brief [LEVEL: beta] @ref diagnostics::unittest::Test_Suite class
  *
  * $Id: test_suite.hpp,v 1.14 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
+ *
+ * @test diagnostics/unittest/test_suite.t.cpp
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SUITE_HPP__INCLUDE_GUARD
@@ -48,8 +50,6 @@ class Test_Case;
  * Test_Suite. In other words, Test_Suites can be arranged in a tree
  * with nodes of unbounded degree where each leave if a @ref Test_Case
  * or an empty Test_Suite.
- *
- * @test library/interface/unittest/test_suite.t.cpp
  *
  * @nosubgrouping
  */
@@ -119,18 +119,22 @@ public:
     /**
      * @brief add a Test_Case to the Test_Suite (transfers ownership)
      *
-     * @throw Test_System_Exception if @arg @a test_case==NULL
      * @arg @a test_case has an empty string as name
+     * @arg @a test_case->name().size()!=0
      * @arg there is a already a Test_Case which has the same name as @a test_case 
+     *
+     * @throw Test_System_Exception
      */
     void add(Test_Case* const test_case);
     
     /**
      * @brief add a Test_Suite to the Test_Suite (transfers ownership)
      *
-     * @throw Test_System_Exception if @arg @a test_suite==NULL
      * @arg @a test_suite has an empty string as name
+     * @arg @a test_suite->name().size()!=0
      * @arg there is a already a Test_Suite which has the same name as @a test_suite
+     *
+     * @throw Test_System_Exception
      */
     void add(Test_Suite* const test_suite);
     // @}

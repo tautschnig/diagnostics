@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/test_exception.cpp
  *
- * @brief [LEVEL: alpha] implementation of @ref
+ * @brief [LEVEL: beta] implementation of @ref
  * diagnostics::unittest::Test_Exception and @ref
  * diagnostics::unittest::Test_System_Exception classes
  *

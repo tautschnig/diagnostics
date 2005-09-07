@@ -8,7 +8,7 @@
 
 /**
  * @file diagnostics/unittest/testing_namespaces.hpp
- * @brief [LEVEL: alpha] the namespaces for test code
+ * @brief [LEVEL: beta] the namespaces for test code
  *
  * $Id: testing_namespaces.hpp,v 1.4 2005/06/23 09:54:25 esdentem Exp $
  * 

@@ -6,6 +6,16 @@
  * contact the author (christian@schallhart.net). 
  */
 
+/**
+ * @file diagnostics/util/record_vectors.ts.cpp
+ *
+ * $Id$
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: beta]
+ */
+
 
 #include <diagnostics/util/record_vectors.ts.hpp>
 

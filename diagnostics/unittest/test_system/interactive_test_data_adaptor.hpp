@@ -9,12 +9,14 @@
 /**
  * @file diagnostics/unittest/test_system/interactive_test_data_adaptor.hpp
  *
- * @brief [LEVEL: init] @ref
+ * @brief [LEVEL: beta] @ref
  * diagnostics::unittest::Interactive_Test_Data_Adaptor class
  *
  * $Id: interactive_test_data_adaptor.hpp,v 1.7 2005/06/23 09:54:25 esdentem Exp $
  *
- * @todo better testing.
+ * @test none
+ *
+ * @todo add test
  * 
  * @author Christian Schallhart
  */
@@ -34,9 +36,6 @@ UNITTEST_NAMESPACE_BEGIN;
  * Test_Data_Source to a @ref Test_Data such that in case of a mssing
  * entry or a missmatching entry in the @ref Test_Data_Source a
  * corresponding hook-method is called. 
- *
- *
- * @test none 
  *
  * @nosubgrouping
  */

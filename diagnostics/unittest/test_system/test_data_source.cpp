@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/test_system/test_data_source.cpp
  *
- * @brief [LEVEL: alpha] Implementation of @ref
+ * @brief [LEVEL: beta] Implementation of @ref
  * diagnostics::unittest::Test_Data_Source interface
  *
  * $Id: test_data_source.cpp,v 1.5 2005/06/23 09:54:26 esdentem Exp $

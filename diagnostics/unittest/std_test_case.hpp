@@ -9,11 +9,13 @@
 /**
  * @file diagnostics/unittest/std_test_case.hpp
  *
- * @brief [LEVEL: alpha] @ref diagnostics::unittest::Std_Test_Case class 
+ * @brief [LEVEL: beta] @ref diagnostics::unittest::Std_Test_Case class 
  *
  * $Id: std_test_case.hpp,v 1.12 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
+ *
+ * @test diagnostics/unittest/std_test_case.t.cpp
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__STD_TEST_CASE_HPP__INCLUDE_GUARD
@@ -21,7 +23,6 @@
 
 // used as base class
 #include <diagnostics/unittest/test_case.hpp>
-
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
@@ -33,8 +34,6 @@ UNITTEST_NAMESPACE_BEGIN;
  * @ref Test_Case interface.
  *
  * Only the @ref run method is left pure virtual.
- *
- * @test library/interface/unittest/std_test_case.t.cpp
  *
  * @nosubgrouping
  */

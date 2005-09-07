@@ -7,7 +7,7 @@
  */
 
 /**
- * @file diagnostics/logger/file_logger.hpp
+ * @file diagnostics/logger/file_logger.cpp
  *
  * @brief [LEVEL: beta] Implementation of the @ref ::diagnostics::File_Logger class
  *

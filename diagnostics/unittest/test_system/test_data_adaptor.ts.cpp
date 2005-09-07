@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/test_system/test_data_adaptor.ts.cpp
  *
- * @brief [LEVEL: alpha] Implementation of the compliance test for
+ * @brief [LEVEL: beta] Implementation of the compliance test for
  * @ref diagnostics::unittest::Test_Data_Adaptor
  *
  * $Id: test_data_adaptor.ts.cpp,v 1.11 2005/06/23 09:54:26 esdentem Exp $

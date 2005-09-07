@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/name_separators.hpp 
  *
- * @brief [LEVEL: alpha] @ref
+ * @brief [LEVEL: beta] @ref
  * diagnostics::unittest::name_adheres_convention, @ref
  * diagnostics::unittest::path_adheres_convention, and @ref
  * diagnostics::unittest::mask_adheres_convention
@@ -18,7 +18,7 @@
  * 
  * @author Christian Schallhart
  *
- * @test library/interface/unittest/name_separators.t.cpp
+ * @test diagnostics/unittest/name_separators.t.cpp
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__NAME_SEPARATORS_HPP__INCLUDE_GUARD
@@ -57,6 +57,8 @@ UNITTEST_NAMESPACE_BEGIN;
  * DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK.
  *
  * @note a name can be empty. This is used for the unnamed @ref Test_Suite.
+ *
+ * @throw never
  */
 bool name_adheres_convention(::std::string const & name);
 
@@ -71,6 +73,8 @@ bool name_adheres_convention(::std::string const & name);
  * @arg and contains no DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR directly following
  * each other.
  * @arg Moreover, @a path is not allowed to end with @ref DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR
+ *
+ * @throw never
  */
 bool path_adheres_convention(::std::string const & path);
 
@@ -85,6 +89,8 @@ bool path_adheres_convention(::std::string const & path);
  * @arg Moreover, @a mask is not allowed to end with @ref DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR.
  * @arg Finally, @a mask a @ref DIAGNOSTICS_UNITTEST_TEST_CASE_ASTERISK is only allowed as suffix, or 
  * it must between two @ref DIAGNOSTICS_UNITTEST_TEST_CASE_NAME_SEPARATOR. 
+ *
+ * @throw never
  */
 bool mask_adheres_convention(::std::string const & mask);
 

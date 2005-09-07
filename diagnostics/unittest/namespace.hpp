@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/namespace.hpp
  *
- * @brief [LEVEL: alpha] unittest namespace
+ * @brief [LEVEL: beta] unittest namespace
  *
  * $Id: namespace.hpp,v 1.5 2005/06/23 09:54:24 esdentem Exp $
  * 
@@ -19,9 +19,19 @@
 #ifndef DIAGNOSTICS__UNITTEST__NAMESPACE_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__NAMESPACE_HPP__INCLUDE_GUARD
 
+#include <diagnostics/frame/namespace.hpp>
+
 #define UNITTEST_NAMESPACE unittest
 #define UNITTEST_NAMESPACE_BEGIN namespace UNITTEST_NAMESPACE {
 #define UNITTEST_NAMESPACE_END }
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+INTERNAL_NAMESPACE_BEGIN;
+
+INTERNAL_NAMESPACE_END;
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
 
 #endif
 // vim:ts=4:sw=4

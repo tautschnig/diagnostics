@@ -8,7 +8,7 @@
 
 /**
  * @file diagnostics/unittest/test_system/filter_test_data.cpp
- * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Filter_Test_Data class
+ * @brief [LEVEL: beta] implementation of @ref diagnostics::unittest::Filter_Test_Data class
  *
  * $Id: filter_test_data.cpp,v 1.9 2005/06/23 09:54:25 esdentem Exp $
  * 

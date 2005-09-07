@@ -9,15 +9,17 @@
 /**
  * @file diagnostics/unittest/test_data.hpp
  *
- * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Data Interface
+ * @brief [LEVEL: beta] @ref diagnostics::unittest::Test_Data Interface
  *
  * $Id: test_data.hpp,v 1.15 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
+ *
+ * @test none
  */
 
-#ifndef DIAGNOSTICS__UNITTEST__TESTDATA_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__UNITTEST__TESTDATA_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__UNITTEST__TEST_DATA_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UNITTEST__TEST_DATA_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
 #include <diagnostics/unittest/namespace.hpp>
@@ -44,8 +46,6 @@ UNITTEST_NAMESPACE_BEGIN;
  * @note A concrete implementation might interact with the user in the
  * case of an error and allow the user to modify the underlying
  * Test_Data. This is useful for building up Test_Data for Test_Cases.
- *
- * @test no testing -- no compliance test
  *
  * @nosubgrouping
  */

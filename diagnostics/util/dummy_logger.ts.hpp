@@ -6,8 +6,21 @@
  * contact the author (christian@schallhart.net). 
  */
 
-#ifndef DIAGNOSTICS__LIBRARY__SOURCE__UTIL__DUMMY_LOGGER_TS_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__LIBRARY__SOURCE__UTIL__DUMMY_LOGGER_TS_HPP__INCLUDE_GUARD
+/**
+ * @file diagnostics/util/dummy_logger.ts.hpp
+ *
+ * $Id$
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: alpha] @ref ::diagnostics::testing::Dummy_Logger
+ *
+ * @test none
+ */
+
+
+#ifndef DIAGNOSTICS__UTIL__DUMMY_LOGGER_TS_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UTIL__DUMMY_LOGGER_TS_HPP__INCLUDE_GUARD
 
 #include <diagnostics/unittest.hpp>
 

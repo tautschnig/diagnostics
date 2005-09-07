@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/stream_test_system_main.hpp
  *
- * @brief [LEVEL: pre-alpha] Macro to start a @ref
+ * @brief [LEVEL: beta] Macro to start a @ref
  * diagnostics::unittest::Stream_Test_System and to initialize the @ref
  * diagnostics::Logging_Config with a @ref
  * diagnostics::Intending_File_Logger. Provides insulation from all
@@ -22,6 +22,8 @@
  * $Id: stream_test_system_main.hpp,v 1.4 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
+ *
+ * @test none
  */
 #ifndef DIAGNOSTICS__UNITTEST__STREAM_TEST_SYSTEM_MAIN_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__STREAM_TEST_SYSTEM_MAIN_HPP__INCLUDE_GUARD
@@ -29,7 +31,7 @@
 #include <diagnostics/unittest/namespace.hpp>
 
 #include <diagnostics/frame/set_initial_loggers.hpp>
-#include <diagnostics/frame/logging_facility.hpp>
+#include <diagnostics/macros/block_annotation.hpp>
 
 #include <diagnostics/unittest/build_test_suite.hpp>
 
@@ -74,12 +76,10 @@ DIAGNOSTICS_NAMESPACE_END;\
 int main(int argc,char ** argv) \
 { \
     int result; \
-    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_PROCEDURE_ENTER,0,\
-			 ::std::string("procedure=\"") + DIAGNOSTICS_FUNC_NAME + "\" argv[0]=\"" + argv[0]+"\""); \
+    DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_PROCEDURE_ENTER,::diagnostics::TYPE_PROCEDURE_EXIT, \
+                                 0,::std::string("procedure=\"") + DIAGNOSTICS_FUNC_NAME + "\" argv[0]=\"" + argv[0]+"\""); \
     result= ::diagnostics::unittest::Stream_Test_System_Main::main(argc,argv,DEBUG__LEVEL__, \
                                                                    & ::diagnostics::unittest::build_test_suite); \
-    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_PROD,::diagnostics::TYPE_PROCEDURE_EXIT,0,\
-                         ::std::string("procedure=\"") + DIAGNOSTICS_FUNC_NAME + "\" argv[0]=\"" + argv[0]+"\""); \
     return result; \
 } \
 

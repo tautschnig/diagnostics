@@ -22,9 +22,15 @@
 #define DIAGNOSTICS__UTIL__PREPROCESSOR__INCLUDE_GUARD
 
 #define DIAGNOSTICS_INTERNAL_BASE_CONCAT(A,B) A ## B
+/**
+ * @brief evaluabes @a A and @a B and concats the respective results
+ */ 
 #define DIAGNOSTICS_BASE_CONCAT(A,B) DIAGNOSTICS_INTERNAL_BASE_CONCAT(A,B)
 
 #define DIAGNOSTICS_INTERNAL_BASE_STRINGIZE(A) #A
+/**
+ * @brief evaluates @a A and transforms the result into a string
+ */ 
 #define DIAGNOSTICS_BASE_STRINGIZE(A) DIAGNOSTICS_INTERNAL_BASE_STRINGIZE(A)
 
 #endif

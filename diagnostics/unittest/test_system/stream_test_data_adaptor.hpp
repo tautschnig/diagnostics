@@ -10,12 +10,14 @@
 /**
  * @file diagnostics/unittest/test_system/stream_test_data_adaptor.hpp
  *
- * @brief [LEVEL: alpha] @ref
+ * @brief [LEVEL: beta] @ref
  * diagnostics::unittest::Stream_Test_Data_Adaptor class
  *
  * $Id: stream_test_data_adaptor.hpp,v 1.6 2005/06/23 09:54:26 esdentem Exp $
  *
  * @author Christian Schallhart
+ *
+ * @test diagnostics/unittest/test_system/stream_test_data_adaptor.t.cpp
  */
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__STREAM_TEST_DATA_ADAPTOR_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__STREAM_TEST_DATA_ADAPTOR_HPP__INCLUDE_GUARD
@@ -37,8 +39,6 @@ UNITTEST_NAMESPACE_BEGIN;
  * testdata database in case of missing entries or mismachtes.  The
  * user-interaction can be also switched off in order to silently
  * accept or reject any missing or mismachting entiries.
- *
- * @test library/source/unittest/test_system/stream_test_data_adaptor.t.cpp
  *
  * @nosubgrouping
  */
@@ -74,13 +74,13 @@ public:
     /**
      * @brief @a input is used for user input, @a output is used for
      * reporting to the user.
-	 *
-	 * @post @ref mode() == @ref MODE_INTERACTIVE
-	 *
+     *
+     * @post @ref mode() == @ref MODE_INTERACTIVE
+     *
      * @throw never
      */
     Stream_Test_Data_Adaptor(::std::istream & input,
-							 ::std::ostream & output);
+			     ::std::ostream & output);
 
     /**
      * @brief noop
@@ -92,88 +92,88 @@ public:
 
 
 
-	////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////
     /**
      * @name Interactive/Noninteractive mode
      * @{
      */
 public:
-	/**
+    /**
      * @brief The interation mode of Stream_Test_Data_Adaptor.
      */ 
-	typedef enum {
-		/**
-		 * @brief prompts the user in case of mismatching or missing entries
-		 */ 
-		MODE_INTERACTIVE=0,
-		/**
-		 * @brief rejects all mismatching or mismatching entries silently
-		 */ 
-		MODE_REJECT=1,
-		/**
-		 * @brief accepts all mismatching or mismatching entries silently
-		 */ 
-		MODE_ACCEPT=2
-	} Mode_t;
+    typedef enum {
+	/**
+	 * @brief prompts the user in case of mismatching or missing entries
+	 */ 
+	MODE_INTERACTIVE=0,
+	/**
+	 * @brief rejects all mismatching or mismatching entries silently
+	 */ 
+	MODE_REJECT=1,
+	/**
+	 * @brief accepts all mismatching or mismatching entries silently
+	 */ 
+	MODE_ACCEPT=2
+    } Mode_t;
 	
-	/**
+    /**
      * @brief returns the current interaction mode
-	 *
-	 * throw never
+     *
+     * throw never
      */ 
-	Mode_t mode() const;
+    Mode_t mode() const;
 
-	/**
+    /**
      * @brief set the interaction mode
-	 *
-	 * post mode()==@a val
-	 *
-	 * throw never
+     *
+     * post mode()==@a val
+     *
+     * throw never
      */
-	void mode(Mode_t const val);
-	// @}
+    void mode(Mode_t const val);
+    // @}
 
-	////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////
     /**
      * @name Interface of Interactive_Test_Data_Adaptor
      * @{
      */
 protected:
-	/**
+    /**
      * @brief If @ref mode()== @ref MODE_INTERACTIVE, the user is
      * asked whether to accept @a id / @a data as new entry (@a data
      * can be modified). Otherwise, it returns true (false) if 
      * @ref mode()==@ref MODE_ACCEPT (@ref MODE_REJECT).
-	 *
-	 * @throw never
+     *
+     * @throw never
      */ 
-	virtual bool p_missing_test_data(::std::string const & id, 
-									 ::std::string & data) const;
+    virtual bool p_missing_test_data(::std::string const & id, 
+				     ::std::string & data) const;
 	
-	/**
+    /**
      * @brief If @ref mode()== @ref MODE_INTERACTIVE, the user is
      * asked whether to accept @a new_data as new value for @a id
      * instead of @a data. @a new_data can be modified too. Otherwise,
      * it returns true (false) if @ref mode()== @ref MODE_ACCEPT 
-	 * (@ref MODE_REJECT).
-	 *
-	 * @throw never
+     * (@ref MODE_REJECT).
+     *
+     * @throw never
      */
-	virtual bool p_mismatching_test_data(::std::string const & id,
-										 ::std::string const & data,
-										 ::std::string & new_data) const;
-	// @}
+    virtual bool p_mismatching_test_data(::std::string const & id,
+					 ::std::string const & data,
+					 ::std::string & new_data) const;
+    // @}
 
-	////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////
     /**
      * @name State
      * @{
      */
 private:
-	::std::istream & m_input;
-	::std::ostream & m_output;
-	Mode_t m_mode;
-	// @}
+    ::std::istream & m_input;
+    ::std::ostream & m_output;
+    Mode_t m_mode;
+    // @}
 };
 
 UNITTEST_NAMESPACE_END;

@@ -9,13 +9,13 @@
 /**
  * @file diagnostics/unittest/test_system/stream_test_system.hpp
  *
- * @brief [LEVEL: alpha] Stream_Test_System Class
+ * @brief [LEVEL: beta] Stream_Test_System Class
  *
  * $Id: stream_test_system.hpp,v 1.5 2005/06/23 09:54:26 esdentem Exp $
  * 
  * @author Christian Schallhart
  *
- * @test library/interface/unittest/test_system/stream_test_system.t.cpp
+ * @test diagnostics/unittest/test_system/stream_test_system.t.cpp
  *
  */
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__STREAM_TEST_SYSTEM_HPP__INCLUDE_GUARD
@@ -46,21 +46,19 @@ class Stream_Test_System_Implementation;
  * @brief Uses cin/cout for communication with the user. 
  *
  * If started without arguments, it enters a command-loop, accepting
- * threee commands:
- * @arg run 'mask' selects all Test_Cases which match the
- * 'mask' and the current build-level  and executes them.
- * @arg list 'mask' 'level' selects all Test_Cases which match the
- * 'mask' and 'level' and lists them.
+ * threee commands: 
+ * @arg run 'mask' 'level' selects all Test_Cases which match the
+ * 'mask' and the 'level' and executes them.
+ * @arg list 'mask' 'level' selects all Test_Cases which match the 'mask'
+ * and 'level' and lists them.  
  * @arg quit terminates the session.
  *
  * If started with arguments, they have to match the format run 'mask'
- * or list 'mask' 'level' with the same meaning as in an interactive
- * session.
+ * 'level' or list 'mask' 'level' with the same meaning as in an
+ * interactive session.
  *
- * By default, as Test_Data_Source the file test.dat and as log file
- * result.log is taken. 
- *
- * @todo further tests
+ * By default, as @ref Test_Data_Source the file test.dat and as log
+ * file result.log is taken.
  *
  * @nosubgrouping
  */
@@ -83,32 +81,32 @@ public:
      * a log file with name (@a default_test_data_file_name) is opened
      * for permanent logging.
      *
-	 * @pre @a build_level < @ref LEVEL_TEST
-	 * @pre @a argc / @a argv contain either nothing, or a
-	 * run-command, or a list-command: "<opions> run 'mask' 'level'"
-	 * or "<options> list 'mask' 'level'" with
-	 * mask_adheres_convention('mask') and
-	 * 0<='level'<=LEVEL_TES=3. <options> equals either "", "-i",
-	 * "-a", or "-r".  "-i" for interactive mode, "-a" for accepting
-	 * mode, "-r" for rejecting mode. Default is rejecting mode.
-	 * @pre TEST_DATA_FILE_NAME is a test data file in proper format, 
-	 * or does not exist but can be created
-	 * @pre RESULT_LOG_FILE_NAME can be opened for appending
-	 *
-	 * @note current TEST_DATA_FILE_NAME = @a default_test_data_file_name
-	 *       and RESULT_LOG_FILE_NAME = @a default_result_log_file_name
-	 *       but it is planed to make them subject to @a argc / @a argv 
-	 *       options.
+     * @pre @a build_level < @ref LEVEL_TEST
+     * @pre @a argc / @a argv contain either nothing, or a
+     * run-command, or a list-command: "<opions> run 'mask' 'level'"
+     * or "<options> list 'mask' 'level'" with
+     * mask_adheres_convention('mask') and
+     * 0<='level'<=LEVEL_TES=3. <options> equals either "", "-i",
+     * "-a", or "-r".  "-i" for interactive mode, "-a" for accepting
+     * mode, "-r" for rejecting mode. Default is rejecting mode.
+     * @pre TEST_DATA_FILE_NAME is a test data file in proper format, 
+     * or does not exist but can be created
+     * @pre RESULT_LOG_FILE_NAME can be opened for appending
+     *
+     * @note current TEST_DATA_FILE_NAME = @a default_test_data_file_name
+     *       and RESULT_LOG_FILE_NAME = @a default_result_log_file_name
+     *       but it is planed to make them subject to @a argc / @a argv 
+     *       options.
      *
      * @throw Test_System_Exception
      */
     Stream_Test_System(Level_t const build_level,
-					   int const argc,
-					   char const * const * argv,
-					   ::std::string const & default_test_data_file_name,
-					   ::std::string const & default_result_log_file_name,
-					   ::std::istream & in,
-					   ::std::ostream & out);
+		       int const argc,
+		       char const * const * argv,
+		       ::std::string const & default_test_data_file_name,
+		       ::std::string const & default_result_log_file_name,
+		       ::std::istream & in,
+		       ::std::ostream & out);
     
     /**
      * @brief Save the current test data into @a default_test_data_file_name.
@@ -138,17 +136,17 @@ public:
      * mismatching Test_Data entries. Otherwise the user prompted for
      * a commands.
      *
-	 * The commands: run and list as described above. And "interactive
-	 * '0/1/2'" to switch on the interactive mode, or to switch it off
-	 * while rejecting (1)/ accepting (2) all missing/mismatching
-	 * entries. In interactive mode, missing or mismatching entries
-	 * are resolved with user interaction. In non interactive mode,
-	 * the Test_Data is never modified (typically causing the
-	 * corresponding @ref Test_Case to fail) or always modified.
-	 *
-	 * @note Future enhancements of run: Changing the logfile and the
-	 * file with the test_data. Silent exeuction -- only log-output.
-	 * 
+     * The commands: run and list as described above. And "interactive
+     * '0/1/2'" to switch on the interactive mode, or to switch it off
+     * while rejecting (1)/ accepting (2) all missing/mismatching
+     * entries. In interactive mode, missing or mismatching entries
+     * are resolved with user interaction. In non interactive mode,
+     * the Test_Data is never modified (typically causing the
+     * corresponding @ref Test_Case to fail) or always modified.
+     *
+     * @note Future enhancements of run: Changing the logfile and the
+     * file with the test_data. Silent exeuction -- only log-output.
+     * 
      * @throw never
      */
     virtual void run();

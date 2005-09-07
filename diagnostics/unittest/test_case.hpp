@@ -9,11 +9,13 @@
 /**
  * @file diagnostics/unittest/test_case.hpp
  *
- * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Case interface 
+ * @brief [LEVEL: beta] @ref diagnostics::unittest::Test_Case interface 
  *
  * $Id: test_case.hpp,v 1.20 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
+ *
+ * @test none
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__TEST_CASE_HPP__INCLUDE_GUARD

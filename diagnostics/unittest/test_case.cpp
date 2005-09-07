@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/test_case.cpp
  *
- * @brief [LEVEL: alpha] implementation @ref diagnostics::unittest::Test_Case interface 
+ * @brief [LEVEL: beta] implementation @ref diagnostics::unittest::Test_Case interface 
  *
  * $Id: test_case.cpp,v 1.6 2005/06/23 09:54:24 esdentem Exp $
  * 

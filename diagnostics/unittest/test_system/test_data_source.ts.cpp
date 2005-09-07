@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/test_system/test_data_source.ts.cpp
  *
- * @brief [LEVEL: alpha] Implementation of the compliance test for
+ * @brief [LEVEL: beta] Implementation of the compliance test for
  * @ref diagnostics::unittest::Test_Data_Source
  *
  * $Id: test_data_source.ts.cpp,v 1.6 2005/06/23 09:54:26 esdentem Exp $

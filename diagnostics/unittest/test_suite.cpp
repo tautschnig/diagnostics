@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/test_suite.cpp
  *
- * @brief [LEVEL: alpha] implementation of @ref
+ * @brief [LEVEL: beta] implementation of @ref
  * diagnostics::unittest::Test_Suite class
  *
  * $Id: test_suite.cpp,v 1.6 2005/06/23 09:54:24 esdentem Exp $

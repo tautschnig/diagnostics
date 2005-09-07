@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/test_case_cstr.hpp
  *
- * @brief [LEVEL: pre-alpha] Macros to construct Test_Suites. 
+ * @brief [LEVEL: beta] Macros to construct Test_Suites. 
  *
  * $Id: test_case_cstr.hpp,v 1.26 2005/06/23 09:54:24 esdentem Exp $
  * 
@@ -33,6 +33,10 @@
  * as performance evaluations. A @ref diagnostics::unittest::Test_Case
  * is added to this suite with the macro @ref TEST_NONFCT_CASE.
  *
+ * @arg NAME/impl Test_Suite contains tests which are aimed at testing
+ * whether the platform is suitable for the component, e.g., if big
+ * endians are necessary for correctness, it should be tested it there.
+ *
  * Test_Cases in NAME/fct/ can be placed at @ref
  * diagnostics::LEVEL_PROD, @ref diagnostics::LEVEL_DEBUG or @ref
  * diagnostics::LEVEL_AUDIT. A test which is placed at LEVEL_PROD is
@@ -43,20 +47,15 @@
  * Please read the documentation of @ref diagnostics::Level_t for a
  * description of the different build-levels.
  *
- * A test suite is consists of a definition of test code in terms
- * procedure with the signature void ()(Test_Data &) or classes with a
+ * A test suite iconsists of a definition of test code in terms
+ * procedures with the signature void ()(Test_Data &) or classes with a
  * corresponding void operator()(Test_Data &) const. These procedures
  * and and the instances of these classes are placed in the Test_Suite
  * with one of the macros TEST_NORMAL_CASE, TEST_ABNORMAL_CASE,
  * TEST_NONFCT_CASE. 
  *
- * @todo correct the following paragraph
- * The beginning of the main function is provided by TEST_SUITE_BEGIN
- * and the matching tail of the main function is provided by
- * TEST_SUITE_END. If these two macros are used, a File_Logger is
- * set up, which writes into .diagnostic.log and a 
- * Local_Test_System is instiated with the default parameters test.dat
- * and result.log. Controll is finally given to Local_Test_System.run().
+ * With @ref TEST_SUITE_BEGIN and @ref TEST_SUITE_END the @ref
+ * ::diagnostics::unittest::build_test_suite procedure is built.
  *
  * The following is a brief example for a Test_Suite constructed with
  * these macros.
@@ -65,10 +64,7 @@
  * @attention There can only one Test_Suite constructed this way per
  * executable.
  *
- * @test library/interface/unittest/test_case_cstr.t.cpp
- *
- * @todo comment and test impl testsuite
- * @todo update docu
+ * @test diagnostics/unittest/test_case_cstr.t.cpp
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__TEST_CASE_CSTR_HPP__INCLUDE_GUARD
@@ -182,10 +178,22 @@ DIAGNOSTICS_NAMESPACE_END;
 #define TEST_NORMAL_CASE(FUNC,LEVEL)  \
     ::diagnostics::unittest::internal::fct_test_case_add(FUNC,(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),3,true,::diagnostics::LEVEL,normal_test_suite)
 
+/**
+ * @brief Adds a @ref diagnostics::unittest::Test_Case which tests for normal usage 
+ *
+ * same parameters as in @ref TEST_NORMAL_CASE but also providing
+ * @param RERUNABLE, which is true, if the test case can be run more than once.
+ */
 #define TEST_NORMAL_CASE1(FUNC,LEVEL,TIMEOUT,RERUNABLE)  \
     ::diagnostics::unittest::internal::fct_test_case_add(FUNC,(#FUNC[0]=='&' ? #FUNC + 1 : #FUNC),\
                                                          TIMEOUT,RERUNABLE,::diagnostics::LEVEL,normal_test_suite)
 
+/**
+ * @brief Adds a @ref diagnostics::unittest::Test_Case which tests for normal usage 
+ *
+ * same parameters as in @ref TEST_NORMAL_CASE2 but also providing
+ * @param NAME, which allows to set the name explicitly. 
+ */ 
 #define TEST_NORMAL_CASE2(FUNC,LEVEL,TIMEOUT,RERUNABLE,NAME)  \
     ::diagnostics::unittest::internal::fct_test_case_add(FUNC,NAME,\
                                                          TIMEOUT,RERUNABLE,::diagnostics::LEVEL,normal_test_suite)

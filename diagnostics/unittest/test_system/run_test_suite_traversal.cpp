@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/test_system/run_test_suite_traversal.cpp
  *
- * @brief [LEVEL: pre-alpha] Implementation @ref
+ * @brief [LEVEL: beta] Implementation @ref
  * diagnostics::unittest::Run_Test_Suite_Traversal class
  *
  * $Id: run_test_suite_traversal.cpp,v 1.22 2005/06/23 09:54:26 esdentem Exp $
@@ -27,7 +27,6 @@
 #include <diagnostics/unittest/test_case.hpp>
 #include <diagnostics/unittest/test_exception.hpp>
 #include <diagnostics/unittest/test_system/test_logger.hpp>
-#include <diagnostics/unittest/test_system/test_logger_wrapper.hpp>
 #include <diagnostics/unittest/name_separators.hpp>
 
 #include <diagnostics/unittest/test_system/filter_test_data.hpp>
@@ -102,11 +101,8 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
 	
     // creating the logger, storing it and placing it in the
     // Current_Test_Logger and registering it
-    Test_Logger internal_logger(m_build_level,target_level,m_results);
-    Test_Logger_Wrapper logger;
-    logger.attach(&internal_logger);
+    Test_Logger logger(m_build_level,target_level,m_results);
     internal::Current_Test_Logger::push_logger(&logger);
-    //Logging_Config::register_logger(&logger); -- moved into push_logger
 	
     DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"CASE=\""+test_case_path+"\"");
     try {
@@ -114,7 +110,6 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
     }
     catch(Test_System_Exception & e){
 		DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_EXIT,0,"CASE=\""+test_case_path+"\"");
-		// Logging_Config::unregister_logger(&logger); -- moved into pop_logger
 		internal::Current_Test_Logger::pop_logger();
 		throw; // ok, that's our problem -- handled at a higher level
     }
@@ -143,7 +138,6 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
 							 "at the end of CASE=\"" + test_case_path+"\"");
     }
     DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_EXIT,0,test_case_path);
-    // Logging_Config::unregister_logger(&logger); -- moved into pop_logger
     internal::Current_Test_Logger::pop_logger();
 }
 

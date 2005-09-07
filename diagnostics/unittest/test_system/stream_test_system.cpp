@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/test_system/stream_test_system.cpp
  *
- * @brief [LEVEL: alpha] implementation of @ref diagnostics::unittest::Stream_Test_System Class
+ * @brief [LEVEL: beta] implementation of @ref diagnostics::unittest::Stream_Test_System Class
  *
  * $Id: stream_test_system.cpp,v 1.12 2005/06/23 09:56:44 esdentem Exp $
  * 

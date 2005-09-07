@@ -6,8 +6,20 @@
  * contact the author (christian@schallhart.net). 
  */
 
-#ifndef DIAGNOSTICS__LIBRARY__SOURCE__UTIL__BLIND_TEST_RUN_RESULT_TS_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__LIBRARY__SOURCE__UTIL__BLIND_TEST_RUN_RESULT_TS_HPP__INCLUDE_GUARD
+/**
+ * @file diagnostics/util/blind_test_run_result.ts.hpp
+ *
+ * $Id$
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: beta] @ref ::diagnostics::unittest::testing::blind_test_run_result 
+ *
+ * @test none
+ */
+
+#ifndef DIAGNOSTICS__UTIL__BLIND_TEST_RUN_RESULT_TS_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UTIL__BLIND_TEST_RUN_RESULT_TS_HPP__INCLUDE_GUARD
 
 #include <diagnostics/unittest.hpp>
 

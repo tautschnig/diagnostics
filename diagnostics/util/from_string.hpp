@@ -6,8 +6,21 @@
  * contact the author (christian@schallhart.net). 
  */
 
-#ifndef DIAGNOSTICS__LIBRARY__UTIL__FROM_STRING_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__LIBRARY__UTIL__FROM_STRING_HPP__INCLUDE_GUARD
+/**
+ * @file diagnostics/util/from_string.hpp
+ *
+ * $Id$
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: beta] @ref ::diagnostics::internal::from_string -- is
+ * only used internally. Do not use directly.
+ *
+ * @test none
+ */
+
+#ifndef DIAGNOSTICS__UTIL__FROM_STRING_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UTIL__FROM_STRING_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
 

@@ -9,12 +9,14 @@
 /**
  * @file diagnostics/unittest/test_exception.hpp
  *
- * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Exception
+ * @brief [LEVEL: beta] @ref diagnostics::unittest::Test_Exception
  * and @ref diagnostics::unittest::Test_System_Exception classes
  *
  * $Id: test_exception.hpp,v 1.11 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
+ *
+ * @test none
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__TEST_EXCEPTION_HPP__INCLUDE_GUARD
@@ -32,10 +34,15 @@ UNITTEST_NAMESPACE_BEGIN;
 /**
  * @class Test_Exception diagnostics/unittest/test_exception.hpp 
  *
- * @brief Thrown if the test system detects an error of a @ref Test_Case.
+ * @brief Thrown if the test system detects an error of a @ref
+ * Test_Case. USe this exception for errors which are detected by the
+ * test-driver.
  *
- * For example, if a @ref Test_Case tries to get a string from @ref Test_Data
- * which does not exist, @ref Test_Data will throw a Test_Exception.
+ * For example, if a @ref Test_Case tries to get a string from @ref
+ * Test_Data which does not exist, @ref Test_Data will throw a
+ * Test_Exception. 
+ *
+ * Or, as another example, @ref TEST_ASSERT throws a Test_Exception.
  *
  * @nosubgrouping 
  */

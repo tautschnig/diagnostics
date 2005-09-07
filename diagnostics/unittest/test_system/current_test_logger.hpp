@@ -6,6 +6,19 @@
  * contact the author (christian@schallhart.net). 
  */
 
+/**
+ * @file diagnostics/unittest/test_system/current_test_logger.hpp
+ *
+ * $Id$
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: beta] @ref diagnostics::unittest::internal::Current_Test_Logger
+ *
+ * @test none
+ */
+
+
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__CURRENT_TEST_LOGGER__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__CURRENT_TEST_LOGGER__INCLUDE_GUARD
 
@@ -88,54 +101,69 @@ INTERNAL_NAMESPACE_BEGIN;
  * @arg ... Run_Test_Suite_Traversal calls pop_logger()
  *
  * @note long distance friend ship (to @ref Run_Test_Suite_Traversal)
- * is used, since this should not be part of the interface, the common
- * user relies on.
+ * is used, since this class should not be part of the interface
+ * (Run_Test_Suite_Traversal), the common user relies on.
+ *
+ * @nosubgrouping
  */
 struct Current_Test_Logger
 {
-	/**
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Interface for Nested Testing
+     * @{
+     */
+public:
+    /**
      * @brief switches on the current top-level @ref Test_Logger. If
      * the current top-level @ref Test_Logger is already switched on,
      * this is a noop.
-	 *
-	 * @post the last pushed @ref Test_Logger is active
-	 *
-	 * @throw never
+     *
+     * @post the last pushed @ref Test_Logger is active
+     *
+     * @throw never
      */ 
     static void unregister_logger();
 
-	/**
+    /**
      * @brief switches off the current top-level @ref Test_Logger. If
      * the current top-level @ref Test_Logger is already switched off,
      * this is a noop.
-	 *
-	 * @post the last pushed @ref Test_Logger is passive
-	 *
-	 * @throw never
+     *
+     * @post the last pushed @ref Test_Logger is passive
+     *
+     * @throw never
      */
     static void register_logger();
+    // @}
 
+    ////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Interface for ::diagnostics::unittest::Run_Test_Suite_Traversal
+     * @{
+     */
 private:
     friend class ::diagnostics::unittest::Run_Test_Suite_Traversal;
     /** 
      * @brief Set the current top-level @ref Test_Logger and activates
      * it.
-	 *
-	 * @throw never
+     *
+     * @throw never
      */
     static void push_logger(Logger * const logger);
 
-	/**
+    /**
      * @brief Deactivates the current top-level @ref Test_Logger and
      * removes it from the stack.
-	 *
-	 * @pre for each call to pop, there must be a call to push beforehand.
-	 *
-	 * @attention: not meeting the precondition means undefined behavior.
-	 *
-	 * throw never
+     *
+     * @pre for each call to pop, there must be a call to push beforehand.
+     *
+     * @attention: not meeting the precondition means undefined behavior.
+     *
+     * throw never
      */ 
     static void pop_logger();
+    // @}
 };
 
 
@@ -152,12 +180,12 @@ struct No_Implicit_Test_Logging_Guard
 {
     inline No_Implicit_Test_Logging_Guard()
     {
-		Current_Test_Logger::unregister_logger();
+	Current_Test_Logger::unregister_logger();
     }
     
     inline ~No_Implicit_Test_Logging_Guard()
     {
-		Current_Test_Logger::register_logger();
+	Current_Test_Logger::register_logger();
     }
 };
 

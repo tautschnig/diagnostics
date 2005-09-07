@@ -6,8 +6,21 @@
  * contact the author (christian@schallhart.net). 
  */
 
-#ifndef DIAGNOSTICS__LIBRARY__SOURCE__UTIL__DUMP_TEST_SUITE_TS_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__LIBRARY__SOURCE__UTIL__DUMP_TEST_SUITE_TS_HPP__INCLUDE_GUARD
+/**
+ * @file diagnostics/util/dump_test_suite.ts.hpp
+ *
+ * $Id$
+ *
+ * @author Christian Schallhart
+ *
+ * @brief [LEVEL: beta] @ref ::diagnostics::unittest::testing::dump_test_suite
+ *
+ * @test none
+ */
+
+
+#ifndef DIAGNOSTICS__UTIL__DUMP_TEST_SUITE_TS_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__UTIL__DUMP_TEST_SUITE_TS_HPP__INCLUDE_GUARD
 
 #include <diagnostics/unittest.hpp>
 

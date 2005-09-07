@@ -9,12 +9,14 @@
 /**
  * @file diagnostics/unittest/test_system/test_system.hpp
  *
- * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_System
+ * @brief [LEVEL: beta] @ref diagnostics::unittest::Test_System
  * interface
  *
  * $Id: test_system.hpp,v 1.8 2005/06/23 09:54:27 esdentem Exp $
  * 
  * @author Christian Schallhart
+ *
+ * @test none
  */
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_SYSTEM_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_SYSTEM_HPP__INCLUDE_GUARD
@@ -39,8 +41,6 @@ class Test_Case;
  * @brief Provides the abstraction for the unittest enviroment -- with
  * this interface at hand, Test_Cases and Test_Suites can be added and
  * finally they all can be tested by calling @ref run.
- *
- * @test no testing
  *
  * @nosubgrouping
  */

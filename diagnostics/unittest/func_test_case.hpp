@@ -9,12 +9,14 @@
 /**
  * @file diagnostics/unittest/func_test_case.hpp 
  *
- * @brief [LEVEL: alpha] diagnostics::unittest::Func_Test_Case class and @ref
+ * @brief [LEVEL: beta] diagnostics::unittest::Func_Test_Case class and @ref
  * diagnostics::unittest::create_func_test_case builder.
  *
  * $Id: func_test_case.hpp,v 1.13 2005/06/23 09:54:24 esdentem Exp $
  * 
  * @author Christian Schallhart
+ *
+ * @test diagnostics/unittest/func_test_case.t.cpp
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__FUNC_TEST_CASE_HPP__INCLUDE_GUARD
@@ -31,7 +33,7 @@ UNITTEST_NAMESPACE_BEGIN;
  * @class Func_Test_Case diagnostics/unittest/func_test_case.hpp
  *
  * @brief The Func_Test_Case class is used to specify Test_Cases with
- * help of a functional object.
+ * help of a functional objects.
  *
  * This class uses @ref Std_Test_Case as base and allows to add an
  * object which implements void operator()(Test_Data & test_data) (or
@@ -41,8 +43,6 @@ UNITTEST_NAMESPACE_BEGIN;
  *
  * @param FUNC must be copyable and must implement void
  * operator()(Test_Data & test_data) const
- *
- * @test library/interface/unittest/func_test_case.t.cpp
  *
  * @nosubgrouping
  */

@@ -9,12 +9,14 @@
 /**
  * @file diagnostics/unittest/test_system/test_data_source.hpp
  *
- * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Data_Source
+ * @brief [LEVEL: beta] @ref diagnostics::unittest::Test_Data_Source
  * interface
  *
  * $Id: test_data_source.hpp,v 1.12 2005/06/23 09:54:26 esdentem Exp $
  * 
  * @author Christian Schallhart
+ *
+ * @test Interface Compliance Test-Suite: diagnostics/unittest/test_system/test_data_source.ts.hpp
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_DATA_SOURCE_HPP__INCLUDE_GUARD
@@ -41,8 +43,6 @@ UNITTEST_NAMESPACE_BEGIN;
  * whether an entry exists, @ref get_entry returns an existing entry
  * and @ref set_entry sets a new entry or modifies an existing one.
  *
- * @test Interface Compliance Test-Suite: library/interface/unittest/test_system/test_data_source.ts.hpp
- * 
  * @nosubgrouping
  */
 class Test_Data_Source 
