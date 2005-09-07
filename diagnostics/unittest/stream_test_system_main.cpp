@@ -26,7 +26,6 @@
 #include <diagnostics/unittest/test_exception.hpp>
 
 #include <diagnostics/unittest/test_system/stream_test_system.hpp>
-#include <diagnostics/unittest/test_system/test_logger_wrapper.hpp>
 
 #include <fstream>
 #include <string>
@@ -36,9 +35,7 @@ UNITTEST_NAMESPACE_BEGIN;
 
 void Stream_Test_System_Main::set_initial_loggers(::std::vector<Logger *> & loggers) 
 { 
-    Test_Logger_Wrapper * const wrapper(new Test_Logger_Wrapper);
-    wrapper->attach(new Intending_File_Logger("test/diagnostic.log"));
-    loggers.push_back(wrapper); 
+    loggers.push_back(new Intending_File_Logger("test/diagnostic.log")); 
 } 
 
 
