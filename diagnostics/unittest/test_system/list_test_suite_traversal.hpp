@@ -8,11 +8,15 @@
 
 /**
  * @file diagnostics/unittest/test_system/list_test_suite_traversal.hpp
- * @brief [LEVEL: alpha] @ref diagnostics::unittest::List_Test_Suite_Traversal class
+ *
+ * @brief [LEVEL: beta] @ref diagnostics::unittest::List_Test_Suite_Traversal class
  *
  * $Id: list_test_suite_traversal.hpp,v 1.12 2005/06/23 09:54:26 esdentem Exp $
  * 
  * @author Christian Schallhart
+ *
+ * @test diagnostics/unittest/test_system/list_test_suite_traversal.t.cpp
+ *
  */
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__LIST_TEST_SUITE_TRAVERSAL_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__LIST_TEST_SUITE_TRAVERSAL_HPP__INCLUDE_GUARD
@@ -46,8 +50,6 @@ class Test_List_Result;
  * empty-named root-Test_Suite, it is not reflected in the paths (it
  * is also ignored in the matching algorithm of @ref
  * Test_Suite_Traversal).
- *
- * @test library/interface/unittest/test_system/list_test_suite_traversal.t.cpp
  *
  * @nosubgrouping
  */

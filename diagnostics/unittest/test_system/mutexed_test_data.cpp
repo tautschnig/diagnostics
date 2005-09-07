@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/test_system/mutexed_test_data.cpp
  *
- * @brief [LEVEL: alpha] implementation of @ref
+ * @brief [LEVEL: beta] implementation of @ref
  * diagnostics::unittest::Mutexed_Test_Data class
  *
  * $Id: mutexed_test_data.cpp,v 1.6 2005/06/23 09:54:26 esdentem Exp $

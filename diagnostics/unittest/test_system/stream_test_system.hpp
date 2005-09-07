@@ -9,13 +9,13 @@
 /**
  * @file diagnostics/unittest/test_system/stream_test_system.hpp
  *
- * @brief [LEVEL: alpha] Stream_Test_System Class
+ * @brief [LEVEL: beta] Stream_Test_System Class
  *
  * $Id: stream_test_system.hpp,v 1.5 2005/06/23 09:54:26 esdentem Exp $
  * 
  * @author Christian Schallhart
  *
- * @test library/interface/unittest/test_system/stream_test_system.t.cpp
+ * @test diagnostics/unittest/test_system/stream_test_system.t.cpp
  *
  */
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__STREAM_TEST_SYSTEM_HPP__INCLUDE_GUARD
@@ -46,21 +46,19 @@ class Stream_Test_System_Implementation;
  * @brief Uses cin/cout for communication with the user. 
  *
  * If started without arguments, it enters a command-loop, accepting
- * threee commands:
- * @arg run 'mask' selects all Test_Cases which match the
- * 'mask' and the current build-level  and executes them.
- * @arg list 'mask' 'level' selects all Test_Cases which match the
- * 'mask' and 'level' and lists them.
+ * threee commands: 
+ * @arg run 'mask' 'level' selects all Test_Cases which match the
+ * 'mask' and the 'level' and executes them.
+ * @arg list 'mask' 'level' selects all Test_Cases which match the 'mask'
+ * and 'level' and lists them.  
  * @arg quit terminates the session.
  *
  * If started with arguments, they have to match the format run 'mask'
- * or list 'mask' 'level' with the same meaning as in an interactive
- * session.
+ * 'level' or list 'mask' 'level' with the same meaning as in an
+ * interactive session.
  *
- * By default, as Test_Data_Source the file test.dat and as log file
- * result.log is taken. 
- *
- * @todo further tests
+ * By default, as @ref Test_Data_Source the file test.dat and as log
+ * file result.log is taken.
  *
  * @nosubgrouping
  */

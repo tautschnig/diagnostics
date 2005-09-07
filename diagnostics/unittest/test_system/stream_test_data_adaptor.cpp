@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/test_system/stream_test_data_adaptor.cpp
  *
- * @brief [LEVEL: alpha] implementation of @ref
+ * @brief [LEVEL: beta] implementation of @ref
  * diagnostics::unittest::Stream_Test_Data_Adaptor class
  *
  * $Id$

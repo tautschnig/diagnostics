@@ -8,12 +8,16 @@
 
 /**
  * @file diagnostics/unittest/test_system/file_test_data_source.hpp
- * @brief [LEVEL: alpha] @ref diagnostics::unittest::File_Test_Data_Source class
+ *
+ * @brief [LEVEL: beta] @ref diagnostics::unittest::File_Test_Data_Source class
  *
  * $Id: file_test_data_source.hpp,v 1.7 2005/06/23 09:54:25 esdentem Exp $
  * 
  * @author Christian Schallhart
+ *
+ * @test diagnostics/unittest/test_system/file_test_data_source.t.cpp
  */
+
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__FILE_TEST_DATA_SOURCE_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__FILE_TEST_DATA_SOURCE_HPP__INCLUDE_GUARD
 
@@ -33,9 +37,7 @@ UNITTEST_NAMESPACE_BEGIN;
  * @class File_Test_Data_Source diagnostics/unittest/test_system/file_test_data_source.hpp
  *
  * @brief A @ref Test_Data_Source implementation which loads from and
- * stores to a file. 
- *
- * @test library/interface/unittest/test_system/file_test_data_source.t.cpp
+ * stores to a file.
  *
  * @nosubgrouping
  */

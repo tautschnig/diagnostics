@@ -8,12 +8,16 @@
 
 /**
  * @file diagnostics/unittest/test_system/mutexed_test_data.hpp
+ *
  * @brief [LEVEL: alpha] @ref diagnostics::unittest::Mutexed_Test_Data class
  *
  * $Id: mutexed_test_data.hpp,v 1.6 2005/06/23 09:54:26 esdentem Exp $
  * 
  * @author Christian Schallhart
  *
+ * @test none
+ *
+ * @todo add test
  */
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__MUTEXED_TEST_DATA_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__MUTEXED_TEST_DATA_HPP__INCLUDE_GUARD
@@ -34,8 +38,6 @@ UNITTEST_NAMESPACE_BEGIN;
  * and @ref diagnostics::unittest::Test_Data::compare are delegated to
  * the backend, but these calls are all mutexed using @ref
  * diagnostics::internal::Lock_Guard. 
- *
- * @test library/interface/unittest/test_system/mutexed_test_data.t.cpp
  *
  * @nosubgrouping
  */

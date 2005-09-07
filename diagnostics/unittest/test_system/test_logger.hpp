@@ -9,11 +9,13 @@
 /**
  * @file diagnostics/unittest/test_system/test_logger.hpp
  *
- * @brief [LEVEL: alpha] @ref diagnostics::unittest::Test_Logger Class 
+ * @brief [LEVEL: beta] @ref diagnostics::unittest::Test_Logger Class 
  *
  * $Id: test_logger.hpp,v 1.12 2005/06/23 09:54:27 esdentem Exp $
  * 
  * @author Christian Schallhart
+ *
+ * @test diagnostics/unittest/test_system/test_logger.t.cpp
  */
 
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_LOGGER_HPP__INCLUDE_GUARD
@@ -60,7 +62,7 @@ class Test_Run_Result;
  * the test-code (which must be supplied to the logger in its
  * constructor).
  *
- * @test library/interface/unittest/test_system/test_logger.t.cpp
+ * @nosubgrouping
  */
 class Test_Logger :
     public Logger

@@ -9,12 +9,14 @@
 /**
  * @file diagnostics/unittest/test_system/test_suite_traversal.hpp
  *
- * @brief [LEVEL: alpha] @ref
+ * @brief [LEVEL: beta] @ref
  * diagnostics::unittest::Test_Suite_Traversal middle-class
  *
  * $Id: test_suite_traversal.hpp,v 1.18 2005/06/23 09:54:27 esdentem Exp $
  * 
  * @author Christian Schallhart
+ *
+ * @test diagnostics/unittest/test_system/test_suite_traversal.t.cpp
  */
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_SUITE_TRAVERSAL_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__TEST_SUITE_TRAVERSAL_HPP__INCLUDE_GUARD
@@ -84,8 +86,6 @@ class Test_Case;
  * the root of a Test_Suite-Tree. In such a case, the first element in
  * the path is an empty string.
  *
- * @test library/interface/unittest/test_system/test_suite_traversal.t.cpp
- *
  * @nosubgrouping
  */
 class Test_Suite_Traversal
@@ -138,8 +138,8 @@ public:
      * @throw Test_System_Exception if the precondition is not met.
      */
     void traverse(Test_Suite const & test_suite,
-				  ::std::string const & mask,
-				  Level_t const level);
+		  ::std::string const & mask,
+		  Level_t const level);
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////
@@ -158,8 +158,8 @@ protected:
      * @throw anything
      */
     virtual void enter_hook(Test_Suite const & test_suite,
-							::std::string const & mask,
-							Level_t const level);
+			    ::std::string const & mask,
+			    Level_t const level);
 
     /**
      * @brief Called as last hook of a @ref traverse invocation
@@ -172,9 +172,9 @@ protected:
      * @throw anything
      */
     virtual void exit_hook(Test_Suite const & test_suite,
-						   ::std::string const & mask,
-						   Level_t const level,
-						   bool const exception_going_through);
+			   ::std::string const & mask,
+			   Level_t const level,
+			   bool const exception_going_through);
 	
     /**
      * @brief Called when a @ref Test_Suite is entered for the first
@@ -196,8 +196,8 @@ protected:
      * @throw anything
      */
     virtual void visit_hook(Test_Suite const & test_suite,
-							Path_t const & path,
-							Level_t const level);
+			    Path_t const & path,
+			    Level_t const level);
 
     /**
      * @brief Called when a @ref Test_Suite is completely processed
@@ -213,8 +213,8 @@ protected:
      * @throw anything
      */
     virtual void leave_hook(Test_Suite const & test_suite,
-							Path_t const & path,
-							Level_t const level);
+			    Path_t const & path,
+			    Level_t const level);
 	
     /**
      * @brief Called when a @ref Test_Case is visited [default: noop]
@@ -233,8 +233,8 @@ protected:
      * @throw anything
      */
     virtual void visit_hook(Test_Case const & test_case,
-							Path_t const & path,
-							Level_t const level);
+			    Path_t const & path,
+			    Level_t const level);
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////
@@ -250,18 +250,18 @@ private:
      * @throw anything
      */
     void p_traverse(Test_Suite const & test_suite,
-					::std::string mask,
-					Path_t & path,
-					Level_t const level);
+		    ::std::string mask,
+		    Path_t & path,
+		    Level_t const level);
     /**
      * @brief traverse a @ref Test_Case -- decide whether to visit
      *
      * @throw anything
      */
     void p_traverse(Test_Case const & test_case,
-					::std::string const & mask,
-					Path_t const & path,
-					Level_t const level);
+		    ::std::string const & mask,
+		    Path_t const & path,
+		    Level_t const level);
     // @}
 };
 

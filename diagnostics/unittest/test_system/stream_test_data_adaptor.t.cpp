@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/test_system/stream_test_data_adaptor.t.cpp
  *
- * @brief [LEVEL: alpha] testing @ref diagnostics::unittest::Interactive_Test_Data_Adaptor
+ * @brief [LEVEL: beta] testing @ref diagnostics::unittest::Interactive_Test_Data_Adaptor
  *
  * $Id: stream_test_data_adaptor.t.cpp,v 1.6 2005/06/23 09:54:26 esdentem Exp $
  *
@@ -40,21 +40,21 @@ TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 void mode(Test_Data & test_data)
 {
     Stream_Test_Data_Adaptor adaptor(::std::cin, ::std::cout);
-	TEST_ASSERT(adaptor.backend()==NULL);
+    TEST_ASSERT(adaptor.backend()==NULL);
 
-	TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
+    TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
 
-	adaptor.mode(Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
-	TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
+    adaptor.mode(Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
+    TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
 
-	adaptor.mode(Stream_Test_Data_Adaptor::MODE_ACCEPT);
-	TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_ACCEPT);
+    adaptor.mode(Stream_Test_Data_Adaptor::MODE_ACCEPT);
+    TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_ACCEPT);
 
-	adaptor.mode(Stream_Test_Data_Adaptor::MODE_REJECT);
-	TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_REJECT);
+    adaptor.mode(Stream_Test_Data_Adaptor::MODE_REJECT);
+    TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_REJECT);
 
-	adaptor.mode(Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
-	TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
+    adaptor.mode(Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
+    TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
 }
 
 /**
@@ -65,10 +65,10 @@ void get_compare_mode_reject(Test_Data & test_data)
     Dummy_Test_Data_Source source;
     Stream_Test_Data_Adaptor adaptor(::std::cin, ::std::cout);
 
-	// switch into non-interactive mode
-	TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
-	adaptor.mode(Stream_Test_Data_Adaptor::MODE_REJECT);
-	TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_REJECT);
+    // switch into non-interactive mode
+    TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
+    adaptor.mode(Stream_Test_Data_Adaptor::MODE_REJECT);
+    TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_REJECT);
 
     // copy for later comparision
     Dummy_Test_Data_Source::Data_t const data(source.data());
@@ -126,10 +126,10 @@ void get_compare_mode_accept(Test_Data & test_data)
     // copy for later comparision
     Dummy_Test_Data_Source::Data_t data(source.data());
 
-	// switch into non-interactive mode
-	TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
-	adaptor.mode(Stream_Test_Data_Adaptor::MODE_ACCEPT);
-	TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_ACCEPT);
+    // switch into non-interactive mode
+    TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
+    adaptor.mode(Stream_Test_Data_Adaptor::MODE_ACCEPT);
+    TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_ACCEPT);
 
     // backend()==NULL after construction
     TEST_ASSERT(adaptor.backend()==NULL);
@@ -154,26 +154,26 @@ void get_compare_mode_accept(Test_Data & test_data)
 
     // get of an non-existing entry
     adaptor.get("DOES NOT EXIST");
-	data["DOES NOT EXIST"]="";
+    data["DOES NOT EXIST"]="";
     TEST_ASSERT(data==source.data());
 
     // compare of an existing entry
     TEST_ASSERT(adaptor.compare("1","A"));
-	TEST_ASSERT(data==source.data());
+    TEST_ASSERT(data==source.data());
     TEST_ASSERT(adaptor.compare("1","XXX"));
-	data["1"]="XXX";
-	TEST_ASSERT(data==source.data());
+    data["1"]="XXX";
+    TEST_ASSERT(data==source.data());
 
-   // compare of an existing entry
+    // compare of an existing entry
     TEST_ASSERT(adaptor.compare("2","B"));
-	TEST_ASSERT(data==source.data());
+    TEST_ASSERT(data==source.data());
     TEST_ASSERT(adaptor.compare("2","XXX"));
-	data["2"]="XXX";
-	TEST_ASSERT(data==source.data());	
+    data["2"]="XXX";
+    TEST_ASSERT(data==source.data());	
 
     // compare of an non-existing entry
     adaptor.compare("DOES NOT EXIST YEY","bla");
-	data["DOES NOT EXIST YEY"]="bla";
+    data["DOES NOT EXIST YEY"]="bla";
     TEST_ASSERT(data==source.data());
 }
 
@@ -184,15 +184,15 @@ void get_compare_mode_accept(Test_Data & test_data)
  */
 void get_compare_mode_interactive(Test_Data & test_data)
 {
-	// used to control the Stream_Test_Data_Adaptor in the interactive
-	// mode. Each character represents a yes/no decision. The decision
-	// points are marked with in-feed below.
-	::std::istringstream in("r\nr\nr\nr\na\nr\na\n");
-	::std::ostringstream out;
+    // used to control the Stream_Test_Data_Adaptor in the interactive
+    // mode. Each character represents a yes/no decision. The decision
+    // points are marked with in-feed below.
+    ::std::istringstream in("r\nr\nr\nr\na\nr\na\n");
+    ::std::ostringstream out;
 
     Dummy_Test_Data_Source source;
     Stream_Test_Data_Adaptor adaptor(in,out);
-	TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
+    TEST_ASSERT(adaptor.mode()==Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
 
     // copy for later comparision
     Dummy_Test_Data_Source::Data_t data(source.data());
@@ -218,13 +218,13 @@ void get_compare_mode_interactive(Test_Data & test_data)
     TEST_ASSERT(adaptor.get("1")=="A");
     TEST_ASSERT(adaptor.get("2")=="B");
 
-	// in-feed 1: n
+    // in-feed 1: n
     // get of an non-existing entry
     TEST_THROWING_BLOCK_ENTER;
     adaptor.get("DOES NOT EXIST");
     TEST_THROWING_BLOCK_EXIT(Test_Exception);
 
-	// in-feed 2: n
+    // in-feed 2: n
     // get of an non-existing entry
     TEST_THROWING_BLOCK_ENTER;
     adaptor.get("DOES NOT EXIST");
@@ -234,58 +234,58 @@ void get_compare_mode_interactive(Test_Data & test_data)
     TEST_ASSERT(adaptor.compare("1","A"));
     TEST_ASSERT(adaptor.compare("2","B"));
 
-	// in-feed 3: n
+    // in-feed 3: n
     // compare of an non-existing entry
     TEST_THROWING_BLOCK_ENTER;
     adaptor.compare("DOES NOT EXIST","bla");
     TEST_THROWING_BLOCK_EXIT(Test_Exception);
 
-	// in-feed 4: n
+    // in-feed 4: n
     // compare of an mismatching entry
     TEST_ASSERT(!adaptor.compare("1","AA"));
 
     // compare data of Test_Data_Source
     TEST_ASSERT(data==source.data());
 
-	// in-feed 5: y
+    // in-feed 5: y
     // get of an non-existing entry
-	TEST_ASSERT(adaptor.get("DOES NOT EXIST YET")=="");
+    TEST_ASSERT(adaptor.get("DOES NOT EXIST YET")=="");
 
     // modify and compare data of Test_Data_Source
-	data["DOES NOT EXIST YET"]="";
+    data["DOES NOT EXIST YET"]="";
     TEST_ASSERT(data==source.data());
 
     // get of a now existing entry
-	TEST_ASSERT(adaptor.get("DOES NOT EXIST YET")=="");
+    TEST_ASSERT(adaptor.get("DOES NOT EXIST YET")=="");
 
-	// in-feed 6: n
+    // in-feed 6: n
     // compare of a mismatching entry
     TEST_ASSERT(!adaptor.compare("DOES NOT EXIST YET","bla"));
 
     // get of a now existing entry
-	TEST_ASSERT(adaptor.get("DOES NOT EXIST YET")=="");
+    TEST_ASSERT(adaptor.get("DOES NOT EXIST YET")=="");
 
     // compare data of Test_Data_Source
     TEST_ASSERT(data==source.data());
 
-	// in-feed 7: y
+    // in-feed 7: y
     // compare of a mismatching entry
-	TEST_ASSERT(adaptor.compare("DOES NOT EXIST YET","bla"));
+    TEST_ASSERT(adaptor.compare("DOES NOT EXIST YET","bla"));
 
     // modify and compare data of Test_Data_Source
-	data["DOES NOT EXIST YET"]="bla";
+    data["DOES NOT EXIST YET"]="bla";
     TEST_ASSERT(data==source.data());
 
     // get of a now existing entry
-	TEST_ASSERT(adaptor.get("DOES NOT EXIST YET")=="bla");
+    TEST_ASSERT(adaptor.get("DOES NOT EXIST YET")=="bla");
 
-	// check end of input stream
-	char c;
-	in >> c;
-	TEST_ASSERT(in.eof());
+    // check end of input stream
+    char c;
+    in >> c;
+    TEST_ASSERT(in.eof());
 
-	// check the output stream
-	TEST_ASSERT(test_data.compare("output",out.str()));
+    // check the output stream
+    TEST_ASSERT(test_data.compare("output",out.str()));
 }
 
 
@@ -296,8 +296,8 @@ DIAGNOSTICS_NAMESPACE_END;
 
 TEST_SUITE_BEGIN;
 TEST_NORMAL_CASE(Test_Data_Adaptor_Compliance
-				  (new Stream_Test_Data_Adaptor(::std::cin,::std::cout)),
-				  LEVEL_PROD);
+		 (new Stream_Test_Data_Adaptor(::std::cin,::std::cout)),
+		 LEVEL_PROD);
 TEST_NORMAL_CASE(&mode,LEVEL_PROD);
 TEST_NORMAL_CASE(&get_compare_mode_interactive,LEVEL_PROD);
 TEST_NORMAL_CASE(&get_compare_mode_reject,LEVEL_PROD);

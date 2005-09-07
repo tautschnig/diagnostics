@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/test_system/list_test_suite_traversal.cpp
  *
- * @brief [LEVEL: alpha] Implementation of @ref diagnostics::unittest::List_Test_Suite_Traversal class
+ * @brief [LEVEL: beta] Implementation of @ref diagnostics::unittest::List_Test_Suite_Traversal class
  *
  * $Id: list_test_suite_traversal.cpp,v 1.7 2005/06/23 09:54:26 esdentem Exp $
  * 

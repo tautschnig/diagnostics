@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/test_system/test_system.cpp
  *
- * @brief [LEVEL: alpha] Implementation of @ref
+ * @brief [LEVEL: beta] Implementation of @ref
  * diagnostics::unittest::Test_System interface
  *
  * $Id: test_system.cpp,v 1.5 2005/06/23 09:54:27 esdentem Exp $

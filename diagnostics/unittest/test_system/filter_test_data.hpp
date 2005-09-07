@@ -8,11 +8,13 @@
 
 /**
  * @file diagnostics/unittest/test_system/filter_test_data.hpp
- * @brief [LEVEL: alpha] @ref diagnostics::unittest::Filter_Test_Data class
+ * @brief [LEVEL: beta] @ref diagnostics::unittest::Filter_Test_Data class
  *
  * $Id: filter_test_data.hpp,v 1.9 2005/06/23 09:54:25 esdentem Exp $
  * 
  * @author Christian Schallhart
+ *
+ * @test diagnostics/unittest/test_system/filter_test_data.t.cpp
  */
 #ifndef DIAGNOSTICS__UNITTEST__TEST_SYSTEM__FILTER_TEST_DATA_HPP__INCLUDE_GUARD
 #define DIAGNOSTICS__UNITTEST__TEST_SYSTEM__FILTER_TEST_DATA_HPP__INCLUDE_GUARD
@@ -31,8 +33,6 @@ UNITTEST_NAMESPACE_BEGIN;
  * Test_Data implementation as backend. The calls to @ref
  * Test_Data::get and @ref Test_Data::compare are delegated to the
  * backend, but all ids are prefixed with a configurable string. 
- *
- * @test library/interface/unittest/test_system/filter_test_data.t.cpp
  *
  * @nosubgrouping
  */

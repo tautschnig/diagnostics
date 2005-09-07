@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/test_system/interactive_test_data_adaptor.cpp
  *
- * @brief [LEVEL: init] implementation of @ref
+ * @brief [LEVEL: beta] implementation of @ref
  * diagnostics::unittest::Interactive_Test_Data_Adaptor class
  *
  * $Id: interactive_test_data_adaptor.cpp,v 1.4 2005/06/23 09:54:25 esdentem Exp $

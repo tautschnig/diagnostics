@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/test_system/test_data_source.ts.hpp
  *
- * @brief [LEVEL: alpha] compliance test for @ref
+ * @brief [LEVEL: beta] compliance test for @ref
  * diagnostics::unittest::Test_Data_Source
  *
  * $Id: test_data_source.ts.hpp,v 1.5 2005/06/23 09:54:26 esdentem Exp $
