@@ -9,7 +9,7 @@
 /**
  * @file diagnostics/unittest/test_system/test_logger_wrapper.cpp
  *
- * @brief [LEVEL: alpha] Implementation of @ref
+ * @brief [LEVEL: beta] Implementation of @ref
  * diagnostics::unittest::Test_Logger_Wrapper Class
  *
  * $Id: test_logger_wrapper.cpp,v 1.5 2005/06/23 09:54:27 esdentem Exp $
@@ -46,17 +46,17 @@ void Test_Logger_Wrapper::attach(Logger * const backend)
 void Test_Logger_Wrapper::log(Record const & record)
 {
     if(m_backend!=NULL)
-		m_backend->log(record);
+	m_backend->log(record);
     else 
-		DIAGNOSTICS_PANIC_LOG("backend==NULL in Test_Logger_Wrapper::log");
+	DIAGNOSTICS_PANIC_LOG("backend==NULL in Test_Logger_Wrapper::log");
 }
 
 void Test_Logger_Wrapper::close()
 {
     if(m_backend!=NULL)
-		m_backend->close();
+	m_backend->close();
     else 
-		DIAGNOSTICS_PANIC_LOG("backend==NULL in Test_Logger_Wrapper::close()");
+	DIAGNOSTICS_PANIC_LOG("backend==NULL in Test_Logger_Wrapper::close()");
 }
 
 
