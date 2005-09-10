@@ -1,0 +1,37 @@
+/*
+ * Diagnostics - A Framework for Program Monitoring and Diagnostics
+ * Copyright (C) 2002-2005 Christian Schallhart
+ *
+ * For permission to use, modify, copy, or distribute this software,
+ * contact the author (christian@schallhart.net). 
+ */
+
+/**
+ * @file diagnostics/unittest/test_system_exception.cpp
+ *
+ * @brief [LEVEL: beta] implementation of @ref
+ * diagnostics::unittest::Test_System_Exception class
+ *
+ * $Id: test_exception.cpp,v 1.8 2005/06/23 09:54:24 esdentem Exp $
+ * 
+ * @author Christian Schallhart
+ */
+
+#include <diagnostics/unittest/test_system_exception.hpp>
+
+DIAGNOSTICS_NAMESPACE_BEGIN;
+UNITTEST_NAMESPACE_BEGIN;
+
+Test_System_Exception::~Test_System_Exception() DIAGNOSTICS_EXCEPTIONS_THROW_DECL
+{
+}
+
+char const * Test_System_Exception::name() const
+{
+    return "Test_System_Exception";
+}
+
+
+UNITTEST_NAMESPACE_END;
+DIAGNOSTICS_NAMESPACE_END;
+// vim:ts=4:sw=4
