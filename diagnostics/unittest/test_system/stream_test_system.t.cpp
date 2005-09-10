@@ -22,6 +22,8 @@
 
 #include <diagnostics/unittest/test_system/stream_test_system.hpp>
 
+#include <diagnostics/unittest/test_system_exception.hpp>
+
 #include <diagnostics/util/dummy_test_case.ts.hpp>
 #include <diagnostics/unittest/test_system/current_test_logger.hpp>
 #include <diagnostics/util/blind_test_run_result.ts.hpp>

@@ -32,7 +32,7 @@ void diff_text(::std::string const & texta,
     dg.texta(texta);
     dg.textb(textb);
     dg.diff_text(result, use_color);
-};
+}
 
 
 ::std::string diff_text(::std::string const & texta,
@@ -41,7 +41,7 @@ void diff_text(::std::string const & texta,
     ::std::string result;
     diff_text(texta, textb, result, use_color);
     return result; // one extra copy
-};
+}
 
 INTERNAL_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;

@@ -18,6 +18,7 @@
 #include <diagnostics/unittest.hpp>
 
 #include <diagnostics/unittest/test_system/filter_test_data.hpp>
+#include <diagnostics/unittest/test_system_exception.hpp>
 
 // test support
 #include <diagnostics/util/dummy_test_data.ts.hpp>

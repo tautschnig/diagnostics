@@ -18,6 +18,7 @@
 #include <diagnostics/util/to_string.hpp>
 
 #include <map>
+#include <utility>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 MEMORY_NAMESAPCE_BEGIN;
@@ -30,7 +31,9 @@ using ::diagnostics::internal::Logging_Implementation;
 
 class Allocation_Database_Implementation
 {
-	typedef ::diagnostics::memory::internal::Malloc_Allocator<void*> Allocator_t;
+	//typedef ::diagnostics::memory::internal::Malloc_Allocator<void*> Allocator_t;
+
+	typedef ::diagnostics::memory::internal::Malloc_Allocator< ::std::pair<void* const, ::diagnostics::memory::Allocation_Record> > Allocator_t;
 
     typedef ::std::map<void*,Allocation_Record, ::std::less<void*>, 
 					   Allocator_t> Allocations_t;

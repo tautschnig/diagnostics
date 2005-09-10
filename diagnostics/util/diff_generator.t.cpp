@@ -18,7 +18,7 @@
 
 #include <diagnostics/unittest.hpp>
 
-#include <diagnostics/extensions/memory.hpp>
+#include <diagnostics/memory.hpp>
 
 #include <diagnostics/unittest/std_test_case.hpp>
 

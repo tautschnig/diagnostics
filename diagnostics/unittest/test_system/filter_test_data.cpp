@@ -16,7 +16,7 @@
  */
 #include <diagnostics/unittest/test_system/filter_test_data.hpp>
 
-#include <diagnostics/unittest/test_exception.hpp>
+#include <diagnostics/unittest/test_system_exception.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;

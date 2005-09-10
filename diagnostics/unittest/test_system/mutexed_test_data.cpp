@@ -18,7 +18,7 @@
  */
 #include <diagnostics/unittest/test_system/mutexed_test_data.hpp>
 
-#include <diagnostics/unittest/test_exception.hpp>
+#include <diagnostics/unittest/test_system_exception.hpp>
 
 #include <diagnostics/frame/logging_mutex.hpp>
 

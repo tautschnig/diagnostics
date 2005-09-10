@@ -20,6 +20,8 @@
 
 #include <diagnostics/unittest/test_system/stream_test_data_adaptor.hpp>
 
+#include <diagnostics/unittest/test_system_exception.hpp>
+
 // test support
 #include <diagnostics/util/dummy_test_data_source.ts.hpp>
 #include <diagnostics/unittest/test_system/test_data_adaptor.ts.hpp>

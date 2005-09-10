@@ -19,7 +19,7 @@
 
 #include <diagnostics/unittest/test_system/test_list_result.hpp>
 
-#include <diagnostics/unittest/test_exception.hpp>
+#include <diagnostics/unittest/test_system_exception.hpp>
 #include <diagnostics/unittest/name_separators.hpp>
 
 #include <iomanip>

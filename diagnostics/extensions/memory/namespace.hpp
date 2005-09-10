@@ -11,21 +11,21 @@
 
 #ifndef MEMORY_NAMESAPCE 
 #  define MEMORY_NAMESAPCE memory
-#  define MEMORY_NAMESAPCE_BEGIN namespace MEMORY_NAMESAPCE {
-#  define MEMORY_NAMESAPCE_END }
+#  define MEMORY_NAMESAPCE_BEGIN namespace MEMORY_NAMESAPCE { void dummy_for_semicolon_do_not_use()
+#  define MEMORY_NAMESAPCE_END } void dummy_for_semicolon_do_not_use()
 #endif
 
 
 #ifndef INTERNAL_NAMESAPCE 
 #  define INTERNAL_NAMESAPCE internal
-#  define INTERNAL_NAMESAPCE_BEGIN namespace INTERNAL_NAMESAPCE {
-#  define INTERNAL_NAMESAPCE_END }
+#  define INTERNAL_NAMESAPCE_BEGIN namespace INTERNAL_NAMESAPCE { void dummy_for_semicolon_do_not_use()
+#  define INTERNAL_NAMESAPCE_END } void dummy_for_semicolon_do_not_use()
 #endif
 
 #ifndef UNNAMED_NAMESAPCE 
 #  define UNNAMED_NAMESAPCE 
-#  define UNNAMED_NAMESAPCE_BEGIN namespace UNNAMED_NAMESAPCE {
-#  define UNNAMED_NAMESAPCE_END }
+#  define UNNAMED_NAMESAPCE_BEGIN namespace UNNAMED_NAMESAPCE { void dummy_for_semicolon_do_not_use()
+#  define UNNAMED_NAMESAPCE_END } void dummy_for_semicolon_do_not_use()
 #endif
 
 

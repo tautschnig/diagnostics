@@ -19,7 +19,7 @@
 
 #include <diagnostics/unittest/test_system/test_logger.hpp>
 
-#include <diagnostics/unittest/test_exception.hpp>
+#include <diagnostics/unittest/test_system_exception.hpp>
 
 #include <diagnostics/unittest/test_system/test_run_result.hpp>
 

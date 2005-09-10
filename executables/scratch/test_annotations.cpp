@@ -10,9 +10,9 @@
 //#define DIAGNOSTICS_FAILED_ASSERT_ACTION(LEVEL,NAME,COND) ((void)0)
 //#define DIAGNOSTICS_FAILED_ASSERT_ACTION1(LEVEL,NAME,COND,WHAT) ((void)0)
 
-#include <diagnostics/macros/front_end.hpp>
+#include <diagnostics/annotations.hpp>
 #include <diagnostics/configuration.hpp>
-#include <diagnostics/exception.hpp>
+#include <diagnostics/frame/exception.hpp>
 
 #include <diagnostics/unittest.hpp>
 

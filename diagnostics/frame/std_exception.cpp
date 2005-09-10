@@ -7,7 +7,7 @@
  */
 
 /**
- * @file diagnostics/std_exception.cpp
+ * @file diagnostics/frame/std_exception.cpp
  *
  * $Id: std_exception.cpp,v 1.6 2005/06/23 09:54:18 esdentem Exp $
  *
@@ -17,7 +17,7 @@
  */
 
 
-#include <diagnostics/std_exception.hpp>
+#include <diagnostics/frame/std_exception.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 

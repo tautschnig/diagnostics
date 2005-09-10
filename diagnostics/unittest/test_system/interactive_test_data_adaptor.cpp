@@ -20,6 +20,7 @@
 #include <diagnostics/unittest/test_system/interactive_test_data_adaptor.hpp>
 
 #include <diagnostics/unittest/test_system/test_data_source.hpp>
+#include <diagnostics/unittest/test_system_exception.hpp>
 #include <diagnostics/unittest/test_exception.hpp>
 
 #include <iostream>

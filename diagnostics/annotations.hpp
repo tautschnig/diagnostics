@@ -7,19 +7,20 @@
  */
 
 /**
- * @file diagnostics/macros/front_end.hpp
+ * @file diagnostics/annotations.hpp
  *
  * $Id: front_end.hpp,v 1.20 2005/06/23 09:54:22 esdentem Exp $
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: beta] Conditional Macros for logging and debuging
- * specific for a library. This file is meant as a quick interface --
- * a library should come with its own front-end, such that it can be
- * used at a specific build level and with a specific configuration.
+ * @brief [LEVEL: beta] Conditional Macros for annotating code.  This
+ * file is meant as a quick interface -- a library should come with
+ * its own annotations file (a template exists as
+ * lib_annotations.hpp), such that it can be used at a specific build
+ * level and with a specific configuration.
  */
-#ifndef DIAGNOSTICS__MACROS__FONT_END__INCLUDE_GUARD
-#define DIAGNOSTICS__MACROS__FONT_END__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__ANNOTATIONS__INCLUDE_GUARD
+#define DIAGNOSTICS__ANNOTATIONS__INCLUDE_GUARD
 
 #include <diagnostics/macros/check_annotation.hpp>
 #include <diagnostics/macros/assert_annotation.hpp>
@@ -43,7 +44,7 @@
 
 #ifndef DIAGNOSTICS_BASE_EXCEPTION_TYPE
 #  define DIAGNOSTICS_BASE_EXCEPTION_TYPE ::diagnostics::Exception
-#  include <diagnostics/exception.hpp>
+#  include <diagnostics/frame/exception.hpp>
 #  define DIAGNOSTICS_BASE_EXCEPTION_STR_WHAT(EX) (::std::string("EXCEPTION=\"") + (EX).name() + "\" WHAT=\"" + (EX).what() + "\"")
 #endif
 

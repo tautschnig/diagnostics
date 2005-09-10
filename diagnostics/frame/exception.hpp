@@ -7,7 +7,7 @@
  */
 
 /**
- * @file diagnostics/exception.hpp
+ * @file diagnostics/frame/exception.hpp
  *
  * $Id: exception.hpp,v 1.15 2005/06/23 09:54:18 esdentem Exp $
  *
@@ -16,8 +16,8 @@
  * @brief [LEVEL: beta] @ref diagnostics::Exception Interface
  */
 
-#ifndef DIAGNOSTICS__EXCEPTION_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__EXCEPTION_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__FRAME__EXCEPTION_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__FRAME__EXCEPTION_HPP__INCLUDE_GUARD
 
 #include <diagnostics/frame/namespace.hpp>
 
@@ -38,7 +38,7 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 /**
- * @class Exception diagnostics/exception.hpp
+ * @class Exception diagnostics/frame/exception.hpp
  *
  * @brief Abstract base class for all exceptions of diagnostics. You
  * _can_ use it as base class for you execeptions, too. 

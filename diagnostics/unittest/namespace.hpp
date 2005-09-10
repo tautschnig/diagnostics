@@ -22,8 +22,8 @@
 #include <diagnostics/frame/namespace.hpp>
 
 #define UNITTEST_NAMESPACE unittest
-#define UNITTEST_NAMESPACE_BEGIN namespace UNITTEST_NAMESPACE {
-#define UNITTEST_NAMESPACE_END }
+#define UNITTEST_NAMESPACE_BEGIN namespace UNITTEST_NAMESPACE { void dummy_for_semicolon_do_not_use()
+#define UNITTEST_NAMESPACE_END } void dummy_for_semicolon_do_not_use()
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;

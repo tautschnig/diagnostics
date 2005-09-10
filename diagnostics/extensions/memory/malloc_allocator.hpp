@@ -68,9 +68,9 @@ public :
 public : 
     inline Malloc_Allocator() {}
     inline ~Malloc_Allocator() {}
-    inline explicit Malloc_Allocator(Malloc_Allocator const&) {}
+    inline Malloc_Allocator(Malloc_Allocator const&) {}
     template<typename U>
-    inline explicit Malloc_Allocator(Malloc_Allocator<U> const&) {}
+    inline Malloc_Allocator(Malloc_Allocator<U> const&) {}
 
     inline pointer address(reference r) { return &r; }
     inline const_pointer address(const_reference r) { return &r; }

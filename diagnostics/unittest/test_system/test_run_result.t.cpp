@@ -22,6 +22,7 @@
 // used components
 #include <diagnostics/unittest/test_system/test_run_result.hpp>
 #include <diagnostics/util/to_string.hpp>
+#include <diagnostics/unittest/test_system_exception.hpp>
 
 // test support
 #include <diagnostics/util/record_vectors.ts.hpp>
