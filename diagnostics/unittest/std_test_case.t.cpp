@@ -21,6 +21,7 @@
 #include <diagnostics/unittest/std_test_case.hpp>
 
 // used components
+#include <diagnostics/unittest/test_system_exception.hpp>
 #include <diagnostics/unittest/name_separators.hpp>
 #include <diagnostics/util/to_string.hpp>
 

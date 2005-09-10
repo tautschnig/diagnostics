@@ -24,7 +24,7 @@
 #include <diagnostics/macros/relation_modifier.hpp>
 
 // contains the component again -- but also macros required for testing.
-#include <diagnostics/macros/front_end.hpp>
+#include <diagnostics/annotations.hpp>
 
 // backdoor
 #include <diagnostics/unittest/test_system/current_test_logger.hpp>

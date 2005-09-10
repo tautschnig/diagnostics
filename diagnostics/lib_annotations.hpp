@@ -13,15 +13,15 @@
  *
  * @author Christian Schallhart
  *
- * @brief [LEVEL: beta] Conditional Macros for logging and debuging
- * specific for a library. This file is meant as a template for a
- * library specific interface. Copy the this file and replace XXX with
- * the library name.
+ * @brief [LEVEL: beta] Conditional Macros for annotating a
+ * library. This file is meant as a template for a library specific
+ * interface. Copy the this file and replace XXX with the library
+ * name.
  *
  * @test diagnostics/macros/lib_front_end.t.cpp
  */
-#ifndef DIAGNOSTICS__MACROS__LIB_FONT_END__INCLUDE_GUARD
-#define DIAGNOSTICS__MACROS__LIB_FONT_END__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__LIB_ANNOTATIONS__INCLUDE_GUARD
+#define DIAGNOSTICS__LIB_ANNOTATIONS__INCLUDE_GUARD
 
 #include <diagnostics/macros/check_annotation.hpp>
 #include <diagnostics/macros/assert_annotation.hpp>
@@ -45,7 +45,7 @@
 
 #ifndef XXX_BASE_EXCEPTION_TYPE
 #  define XXX_BASE_EXCEPTION_TYPE ::diagnostics::Exception
-#  include <diagnostics/exception.hpp>
+#  include <diagnostics/frame/exception.hpp>
 #  define XXX_BASE_EXCEPTION_STR_WHAT(EX) (::std::string("EXCEPTION=\"") + (EX).name() + "\" WHAT=\"" + (EX).what() + "\"")
 #endif
 

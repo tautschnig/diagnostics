@@ -19,6 +19,8 @@
 
 #include <diagnostics/unittest/test_system/test_list_result.hpp>
 
+#include <diagnostics/unittest/test_system_exception.hpp>
+
 // used components
 #include <diagnostics/util/to_string.hpp>
 

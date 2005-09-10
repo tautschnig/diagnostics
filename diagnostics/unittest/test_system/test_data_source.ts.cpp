@@ -21,6 +21,8 @@
 
 #include <diagnostics/unittest/test_system/test_data_source.hpp>
 
+#include <diagnostics/unittest/test_system_exception.hpp>
+
 #include <diagnostics/unittest.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;

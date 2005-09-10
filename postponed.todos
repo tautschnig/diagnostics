@@ -1,13 +1,15 @@
 
 X1 expand test case name with the namespace
 
-X2 split Test_Exception and Test_System_Exception
+X2 DONE -- split Test_Exception and Test_System_Exception
 
-T1 move exceptions into frame
+T1 DONE -- move exceptions into frame
 
-T2 introduce a use-case header for memory
+T2 DONE -- introduce a use-case header for memory
 
 T3 optimize the copying of basefilename and filename in Record??
 
-T4 move front_end.hpp and lib_front_end.hpp into diagnostics
+T4 DONE -- move front_end.hpp and lib_front_end.hpp into diagnostics
    rename into logging.hpp and lib_logging.hpp
+
+T5 introduce a use-case header for memory -- with a noop interface

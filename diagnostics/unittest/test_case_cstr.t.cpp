@@ -18,8 +18,9 @@
 
 #include <diagnostics/unittest.hpp>
 
-#include <diagnostics/util/dump_test_suite.ts.hpp>
+#include <diagnostics/unittest/test_system_exception.hpp>
 
+#include <diagnostics/util/dump_test_suite.ts.hpp>
 
 #define TEST_COMPONENT_NAME Test_Case_Cstr
 #define TEST_COMPONENT_NAMESPACE diagnostics::unittest

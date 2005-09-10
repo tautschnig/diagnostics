@@ -6,7 +6,7 @@
  * contact the author (christian@schallhart.net). 
  */
 
-#include <diagnostics/macros/front_end.hpp>
+#include <diagnostics/annotations.hpp>
 #include <diagnostics/configuration.hpp>
 #include <diagnostics/logger/file_logger.hpp>
 

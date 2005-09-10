@@ -24,6 +24,7 @@
 #include <diagnostics/frame/logging_config.hpp>
 
 // used components
+#include <diagnostics/unittest/test_system_exception.hpp>
 #include <diagnostics/frame/logging_config_exception.hpp>
 #include <diagnostics/frame/record.hpp>
 // furthermore used components -- it is circular -- however, the system is testing itself

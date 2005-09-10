@@ -22,7 +22,7 @@
 #define DIAGNOSTICS__FRAME__LOGGING_CONFIG_EXCEPTION_HPP__INCLUDE_GUARD
 
 // used as base class
-#include <diagnostics/std_exception.hpp>
+#include <diagnostics/frame/std_exception.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 

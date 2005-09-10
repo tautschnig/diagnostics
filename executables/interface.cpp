@@ -23,8 +23,8 @@
 
 #include <diagnostics/unittest.hpp>
 #include <diagnostics/configuration.hpp>
-#include <diagnostics/macros/front_end.hpp>
-#include <diagnostics/macros/lib_front_end.hpp>
+#include <diagnostics/annotations.hpp>
+#include <diagnostics/lib_annotations.hpp>
 
 int main()
 {

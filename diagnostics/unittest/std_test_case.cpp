@@ -18,7 +18,7 @@
 
 #include <diagnostics/unittest/std_test_case.hpp>
 
-#include <diagnostics/unittest/test_exception.hpp>
+#include <diagnostics/unittest/test_system_exception.hpp>
 #include <diagnostics/unittest/name_separators.hpp>
 
 

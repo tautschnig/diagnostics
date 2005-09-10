@@ -36,7 +36,7 @@
 
 #ifndef TEST_BASE_EXCEPTION_TYPE
 #  define TEST_BASE_EXCEPTION_TYPE ::diagnostics::Exception
-#  include <diagnostics/exception.hpp>
+#  include <diagnostics/frame/exception.hpp>
 #  define TEST_BASE_EXCEPTION_STR_WHAT(EX) (::std::string("EXCEPTION=\"") + (EX).name() + "\" WHAT=\"" + (EX).what() + "\"")
 #endif
 

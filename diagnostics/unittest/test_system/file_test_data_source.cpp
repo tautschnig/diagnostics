@@ -20,7 +20,7 @@
 
 #include <diagnostics/util/marshaling.hpp>
 
-#include <diagnostics/unittest/test_exception.hpp>
+#include <diagnostics/unittest/test_system_exception.hpp>
 
 #include <fstream>
 

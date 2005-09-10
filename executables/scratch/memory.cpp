@@ -7,7 +7,7 @@
  */
 
 #include <diagnostics/configuration.hpp>
-#include <diagnostics/extensions/memory.hpp>
+#include <diagnostics/memory.hpp>
 #include <diagnostics/unittest/stream_test_system_main.hpp>
 
 #include <diagnostics/macros/test_front_end.hpp>

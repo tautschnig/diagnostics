@@ -7,9 +7,9 @@
  */
 
 /**
- * @file diagnostics/macros/lib_front_end.t.cpp
+ * @file diagnostics/lib_annotations.t.cpp
  *
- * @brief [LEVEL: beta] testing lib_front_end.hpp
+ * @brief [LEVEL: pre-alpha] testing lib_annotations.hpp
  *
  * $Id: lib_front_end.t.cpp,v 1.6 2005/06/23 09:54:22 esdentem Exp $
  *
@@ -21,7 +21,7 @@
 #include <diagnostics/unittest.hpp>
 
 // component
-#include <diagnostics/macros/lib_front_end.hpp>
+#include <diagnostics/lib_annotations.hpp>
 
 // backdoor
 #include <diagnostics/unittest/test_system/current_test_logger.hpp>
@@ -34,7 +34,7 @@
 #include <diagnostics/util/dummy_logger.ts.hpp>
 #include <diagnostics/util/assert_record.ts.hpp>
 
-#define TEST_COMPONENT_NAME lib_front_end
+#define TEST_COMPONENT_NAME lib_annotations
 #define TEST_COMPONENT_NAMESPACE diagnostics
 
 

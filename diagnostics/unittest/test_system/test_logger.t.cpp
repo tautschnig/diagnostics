@@ -19,6 +19,8 @@
 
 #include <diagnostics/unittest/test_system/test_logger.hpp>
 
+#include <diagnostics/unittest/test_system_exception.hpp>
+
 // test support
 #include <diagnostics/util/record_vectors.ts.hpp>
 

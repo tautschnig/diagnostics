@@ -7,7 +7,7 @@
  */
 
 /**
- * @file diagnostics/exception.cpp
+ * @file diagnostics/frame/exception.cpp
  *
  * $Id: exception.cpp,v 1.5 2005/06/23 09:54:18 esdentem Exp $
  *
@@ -16,7 +16,7 @@
  * @brief [LEVEL: beta] Implementation of @ref diagnostics::Exception
  */
 
-#include <diagnostics/exception.hpp>
+#include <diagnostics/frame/exception.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 

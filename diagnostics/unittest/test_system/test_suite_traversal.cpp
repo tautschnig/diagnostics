@@ -21,7 +21,7 @@
 
 #include <diagnostics/unittest/test_suite.hpp>
 #include <diagnostics/unittest/test_case.hpp>
-#include <diagnostics/unittest/test_exception.hpp>
+#include <diagnostics/unittest/test_system_exception.hpp>
 #include <diagnostics/unittest/name_separators.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;

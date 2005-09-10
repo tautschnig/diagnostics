@@ -7,7 +7,7 @@
  */
 
 /**
- * @file diagnostics/std_exception.hpp
+ * @file diagnostics/frame/std_exception.hpp
  *
  * $Id: std_exception.hpp,v 1.11 2005/06/23 09:54:18 esdentem Exp $
  *
@@ -16,16 +16,16 @@
  * @brief [LEVEL: beta] @ref diagnostics::Std_Exception middle-class
  */
 
-#ifndef DIAGNOSTICS__STD_EXCEPTION_HPP__INCLUDE_GUARD
-#define DIAGNOSTICS__STD_EXCEPTION_HPP__INCLUDE_GUARD
+#ifndef DIAGNOSTICS__FRAME__STD_EXCEPTION_HPP__INCLUDE_GUARD
+#define DIAGNOSTICS__FRAME__STD_EXCEPTION_HPP__INCLUDE_GUARD
 
 // used as base class
-#include <diagnostics/exception.hpp>
+#include <diagnostics/frame/exception.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 /**
- * @class Std_Exception diagnostics/std_exception.hpp
+ * @class Std_Exception diagnostics/frame/std_exception.hpp
  *
  * @brief Middle class for exceptions -- just implementing the what
  * field and method

@@ -21,6 +21,7 @@
 #include <diagnostics/unittest/test_system/test_suite_traversal.hpp>
 
 // used components
+#include <diagnostics/unittest/test_system_exception.hpp>
 #include <diagnostics/unittest/name_separators.hpp>
 
 // test support
