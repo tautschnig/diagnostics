@@ -56,7 +56,7 @@ cp ../../../build/rel-0.0.1/bin/lib/libdiagnostics.* $TARGET_BUILD/lib
 
 
 mkdir -p $TARGET_BUILD/include
-for i in `cat .deps/interface-list` ; do cp --parents $i $TARGET_BUILD/include/$i ; done
+for i in `cat .deps/interface-list` ; do cp --parents $i $TARGET_BUILD/include ; done
 
 cp -r ../../../build/rel-0.0.1/doc $TARGET_BUILD/
 
