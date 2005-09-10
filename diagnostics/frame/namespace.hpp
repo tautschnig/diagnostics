@@ -22,18 +22,18 @@
 #define DIAGNOSTICS__FRAME__NAMESPACE_HPP__INCLUDE_GUARD
 
 #define DIAGNOSTICS_NAMESPACE diagnostics
-#define DIAGNOSTICS_NAMESPACE_BEGIN namespace DIAGNOSTICS_NAMESPACE {
-#define DIAGNOSTICS_NAMESPACE_END }
+#define DIAGNOSTICS_NAMESPACE_BEGIN namespace DIAGNOSTICS_NAMESPACE { void dummy_for_semicolon_do_not_use()
+#define DIAGNOSTICS_NAMESPACE_END } void dummy_for_semicolon_do_not_use()
 
 #ifndef INTERNAL_NAMESPACE
 #  define INTERNAL_NAMESPACE internal
-#  define INTERNAL_NAMESPACE_BEGIN namespace INTERNAL_NAMESPACE {
-#  define INTERNAL_NAMESPACE_END }
+#  define INTERNAL_NAMESPACE_BEGIN namespace INTERNAL_NAMESPACE { void dummy_for_semicolon_do_not_use()
+#  define INTERNAL_NAMESPACE_END } void dummy_for_semicolon_do_not_use()
 #endif
 
 #ifndef UNNAMED_NAMESPACE_BEGIN
-#  define UNNAMED_NAMESPACE_BEGIN namespace {
-#  define UNNAMED_NAMESPACE_END }
+#  define UNNAMED_NAMESPACE_BEGIN namespace { void dummy_for_semicolon_do_not_use()
+#  define UNNAMED_NAMESPACE_END } void dummy_for_semicolon_do_not_use()
 #endif
 
 /**

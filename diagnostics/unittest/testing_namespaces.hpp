@@ -24,8 +24,8 @@
  * namespace which contains the tested code
  */
 #  define TEST_NAMESPACE testing
-#  define TEST_NAMESPACE_BEGIN namespace TEST_NAMESPACE {
-#  define TEST_NAMESPACE_END }
+#  define TEST_NAMESPACE_BEGIN namespace TEST_NAMESPACE { void dummy_for_semicolon_do_not_use()
+#  define TEST_NAMESPACE_END } void dummy_for_semicolon_do_not_use()
 #endif
 
 #define TEST_INTERNAL_CONCAT_1(A,B) A ## B
@@ -38,8 +38,8 @@
  */
 #define TEST_COMPONENT_TEST_NAMESPACE TEST_INTERNAL_CONCAT(COMPONENT_,TEST_COMPONENT_NAME)
 
-#define TEST_COMPONENT_TEST_NAMESPACE_BEGIN namespace TEST_COMPONENT_TEST_NAMESPACE {
-#define TEST_COMPONENT_TEST_NAMESPACE_END } 
+#define TEST_COMPONENT_TEST_NAMESPACE_BEGIN namespace TEST_COMPONENT_TEST_NAMESPACE { void dummy_for_semicolon_do_not_use()
+#define TEST_COMPONENT_TEST_NAMESPACE_END } void dummy_for_semicolon_do_not_use()
 
 #endif
 // vim:ts=4:sw=4

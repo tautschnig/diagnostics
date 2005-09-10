@@ -81,7 +81,7 @@ int main(int argc,char ** argv) \
     result= ::diagnostics::unittest::Stream_Test_System_Main::main(argc,argv,DEBUG__LEVEL__, \
                                                                    & ::diagnostics::unittest::build_test_suite); \
     return result; \
-} \
+} void dummy_procedure_for_semicolon_do_not_call()
 
 #endif
 // vim:ts=4:sw=4
