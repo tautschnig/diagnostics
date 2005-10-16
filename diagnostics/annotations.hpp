@@ -253,25 +253,25 @@
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
                                  ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("PROCEDURE=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                                 ::std::string("PROCEDURE=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 #  define DIAGNOSTICS_DEBUG_PROCEDURE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #  define DIAGNOSTICS_DEBUG_PROCEDURE_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
                                  ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("PROCEDURE=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                                 ::std::string("PROCEDURE=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 
 #  define DIAGNOSTICS_DEBUG_METHOD_ENTER(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("MEHTOD=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                                 ::std::string("MEHTOD=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 #  define DIAGNOSTICS_DEBUG_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #  define DIAGNOSTICS_DEBUG_METHOD_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("METHOD=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                                 ::std::string("METHOD=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 
 #  define DIAGNOSTICS_DEBUG_ASSERT(NAME,COND) \
     DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_DEBUG,\
@@ -388,25 +388,25 @@
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
                                  ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("PROCEDURE=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                                 ::std::string("PROCEDURE=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 #define DIAGNOSTICS_PROD_PROCEDURE_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #define DIAGNOSTICS_PROD_PROCEDURE_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
                                  ::diagnostics::TYPE_PROCEDURE_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("PROCEDURE=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                                 ::std::string("PROCEDURE=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 
 #define DIAGNOSTICS_PROD_METHOD_ENTER(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("MEHTOD=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                                 ::std::string("MEHTOD=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 #define DIAGNOSTICS_PROD_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #define DIAGNOSTICS_PROD_METHOD_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,DIAGNOSTICS_NR_WHAT_DEFAULT, \
-                                 ::std::string("METHOD=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                                 ::std::string("METHOD=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 
 #define DIAGNOSTICS_PROD_ASSERT(NAME,COND) \
     DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_PROD,\
