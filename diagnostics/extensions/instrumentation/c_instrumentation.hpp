@@ -39,19 +39,35 @@ INTERNAL_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 
-#define DIAGNOSTICS_INSTRUMENT_C_CALL(LIB_NAME,RETURN_TYPE,PROC,ARGS,THROW,CALL,MESG) \
-extern "C" RETURN_TYPE PROC ARGS THROW \
+#define DIAGNOSTICS_INSTRUMENT_C_CALL1(LIB_NAME,RETURN_TYPE,PROC,ARGS,THROW,CALL,MESG) \
+RETURN_TYPE PROC ARGS THROW \
 { \
 	DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_SYSTEM, \
                                  ::diagnostics::TYPE_PROCEDURE_ENTER, \
                                  ::diagnostics::TYPE_PROCEDURE_EXIT,0, \
-								 ((MESG) == "" ? DIAGNOSTICS_FUNC_NAME : (MESG))); \
+								 (MESG)); \
    typedef RETURN_TYPE (*Proc_t) ARGS ; \
    static Proc_t real_proc=NULL; \
    if(real_proc==NULL) \
    real_proc = (Proc_t)::diagnostics::internal::load_symbol((LIB_NAME),#PROC); \
    return (*real_proc) CALL; \
 }
+
+// keep redundant
+#define DIAGNOSTICS_INSTRUMENT_C_CALL(LIB_NAME,RETURN_TYPE,PROC,ARGS,THROW,CALL) \
+RETURN_TYPE PROC ARGS THROW \
+{ \
+	DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_SYSTEM, \
+                                 ::diagnostics::TYPE_PROCEDURE_ENTER, \
+                                 ::diagnostics::TYPE_PROCEDURE_EXIT,0, \
+								 DIAGNOSTICS_FUNC_NAME); \
+   typedef RETURN_TYPE (*Proc_t) ARGS ; \
+   static Proc_t real_proc=NULL; \
+   if(real_proc==NULL) \
+   real_proc = (Proc_t)::diagnostics::internal::load_symbol((LIB_NAME),#PROC); \
+   return (*real_proc) CALL; \
+}
+
 
 
 #endif
