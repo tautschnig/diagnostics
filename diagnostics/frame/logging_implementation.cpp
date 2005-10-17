@@ -56,12 +56,12 @@ Logging_Implementation::Logging_Implementation()
     try {
 		set_initial_loggers(m_loggers);
     }
-	catch(::std::exception & e){
+    catch(::std::exception & e){
 		DIAGNOSTICS_PANIC_LOG_INTERNAL
 			(::std::string("Unexpected ::std::exception while calling set_initial_loggers -- aborting: ")+
 			 e.what());
 		::std::abort();
-	}
+    }
     catch(...){
 		DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while calling set_initial_loggers -- aborting");
 		::std::abort();
@@ -75,12 +75,12 @@ Logging_Implementation::Logging_Implementation()
     try {
 		log(LEVEL_SYSTEM,TYPE_LOG_OPEN,0,"Starting Logging Framework: "+what.str(),"","",1);
     }
-	catch(::std::exception & e){
+    catch(::std::exception & e){
 		DIAGNOSTICS_PANIC_LOG_INTERNAL
 			(::std::string("Unexpected ::std::exception while sending log_open -- aborting: ")+
 			 e.what());
 		::std::abort();
-	}
+    }
     catch(...){
 		DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while sending log_open -- aborting");
 		::std::abort();
@@ -93,15 +93,15 @@ Logging_Implementation::~Logging_Implementation()
     try {
 		log(LEVEL_SYSTEM,TYPE_LOG_CLOSE,0,"Stopping Logging Framework","","",1);
     }
-	catch(::std::exception & e){
+    catch(::std::exception & e){
 		DIAGNOSTICS_PANIC_LOG_INTERNAL
 			(::std::string("Unexpected ::std::exception while sending log_close: ")+
 			 e.what());
-	}
+    }
     catch(...){
 		DIAGNOSTICS_PANIC_LOG_INTERNAL("Unexpected Exception while sending log_close");
     }
-
+	
     // closing loggers
     Loggers_t::const_iterator current(m_loggers.begin());
     Loggers_t::const_iterator const end(m_loggers.end());

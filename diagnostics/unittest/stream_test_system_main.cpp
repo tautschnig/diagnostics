@@ -43,22 +43,21 @@ int Stream_Test_System_Main::main(int const argc,char const * const * const argv
 								  Test_Suite* (*build_test_suite_ptr)()) 
 {
     int result(0);
-    try 
-	{
-	    Logging_Config::init();
-
+    try {
+		Logging_Config::init();
+		
 		char const * result_log_file_name("test/result.log");
 		char const * test_data_file_name("test/test.dat");
-
-
-	    Stream_Test_System test_system(static_cast<Level_t>(debug_level), 
+		
+		
+		Stream_Test_System test_system(static_cast<Level_t>(debug_level), 
 									   argc,argv,
 									   test_data_file_name,
 									   result_log_file_name,
 									   ::std::cin,
 									   ::std::cout); 
-	    test_system.add((*build_test_suite_ptr)()); 
-	    test_system.run(); 
+		test_system.add((*build_test_suite_ptr)()); 
+		test_system.run(); 
 
 	} 
     catch(::diagnostics::Exception & e) { 
