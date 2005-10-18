@@ -1,5 +1,5 @@
 
-#include <diagnostics/extensions/instrumentation/c_instrumentation.hpp>
+#include <diagnostics/extensions/instrumentation/load_symbol.hpp>
 
 #include <diagnostics/macros/block_annotation.hpp>
 #include <diagnostics/util/to_string.hpp>
