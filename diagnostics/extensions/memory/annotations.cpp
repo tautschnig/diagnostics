@@ -7,7 +7,7 @@
  */
 
 
-#include <diagnostics/extensions/memory/annotation.hpp>
+#include <diagnostics/extensions/memory/annotations.hpp>
 
 #if DIAGNOSTICS_SWITCH_MEMORY_ANALYSIS_ENABLED == 1
 
