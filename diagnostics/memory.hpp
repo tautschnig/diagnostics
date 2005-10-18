@@ -25,7 +25,7 @@
 #define DIAGNOSTICS__MEMORY__INCLUDE_GUARD
 
 #include <diagnostics/extensions/memory/operators.hpp>
-#include <diagnostics/extensions/memory/annotation.hpp>
+#include <diagnostics/extensions/memory/annotations.hpp>
 
 #endif
 

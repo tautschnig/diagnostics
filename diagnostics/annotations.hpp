@@ -29,6 +29,7 @@
 #include <diagnostics/macros/exceptionless_block_annotation.hpp>
 #include <diagnostics/macros/relation_modifier.hpp>
 
+// ATTENTION: defined a second time in diagnostics/instrumentation.hpp
 #ifndef DIAGNOSTICS_DEBUG__LEVEL__
 #  define DIAGNOSTICS_DEBUG__LEVEL__ 2
 #endif
