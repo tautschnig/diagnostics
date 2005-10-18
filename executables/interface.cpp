@@ -24,6 +24,7 @@
 #include <diagnostics/unittest.hpp>
 #include <diagnostics/configuration.hpp>
 #include <diagnostics/annotations.hpp>
+#include <diagnostics/instrumentation.hpp>
 #include <diagnostics/lib_annotations.hpp>
 
 int main()
