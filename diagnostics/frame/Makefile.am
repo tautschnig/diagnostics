@@ -1,13 +1,17 @@
 include $(top_srcdir)/diagnostics.am
 
-TESTS = level logging_config logging_facility record type
-check_PROGRAMS = level logging_config logging_facility record type
-level_SOURCES = level.t.cpp
-logging_config_SOURCES = logging_config.t.cpp
-logging_facility_SOURCES = logging_facility.t.cpp
-record_SOURCES = record.t.cpp
-type_SOURCES = type.t.cpp
-TESTS_ENVIRONMENT = LD_LIBRARY_PATH=@DIAGNOSTICSDIR@/bin/lib
+TESTS = level.t logging_config.t logging_facility.t record.t type.t
+check_PROGRAMS = level.t logging_config.t logging_facility.t record.t type.t
+level_t_SOURCES = level.t.cpp
+level_t_LDADD = $(top_srcdir)/diagnostics/libdiagnostics_ts.la
+logging_config_t_SOURCES = logging_config.t.cpp
+logging_config_t_LDADD = $(top_srcdir)/diagnostics/libdiagnostics_ts.la
+logging_facility_t_SOURCES = logging_facility.t.cpp
+logging_facility_t_LDADD = $(top_srcdir)/diagnostics/libdiagnostics_ts.la
+record_t_SOURCES = record.t.cpp
+record_t_LDADD = $(top_srcdir)/diagnostics/libdiagnostics_ts.la
+type_t_SOURCES = type.t.cpp
+type_t_LDADD = $(top_srcdir)/diagnostics/libdiagnostics_ts.la
 
 noinst_LTLIBRARIES = libframe.la
 libframe_la_SOURCES = \

@@ -41,12 +41,7 @@ test_run_result_t_LDADD = $(top_srcdir)/diagnostics/libdiagnostics_ts.la
 test_suite_traversal_t_SOURCES = test_suite_traversal.t.cpp
 test_suite_traversal_t_LDADD = $(top_srcdir)/diagnostics/libdiagnostics_ts.la
 
-noinst_LTLIBRARIES = libtest_system_ts.la
-libtest_system_ts_la_SOURCES = \
-test_data_adaptor.ts.cpp \
-test_data_source.ts.cpp
-
-noinst_LTLIBRARIES += libtest_system.la
+noinst_LTLIBRARIES = libtest_system.la
 libtest_system_la_SOURCES = \
 current_test_logger.cpp \
 current_test_logger.hpp \
@@ -80,6 +75,11 @@ test_suite_traversal.cpp \
 test_suite_traversal.hpp \
 test_system.cpp \
 test_system.hpp
+
+noinst_LTLIBRARIES += libtest_system_ts.la
+libtest_system_ts_la_SOURCES = \
+test_data_adaptor.ts.cpp \
+test_data_source.ts.cpp
 
 pkginclude_unittest_test_systemdir = $(pkgincludedir)/unittest/test_system
 pkginclude_unittest_test_system_HEADERS = \
