@@ -95,6 +95,20 @@ AC_PROG_LIBTOOL
 ##AC_SUBST(DIAGNOSTICSLEVEL)
 #AM_CONDITIONAL(DIAGNOSTICS, [test -n "$DIAGNOSTICSDIR"])           
 
+AC_CHECK_PROG([PKGCONFIG],[pkg-config],[1],[0])
+
+if [ "x$PKGCONFIG" = "x0" ] ; then
+  AC_MSG_ERROR([pkg-config not found in PATH. Please install it first.])
+fi
+
+PKG_PROG_PKG_CONFIG
+
+PKG_CHECK_MODULES(ACE,ACE,
+                  [LDFLAGS="$LDFLAGS -lACE -ldl -lpthread -lrt"],
+                  [CXXFLAGS="-DDIAGNOSTICS_HAVE_ACE=0 \
+                   -DDIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED=0 \
+                   -DDIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED=0"])
+
 # Checks for header files.
 AC_CHECK_HEADERS([string \
                   algorithm \

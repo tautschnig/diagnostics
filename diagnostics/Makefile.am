@@ -19,8 +19,7 @@ unittest/libunittest.la \
 unittest/test_system/libtest_system.la \
 util/libutil.la
 														
-libdiagnostics_la_LDFLAGS = -no-undefined -version-info 0:0:0 \
-	-lACE -ldl -lpthread -lrt
+libdiagnostics_la_LDFLAGS = -no-undefined -version-info 0:0:0 
 
 noinst_LTLIBRARIES = libdiagnostics_ts.la
 libdiagnostics_ts_la_SOURCES = 
