@@ -97,7 +97,7 @@ AC_PROG_LIBTOOL
 
 AC_CHECK_PROG([PKGCONFIG],[pkg-config],[1],[0])
 
-if [ "x$PKGCONFIG" = "x0" ] ; then
+if test "x$PKGCONFIG" = "x0" ; then
   AC_MSG_ERROR([pkg-config not found in PATH. Please install it first.])
 fi
 
