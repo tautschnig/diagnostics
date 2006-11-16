@@ -1,0 +1,20 @@
+#!/bin/sh
+
+set -x -e
+
+test -x build_all
+
+[ -x ./configure ] || autoreconf -i
+if [ `uname -o` = "Darwin" ] && which fink > /dev/null ; then
+  CXXFLAGS="-I/sw/include"
+  CPPFLAGS="-I/sw/include"
+fi
+./configure  CXXFLAGS="$CXXFLAGS -Wall -pedantic -O3" \
+  --prefix=$PWD/tmp 
+make
+
+cat << EOF
+diagnostics has been built successfully.
+EOF
+
+

@@ -1,10 +1,31 @@
 AM_CPPFLAGS = -I$(top_srcdir) -DDEBUG__LEVEL__=2
-
-MAINTAINERCLEANFILES = Makefile.in
+# AM_CPPFLAGS = -I$(top_srcdir) -DPACKAGE_DEBUG__LEVEL__=$(DIAGNOSTICSLEVEL)
 
 $(top_srcdir)/diagnostics/libdiagnostics.la:
 	cd $(top_srcdir)/diagnostics ; $(MAKE) $(AM_MAKEFLAGS)
 
 $(top_srcdir)/diagnostics/libdiagnostics_ts.la:
 	cd $(top_srcdir)/diagnostics ; $(MAKE) $(AM_MAKEFLAGS)
+
+MAINTAINERCLEANFILES = Makefile.in
+MOSTLYCLEANFILES = diag_stamp_*
+
+level_suffix = $(strip $(DIAGNOSTICSLEVEL:-1=_1))
+BUILT_SOURCES = diag_stamp_$(level_suffix)
+
+# AM_CPPFLAGS += -I@DIAGNOSTICSDIR@/include
+                
+# AM_LDFLAGS = -ldiagnostics -L@DIAGNOSTICSDIR@/lib
+
+diag_stamp_$(level_suffix):
+	-rm -f *.$(OBJEXT) *.lo *.la
+	-rm -f diag_stamp_*
+	touch diag_stamp_$(level_suffix)
+
+check-local::
+	mkdir -p $(top_srcdir)/test
+	for t in $(check_PROGRAMS) ; do \
+	  ( check_path=`pwd` ; cd $(top_srcdir) ; \
+		  LD_LIBRARY_PATH=@DIAGNOSTICSDIR@/lib $$check_path/$$t run "/*" $(DIAGNOSTICSLEVEL) ) ; \
+  done
 
