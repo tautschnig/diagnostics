@@ -1,15 +1,24 @@
-include $(top_srcdir)/diagnostics.am
+# This Makefile.am is maintained by config/update_makefiles, modifications may
+# get lost. You need only change and maintain the "SUBDIRS =" line and possibly
+# some LDADD for test cases, as directed by comments in case a test case is
+# detected.
+include $(top_srcdir)/model.am
 
-SUBDIRS = \
-extensions \
-logger \
-unittest \
-macros \
-frame \
-util
+# Add all desired subdirectories here, like
+# SUBDIRS = dir1 dir2 dirX
+SUBDIRS = extensions frame logger macros unittest util
+
+check_PROGRAMS = lib_annotations 
+lib_annotations_SOURCES = lib_annotations.t.cpp
+# add additional objects required to build lib_annotations here, like 
+# lib_annotations_LDADD = ../base/libbase.la libbla.la
+lib_annotations_LDADD = libdiagnostics.la unittest/test_system/libtest_system_ts.la util/libutil_ts.la
+
+include_diagnosticsdir = $(includedir)/diagnostics
+include_diagnostics_HEADERS = annotations.hpp configuration.hpp instrumentation.hpp lib_annotations.hpp memory.hpp unittest.hpp 
 
 lib_LTLIBRARIES = libdiagnostics.la
-libdiagnostics_la_SOURCES = 
+libdiagnostics_la_SOURCES =
 libdiagnostics_la_LIBADD = \
 extensions/instrumentation/libinstrumentation.la \
 extensions/memory/libmemory.la \
@@ -19,20 +28,5 @@ unittest/libunittest.la \
 unittest/test_system/libtest_system.la \
 util/libutil.la
 														
-libdiagnostics_la_LDFLAGS = -version-info 0:0:0 -ldl
-
-noinst_LTLIBRARIES = libdiagnostics_ts.la
-libdiagnostics_ts_la_SOURCES = 
-libdiagnostics_ts_la_LIBADD = \
-libdiagnostics.la \
-unittest/test_system/libtest_system_ts.la \
-util/libutil_ts.la
-														
-pkginclude_HEADERS = \
-annotations.hpp \
-configuration.hpp \
-instrumentation.hpp \
-lib_annotations.hpp \
-memory.hpp \
-unittest.hpp
+libdiagnostics_la_LDFLAGS = -version-info 0:0:0
 

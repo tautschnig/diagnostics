@@ -85,7 +85,7 @@ void test_successful_and_failing_assert(Test_Data & data)
 	TEST_NO_IMPLICIT_LOGGING_ENTER;
 	DIAGNOSTICS_RELATION(DIAGNOSTICS_PROD_ASSERT1,Test_Exception,min,<=,max);
 	TEST_NO_IMPLICIT_LOGGING_EXIT;
-	TEST_THROWING_BLOCK_EXIT1(Test_Exception,e_10_le_5);
+	TEST_THROWING_BLOCK_EXIT1(Test_Exception,e_10_le_5.c_str());
 
 	TEST_ASSERT_RELATION(records.size(),==,2);
 	

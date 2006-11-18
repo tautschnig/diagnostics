@@ -168,14 +168,14 @@ void guard(Test_Data & data)
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_guard(true,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
-    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing"));
+    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing").c_str());
     TEST_ASSERT(d.class_invariance_called()==1);
 
     TEST_THROWING_BLOCK_ENTER;
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_guard(false,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
-    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing"));
+    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing").c_str());
     TEST_ASSERT(d.class_invariance_called()==2);
 
     Logging_Config::unregister_logger(logger);	
@@ -208,14 +208,14 @@ void macros(Test_Data & data)
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_macros(true,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
-    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing"));
+    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing").c_str());
     TEST_ASSERT(d.class_invariance_called()==1);
 
     TEST_THROWING_BLOCK_ENTER;
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_macros(false,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
-    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing"));
+    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing").c_str());
     TEST_ASSERT(d.class_invariance_called()==2);
 
     Logging_Config::unregister_logger(logger);	
@@ -248,14 +248,14 @@ void returning(Test_Data & data)
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_return(true,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
-    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing"));
+    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing").c_str());
     TEST_ASSERT(d.class_invariance_called()==1);
 
     TEST_THROWING_BLOCK_ENTER;
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_return(false,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
-    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing"));
+    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing").c_str());
     TEST_ASSERT(d.class_invariance_called()==2);
 
     Logging_Config::unregister_logger(logger);	
@@ -285,14 +285,14 @@ void throw_with_implicit_te(Test_Data & data)
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_throw_implicit_te(false,false);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
-    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Method throwing"));
+    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Method throwing").c_str());
     TEST_ASSERT(d.class_invariance_called()==2);
     
     TEST_THROWING_BLOCK_ENTER;
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_throw_implicit_te(true,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
-    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing"));
+    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing").c_str());
     TEST_ASSERT(d.class_invariance_called()==1);
 
     TEST_ASSERT(records.size()==1);
@@ -301,7 +301,7 @@ void throw_with_implicit_te(Test_Data & data)
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_throw_implicit_te(false,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
-    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Method throwing"));
+    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Method throwing").c_str());
     TEST_ASSERT(d.class_invariance_called()==2);
 
     Logging_Config::unregister_logger(logger);	
@@ -333,14 +333,14 @@ void throw_with_explicit_te(Test_Data & data)
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_throw_explicit_te(false,false);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
-    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Method throwing"));
+    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Method throwing").c_str());
     TEST_ASSERT(d.class_invariance_called()==2);
     
     TEST_THROWING_BLOCK_ENTER;
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_throw_explicit_te(true,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
-    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing"));
+    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing").c_str());
     TEST_ASSERT(d.class_invariance_called()==1);
 
     TEST_ASSERT(records.size()==1);
@@ -349,7 +349,7 @@ void throw_with_explicit_te(Test_Data & data)
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_throw_explicit_te(false,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
-    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Method throwing"));
+    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Method throwing").c_str());
     TEST_ASSERT(d.class_invariance_called()==2);
 
     Logging_Config::unregister_logger(logger);	
@@ -381,14 +381,14 @@ void throw_with_implicit_te_int_as_base(Test_Data & data)
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_throw_implicit_te_int_as_base(false,false);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
-    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Method throwing"));
+    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Method throwing").c_str());
     TEST_ASSERT(d.class_invariance_called()==2);
     
     TEST_THROWING_BLOCK_ENTER;
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_throw_implicit_te_int_as_base(true,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
-    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing"));
+    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Invariance throwing").c_str());
     TEST_ASSERT(d.class_invariance_called()==1);
 
     TEST_ASSERT(records.size()==1);
@@ -397,7 +397,7 @@ void throw_with_implicit_te_int_as_base(Test_Data & data)
     TEST_NO_IMPLICIT_LOGGING_ENTER;
     d.method_with_throw_implicit_te_int_as_base(false,true);
     TEST_NO_IMPLICIT_LOGGING_EXIT;
-    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Method throwing"));
+    TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("Method throwing").c_str());
     TEST_ASSERT(d.class_invariance_called()==2);
 
     Logging_Config::unregister_logger(logger);	
