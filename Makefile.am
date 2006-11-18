@@ -15,7 +15,7 @@ EXTRA_DIST = $(DX_CONFIG)
 MAINTAINERCLEANFILES = Makefile.in aclocal.m4 configure config.h.in $(AUX_DIST)
 # add features.h here, like 
 # DISTCLEANFILES = config.h.in~ _configs.sed shared/config/features.h
-DISTCLEANFILES = config.h.in~ _configs.sed 
+DISTCLEANFILES = config.h.in~ _configs.sed diagnostics/features.h
 
 maintainer-clean-local:
 	$(RM) -rf $(DX_DOCDIR)
@@ -26,8 +26,8 @@ dist-hook:
 	(cd $(distdir) && mkdir -p $(ac_aux_dir))
 	for file in $(AUX_DIST) $(AUX_DIST_EXTRA) ; do cp $$file $(distdir)/$$file ; done
 
+# add the source directories here, like
+# config/update_makefiles @enable_install_headers@ main/ shared/
 all-local:
-	# add the source directories here, like
-	# config/update_makefiles main/ shared/
-	config/update_makefiles diagnostics/ 
+	config/update_makefiles @enable_install_headers@ diagnostics/
 

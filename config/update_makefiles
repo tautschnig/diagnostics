@@ -12,6 +12,27 @@ set -e
 #under mac os x, the readlink command doesn't work as expected. so lets wrap it!
 readlink () { ( cd `dirname $2`; echo "`pwd`/`basename $2`" ) } 
 
+# parse command line options
+opts=""
+dirs=""
+
+install_headers=0
+
+while [ $# -gt 0 ] ; do
+  case "$1" in
+    --install-headers)
+      opts="$opts $1"
+      install_headers=1
+      shift
+      ;;
+    *)
+      dirs="$dirs $1"
+      shift
+      ;;
+  esac
+done
+set -- $dirs
+
 # Create a temporary directory $tmp in $TMPDIR (default /tmp).
 # Use mktemp if possible; otherwise fall back on mkdir,
 # with $RANDOM to make collisions less likely.
@@ -37,7 +58,7 @@ if [ $# -ne 1 ] ; then
   k=0
   for i in $@ ; do
     k=$(( k+1 ))
-    $self $i &
+    $self $opts $i &
     if [ $k -eq 3 ] ; then
       k=0
       wait
@@ -124,8 +145,22 @@ if diff -q $tmp1 $tmp2 > /dev/null ; then : ; else
   touch $configure_ac
 fi
 
-# update noinst_HEADERS entries to include all *.hpp files
-entry="noinst_HEADERS"
+# update _HEADERS entries to include all *.hpp files, either noinst_HEADERS or
+# include_<DIR>_HEADERS
+if [ $install_headers -eq 1 ] ; then
+  rel_path=`pwd | sed "s#^\`dirname $configure_ac\`##"`
+  rel_path_=`echo $rel_path | sed 's#/#_#g'`
+  if [ -n "$rel_path" ] ; then
+    entry="include${rel_path_}dir"
+    if grep "^$entry" $tmpmf > /dev/null ; then : ; else
+      echo "$entry = \$(includedir)$rel_path" >> $tmpmf
+      update=1
+    fi
+  fi
+  entry="include${rel_path_}_HEADERS"
+else
+  entry="noinst_HEADERS"
+fi
 grep "^$entry" $tmpmf | cut -f2 -d"=" | tr ' ' '\n' | sed '/^$/d' | \
   sort | uniq > $tmp1
 ls *.hpp 2>/dev/null | grep -v '\.t\.hpp$' | sort | uniq > $tmp2
@@ -187,5 +222,5 @@ rm -f $tmp1 $tmp2 $tmpmf
 rmdir $tmp
 
 # call ourselves recursively
-$self $subdirs
+$self $opts $subdirs
 

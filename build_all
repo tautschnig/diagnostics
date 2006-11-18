@@ -10,7 +10,8 @@ if [ `uname -o` = "Darwin" ] && which fink > /dev/null ; then
   CPPFLAGS="-I/sw/include"
 fi
 ./configure  CXXFLAGS="$CXXFLAGS -Wall -pedantic -O3" \
-  --prefix=$PWD/tmp 
+  --prefix=$PWD/tmp \
+  --enable-install-headers
 make
 
 cat << EOF
