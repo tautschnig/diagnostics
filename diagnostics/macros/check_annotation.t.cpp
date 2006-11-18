@@ -68,25 +68,25 @@ void use_check_throw(bool const succeed,
 		TEST_NO_IMPLICIT_LOGGING_ENTER;
 		DIAGNOSTICS_BASE_CHECK(LEVEL_PROD,0,what,succeed,AC_THROW(Test_Exception,what));
 		TEST_NO_IMPLICIT_LOGGING_EXIT;
-		TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
+		TEST_THROWING_BLOCK_EXIT1(Test_Exception,what.c_str());
 
 		TEST_THROWING_BLOCK_ENTER;
 		TEST_NO_IMPLICIT_LOGGING_ENTER;
 		DIAGNOSTICS_BASE_CHECK(LEVEL_DEBUG,1,what,succeed,AC_THROW(Test_Exception,what));
 		TEST_NO_IMPLICIT_LOGGING_EXIT;
-		TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
+		TEST_THROWING_BLOCK_EXIT1(Test_Exception,what.c_str());
 
 		TEST_THROWING_BLOCK_ENTER;
 		TEST_NO_IMPLICIT_LOGGING_ENTER;
 		DIAGNOSTICS_BASE_CHECK(LEVEL_AUDIT,2,what,succeed,AC_THROW(Test_Exception,what));
 		TEST_NO_IMPLICIT_LOGGING_EXIT;
-		TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
+		TEST_THROWING_BLOCK_EXIT1(Test_Exception,what.c_str());
 
 		TEST_THROWING_BLOCK_ENTER;
 		TEST_NO_IMPLICIT_LOGGING_ENTER;
 		DIAGNOSTICS_BASE_CHECK(LEVEL_TEST,3,what,succeed,AC_THROW(Test_Exception,what));
 		TEST_NO_IMPLICIT_LOGGING_EXIT;
-		TEST_THROWING_BLOCK_EXIT1(Test_Exception,what);
+		TEST_THROWING_BLOCK_EXIT1(Test_Exception,what.c_str());
     }
     Logging_Config::unregister_logger(logger);
     

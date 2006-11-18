@@ -6,6 +6,9 @@
 # For portable shell programming read
 # http://www.gnu.org/software/autoconf/manual/html_node/Portable-Shell.html
 
+# WARNING: This version of update_makefiles is specific to diagnostics to
+# properly manage *.ts.* files
+
 # exit on error
 set -e
 
@@ -122,7 +125,7 @@ cat Makefile.am | awk '/\\/{ printf "%s", $0; next }{ print }' | \
 entry="lib`basename \`pwd\``_la_SOURCES"
 grep "^$entry" $tmpmf | cut -f2 -d"=" | tr ' ' '\n' | sed '/^$/d' | \
   sort | uniq > $tmp1
-ls *.cpp *.yy *.ll 2>/dev/null | grep -v '\.t\.cpp$' | sort | uniq > $tmp2
+ls *.cpp *.yy *.ll 2>/dev/null | grep -v '\.t\.cpp$' | grep -v '\.ts\.cpp' | sort | uniq > $tmp2
 if diff -q $tmp1 $tmp2 > /dev/null ; then : ; else
   if [ `wc -l $tmp2 | awk '{ print $1 }'` -ne 0 ] ; then
     # make sure there is a noinst_LTLIBRARIES line
@@ -163,7 +166,7 @@ else
 fi
 grep "^$entry" $tmpmf | cut -f2 -d"=" | tr ' ' '\n' | sed '/^$/d' | \
   sort | uniq > $tmp1
-ls *.hpp 2>/dev/null | grep -v '\.t\.hpp$' | sort | uniq > $tmp2
+ls *.hpp 2>/dev/null | grep -v '\.t\.hpp$' | grep -v '\.ts\.hpp$' | sort | uniq > $tmp2
 if diff -q $tmp1 $tmp2 > /dev/null ; then : ; else
   grep "^$entry" $tmpmf > /dev/null || echo "$entry =" >> $tmpmf
   sed -i "s#^$entry.*\$#$entry = `cat $tmp2 | tr '\n' ' '`#" $tmpmf

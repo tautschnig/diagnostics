@@ -12,12 +12,13 @@ check_PROGRAMS = lib_annotations
 lib_annotations_SOURCES = lib_annotations.t.cpp
 # add additional objects required to build lib_annotations here, like 
 # lib_annotations_LDADD = ../base/libbase.la libbla.la
-lib_annotations_LDADD =
+lib_annotations_LDADD = libdiagnostics.la unittest/test_system/libtest_system_ts.la util/libutil_ts.la
 
 include_diagnosticsdir = $(includedir)/diagnostics
 include_diagnostics_HEADERS = annotations.hpp configuration.hpp instrumentation.hpp lib_annotations.hpp memory.hpp unittest.hpp 
 
 lib_LTLIBRARIES = libdiagnostics.la
+libdiagnostics_la_SOURCES =
 libdiagnostics_la_LIBADD = \
 extensions/instrumentation/libinstrumentation.la \
 extensions/memory/libmemory.la \
