@@ -13,7 +13,7 @@
 set -e
 
 #under mac os x, the readlink command doesn't work as expected. so lets wrap it!
-readlink () { ( cd `dirname $2`; echo "`pwd`/`basename $2`" ) } 
+readlink () { ( cd `dirname $2` > /dev/null; echo "`pwd`/`basename $2`" ) } 
 
 # parse command line options
 opts=""
@@ -113,7 +113,7 @@ tmp2=$tmp/2
 update=0
 
 # change to the directory
-cd $1
+cd $1 > /dev/null
 
 # store Makefile.am in $tmpmf with all line continuations changed into a single
 # line and remove duplicate whitespace
