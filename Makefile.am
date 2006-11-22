@@ -4,7 +4,7 @@ include $(top_srcdir)/model.am
 SUBDIRS = . diagnostics
 
 # just a hint for autoproject
-# _SOURCES = diagnostics.am ChangeLog NEWS README
+# _SOURCES = model.am ChangeLog NEWS README
 
 ACLOCAL_AMFLAGS = -I m4
 
