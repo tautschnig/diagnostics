@@ -6,7 +6,7 @@
 # For portable shell programming read
 # http://www.gnu.org/software/autoconf/manual/html_node/Portable-Shell.html
 
-# WARNING: This version of update_makefiles is specific to diagnostics to
+# WARNING: This version of update-makefiles is specific to diagnostics to
 # properly manage *.ts.* files
 
 # exit on error
@@ -27,6 +27,9 @@ while [ $# -gt 0 ] ; do
       opts="$opts $1"
       install_headers=1
       shift
+      ;;
+    --disable)
+      exit 0
       ;;
     *)
       dirs="$dirs $1"
@@ -79,7 +82,7 @@ else
   if [ ! -f $1/Makefile.am ] ; then
     echo "No Makefile.am found in $1, generating one" 1>&2
     cat > $1/Makefile.am << "EOF"
-# This Makefile.am is maintained by config/update_makefiles, modifications may
+# This Makefile.am is maintained by config/update-makefiles, modifications may
 # get lost. You need only change and maintain the "SUBDIRS =" line and possibly
 # some LDADD for test cases, as directed by comments in case a test case is
 # detected.

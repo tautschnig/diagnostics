@@ -15,12 +15,12 @@ check_PROGRAMS = file_logger stream_logger
 file_logger_SOURCES = file_logger.t.cpp
 # add additional objects required to build file_logger here, like 
 # file_logger_LDADD = ../base/libbase.la libbla.la
-file_logger_LDADD = $(top_srcdir)/diagnostics/libdiagnostics.la ../unittest/test_system/libtest_system_ts.la ../util/libutil_ts.la
+file_logger_LDADD = $(top_builddir)/diagnostics/libdiagnostics.la ../unittest/test_system/libtest_system_ts.la ../util/libutil_ts.la
 
 stream_logger_SOURCES = stream_logger.t.cpp
 # add additional objects required to build stream_logger here, like 
 # stream_logger_LDADD = ../base/libbase.la libbla.la
-stream_logger_LDADD = $(top_srcdir)/diagnostics/libdiagnostics.la ../unittest/test_system/libtest_system_ts.la ../util/libutil_ts.la
+stream_logger_LDADD = $(top_builddir)/diagnostics/libdiagnostics.la ../unittest/test_system/libtest_system_ts.la ../util/libutil_ts.la
 
 include_diagnostics_loggerdir = $(includedir)/diagnostics/logger
 include_diagnostics_logger_HEADERS = file_logger.hpp intending_file_logger.hpp intending_stream_logger.hpp stream_logger.hpp 

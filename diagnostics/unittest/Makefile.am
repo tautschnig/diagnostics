@@ -15,27 +15,27 @@ check_PROGRAMS = func_test_case name_separators std_test_case test_case_cstr tes
 func_test_case_SOURCES = func_test_case.t.cpp
 # add additional objects required to build func_test_case here, like 
 # func_test_case_LDADD = ../base/libbase.la libbla.la
-func_test_case_LDADD = $(top_srcdir)/diagnostics/libdiagnostics.la test_system/libtest_system_ts.la ../util/libutil_ts.la
+func_test_case_LDADD = $(top_builddir)/diagnostics/libdiagnostics.la test_system/libtest_system_ts.la ../util/libutil_ts.la
 
 name_separators_SOURCES = name_separators.t.cpp
 # add additional objects required to build name_separators here, like 
 # name_separators_LDADD = ../base/libbase.la libbla.la
-name_separators_LDADD = $(top_srcdir)/diagnostics/libdiagnostics.la test_system/libtest_system_ts.la ../util/libutil_ts.la
+name_separators_LDADD = $(top_builddir)/diagnostics/libdiagnostics.la test_system/libtest_system_ts.la ../util/libutil_ts.la
 
 std_test_case_SOURCES = std_test_case.t.cpp
 # add additional objects required to build std_test_case here, like 
 # std_test_case_LDADD = ../base/libbase.la libbla.la
-std_test_case_LDADD = $(top_srcdir)/diagnostics/libdiagnostics.la test_system/libtest_system_ts.la ../util/libutil_ts.la
+std_test_case_LDADD = $(top_builddir)/diagnostics/libdiagnostics.la test_system/libtest_system_ts.la ../util/libutil_ts.la
 
 test_case_cstr_SOURCES = test_case_cstr.t.cpp
 # add additional objects required to build test_case_cstr here, like 
 # test_case_cstr_LDADD = ../base/libbase.la libbla.la
-test_case_cstr_LDADD = $(top_srcdir)/diagnostics/libdiagnostics.la test_system/libtest_system_ts.la ../util/libutil_ts.la
+test_case_cstr_LDADD = $(top_builddir)/diagnostics/libdiagnostics.la test_system/libtest_system_ts.la ../util/libutil_ts.la
 
 test_suite_SOURCES = test_suite.t.cpp
 # add additional objects required to build test_suite here, like 
 # test_suite_LDADD = ../base/libbase.la libbla.la
-test_suite_LDADD = $(top_srcdir)/diagnostics/libdiagnostics.la test_system/libtest_system_ts.la ../util/libutil_ts.la
+test_suite_LDADD = $(top_builddir)/diagnostics/libdiagnostics.la test_system/libtest_system_ts.la ../util/libutil_ts.la
 
 include_diagnostics_unittestdir = $(includedir)/diagnostics/unittest
 include_diagnostics_unittest_HEADERS = build_test_suite.hpp func_test_case.hpp name_separators.hpp namespace.hpp std_test_case.hpp stream_test_system_main.hpp test_case.hpp test_case_cstr.hpp test_data.hpp test_exception.hpp test_suite.hpp test_system_exception.hpp testing_namespaces.hpp 

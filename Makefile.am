@@ -19,6 +19,7 @@ DISTCLEANFILES = config.h.in~ _configs.sed diagnostics/features.h
 
 maintainer-clean-local:
 	$(RM) -rf $(DX_DOCDIR)
+	$(RM) -rf build/audit/* build/debug/*
 	-dh_clean
 	rm -f config.guess config.sub build-stamp debian/substvars
 				
@@ -27,7 +28,8 @@ dist-hook:
 	for file in $(AUX_DIST) $(AUX_DIST_EXTRA) ; do cp $$file $(distdir)/$$file ; done
 
 # add the source directories here, like
-# config/update_makefiles @enable_install_headers@ main/ shared/
+# $(top_srcdir)/config/update-makefiles @enable_install_headers@ @disable_update_makefiles@ main/ shared/
 all-local:
-	config/update_makefiles @enable_install_headers@ diagnostics/
+	test -f $(top_srcdir)/config/update-makefiles && \
+		$(top_srcdir)/config/update-makefiles @enable_install_headers@ @disable_update_makefiles@ diagnostics/
 

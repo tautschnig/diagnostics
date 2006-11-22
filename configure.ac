@@ -7,7 +7,7 @@
 
 AC_PREREQ(2.59)
 AC_INIT([diagnostics],[0.0.1],[schallha@model.in.tum.de])
-AC_CONFIG_SRCDIR([config/update_makefiles])
+AC_CONFIG_SRCDIR([config/update-makefiles])
 AC_CONFIG_AUX_DIR(config)
 AC_CONFIG_HEADER(config.h)
 # suppress -I. -I. -I../.., includes explicitly set
@@ -28,7 +28,7 @@ AC_PROG_CXXCPP
 AC_PROG_INSTALL
 AC_PROG_LN_S
 AC_PROG_MAKE_SET
-
+AC_PROG_AWK
 AC_PROG_LIBTOOL
 
 AC_CHECK_PROG([PKGCONFIG],[pkg-config],[yes],[no])
@@ -44,10 +44,30 @@ PKG_CHECK_MODULES(ACE,ACE,
                   [CXXFLAGS="-DDIAGNOSTICS_HAVE_ACE=0 \
                    -DDIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED=0 \
                    -DDIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED=0"])
+
 AC_ARG_ENABLE([install-headers],[  --enable-install-headers           Install header files during make install],
-              AC_SUBST(enable_install_headers,[--install-headers]),
+              [if test "x$enableval" != "xno" ; then
+                AC_SUBST(enable_install_headers,[--install-headers])
+              else
+                AC_SUBST(enable_install_headers,[""])
+              fi],
               AC_SUBST(enable_install_headers,[""])
               )
+
+AC_ARG_ENABLE([update-makefiles],[  --disable-update-makefiles        Do not update any Makefile.am],
+              [if test "x$enableval" = "xno" ; then
+                AC_SUBST(disable_update_makefiles,[--disable])
+              else
+                AC_SUBST(disable_update_makefiles,[""])
+              fi],
+              AC_SUBST(disable_update_makefiles,[""])
+              )
+
+if test "x$DIAGNOSTICSLEVEL" = "x" ; then
+  AC_SUBST(DIAGNOSTICSLEVEL,[2])
+else
+  AC_SUBST(DIAGNOSTICSLEVEL,[$DIAGNOSTICSLEVEL])
+fi
 
 # Checks for header files.
 AC_CHECK_HEADERS([string \
