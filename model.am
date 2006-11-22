@@ -36,10 +36,11 @@ debug audit debug-check audit-check:
     ( debug_num=1 ; audit_num=2 ; \
       mkdir -p $(top_srcdir)/build ; \
 			mkdir -p $(top_srcdir)/build/`echo $@ | @AWK@ -F- '{print $$1}'` ; \
-      cd $(top_srcdir) ; test -f config.status && mv config.status config.status.top ; \
+      cd $(top_srcdir) ; test -f config.status && mv config.status config.status.top || : ; \
       cd build/`echo $@ | @AWK@ -F- '{print $$1}'` ; \
-			../../configure --disable-update-makefiles DIAGNOSTICSLEVEL=$$debug_num ; \
-			cd $(top_srcdir) ; test -f config.status.top && mv config.status.top config.status )
+			mode_num=`echo $@ | gawk -F- '{print $$1}'`_num ; \
+			../../configure --disable-update-makefiles DIAGNOSTICSLEVEL=$${!mode_num} ; \
+			cd ../../ ; test -f config.status.top && mv config.status.top config.status || : )
 	cd $(top_srcdir)/build/`echo $@ | @AWK@ -F- '{print $$1}'``pwd | sed "s|^\`cd $(top_builddir) > /dev/null; pwd\`||"` && \
     $(MAKE) $(AM_MAKEFLAGS) `echo $@ | @AWK@ -F- '{print $$2}'`
 

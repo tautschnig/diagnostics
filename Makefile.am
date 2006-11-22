@@ -1,3 +1,5 @@
+include $(top_srcdir)/model.am
+
 # add further subdirectories here
 SUBDIRS = . diagnostics
 
@@ -12,7 +14,7 @@ AUX_DIST = $(ac_aux_dir)/config.guess $(ac_aux_dir)/config.sub $(ac_aux_dir)/ins
 
 EXTRA_DIST = $(DX_CONFIG)
 
-MAINTAINERCLEANFILES = Makefile.in aclocal.m4 configure config.h.in $(AUX_DIST)
+MAINTAINERCLEANFILES += aclocal.m4 configure config.h.in $(AUX_DIST)
 # add features.h here, like 
 # DISTCLEANFILES = config.h.in~ _configs.sed shared/config/features.h
 DISTCLEANFILES = config.h.in~ _configs.sed diagnostics/features.h
