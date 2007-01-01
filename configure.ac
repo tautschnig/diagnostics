@@ -40,8 +40,9 @@ fi
 PKG_PROG_PKG_CONFIG
 
 PKG_CHECK_MODULES(ACE,ACE,
-                  [LDFLAGS="$LDFLAGS -lACE -lpthread -lrt"],
-                  [CXXFLAGS="-DDIAGNOSTICS_HAVE_ACE=0 \
+                  [LDFLAGS="$LDFLAGS -lACE -lpthread -lrt" \
+                   CXXFLAGS="$CXXFLAGS -D_REENTRANT"],
+                  [CXXFLAGS="$CXXFLAGS -DDIAGNOSTICS_HAVE_ACE=0 \
                    -DDIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED=0 \
                    -DDIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED=0"])
 
