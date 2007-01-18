@@ -99,6 +99,11 @@
 #  define XXX_AUDIT_BINARY_TRACE(STR_WHAT) \
     DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_AUDIT,::diagnostics::TYPE_TRACE_BINARY,XXX_NR_WHAT_DEFAULT,(STR_WHAT))
 
+#  define XXX_AUDIT_TRACE1(NR_WHAT,STR_WHAT) \
+    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_AUDIT,::diagnostics::TYPE_TRACE,(NR_WHAT),(STR_WHAT))
+#  define XXX_AUDIT_BINARY_TRACE1(NR_WHAT,STR_WHAT) \
+    DIAGNOSTICS_BASE_LOG(::diagnostics::LEVEL_AUDIT,::diagnostics::TYPE_TRACE_BINARY,(NR_WHAT),(STR_WHAT))
+
 #  define XXX_AUDIT_BLOCK_ENTER(STR_WHAT)  \
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_AUDIT, \
                                  ::diagnostics::TYPE_BLOCK_ENTER, \
@@ -197,6 +202,8 @@
 
 #  define XXX_AUDIT_TRACE(STR_WHAT)        ((void)0)
 #  define XXX_AUDIT_BINARY_TRACE(STR_WHAT) ((void)0)
+#  define XXX_AUDIT_TRACE1(NR_WHAT,STR_WHAT)        ((void)0)
+#  define XXX_AUDIT_BINARY_TRACE1(NR_WHAT,STR_WHAT) ((void)0)
 
 #  define XXX_AUDIT_BLOCK_ENTER(STR_WHAT) do {
 #  define XXX_AUDIT_BLOCK_EXIT            } while(false)

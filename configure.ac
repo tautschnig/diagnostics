@@ -14,9 +14,7 @@ AC_CONFIG_HEADER(config.h)
 AM_INIT_AUTOMAKE([1.9 nostdinc])
 
 AC_SUBST(ac_aux_dir)
-# something like AX_PREFIX_CONFIG_H(shared/config/features.h), whichever path
-# you prefer
-AX_PREFIX_CONFIG_H(diagnostics/features.h)
+AX_PREFIX_CONFIG_H(diagnostics/features.hpp)
 
 AC_LANG([C++])
 
@@ -40,11 +38,27 @@ fi
 PKG_PROG_PKG_CONFIG
 
 PKG_CHECK_MODULES(ACE,ACE,
-                  [LDFLAGS="$LDFLAGS -lACE -lpthread -lrt" \
-                   CXXFLAGS="$CXXFLAGS -D_REENTRANT"],
-                  [CXXFLAGS="$CXXFLAGS -DDIAGNOSTICS_HAVE_ACE=0 \
-                   -DDIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED=0 \
-                   -DDIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED=0"])
+                  [
+                   AC_DEFINE([HAVE_ACE], [1],
+                             [Define to 1, if ACE is available on your system])
+                   AC_DEFINE([SWITCH_SYSTEM_CALLS_ENABLED], [1],
+                             [Define to 1, if ACE is available on your system
+                              and system calls should be supported])
+                   AC_DEFINE([SWITCH_MULTITHREADING_ENABLED], [1],
+                             [Define to 1, if ACE is available on your system
+                              and multithreading support is desired])
+                  LDFLAGS="$LDFLAGS -lACE -lpthread -lrt"
+                  CXXFLAGS="$CXXFLAGS -D_REENTRANT"],
+                  [
+                   AC_DEFINE([HAVE_ACE], [0],
+                             [Define to 1, if ACE is available on your system])
+                   AC_DEFINE([SWITCH_SYSTEM_CALLS_ENABLED], [0],
+                             [Define to 1, if ACE is available on your system
+                              and system calls should be supported])
+                   AC_DEFINE([SWITCH_MULTITHREADING_ENABLED], [0],
+                             [Define to 1, if ACE is available on your system
+                              and multithreading support is desired])
+                   ])
 
 AC_ARG_ENABLE([install-headers],[  --enable-install-headers           Install header files during make install],
               [if test "x$enableval" != "xno" ; then

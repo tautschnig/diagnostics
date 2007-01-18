@@ -15,12 +15,12 @@ check_PROGRAMS = diff diff_generator
 diff_SOURCES = diff.t.cpp
 # add additional objects required to build diff here, like 
 # diff_LDADD = ../base/libbase.la libbla.la
-diff_LDADD = $(top_builddir)/diagnostics/libdiagnostics.la ../unittest/test_system/libtest_system_ts.la ../util/libutil_ts.la
+diff_LDADD = $(top_builddir)/diagnostics/libdiagnostics.la ../unittest/test_system/libtest_system_ts.la libutil_ts.la
 
 diff_generator_SOURCES = diff_generator.t.cpp
 # add additional objects required to build diff_generator here, like 
 # diff_generator_LDADD = ../base/libbase.la libbla.la
-diff_generator_LDADD = $(top_builddir)/diagnostics/libdiagnostics.la ../unittest/test_system/libtest_system_ts.la ../util/libutil_ts.la
+diff_generator_LDADD = $(top_builddir)/diagnostics/libdiagnostics.la ../unittest/test_system/libtest_system_ts.la libutil_ts.la
 
 include_diagnostics_utildir = $(includedir)/diagnostics/util
 include_diagnostics_util_HEADERS = diff.hpp diff_generator.hpp from_string.hpp marshaling.hpp preprocessor.hpp to_string.hpp 

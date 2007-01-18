@@ -31,6 +31,7 @@ check-local::
 		  $$check_path/$$t run "/*" $(DIAGNOSTICSLEVEL) ) ; \
   done
 
+debug audit debug-check audit-check: CXXFLAGS += -g
 debug audit debug-check audit-check:
 	test -f $(top_srcdir)/build/`echo $@ | @AWK@ -F- '{print $$1}'`/Makefile || \
     ( debug_num=1 ; audit_num=2 ; \
@@ -42,7 +43,7 @@ debug audit debug-check audit-check:
 			../../configure --disable-update-makefiles DIAGNOSTICSLEVEL=$${!mode_num} ; \
 			cd ../../ ; test -f config.status.top && mv config.status.top config.status || : )
 	cd $(top_srcdir)/build/`echo $@ | @AWK@ -F- '{print $$1}'``pwd | sed "s|^\`cd $(top_builddir) > /dev/null; pwd\`||"` && \
-    $(MAKE) $(AM_MAKEFLAGS) `echo $@ | @AWK@ -F- '{print $$2}'`
+    $(MAKE) $(AM_MAKEFLAGS) CXXFLAGS="$(CXXFLAGS)" `echo $@ | @AWK@ -F- '{print $$2}'`
 
 prod prod-check:
 	test -f $(top_srcdir)/Makefile || \

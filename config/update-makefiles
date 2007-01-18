@@ -181,9 +181,6 @@ entry="TESTS"
 grep "^$entry" $tmpmf | cut -f2 -d"=" | tr ' ' '\n' | sed '/^$/d' | \
   sort | uniq > $tmp1
 grep -l '^#!/bin/sh' * | sort | uniq > $tmp2
-# without diagnostics:
-# ( ls *.t.cpp 2>/dev/null | sed 's/\.t\.cpp$//' ; grep -l '^#!/bin/sh' * ) | \
-  # sort | uniq > $tmp2
 if diff -q $tmp1 $tmp2 > /dev/null ; then : ; else
   grep "^$entry" $tmpmf > /dev/null || echo "$entry =" >> $tmpmf
   sed -i "s#^$entry.*\$#$entry = `cat $tmp2 | tr '\n' ' '`#" $tmpmf
@@ -215,7 +212,11 @@ fi
 
 # copy $tmpmf to Makefile.am, if an update is required
 # thereby all line continuations using \ are lost
-if [ $update -eq 1 ] ; then
+# Makefile.am is never touched, if a line containing NO_UPDATE_MAKEFILES is
+# found
+if grep -q NO_UPDATE_MAKEFILES Makefile.am ; then
+  echo "Not touching `pwd`/Makefile.am" 1>&2
+elif [ $update -eq 1 ] ; then
   echo "Updating `pwd`/Makefile.am" 1>&2
   cp $tmpmf Makefile.am
 fi
