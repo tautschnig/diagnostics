@@ -125,7 +125,7 @@
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_AUDIT, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,XXX_NR_WHAT_DEFAULT, \
-                                 ::std::string("MEHTOD=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
+                                 ::std::string("METHOD=\"") + DIAGNOSTICS_FUNC_NAME + "\" " + (STR_WHAT))
 #  define XXX_AUDIT_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #  define XXX_AUDIT_METHOD_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_AUDIT, \
@@ -146,13 +146,13 @@
                             (COND),\
                             XXX_FAILED_ASSERT_ACTION1(::diagnostics::LEVEL_AUDIT,NAME,COND,EXCEP_WHAT))
 #  define XXX_AUDIT_ASSERT_LOG(NAME,COND) \
-    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_AUDIT,NAME,\
+    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_AUDIT,\
                             XXX_NR_WHAT_DEFAULT,\
                             "CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\"",\
                             (COND),\
                             ((void)0))
 #  define XXX_AUDIT_ASSERT_LOG1(NAME,COND,EXCEP_WHAT) \
-    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_AUDIT,NAME,\
+    DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_AUDIT,\
                             XXX_NR_WHAT_DEFAULT,\
                             ::std::string("CONDITION=\"" #COND "\" EXCEPTION=\"" #NAME "\" WHAT=\"") + (EXCEP_WHAT) + "\"",\
                             (COND),\
@@ -266,7 +266,7 @@
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_DEBUG, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,XXX_NR_WHAT_DEFAULT, \
-                                 ::std::string("MEHTOD=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                                 ::std::string("METHOD=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 #  define XXX_DEBUG_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #  define XXX_DEBUG_METHOD_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_DEBUG, \
@@ -401,7 +401,7 @@
     DIAGNOSTICS_BASE_BLOCK_ENTER(::diagnostics::LEVEL_PROD, \
                                  ::diagnostics::TYPE_METHOD_ENTER, \
                                  ::diagnostics::TYPE_METHOD_EXIT,XXX_NR_WHAT_DEFAULT, \
-                                 ::std::string("MEHTOD=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
+                                 ::std::string("METHOD=\"" DIAGNOSTICS_FUNC_NAME "\" ") + (STR_WHAT))
 #define XXX_PROD_METHOD_EXIT DIAGNOSTICS_BASE_BLOCK_EXIT
 #define XXX_PROD_METHOD_GUARD(STR_WHAT) \
     DIAGNOSTICS_BASE_BLOCK_GUARD(::diagnostics::LEVEL_PROD, \
