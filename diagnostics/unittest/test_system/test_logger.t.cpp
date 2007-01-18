@@ -550,12 +550,12 @@ void Multiple_Traces_Processing::feed(Test_Run_Results_t & results,
     for(;cur!=end;++cur) {
 		logger.log(*cur);
 		// check incomplete state
-		TEST_ASSERT(results.size()==size+1);
+		TEST_ASSERT(static_cast<int>(results.size())==size+1);
 		TEST_ASSERT(logger.abstract_state()==Test_Logger::STATE_ACTIVE); 
     }
     // C logs the last record and checks that the results vector has original size+1
     logger.log(*cur);
-    TEST_ASSERT(results.size()==size+1);
+    TEST_ASSERT(static_cast<int>(results.size())==size+1);
     // A check_passive
     check_passive(logger);
     

@@ -42,6 +42,15 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 class Intending_File_Logger :
     public Intending_Stream_Logger
 {
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Types
+     * @{
+     */
+private:
+	typedef Intending_File_Logger Self;
+	// @}
+
     ////////////////////////////////////////////////////////////////////////////////
     /**
      * @name Creation
@@ -70,6 +79,12 @@ public:
      * @throw Logging_Config_Exception if the file cannot be opened successfully.
      */
     Intending_File_Logger(::std::string const & file_Name, ::std::ofstream::openmode const mode);
+
+private:
+	/**
+	 * @brief not available 
+	 */
+	Self & operator=(Self const & other);
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////

@@ -67,6 +67,7 @@ class Run_Test_Suite_Traversal :
      */
 private:
     typedef Test_Suite_Traversal Super;
+	typedef Run_Test_Suite_Traversal Self;
 public:
     typedef ::std::vector<Test_Run_Result*> Test_Run_Results_t;
     // @}
@@ -81,6 +82,11 @@ public:
     Run_Test_Suite_Traversal(Level_t const build_level,
 			     Test_Data & test_data,
 			     Test_Run_Results_t & results);
+private:
+	/**
+	 * @brief not available 
+	 */
+	Self & operator=(Self const & other);
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////

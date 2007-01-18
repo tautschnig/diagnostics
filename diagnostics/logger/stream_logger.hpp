@@ -40,6 +40,16 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 class Stream_Logger :
     public Logger
 {
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Types
+     * @{
+     */
+private:
+	typedef Stream_Logger Self;
+	// @}
+
+
     ////////////////////////////////////////////////////////////////////////////////
     /**
      * @name Creation
@@ -60,6 +70,12 @@ public:
      * @throw never
      */
     explicit Stream_Logger(::std::ostream & stream);
+
+private:
+	/**
+	 * @brief not available 
+	 */
+	Self & operator=(Self const & other);
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////

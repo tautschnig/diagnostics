@@ -73,6 +73,8 @@ class Test_Logger :
      * @{
      */
 public:
+	typedef Test_Logger Self;
+
     typedef ::std::vector<Test_Run_Result*> Test_Run_Results_t;
 
     /**
@@ -141,6 +143,12 @@ public:
      * @throw never
      */
     virtual ~Test_Logger();
+
+private:
+	/**
+	 * @brief not available 
+	 */
+	Self & operator=(Self const & other);
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////

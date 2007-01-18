@@ -61,6 +61,8 @@ class List_Test_Suite_Traversal :
      * @name Types
      * @{
      */
+private:
+	typedef List_Test_Suite_Traversal Self;
 public:
     typedef ::std::vector<Test_List_Result*> Test_List_Results_t;
     // @}
@@ -84,7 +86,13 @@ public:
      *
      * @throw never
      */
-    List_Test_Suite_Traversal(Test_List_Results_t & results);
+    explicit List_Test_Suite_Traversal(Test_List_Results_t & results);
+
+private:
+	/**
+	 * @brief not available 
+	 */
+	Self & operator=(Self const & other);
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////
