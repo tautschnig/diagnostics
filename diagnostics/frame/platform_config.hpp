@@ -125,6 +125,7 @@
 #if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
 #  if DIAGNOSTICS_HAVE_ACE == 1
 #    define DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE 1
+#    define _REENTRANT 1 // ACE requires _REENTRANT to be defined
 #  else
 #    define DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE 0
 #    error some portability library is necessary to support system calls!

@@ -41,8 +41,6 @@ PKG_CHECK_MODULES(ACE,ACE,
                   [
                    AC_DEFINE([HAVE_ACE], [1],
                              [Define to 1, if ACE is available on your system])
-                   AH_VERBATIM([_REENTRANT],
-                             [#define _REENTRANT /* ACE requires _REENTRANT to be defined */])
                    AC_DEFINE([SWITCH_SYSTEM_CALLS_ENABLED], [1],
                              [Define to 1, if ACE is available on your system
                               and system calls should be supported])
