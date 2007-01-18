@@ -41,14 +41,15 @@ PKG_CHECK_MODULES(ACE,ACE,
                   [
                    AC_DEFINE([HAVE_ACE], [1],
                              [Define to 1, if ACE is available on your system])
+                   AC_DEFINE([_REENTRANT], [1],
+                             [ACE requires _REENTRANT to be defined])
                    AC_DEFINE([SWITCH_SYSTEM_CALLS_ENABLED], [1],
                              [Define to 1, if ACE is available on your system
                               and system calls should be supported])
                    AC_DEFINE([SWITCH_MULTITHREADING_ENABLED], [1],
                              [Define to 1, if ACE is available on your system
                               and multithreading support is desired])
-                  LDFLAGS="$LDFLAGS -lACE -lpthread -lrt"
-                  CXXFLAGS="$CXXFLAGS -D_REENTRANT"],
+                  LDFLAGS="$LDFLAGS -lACE -lpthread -lrt"],
                   [
                    AC_DEFINE([HAVE_ACE], [0],
                              [Define to 1, if ACE is available on your system])
