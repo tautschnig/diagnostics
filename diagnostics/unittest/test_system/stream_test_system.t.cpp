@@ -244,6 +244,64 @@ void incorrect_construction(Test_Data & test_data)
 
 
 
+void call_by_commandline_return_value(Test_Data & test_data, 
+									  bool const invalid,
+									  bool const failure)
+{
+    using ::diagnostics::unittest::testing::blind_test_run_result;
+
+    char const * argv[5];
+
+    ::std::istringstream in;
+    ::std::ostringstream out;
+	
+    argv[0]="NAME";
+    argv[1]="run";
+    argv[2]="/*";
+    argv[3]="3";
+		
+    ::std::string const test_data_key(::std::string(invalid ? "invalid " : "valid ")+
+									  ::std::string(failure ? "failure " : "success"));
+
+    Stream_Test_System s(LEVEL_DEBUG,
+						 4,
+						 argv,
+						 "test/scratch/blub.dat",
+						 "test/scratch/result_log_file",
+						 in,
+						 out);
+		
+    Dummy_Test_Case * const tc1(new Dummy_Test_Case("test_case_1",3,true,true,true,true,invalid, failure));
+    Dummy_Test_Case * const tc2(new Dummy_Test_Case("test_case_2",3,true,true,true,true,invalid, failure));
+    s.add(tc1);
+    s.add(tc2);
+
+	int result;
+
+    TEST_NO_IMPLICIT_LOGGING_ENTER;
+	result=s.run();
+    TEST_NO_IMPLICIT_LOGGING_EXIT;
+    TEST_ASSERT_RELATION(tc1->run_count(),==,1);
+    TEST_ASSERT_RELATION(tc2->run_count(),==,1);
+    TEST_ASSERT(test_data.compare(DIAGNOSTICS_COMPILATION_MODE_ID+test_data_key, 
+								  blind_test_run_result(out.str())));
+	TEST_ASSERT_RELATION(result,==,(invalid ? Test_System::TEST_SYSTEM_RESULT_INVALID : 
+									(failure ? Test_System::TEST_SYSTEM_RESULT_FAILURE : 0)));
+	
+}
+
+/**
+ * @brief [PROD] Testing the return value of the run() method 
+ */ 
+void calling_by_commandline_return_value(Test_Data & test_data)
+{
+    call_by_commandline_return_value(test_data,false,false);
+    call_by_commandline_return_value(test_data,false,true);
+    call_by_commandline_return_value(test_data,true,false);
+    call_by_commandline_return_value(test_data,true,true);
+}
+
+
 
 
 void call_by_commandline(Test_Data & test_data, 
@@ -259,7 +317,7 @@ void call_by_commandline(Test_Data & test_data,
 
     ::std::istringstream in;
     ::std::ostringstream out;
-		
+	
     argv[0]="NAME";
     argv[1]=arg1.c_str();
     argv[2]=arg2.c_str();
@@ -268,12 +326,12 @@ void call_by_commandline(Test_Data & test_data,
     ::std::string const test_data_key(arg1+" "+arg2+" "+arg3);
 
     Stream_Test_System s(LEVEL_DEBUG,  // test case 2 has target level DEBUG
-			 4,
-			 argv,
-			 "test/scratch/blub.dat",
-			 "test/scratch/result_log_file",
-			 in,
-			 out);
+						 4,
+						 argv,
+						 "test/scratch/blub.dat",
+						 "test/scratch/result_log_file",
+						 in,
+						 out);
 		
     Dummy_Test_Case * const tc1(new Dummy_Test_Case("test_case_1",3,true,true,true,true));
     Dummy_Test_Case * const tc2(new Dummy_Test_Case("test_case_2",3,true,false,true,true));
@@ -282,7 +340,7 @@ void call_by_commandline(Test_Data & test_data,
 
     // one run
     TEST_NO_IMPLICIT_LOGGING_ENTER;
-    s.run();
+	s.run();
     TEST_NO_IMPLICIT_LOGGING_EXIT;
     TEST_ASSERT_RELATION(tc1->run_count(),==,calls1);
     TEST_ASSERT_RELATION(tc2->run_count(),==,calls2);
@@ -326,6 +384,8 @@ void calling_by_commandline(Test_Data & test_data)
 
     call_by_commandline(test_data,"list","/noop","3",0,0);
 }
+
+
 
 
 /**
@@ -464,6 +524,7 @@ TEST_SUITE_BEGIN;
 TEST_NORMAL_CASE(&incorrect_construction,LEVEL_PROD);
 TEST_NORMAL_CASE(&calling_by_commandline,LEVEL_PROD);
 TEST_NORMAL_CASE(&calling_by_interactively,LEVEL_PROD);
+TEST_NORMAL_CASE(&calling_by_commandline_return_value,LEVEL_PROD);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;

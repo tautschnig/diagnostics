@@ -46,6 +46,29 @@ class Test_Case;
  */
 class Test_System
 {
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Types
+     * @{
+     */
+public:
+	/**
+     * @brief The result of run -- used as bitmask
+     */ 
+	enum {
+		/**
+		 * @brief a test failure occured
+		 */ 
+		TEST_SYSTEM_RESULT_FAILURE=1,
+		/**
+		 * @brief a test could not be executed and driven to a
+		 * conclusion, e.g., a test input file was missing
+		 */ 
+		TEST_SYSTEM_RESULT_INVALID=2
+	};
+	
+	// @}
+
     ////////////////////////////////////////////////////////////////////////////////
     /**
      * @name Creation
@@ -93,12 +116,14 @@ public:
     /**
      * @brief starting the Test_System -- depending on the concrete
      * Test_System, the added Test_Cases and Test_Suites will be
-     * executed.
+     * executed, interactively or non-interactively.
+	 *
+	 * @return a bit mask describing the error state. 
      *
      * @throw Test_System_Exception (implementation dependent -- any
      * internal error)
      */
-    virtual void run()
+    virtual int run()
 	=0;
 
     // @}

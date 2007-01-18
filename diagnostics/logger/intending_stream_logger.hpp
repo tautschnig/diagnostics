@@ -41,6 +41,15 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 class Intending_Stream_Logger :
     public Logger
 {
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Types
+     * @{
+     */
+private:
+	typedef Intending_Stream_Logger Self;
+	// @}
+
     ////////////////////////////////////////////////////////////////////////////////
     /**
      * @name Creation
@@ -61,6 +70,12 @@ public:
      * @throw never
      */
     explicit Intending_Stream_Logger(::std::ostream & stream);
+
+private:
+	/**
+	 * @brief not available 
+	 */
+	Self & operator=(Self const & other);
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////

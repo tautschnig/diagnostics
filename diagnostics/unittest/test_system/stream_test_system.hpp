@@ -101,12 +101,12 @@ public:
      * @throw Test_System_Exception
      */
     Stream_Test_System(Level_t const build_level,
-		       int const argc,
-		       char const * const * argv,
-		       ::std::string const & default_test_data_file_name,
-		       ::std::string const & default_result_log_file_name,
-		       ::std::istream & in,
-		       ::std::ostream & out);
+					   int const argc,
+					   char const * const * argv,
+					   ::std::string const & default_test_data_file_name,
+					   ::std::string const & default_result_log_file_name,
+					   ::std::istream & in,
+					   ::std::ostream & out);
     
     /**
      * @brief Save the current test data into @a default_test_data_file_name.
@@ -133,8 +133,8 @@ public:
      * If argc/argv of the Constructor contained a "run 'mask'
      * 'level'" or a "list 'mask' 'level'" command, this command is
      * executed -- without interactions in case of missing or
-     * mismatching Test_Data entries. Otherwise the user prompted for
-     * a commands.
+     * mismatching Test_Data entries. Otherwise the user is prompted
+     * for a commands.
      *
      * The commands: run and list as described above. And "interactive
      * '0/1/2'" to switch on the interactive mode, or to switch it off
@@ -146,10 +146,15 @@ public:
      *
      * @note Future enhancements of run: Changing the logfile and the
      * file with the test_data. Silent exeuction -- only log-output.
+	 *
+	 * @return if called interactively, the return value is
+	 * undefined. If called non-interactively, the return value is a
+	 * flag mask: TEST_SYSTEM_RESULT_FAILURE is present for test failures,
+	 * TEST_SYSTEM_RESULT_INVALID is present for invalid test runs. 
      * 
      * @throw never
      */
-    virtual void run();
+    virtual int run();
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////

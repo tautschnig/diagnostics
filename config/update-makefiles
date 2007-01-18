@@ -1,0 +1,232 @@
+#!/bin/sh
+
+# update all Makefile.am in $@ and their subdirectories, if given in the SUBDIRS
+# variable. Recursive operation is performed in the background
+
+# For portable shell programming read
+# http://www.gnu.org/software/autoconf/manual/html_node/Portable-Shell.html
+
+# WARNING: This version of update-makefiles is specific to diagnostics to
+# properly manage *.ts.* files
+
+# exit on error
+set -e
+
+#under mac os x, the readlink command doesn't work as expected. so lets wrap it!
+readlink () { ( cd `dirname $2` > /dev/null; echo "`pwd`/`basename $2`" ) } 
+
+# parse command line options
+opts=""
+dirs=""
+
+install_headers=0
+
+while [ $# -gt 0 ] ; do
+  case "$1" in
+    --install-headers)
+      opts="$opts $1"
+      install_headers=1
+      shift
+      ;;
+    --disable)
+      exit 0
+      ;;
+    *)
+      dirs="$dirs $1"
+      shift
+      ;;
+  esac
+done
+set -- $dirs
+
+# Create a temporary directory $tmp in $TMPDIR (default /tmp).
+# Use mktemp if possible; otherwise fall back on mkdir,
+# with $RANDOM to make collisions less likely.
+: ${TMPDIR=/tmp}
+{
+  tmp=`
+  (umask 077 && mktemp -d "$TMPDIR/modelXXXXXX") 2>/dev/null
+  ` &&
+  test -n "$tmp" && test -d "$tmp"
+} || {
+tmp=$TMPDIR/model$$-$RANDOM
+(umask 077 && mkdir "$tmp")
+} || exit $?
+
+
+# full pathname of this script
+self=`readlink -f $0`
+
+if [ $# -ne 1 ] ; then
+  # call ourselves recursively, does nothing in case of an empty list of
+  # arguments; to ensure that we don't spawn too many processes, wait after
+  # every 3rd call
+  k=0
+  for i in $@ ; do
+    k=$(( k+1 ))
+    $self $opts $i &
+    if [ $k -eq 3 ] ; then
+      k=0
+      wait
+    fi
+  done
+  wait
+  exit 0
+else
+  # make sure that $1 is indeed a directory
+  if [ ! -d $1 ] ; then
+    echo "$1 is not a directory" 1>&2
+    exit 1
+  fi
+  #in case there is no Makefile.am in $1, generate one
+  if [ ! -f $1/Makefile.am ] ; then
+    echo "No Makefile.am found in $1, generating one" 1>&2
+    cat > $1/Makefile.am << "EOF"
+# This Makefile.am is maintained by config/update-makefiles, modifications may
+# get lost. You need only change and maintain the "SUBDIRS =" line and possibly
+# some LDADD for test cases, as directed by comments in case a test case is
+# detected.
+include $(top_srcdir)/model.am
+
+# Add all desired subdirectories here, like
+# SUBDIRS = dir1 dir2 dirX
+SUBDIRS =
+
+EOF
+  fi
+fi
+
+# make sure that the Makefile is listed in AC_CONFIG_FILES
+configure_ac="`readlink -f \`dirname $self\`/../configure.ac`"
+if [ ! -f "$configure_ac" ] ; then
+  echo "configure.ac not found as $configure_ac" 1>&2
+  exit 1
+fi
+makefile="`readlink -f $1/Makefile.am | sed -e "s#^\`dirname $configure_ac\`/##" -e "s/.am$//"`"
+if grep $makefile $configure_ac > /dev/null ; then : ; else
+  echo "Adding $makefile to configure.ac" 1>&2
+  sed -i "s#AC_CONFIG_FILES[[:space:]]*([[:space:]]*\\[#&$makefile\\n                 #" $configure_ac
+fi
+
+# a few temporary files
+tmpmf=$tmp/mf
+tmp1=$tmp/1
+tmp2=$tmp/2
+# a flag to indicate whether an update of Makefile.am is required
+update=0
+
+# change to the directory
+cd $1 > /dev/null
+
+# store Makefile.am in $tmpmf with all line continuations changed into a single
+# line and remove duplicate whitespace
+cat Makefile.am | awk '/\\/{ printf "%s", $0; next }{ print }' | \
+  sed 's/\\//g' | sed 's/\([^[:space:]]\)[[:space:]]\+/\1 /g' > $tmpmf
+
+# update the libXXX_la_SOURCES entry using all *.cpp, *.yy, *.ll files, unless
+# they are *.t.cpp files, i.e., tests
+entry="lib`basename \`pwd\``_la_SOURCES"
+grep "^$entry" $tmpmf | cut -f2 -d"=" | tr ' ' '\n' | sed '/^$/d' | \
+  sort | uniq > $tmp1
+ls *.cpp *.yy *.ll 2>/dev/null | grep -v '\.t\.cpp$' | grep -v '\.ts\.cpp' | sort | uniq > $tmp2
+if diff -q $tmp1 $tmp2 > /dev/null ; then : ; else
+  if [ `wc -l $tmp2 | awk '{ print $1 }'` -ne 0 ] ; then
+    # make sure there is a noinst_LTLIBRARIES line
+    if grep "^noinst_LTLIBRARIES.*lib`basename \`pwd\``\.la" $tmpmf > /dev/null ; then : ; else
+      if grep "^noinst_LTLIBRARIES" $tmpmf > /dev/null ; then
+        sed -i "s#noinst_LTLIBRARIES.*=#& lib`basename \`pwd\``.la#" $tmpmf
+      else
+        echo "noinst_LTLIBRARIES = lib`basename \`pwd\``.la" >> $tmpmf
+      fi
+    fi
+    grep "^$entry" $tmpmf > /dev/null || echo "$entry =" >> $tmpmf
+    sed -i "s#^$entry.*\$#$entry = `cat $tmp2 | tr '\n' ' '`#" $tmpmf
+  else
+    sed -i "/^$entry/d" $tmpmf
+    sed -i "s/\(noinst_LTLIBRARIES = .*\)lib`basename \`pwd\``\.la/\\1/" $tmpmf
+  fi
+  update=1
+  # Makefile includes must be updated/generated; thus touch configure.ac to
+  # enforce another run of configure
+  touch $configure_ac
+fi
+
+# update _HEADERS entries to include all *.hpp files, either noinst_HEADERS or
+# include_<DIR>_HEADERS
+if [ $install_headers -eq 1 ] ; then
+  rel_path=`pwd | sed "s#^\`dirname $configure_ac\`##"`
+  rel_path_=`echo $rel_path | sed 's#/#_#g'`
+  if [ -n "$rel_path" ] ; then
+    entry="include${rel_path_}dir"
+    if grep "^$entry" $tmpmf > /dev/null ; then : ; else
+      echo "$entry = \$(includedir)$rel_path" >> $tmpmf
+      update=1
+    fi
+  fi
+  entry="include${rel_path_}_HEADERS"
+else
+  entry="noinst_HEADERS"
+fi
+grep "^$entry" $tmpmf | cut -f2 -d"=" | tr ' ' '\n' | sed '/^$/d' | \
+  sort | uniq > $tmp1
+ls *.hpp 2>/dev/null | grep -v '\.t\.hpp$' | grep -v '\.ts\.hpp$' | sort | uniq > $tmp2
+if diff -q $tmp1 $tmp2 > /dev/null ; then : ; else
+  grep "^$entry" $tmpmf > /dev/null || echo "$entry =" >> $tmpmf
+  sed -i "s#^$entry.*\$#$entry = `cat $tmp2 | tr '\n' ' '`#" $tmpmf
+  update=1
+fi
+
+# update TESTS entry 
+entry="TESTS"
+grep "^$entry" $tmpmf | cut -f2 -d"=" | tr ' ' '\n' | sed '/^$/d' | \
+  sort | uniq > $tmp1
+grep -l '^#!/bin/sh' * | sort | uniq > $tmp2
+# without diagnostics:
+# ( ls *.t.cpp 2>/dev/null | sed 's/\.t\.cpp$//' ; grep -l '^#!/bin/sh' * ) | \
+  # sort | uniq > $tmp2
+if diff -q $tmp1 $tmp2 > /dev/null ; then : ; else
+  grep "^$entry" $tmpmf > /dev/null || echo "$entry =" >> $tmpmf
+  sed -i "s#^$entry.*\$#$entry = `cat $tmp2 | tr '\n' ' '`#" $tmpmf
+fi
+
+# update check_PROGRAMS and generate code to build the tests from *.t.cpp, if
+# required
+entry="check_PROGRAMS"
+grep "^$entry" $tmpmf | cut -f2 -d"=" | tr ' ' '\n' | sed '/^$/d' | \
+  sort | uniq > $tmp1
+ls *.t.cpp 2>/dev/null | sed 's/\.t\.cpp$//' | sort | uniq > $tmp2
+if diff -q $tmp1 $tmp2 > /dev/null ; then : ; else
+  grep "^$entry" $tmpmf > /dev/null || echo "$entry =" >> $tmpmf
+  sed -i "s#^$entry.*\$#$entry = `cat $tmp2 | tr '\n' ' '`#" $tmpmf
+  for t in $(<$tmp2) ; do
+    entry="${t}_SOURCES"
+    grep "^$entry" $tmpmf > /dev/null || echo "$entry =" >> $tmpmf
+    sed -i "s#^$entry.*\$#$entry = `echo $t.t.[ch]pp`#" $tmpmf
+    entry="${t}_LDADD"
+    grep "^$entry" $tmpmf > /dev/null || cat >> $tmpmf << EOF
+# add additional objects required to build $t here, like 
+# $entry = ../base/libbase.la libbla.la
+$entry =
+
+EOF
+  done
+  update=1
+fi
+
+# copy $tmpmf to Makefile.am, if an update is required
+# thereby all line continuations using \ are lost
+if [ $update -eq 1 ] ; then
+  echo "Updating `pwd`/Makefile.am" 1>&2
+  cp $tmpmf Makefile.am
+fi
+
+# grab the list of subdirectories
+subdirs="`grep "^SUBDIRS" $tmpmf | cut -f2- -d"="`"
+
+# remove temporary files
+rm -f $tmp1 $tmp2 $tmpmf
+rmdir $tmp
+
+# call ourselves recursively
+$self $opts $subdirs
+

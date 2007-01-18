@@ -95,7 +95,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	throw Test_Exception("what"); \
 	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,40,int,PRED,EMPTY,rethrow,EXPLICIT_TE, ::diagnostics::Exception,STR_WHAT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT; \
-	TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("what"));	 \
+	TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("what").c_str());	 \
  \
 	TEST_THROWING_BLOCK_ENTER; \
 	TEST_NO_IMPLICIT_LOGGING_ENTER;	 \
@@ -103,7 +103,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	throw Test_Exception("huhu"); \
 	DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(LEVEL_AUDIT,50,int,PRED,EMPTY,rethrow,EXPLICIT_TE,int,STR_WHAT_INT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT; \
-	TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("huhu")); \
+	TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("huhu").c_str()); \
  \
 	TEST_THROWING_BLOCK_ENTER; \
 	TEST_NO_IMPLICIT_LOGGING_ENTER;	 \
@@ -114,7 +114,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
                                              PRED_WHAT("other"), \
                                              STR_WHAT,rethrow,EXPLICIT_TE, ::diagnostics::Exception,STR_WHAT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT; \
-	TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("what")); \
+	TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("what").c_str()); \
     } \
     else { \
 	TEST_EXCEPTIONLESS_BLOCK_ENTER; \

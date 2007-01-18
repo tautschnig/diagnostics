@@ -57,7 +57,7 @@ int Stream_Test_System_Main::main(int const argc,char const * const * const argv
 									   ::std::cin,
 									   ::std::cout); 
 		test_system.add((*build_test_suite_ptr)()); 
-		test_system.run(); 
+		result=test_system.run(); 
 
 	} 
     catch(::diagnostics::Exception & e) { 

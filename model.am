@@ -1,0 +1,53 @@
+VPATH =
+vpath %.cpp $(srcdir)
+vpath %.cc $(srcdir)
+vpath %.c $(srcdir)
+vpath %.hpp $(srcdir)
+vpath %.hh $(srcdir)
+vpath %.h $(srcdir)
+
+DIAGNOSTICSLEVEL ?= @DIAGNOSTICSLEVEL@
+
+AM_CPPFLAGS = -I$(top_srcdir) -DDEBUG__LEVEL__=$(DIAGNOSTICSLEVEL)
+
+$(top_builddir)/diagnostics/libdiagnostics.la:
+	cd $(top_builddir)/diagnostics ; $(MAKE) $(AM_MAKEFLAGS)
+
+MAINTAINERCLEANFILES = Makefile.in
+MOSTLYCLEANFILES = diag_stamp_*
+
+level_suffix = $(strip $(DIAGNOSTICSLEVEL:-1=_1))
+BUILT_SOURCES = diag_stamp_$(level_suffix)
+
+diag_stamp_$(level_suffix):
+	-rm -f *.$(OBJEXT) *.lo *.la
+	-rm -f diag_stamp_*
+	touch diag_stamp_$(level_suffix)
+
+check-local::
+	mkdir -p $(top_srcdir)/test
+	for t in $(check_PROGRAMS) ; do \
+	  ( check_path=`pwd` ; cd $(top_srcdir) ; \
+		  $$check_path/$$t run "/*" $(DIAGNOSTICSLEVEL) ) ; \
+  done
+
+debug audit debug-check audit-check:
+	test -f $(top_srcdir)/build/`echo $@ | @AWK@ -F- '{print $$1}'`/Makefile || \
+    ( debug_num=1 ; audit_num=2 ; \
+      mkdir -p $(top_srcdir)/build ; \
+			mkdir -p $(top_srcdir)/build/`echo $@ | @AWK@ -F- '{print $$1}'` ; \
+      cd $(top_srcdir) ; test -f config.status && mv config.status config.status.top || : ; \
+      cd build/`echo $@ | @AWK@ -F- '{print $$1}'` ; \
+			mode_num=`echo $@ | gawk -F- '{print $$1}'`_num ; \
+			../../configure --disable-update-makefiles DIAGNOSTICSLEVEL=$${!mode_num} ; \
+			cd ../../ ; test -f config.status.top && mv config.status.top config.status || : )
+	cd $(top_srcdir)/build/`echo $@ | @AWK@ -F- '{print $$1}'``pwd | sed "s|^\`cd $(top_builddir) > /dev/null; pwd\`||"` && \
+    $(MAKE) $(AM_MAKEFLAGS) `echo $@ | @AWK@ -F- '{print $$2}'`
+
+prod prod-check:
+	test -f $(top_srcdir)/Makefile || \
+    ( cd $(top_srcdir) ; ./configure --disable-update-makefiles DIAGNOSTICSLEVEL=0 )
+	cd $(top_srcdir)/`pwd | sed "s|^\`cd $(top_builddir) > /dev/null; pwd\`||"` && \
+    $(MAKE) $(AM_MAKEFLAGS) `echo $@ | @AWK@ -F- '{print $$2}'`
+
+

@@ -43,6 +43,16 @@ DIAGNOSTICS_NAMESPACE_BEGIN;
 class File_Logger :
     public Stream_Logger
 {
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Types
+     * @{
+     */
+private:
+	typedef File_Logger Self;
+	// @}
+
+
     ////////////////////////////////////////////////////////////////////////////////
     /**
      * @name Creation
@@ -71,6 +81,12 @@ public:
      * @throw Logging_Config_Exception if the file cannot be opened successfully.
      */
     File_Logger(::std::string const & file_Name, ::std::ofstream::openmode const mode);
+
+private:
+	/**
+	 * @brief not available 
+	 */
+	Self & operator=(Self const & other);
     // @}
 
     ////////////////////////////////////////////////////////////////////////////////

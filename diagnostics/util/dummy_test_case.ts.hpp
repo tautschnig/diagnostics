@@ -36,21 +36,25 @@ class Dummy_Test_Case :
     typedef ::diagnostics::unittest::Std_Test_Case Super;
 public:
     Dummy_Test_Case(::std::string const & name,
-		    int const timeout,
-		    bool const is_rerunable,
-		    bool const testable_at_prod,
-		    bool const testable_at_debug,
-		    bool const testable_at_audit);
+					int const timeout,
+					bool const is_rerunable,
+					bool const testable_at_prod,
+					bool const testable_at_debug,
+					bool const testable_at_audit,
+					bool const invalid=false,
+					bool const failure=false);
     
     virtual void run(::diagnostics::unittest::Test_Data & test_data) const;
     
     inline int run_count() 
     {
-	return m_run_count;
+		return m_run_count;
     }
     
 private:
     mutable int m_run_count;
+	bool const m_invalid;
+	bool const m_failure;
 };
 
 class Stupid_Test_Case :

@@ -30,6 +30,8 @@
 
 #include <diagnostics/unittest/test_exception.hpp>
 
+#include <cstring>
+
 ////////////////////////////////////////////////////////////////////////////////
 
 // config
@@ -189,7 +191,7 @@
                                        TEST_BASE_EXCEPTION_TYPE,\
                                        TEST_BASE_EXCEPTION_STR_WHAT)
 
-#define TEST_INTERNAL_THROWING_BLOCK_EXIT_CHECK_WHAT(WHAT) (e.what()==WHAT)
+#define TEST_INTERNAL_THROWING_BLOCK_EXIT_CHECK_WHAT(WHAT) (::strcmp(e.what(),WHAT)==0)
 
 #define TEST_THROWING_BLOCK_EXIT1(EXCEP,WHAT) \
           DIAGNOSTICS_BASE_THROWING_BLOCK_EXIT(::diagnostics::LEVEL_TEST,\

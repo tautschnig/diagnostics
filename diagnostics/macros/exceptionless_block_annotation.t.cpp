@@ -74,7 +74,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	throw Test_Exception("what"); \
 	DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL_PROD,20,rethrow,EXPLICIT_TE, ::diagnostics::Exception,STR_WHAT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT;	 \
-	TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("what")); \
+	TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("what").c_str()); \
  \
 	TEST_THROWING_BLOCK_ENTER; \
 	TEST_NO_IMPLICIT_LOGGING_ENTER; \
@@ -98,7 +98,7 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 	throw Test_Exception("what1"); \
 	DIAGNOSTICS_BASE_EXCEPTIONLESS_BLOCK_EXIT(LEVEL_TEST,50,rethrow,EXPLICIT_TE,int,STR_WHAT_INT); \
 	TEST_NO_IMPLICIT_LOGGING_EXIT;	 \
-	TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("what1")); \
+	TEST_THROWING_BLOCK_EXIT1(Test_Exception,::std::string("what1").c_str()); \
     } \
     else { \
 	TEST_EXCEPTIONLESS_BLOCK_ENTER; \
