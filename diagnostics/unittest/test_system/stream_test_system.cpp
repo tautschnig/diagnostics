@@ -65,14 +65,14 @@ public:
 
     void add(Test_Case * const test_case);
     
-    void run();
+	int run();
 
     void interactive_run();
 
 private:
-    void p_run(::std::string const & mask,
-	       Level_t const level);
-
+    int p_run(::std::string const & mask,
+			  Level_t const level);
+	
     void p_list(::std::string const & mask,
 		Level_t const level);
 
@@ -201,32 +201,32 @@ void Stream_Test_System_Implementation::add(Test_Case * const test_case)
 }
 
 
-void Stream_Test_System_Implementation::p_run(::std::string const & mask,
-					      Level_t const level)
+int Stream_Test_System_Implementation::p_run(::std::string const & mask,
+											 Level_t const level)
 {
     if(!mask_adheres_convention(mask))
-	throw Test_System_Exception("Invalid mask '" + mask + "'");
+		throw Test_System_Exception("Invalid mask '" + mask + "'");
     if(level>LEVEL_TEST)
-	throw Test_System_Exception(::std::string("Level '") + 
-				    level_to_string(level) + "' failed to one of PRO,DEB,AUD, or TES");
-
+		throw Test_System_Exception(::std::string("Level '") + 
+									level_to_string(level) + "' failed to one of PRO,DEB,AUD, or TES");
+	
     {
-	::std::ostringstream buffer;
-	buffer << "\n********************************************************************************\n" 
-	       << "Started RUN with mask " << mask 
-	       << "\n            and level " << level_to_string(level) 
-	       << "\n     with build Level " << level_to_string(m_build_level) 
-	       << "\n  in test application " << m_argv[0]
-	       << "\n--------------------------------------------------------------------------------\n";
-	m_out << buffer.str();
-	m_log << buffer.str();
+		::std::ostringstream buffer;
+		buffer << "\n********************************************************************************\n" 
+			   << "Started RUN with mask " << mask 
+			   << "\n            and level " << level_to_string(level) 
+			   << "\n     with build Level " << level_to_string(m_build_level) 
+			   << "\n  in test application " << m_argv[0]
+			   << "\n--------------------------------------------------------------------------------\n";
+		m_out << buffer.str();
+		m_log << buffer.str();
     }
 	
 	
     int failed(0);
     int invalid(0);
     int success(0);
-
+	
     // uses the List_Test_Suite_Traversal to iterate through the test
     // cases AND the Run_Test_Suite_Traversal to execute these Test
     // Cases by case by case (Run_Test_Suite_Traversal could execute
@@ -253,36 +253,39 @@ void Stream_Test_System_Implementation::p_run(::std::string const & mask,
     List_Results_t::const_iterator current(list_results.begin());
     List_Results_t::const_iterator const end(list_results.end());
     for(;current!=end;++current){
-	run_traversal.traverse(m_test_suite,(*current)->test_case_path(),level);
-	m_out << *run_results[0] << '\n';
-	m_log << *run_results[0] << '\n';
-	if(run_results[0]->invalidation_count()!=0) ++invalid;
-	else if(run_results[0]->failure_count()!=0) ++failed;
-	else ++success;
-	delete run_results[0];
-	delete *current;
-	run_results.clear();
+		run_traversal.traverse(m_test_suite,(*current)->test_case_path(),level);
+		m_out << *run_results[0] << '\n';
+		m_log << *run_results[0] << '\n';
+		if(run_results[0]->invalidation_count()!=0) ++invalid;
+		else if(run_results[0]->failure_count()!=0) ++failed;
+		else ++success;
+		delete run_results[0];
+		delete *current;
+		run_results.clear();
     } 
 
 
     int const total(failed+invalid+success);
 	
     {
-	::std::ostringstream buffer;
-	buffer << "--------------------------------------------------------------------------------\n"
-	       << "Finished RUN with mask " << mask 
-	       << "\n             and level " << level_to_string(level) 
-	       << "\n      with build Level " << level_to_string(m_build_level) 
-	       << "\n   in test application " << m_argv[0]
-	       << "\nSUCCESS       " << p_fraction_to_string(success,total)
-	       << "\nFAILURES      " << p_fraction_to_string(failed,total) 
-	       << "\nINVALIDATIONS " << p_fraction_to_string(invalid,total)
-	       << "\nTOTAL         " << ::std::setw(3) << total
-	       << "\n********************************************************************************\n";
+		::std::ostringstream buffer;
+		buffer << "--------------------------------------------------------------------------------\n"
+			   << "Finished RUN with mask " << mask 
+			   << "\n             and level " << level_to_string(level) 
+			   << "\n      with build Level " << level_to_string(m_build_level) 
+			   << "\n   in test application " << m_argv[0]
+			   << "\nSUCCESS       " << p_fraction_to_string(success,total)
+			   << "\nFAILURES      " << p_fraction_to_string(failed,total) 
+			   << "\nINVALIDATIONS " << p_fraction_to_string(invalid,total)
+			   << "\nTOTAL         " << ::std::setw(3) << total
+			   << "\n********************************************************************************\n";
 	
-	m_out << buffer.str() << ::std::endl;
-	m_log << buffer.str() << ::std::endl;
+		m_out << buffer.str() << ::std::endl;
+		m_log << buffer.str() << ::std::endl;
     }
+	
+	return (failed!=0 ? Test_System::TEST_SYSTEM_RESULT_FAILURE : 0) 
+		+ (invalid!=0 ? Test_System::TEST_SYSTEM_RESULT_INVALID : 0);
 }
 
 ::std::string Stream_Test_System_Implementation::p_fraction_to_string(int const value, int const total)
@@ -347,35 +350,39 @@ void Stream_Test_System_Implementation::p_list(::std::string const & mask,
 }
 
 
-void Stream_Test_System_Implementation::run()
+int Stream_Test_System_Implementation::run()
 {
     using ::diagnostics::internal::from_string;
 
-    // check are already done by the constructor
+    // checks on the arguments are already done by the constructor
 
-    if(m_argc==1) 
-	interactive_run();
+    if(m_argc==1) {
+		interactive_run();
+		return 0;
+	}
     else {
-	m_interactive_test_data.mode(Stream_Test_Data_Adaptor::MODE_REJECT);
+		m_interactive_test_data.mode(Stream_Test_Data_Adaptor::MODE_REJECT);
 
-	int cmd_offset(0);
-	if(!::std::strcmp(m_argv[1],"-i")) {
-	    m_interactive_test_data.mode(Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
-	    cmd_offset=1;
-	}
-	if(!::std::strcmp(m_argv[1],"-r")) {
-	    m_interactive_test_data.mode(Stream_Test_Data_Adaptor::MODE_REJECT);
-	    cmd_offset=1;
-	}
-	if(!::std::strcmp(m_argv[1],"-a")) {
-	    m_interactive_test_data.mode(Stream_Test_Data_Adaptor::MODE_ACCEPT);
-	    cmd_offset=1;
-	}
+		int cmd_offset(0);
+		if(!::std::strcmp(m_argv[1],"-i")) {
+			m_interactive_test_data.mode(Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
+			cmd_offset=1;
+		}
+		if(!::std::strcmp(m_argv[1],"-r")) {
+			m_interactive_test_data.mode(Stream_Test_Data_Adaptor::MODE_REJECT);
+			cmd_offset=1;
+		}
+		if(!::std::strcmp(m_argv[1],"-a")) {
+			m_interactive_test_data.mode(Stream_Test_Data_Adaptor::MODE_ACCEPT);
+			cmd_offset=1;
+		}
 
-	if(!::std::strcmp(m_argv[1+cmd_offset],"list"))
-	    p_list(m_argv[2+cmd_offset],static_cast<Level_t>(from_string<int>(m_argv[3+cmd_offset])));
-	else // if(!::std::strcmp(m_argv[1+cmd_offset],"run"))
-	    p_run(m_argv[2+cmd_offset],static_cast<Level_t>(from_string<int>(m_argv[3+cmd_offset])));
+		if(!::std::strcmp(m_argv[1+cmd_offset],"list")){
+			p_list(m_argv[2+cmd_offset],static_cast<Level_t>(from_string<int>(m_argv[3+cmd_offset])));
+			return 0;
+		}
+		else // if(!::std::strcmp(m_argv[1+cmd_offset],"run"))
+			return p_run(m_argv[2+cmd_offset],static_cast<Level_t>(from_string<int>(m_argv[3+cmd_offset])));
     }
 }
 
@@ -464,9 +471,9 @@ void Stream_Test_System::add(Test_Case * const test_case)
 }
 
 
-void Stream_Test_System::run() 
+int Stream_Test_System::run() 
 {
-    m_impl->run();
+    return m_impl->run();
 }
 
 
