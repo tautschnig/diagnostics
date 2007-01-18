@@ -145,8 +145,8 @@ void Diff_Generator::p_do_diff() const
 
     // local variables
     int i, j;
-    int const m(m_hasha.size());
-    int const n(m_hashb.size());
+    int const m(static_cast<int>( m_hasha.size() ));
+    int const n(static_cast<int>( m_hashb.size() ));
     int const size((m+1)*(n+1));
     bool * const bit_matrix(new bool[size]);
 	
@@ -271,8 +271,8 @@ void Diff_Generator::diff_text(::std::string & diff_text, bool const use_color) 
 	diff_tupel_s << "[" << first << "," << second << "]";
 #		endif
 	DIFF_GENERATOR_AUDIT_TRACE("processing tupel: " + diff_tupel_s.str());
-	VText_t::const_iterator vta_block(&m_vtexta[first]);
-	VText_t::const_iterator vtb_block(&m_vtextb[second]);
+	VText_t::const_iterator vta_block(m_vtexta.begin() + first);
+	VText_t::const_iterator vtb_block(m_vtextb.begin() + second);
 
 	for(;vta_b!=vta_block; ++vta_b)
 	    p_append_composed_line(diff_text, '-', *vta_b, use_color);

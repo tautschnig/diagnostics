@@ -69,8 +69,8 @@ bool read(::std::istream & stream, ::std::string & target)
 
 void write(::std::ostream & stream, ::std::string const & source)
 {
-    write(stream,source.size());
-    stream.write(source.data(),source.size());
+    write(stream, static_cast<unsigned long>( source.size() ));
+	stream.write(source.data(), static_cast<::std::streamsize>( source.size() ));
 }
 
 

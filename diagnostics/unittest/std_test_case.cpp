@@ -54,7 +54,7 @@ bool Std_Test_Case::is_testable_at(Level_t const level) const
 { 
     if(level==LEVEL_TEST) throw Test_System_Exception("LEVEL_TEST is not a build-level");
     
-    return (m_testable_at&(1<<level)); 
+    return (0 != (m_testable_at&(1<<level))); 
 }
 
  ::std::string const & Std_Test_Case::name() const 

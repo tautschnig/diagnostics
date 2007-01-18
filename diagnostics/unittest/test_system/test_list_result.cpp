@@ -59,7 +59,7 @@ bool Test_List_Result::is_testable_at(Level_t const level) const
 {
     if(level==LEVEL_TEST) 
 	throw Test_System_Exception("level is not allowed to be set to LEVEL_TEST");
-    return (1<<level)&m_levels; 
+    return (0 != ((1<<level)&m_levels)); 
 }
 
 
