@@ -36,25 +36,22 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 //
-// Switches and Parameters
+// System Features
 // 
 
-
 /**
- * @brief set to 1 for platform support, i.e. process, thread, timing,
- * and host information. 
+ * @brief set to 1 to use ACE
  */
-#ifndef DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED
-#  define DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED 1
+#ifndef DIAGNOSTICS_HAVE_ACE
+#  define DIAGNOSTICS_HAVE_ACE 1
 #endif
+// @}
 
-/**
- * @brief set to 1 to enable multithreading (require @ref
- * DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED set to 1)
- */
-#ifndef DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED 
-#  define DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED 1
-#endif
+
+////////////////////////////////////////////////////////////////////////////////
+//
+// Switches and Parameters
+// 
 
 /**
  * @brief set to 1 for memory analysis, i.e., providing primitives
@@ -85,18 +82,45 @@
 #endif
 
 
-////////////////////////////////////////////////////////////////////////////////
-//
-// System Features
-// 
 
 /**
- * @brief set to 1 to use ACE
+ * @brief set to 1 for platform support, i.e. process, thread, timing,
+ * and host information. 
  */
-#ifndef DIAGNOSTICS_HAVE_ACE
-#  define DIAGNOSTICS_HAVE_ACE 1
+#ifndef DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED
+#  if DIAGNOSTICS_HAVE_ACE == 1
+#    define DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE 1
+#    define DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED 1
+#  else
+#    define DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED 0
+#  endif
+#else
+#  if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
+#    if DIAGNOSTICS_HAVE_ACE == 0
+#      error some portability library is necessary to support system calls!
+#    endif
+#  endif
 #endif
-// @}
+
+/**
+ * @brief set to 1 to enable multithreading (require @ref
+ * DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED set to 1)
+ */
+#ifndef DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED 
+#  if DIAGNOSTICS_HAVE_ACE == 1
+#    define DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE 1
+#    define DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED 1
+#  else
+#    define DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED 0
+#  endif
+#else
+#  if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
+#    if DIAGNOSTICS_HAVE_ACE == 0
+#      error some portability library is necessary to support multithreading!
+#    endif
+#  endif
+#endif
+
 
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -104,34 +128,26 @@
 // Derived Configuration (Features matching up the Switches and Parameters)
 //
 
+#ifndef DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE 
+#  define DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE 0
+#endif
+
+#if DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE == 1
+#  define _REENTRANT 1 // ACE requires _REENTRANT to be defined
+#endif
+
 #if DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED == 0
-#  if DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED == 1 || DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING == 1
+#  if DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING == 1
 #    define DIAGNOSTICS_INTERNAL_SWITCH_MUTEX 3 // recursion check
 #  else
 #    define DIAGNOSTICS_INTERNAL_SWITCH_MUTEX 0 // no mutex
 #  endif
 #else
-#  if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 0
-#    error multithreading requires system callls 
-#  endif
-#  if DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED == 1 || DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING == 1
+#  if DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING == 1
 #    define DIAGNOSTICS_INTERNAL_SWITCH_MUTEX 2 // recursive mutex
 #  else 
 #    define DIAGNOSTICS_INTERNAL_SWITCH_MUTEX 1 // non-recursive mutex
 #  endif
-#endif
-
-
-#if DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED == 1
-#  if DIAGNOSTICS_HAVE_ACE == 1
-#    define DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE 1
-#    define _REENTRANT 1 // ACE requires _REENTRANT to be defined
-#  else
-#    define DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE 0
-#    error some portability library is necessary to support system calls!
-#  endif
-#else 
-#  define DIAGNOSTICS_INTERNAL_SWITCH_USE_ACE 0
 #endif
 
 
