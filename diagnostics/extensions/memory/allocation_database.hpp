@@ -15,7 +15,7 @@
 DIAGNOSTICS_NAMESPACE_BEGIN;
 MEMORY_NAMESAPCE_BEGIN;
 
-struct Allocation_Database
+class Allocation_Database
 {
 public:
     /**
