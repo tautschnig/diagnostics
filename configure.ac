@@ -41,22 +41,10 @@ PKG_CHECK_MODULES(ACE,ACE,
                   [
                    AC_DEFINE([HAVE_ACE], [1],
                              [Define to 1, if ACE is available on your system])
-                   AC_DEFINE([SWITCH_SYSTEM_CALLS_ENABLED], [1],
-                             [Define to 1, if ACE is available on your system
-                              and system calls should be supported])
-                   AC_DEFINE([SWITCH_MULTITHREADING_ENABLED], [1],
-                             [Define to 1, if ACE is available on your system
-                              and multithreading support is desired])
                   LDFLAGS="$LDFLAGS -lACE -lpthread -lrt"],
                   [
                    AC_DEFINE([HAVE_ACE], [0],
                              [Define to 1, if ACE is available on your system])
-                   AC_DEFINE([SWITCH_SYSTEM_CALLS_ENABLED], [0],
-                             [Define to 1, if ACE is available on your system
-                              and system calls should be supported])
-                   AC_DEFINE([SWITCH_MULTITHREADING_ENABLED], [0],
-                             [Define to 1, if ACE is available on your system
-                              and multithreading support is desired])
                    ])
 
 AC_ARG_ENABLE([install-headers],[  --enable-install-headers           Install header files during make install],
