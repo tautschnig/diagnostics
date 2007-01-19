@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="Windows-1252"?>
 <VisualStudioProject
 	ProjectType="Visual C++"
-	Version="8,00"
+	Version="8.00"
 	Name="diagnostics"
 	ProjectGUID="{260F2BB3-26B4-420C-AB22-F1CB08E50C09}"
 	RootNamespace="diagnostics"
@@ -41,7 +41,7 @@
 				Name="VCCLCompilerTool"
 				Optimization="0"
 				AdditionalIncludeDirectories="..\"
-				PreprocessorDefinitions="WIN32;_DEBUG;_LIB;DIAGNOSTICS_HAVE_ACE=0;DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED=0;DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED=0;DEBUG_LEVEL__=0;DIAGNOSTICS_BASE_FILE=&quot;&quot;;DIAGNOSTICS_FUNC_NAME=&quot;&quot;"
+				PreprocessorDefinitions="WIN32;_DEBUG;_LIB;DEBUG_LEVEL__=0"
 				MinimalRebuild="true"
 				BasicRuntimeChecks="3"
 				RuntimeLibrary="1"
@@ -61,6 +61,7 @@
 			/>
 			<Tool
 				Name="VCLibrarianTool"
+				OutputFile="$(SolutionDir)\lib\$(ProjectName)d.lib"
 			/>
 			<Tool
 				Name="VCALinkTool"
@@ -106,7 +107,7 @@
 				EnableIntrinsicFunctions="true"
 				FavorSizeOrSpeed="1"
 				AdditionalIncludeDirectories="..\"
-				PreprocessorDefinitions="WIN32;NDEBUG;_LIB;DIAGNOSTICS_HAVE_ACE=0;DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED=0;DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED=0;DEBUG_LEVEL__=0;DIAGNOSTICS_BASE_FILE=&quot;&quot;;DIAGNOSTICS_FUNC_NAME=&quot;&quot;"
+				PreprocessorDefinitions="WIN32;NDEBUG;_LIB;DEBUG_LEVEL__=0"
 				RuntimeLibrary="0"
 				UsePrecompiledHeader="0"
 				WarningLevel="3"
@@ -124,7 +125,7 @@
 			/>
 			<Tool
 				Name="VCLibrarianTool"
-				OutputFile="$(SolutionDir)\$(ProjectName).lib"
+				OutputFile="$(SolutionDir)\lib\$(ProjectName).lib"
 			/>
 			<Tool
 				Name="VCALinkTool"
@@ -168,7 +169,7 @@
 				Name="VCCLCompilerTool"
 				Optimization="0"
 				AdditionalIncludeDirectories="..\"
-				PreprocessorDefinitions="WIN32;_DEBUG;_LIB;DIAGNOSTICS_HAVE_ACE=0;DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED=0;DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED=0;DEBUG_LEVEL__=0;DIAGNOSTICS_BASE_FILE=&quot;&quot;;DIAGNOSTICS_FUNC_NAME=&quot;&quot;"
+				PreprocessorDefinitions="WIN32;_DEBUG;_LIB;DEBUG_LEVEL__=0"
 				MinimalRebuild="true"
 				BasicRuntimeChecks="3"
 				RuntimeLibrary="3"
@@ -188,6 +189,7 @@
 			/>
 			<Tool
 				Name="VCLibrarianTool"
+				OutputFile="$(SolutionDir)\lib\$(ProjectName)d_dll.lib"
 			/>
 			<Tool
 				Name="VCALinkTool"
@@ -231,7 +233,7 @@
 			<Tool
 				Name="VCCLCompilerTool"
 				AdditionalIncludeDirectories="..\"
-				PreprocessorDefinitions="WIN32;NDEBUG;_LIB;DIAGNOSTICS_HAVE_ACE=0;DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED=0;DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED=0;DEBUG_LEVEL__=0;DIAGNOSTICS_BASE_FILE=&quot;&quot;;DIAGNOSTICS_FUNC_NAME=&quot;&quot;"
+				PreprocessorDefinitions="WIN32;NDEBUG;_LIB;DEBUG_LEVEL__=0"
 				RuntimeLibrary="2"
 				UsePrecompiledHeader="0"
 				WarningLevel="3"
@@ -249,7 +251,7 @@
 			/>
 			<Tool
 				Name="VCLibrarianTool"
-				OutputFile="$(SolutionDir)\$(ProjectName)_dll.lib"
+				OutputFile="$(SolutionDir)\lib\$(ProjectName)_dll.lib"
 			/>
 			<Tool
 				Name="VCALinkTool"
@@ -310,6 +312,46 @@
 				<Filter
 					Name="memory"
 					>
+					<File
+						RelativePath="..\diagnostics\extensions\memory\allocation_database.cpp"
+						>
+					</File>
+					<File
+						RelativePath="..\diagnostics\extensions\memory\allocation_database.hpp"
+						>
+					</File>
+					<File
+						RelativePath="..\diagnostics\extensions\memory\allocation_record.hpp"
+						>
+					</File>
+					<File
+						RelativePath="..\diagnostics\extensions\memory\annotations.cpp"
+						>
+					</File>
+					<File
+						RelativePath="..\diagnostics\extensions\memory\annotations.hpp"
+						>
+					</File>
+					<File
+						RelativePath="..\diagnostics\extensions\memory\malloc_allocator.hpp"
+						>
+					</File>
+					<File
+						RelativePath="..\diagnostics\extensions\memory\names.hpp"
+						>
+					</File>
+					<File
+						RelativePath="..\diagnostics\extensions\memory\namespace.hpp"
+						>
+					</File>
+					<File
+						RelativePath="..\diagnostics\extensions\memory\operators.hpp"
+						>
+					</File>
+					<File
+						RelativePath="..\diagnostics\extensions\memory\tick.hpp"
+						>
+					</File>
 				</Filter>
 			</Filter>
 			<Filter

@@ -32,12 +32,35 @@
 
 #include <diagnostics/frame/namespace.hpp>
 
-#include <diagnostics/features.hpp>
+#ifndef WIN32
+/** 
+ * @brief the following header file is constructed 
+ * dynamically and is not available in win32
+ */
+#	include <diagnostics/features.hpp>
+#endif
 
 ////////////////////////////////////////////////////////////////////////////////
 //
 // System Features
 // 
+
+/**
+ * @brief Switches for compatibility with Windows 
+ * (ignored in non-win32 environments)
+ */
+#ifdef WIN32
+#  ifndef DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED
+#    define DIAGNOSTICS_SWITCH_SYSTEM_CALLS_ENABLED 0
+#  endif
+#  ifndef DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED
+#    define DIAGNOSTICS_SWITCH_MULTITHREADING_ENABLED 0
+#  endif
+#  ifndef DIAGNOSTICS_HAVE_ACE
+#    define DIAGNOSTICS_HAVE_ACE 0
+#  endif
+#endif
+// @}
 
 /**
  * @brief set to 1 to use ACE
