@@ -34,6 +34,30 @@
 #  define XXX_DEBUG__LEVEL__ 2
 #endif
 
+/**
+ * @brief DEBUG__LEVEL__ tells the test subsystem at which build level
+ * we are.
+ *
+ * This is necessary since the test subsystem gives different verdicts
+ * depending on DEBUG__LEVEL__. For instance, if DEBUG__LEVEL__ is 1
+ * (LEVEL_DEBUG), then a failed XXX_DEBUG_CHECK is not a failure. But
+ * if DEBUG__LEVEL__ is 0 (LEVEL_PROD), then a failed XXX_DEBUG_CHECK
+ * causes a failure (since it would be never checked at production
+ * level, i.e., should not fail at all).
+ *
+ * If you use diagnostics for several different libraries, then you
+ * have to adjust DEBUG__LEVEL__ manually within each unit test: The
+ * DEBUG__LEVEL__ of a unit test must be identical the build level of
+ * the unit test. E.g., if you are in a unit test of library YYY, then you will use 
+ *
+ *   define DEBUG__LEVEL__ YYY_DEBUG__LEVEL__
+ *
+ */ 
+#ifndef DEBUG__LEVEL__
+#  define DEBUG__LEVEL__ XXX_DEBUG__LEVEL__
+#endif
+
+
 #ifndef XXX_INLINE
 #  if XXX_DEBUG__LEVEL__ == 0
 #    define XXX_INLINE inline 
@@ -198,6 +222,10 @@
                                               XXX_BASE_EXCEPTION_TYPE,\
                                               XXX_BASE_EXCEPTION_STR_WHAT)
 
+#  define XXX_AUDIT_EXEC(CMD) CMD
+#  define XXX_AUDIT_EXEC_ENTER do { ((void)0)
+#  define XXX_AUDIT_EXEC_EXIT  } while(false)
+
 #else
 
 #  define XXX_AUDIT_TRACE(STR_WHAT)        ((void)0)
@@ -234,6 +262,10 @@
 
 #  define XXX_AUDIT_EXCEPTIONLESS_BLOCK_ENTER do {
 #  define XXX_AUDIT_EXCEPTIONLESS_BLOCK_EXIT  } while(false)
+
+#  define XXX_AUDIT_EXEC(CMD) ((void)0)
+#  define XXX_AUDIT_EXEC_ENTER if(false) do { ((void)0)
+#  define XXX_AUDIT_EXEC_EXIT  } while(false)
 
 #endif
 
@@ -330,6 +362,10 @@
                                               XXX_BASE_EXCEPTION_TYPE,\
                                               XXX_BASE_EXCEPTION_STR_WHAT)
 
+#  define XXX_DEBUG_EXEC(CMD) CMD
+#  define XXX_DEBUG_EXEC_ENTER do { ((void)0)
+#  define XXX_DEBUG_EXEC_EXIT  } while(false)
+
 #else
 
 #  define XXX_DEBUG_TRACE(STR_WHAT)        ((void)0)
@@ -364,6 +400,10 @@
 
 #  define XXX_DEBUG_EXCEPTIONLESS_BLOCK_ENTER do {
 #  define XXX_DEBUG_EXCEPTIONLESS_BLOCK_EXIT  } while(false)
+
+#  define XXX_DEBUG_EXEC(CMD) ((void)0)
+#  define XXX_DEBUG_EXEC_ENTER if(false) do { ((void)0)
+#  define XXX_DEBUG_EXEC_EXIT  } while(false)
 
 #endif
 
