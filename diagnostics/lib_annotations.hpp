@@ -264,8 +264,8 @@
 #  define XXX_AUDIT_EXCEPTIONLESS_BLOCK_EXIT  } while(false)
 
 #  define XXX_AUDIT_EXEC(CMD) ((void)0)
-#  define XXX_AUDIT_EXEC_ENTER if(false) do { ((void)0)
-#  define XXX_AUDIT_EXEC_EXIT  } while(false)
+#  define XXX_AUDIT_EXEC_ENTER do { if(false) do { ((void)0)
+#  define XXX_AUDIT_EXEC_EXIT  } while(false); } while(false)
 
 #endif
 
@@ -402,8 +402,8 @@
 #  define XXX_DEBUG_EXCEPTIONLESS_BLOCK_EXIT  } while(false)
 
 #  define XXX_DEBUG_EXEC(CMD) ((void)0)
-#  define XXX_DEBUG_EXEC_ENTER if(false) do { ((void)0)
-#  define XXX_DEBUG_EXEC_EXIT  } while(false)
+#  define XXX_DEBUG_EXEC_ENTER do { if(false) do { ((void)0)
+#  define XXX_DEBUG_EXEC_EXIT  } while(false); } while(false)
 
 #endif
 
