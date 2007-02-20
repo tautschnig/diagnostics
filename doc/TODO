@@ -25,7 +25,7 @@ M0-5 DONE add a accept all non-interactive mode to Stream_Test_Data_Adaptor
        - adapt Stream_Test_System appropriately
 
 ---------------------------
-M1 get rid of old makefiles
+M1 DONE get rid of old makefiles
 ---------------------------
 
 (depends on autoaal, on hold)
