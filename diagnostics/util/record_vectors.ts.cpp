@@ -346,7 +346,8 @@ void Trace_With_All_Level_Type_Combinations::check(::diagnostics::unittest::Test
     if(target_level==LEVEL_DEBUG) level_ajust=1;
     else if(target_level==LEVEL_PROD) level_ajust=2;
     
-    TEST_ASSERT(t.records().size()==(logging ? (19+2+level_ajust) : (13*4+2)));
+    TEST_ASSERT(static_cast<int>(t.records().size())==
+				(logging ? (19+2+level_ajust) : (13*4+2)));
 }
 
 void Trace_With_All_Level_Type_Combinations::inner_records(::std::vector< ::diagnostics::Record> & result)
@@ -478,7 +479,8 @@ void Trace_With_All_Level_Type_Combinations_Times_2::check(::diagnostics::unitte
     if(target_level==LEVEL_DEBUG) level_ajust=2;
     else if(target_level==LEVEL_PROD) level_ajust=4;
 
-    TEST_ASSERT(t.records().size()==(logging ? (38+2+level_ajust) : ((13*4)*2+2)));
+    TEST_ASSERT(static_cast<int>(t.records().size())==
+				(logging ? (38+2+level_ajust) : ((13*4)*2+2)));
 }
 
 
