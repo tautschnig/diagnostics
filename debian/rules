@@ -73,6 +73,11 @@ install: build
 
 	# Add here commands to install the package into debian/tmp
 	$(MAKE) DESTDIR=$(CURDIR)/debian/tmp install
+	
+	#pkg-config .pc install:
+	install -d $(CURDIR)/debian/tmp/usr/lib/pkgconfig
+	install -m 644 debian/*.pc $(CURDIR)/debian/tmp/usr/lib/pkgconfig
+
 
 
 # Build architecture-independent files here.

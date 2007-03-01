@@ -10,11 +10,31 @@ Section: libdevel
 Architecture: any
 Depends: diagnostics0 (= ${Source-Version})
 Description: A framework for program monitoring and diagnostics
- The diagnostics framework
+ Diagnostics is a unified framework for code annotation, logging,
+ program monitoring, and unit-testing.
+ .
+ The annotations of diagnostics provide simple trace messages, tracing
+ method entry and exit, checks (which potentially fail), asserts (which
+ should never fail), invariance checking on method entry and exit, and
+ a number of annotations for testing.
+ .
+ The annotations raise events which are can be observed and monitored. 
+ Using different loggers, the stream of logging events is used for 
+ logging or testing.
 
 Package: diagnostics0
 Section: libs
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Description: A framework for program monitoring and diagnostics
- The diagnostics framework
+ Diagnostics is a unified framework for code annotation, logging,
+ program monitoring, and unit-testing.
+ .
+ The annotations of diagnostics provide simple trace messages, tracing
+ method entry and exit, checks (which potentially fail), asserts (which
+ should never fail), invariance checking on method entry and exit, and
+ a number of annotations for testing.
+ .
+ The annotations raise events which are can be observed and monitored. 
+ Using different loggers, the stream of logging events is used for 
+ logging or testing.
