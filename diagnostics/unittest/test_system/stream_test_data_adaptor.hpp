@@ -1,4 +1,3 @@
-
 /*
  * Diagnostics - A Framework for Program Monitoring and Diagnostics
  * Copyright (C) 2002-2005 Christian Schallhart
