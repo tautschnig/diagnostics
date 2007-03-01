@@ -7,7 +7,7 @@
 
 AC_PREREQ(2.59)
 AC_INIT([diagnostics],[0.0.1],[schallha@model.in.tum.de])
-AC_CONFIG_SRCDIR([config/update-makefiles])
+AC_CONFIG_SRCDIR([diagnostics/annotations.hpp])
 AC_CONFIG_AUX_DIR(config)
 AC_CONFIG_HEADER(config.h)
 # suppress -I. -I. -I../.., includes explicitly set
