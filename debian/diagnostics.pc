@@ -7,7 +7,7 @@ includedir=/usr/include/diagnostics
 
 Name: diagnostics
 #LIB_BASE_VERSION:
-Version: 0.0.1
+Version: 0.1.0
 Description: Diagnostics library.
 Libs: -L${libdir} -ldiagnostics
 Cflags: -I${includedir}
