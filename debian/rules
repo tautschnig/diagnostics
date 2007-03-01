@@ -45,6 +45,8 @@ build-stamp:  config.status
 
 	# Add here commands to compile the package.
 	$(MAKE)
+	# run all internal tests
+	$(MAKE) check
 
 	touch $@
 
