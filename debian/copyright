@@ -6,8 +6,12 @@ It was downloaded from <fill in http/ftp site>
 Upstream Author: Christian Schallhart <schallha@in.tum.de>
 
 Copyright: 
- Diagnostics - A Framework for Program Monitoring and Diagnostics
+ Diagnostics - a unified framework for code annotation, logging,
+ program monitoring, and unit-testing.
+
  Copyright (C) 2002-2005 Christian Schallhart
+               2006-2007 model.in.tum.de group
+
  
 License:
     This library is free software; you can redistribute it and/or

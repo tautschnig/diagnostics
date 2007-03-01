@@ -41,7 +41,7 @@ char const * diagnostics_library_version(bool const svn_version)
     if(svn_version)
 		return "$Id: version.cpp,v 1.5 2005/06/23 09:54:20 esdentem Exp $";
     else
-		return "0.0.1";
+		return "0.1-1";
 }
 
 DIAGNOSTICS_NAMESPACE_END;
