@@ -34,6 +34,13 @@
 
 #include <diagnostics/frame/version.hpp>
 
+#ifdef HAVE_CONFIG_H
+#  include <diagnostics/features.hpp>
+#else
+#  define DIAGNOSTICS_VERSION  "unknown"
+#endif
+
+
 DIAGNOSTICS_NAMESPACE_BEGIN;
 
 char const * diagnostics_library_version(bool const svn_version)
@@ -41,7 +48,7 @@ char const * diagnostics_library_version(bool const svn_version)
     if(svn_version)
 		return "$Id: version.cpp,v 1.5 2005/06/23 09:54:20 esdentem Exp $";
     else
-		return "0.1-1";
+		return DIAGNOSTICS_VERSION;
 }
 
 DIAGNOSTICS_NAMESPACE_END;
