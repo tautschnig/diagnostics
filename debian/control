@@ -5,10 +5,10 @@ Build-Depends: debhelper (>= 5), automake1.9, pkg-config, libtool
 Standards-Version: 3.7.2
 Section: libs
 
-Package: diagnostics-dev
+Package: libdiagnostics-dev
 Section: libdevel
 Architecture: any
-Depends: diagnostics0 (= ${Source-Version})
+Depends: libdiagnostics0 (= ${Source-Version})
 Description: A framework for logging, unittesting, and runtime diagnostics
  Diagnostics is a unified framework for code annotation, logging,
  program monitoring, and unit-testing.
@@ -22,7 +22,7 @@ Description: A framework for logging, unittesting, and runtime diagnostics
  Using different loggers, the stream of logging events is used for 
  logging or testing.
 
-Package: diagnostics0
+Package: libdiagnostics0
 Section: libs
 Architecture: any
 Depends: ${shlibs:Depends}
