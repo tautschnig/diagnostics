@@ -215,10 +215,14 @@ using ::diagnostics::unittest::internal::Current_Test_Logger;
 }
 
 
+/// @todo clean up. 
+
 void no_explicit_te(bool const rethrow)
     TEST_CASE(0)
 
 void explicit_te(bool const rethrow)
+// This test case generates code has redundant catch(Test_Exception &)
+// clauses. Most compilers warn in this case. 
     TEST_CASE(1)
 
 
