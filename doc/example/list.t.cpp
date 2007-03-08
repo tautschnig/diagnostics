@@ -42,21 +42,55 @@ TEST_NAMESPACE_BEGIN;
 TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 using ::diagnostics::unittest::Test_Data;
 
-/**
- * @brief 
- */
 void test_misc(Test_Data & test_data)
 {
 	List<int> int_list;
 	List<int>::iterator begin(int_list.begin());
-	List<int>::iterator end(int_list.end());
+	List<int>::iterator const end(int_list.end());
 	TEST_ASSERT(begin==end);
 	
 	int_list.push_front(5);
 	begin=int_list.begin();
-	end=int_list.end();
 	TEST_ASSERT(begin!=end);
 	TEST_ASSERT_RELATION(*begin,==,5);
+	++begin;
+	TEST_ASSERT(begin==end);
+
+	begin=int_list.begin();
+	*begin=10;
+	begin=int_list.begin();
+	TEST_ASSERT_RELATION(*begin,==,10);
+
+
+	begin=int_list.begin();
+	int_list.insert(begin,3);
+	TEST_ASSERT_RELATION(*begin,==,3);
+	++begin;
+	TEST_ASSERT_RELATION(*begin,==,10);
+	++begin;
+	TEST_ASSERT(begin==end);
+
+
+	begin=int_list.begin();
+	++begin;
+	int_list.insert(begin,4);
+	begin=int_list.begin();
+	TEST_ASSERT_RELATION(*begin,==,3);
+	++begin;
+	TEST_ASSERT_RELATION(*begin,==,4);
+	++begin;
+	TEST_ASSERT_RELATION(*begin,==,10);
+	++begin;
+	TEST_ASSERT(begin==end);
+
+	List<int> int_list2(int_list);
+
+	begin=int_list2.begin();
+	TEST_ASSERT_RELATION(*begin,==,3);
+	++begin;
+	TEST_ASSERT_RELATION(*begin,==,4);
+	++begin;
+	TEST_ASSERT_RELATION(*begin,==,10);
 	++begin;
 	TEST_ASSERT(begin==end);
 }

@@ -1,4 +1,5 @@
-\documentclass[headings]{book}
+\documentclass[headings,10]{book}
+
 \usepackage{url}        %% Better typesetting of URLs
 \usepackage{graphicx}   %% To embed (E)PS files
 \usepackage[latin1]{inputenc}
@@ -6,6 +7,14 @@
 \usepackage{todo}
 \usepackage{xspace}
 \usepackage{times}
+\usepackage{listings}
+
+\lstset{language=C++}
+\lstset{numbers=left}
+\lstset{numberstyle=\small}
+\lstset{frame=single}
+\lstset{stringstyle=\ttfamily}
+
 
 \usepackage{a4}
 \usepackage{fullpage}
@@ -18,7 +27,7 @@
 
 \begin{document}
 
-% \sloppy
+\sloppy
 
 \thispagestyle{empty}
 \maketitle

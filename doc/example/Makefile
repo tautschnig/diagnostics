@@ -4,13 +4,15 @@ LIBS= -L../../diagnostics/.libs -ldiagnostics
 COMPILE=g++ -I../.. -pedantic -c
 PREPROCESS=g++ -I../.. -pedantic -E
 
-CPP_FILES=list.t
+CPP_FILES=list.t.cpp bit_count1.t.cpp
 EXEC_FILES=$(CPP_FILES:.cpp=)
 OBJECT_FILES=$(CPP_FILES:.cpp=.o)
 
 all: $(EXEC_FILES)
 
 list.t.o: list.t.cpp list.hpp
+
+bit_count1.t.o: bit_count1.t.cpp bit_count1.hpp
 
 clean:
 	rm -f $(EXEC_FILES) $(OBJECT_FILES)

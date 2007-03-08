@@ -4,6 +4,172 @@
 \label{cha:introduction}
 
 
+
+
+\section{A first Example: Counting Bits}
+\label{sec:first-exampl-count}
+
+Assume, you need a procedure which counts the number of bits in
+integral types. Since you need to count the number of bits as
+efficient as possible, come up with the solution shown in Listing
+\ref{lst:bitcount1}. 
+%
+\lstinputlisting[caption=bit\_count1.hpp,label=lst:bitcount1]{../example/bit_count1.hpp}
+%
+The example starts with a standard include guard and includes
+thereupon a file \lstinline$example.hpp$. \lstinline$example.hpp$
+contains a couple of definitions which we will use throughout of our
+example code. Right now, we only use two macros for entering and
+exiting the \lstinline$example$ namespace:
+\lstinline$EXAMPLE_NAMESPACE_BEGIN$ opens the \lstinline$example$
+namespace and \lstinline$EXAMPLE_NAMESPACE_END$ closes the namespace
+again. Both macros must be followed by a semicolon. 
+%
+Then comes the procedure \lstinline$template<typename T> inline int bit_count(T t)$. 
+It takes a single argument of type \lstinline$T$ and
+returns the number of bits, occurring in its argument, as
+\lstinline$int$. The procedure is supposed to work with every integral
+data type.
+
+\lstinline$bit_count$ relies on the observation that decrementing a
+binary number by one flips the least significant bits up to the first
+occurring 1. For example \lstinline$110100$ decremented by
+\lstinline$1$ gives \lstinline$110011$. Combining this result by a
+bitwise and with the original value, we flush the least significant
+bits up to first originally occurring \lstinline$1$ to \lstinline$0$:
+\lstinline$110100 & 110011$ results in \lstinline$110000$. In the next
+iteration, we get come from \lstinline$110000 & (110000-1)$ to
+\lstinline$110000 & 101111$ and finally obtain \lstinline$100000$.
+After one more iteration, we arrive a \lstinline$0$.
+
+Thus, counting the number of iterations, the small procedure finds the
+number of \lstinline$1$ in the binary representation of the input. 
+%
+Since we want to exemplify a logging and testing framework, this
+procedure is far from perfect. In particular, it cannot deal with
+negative values. But let's pretend we don't know---we start to write
+our unittest since we ought to do so. 
+
+In Listing \ref{lst:bitcount1.t}, we show the unittest for our small
+procedure. 
+%
+This unittest, such as almost every other unittest based upon
+\DIAGNOSTICS, is setup as an individual cpp-file which is structured
+as follows:
+\begin{itemize}
+\item \textbf{Headers.} The first part (here line 1-3) contain the
+  necessary headers. 
+  %
+  We always start with 
+  %
+  \lstinline$#include <diagnostics/unittest.hpp>$
+  %
+  in order to give \DIAGNOSTICS a chance to manipulate preprocessor
+  switches, to set pragmas, or to include some extra code before any
+  other code is evaluated. 
+
+  Next, we include the header of the component to be tested, i.e., 
+  %
+  \lstinline$#include "bit_count1.hpp"$.
+  %
+  After that we would include any further headers we need.
+
+\item \textbf{Names.} 
+  Next, \DIAGNOSTICS needs to know the name of the component to be
+  tested. This name is configured with a macro definition, as shown in
+  line 5 in our example:
+  %
+  \lstinline$#define TEST_COMPONENT_NAME bit_count1$.
+  %
+
+  \DIAGNOSTICS assumes that each test component lives some namespace
+  and does not live at the global scope. This namespace must be
+  specified as macro, too, see line 6: 
+  %
+  \lstinline$#define TEST_COMPONENT_NAMESPACE example$.
+  %
+
+\item \textbf{Entering the Test-Namespace.} Using the macros defined
+  before, \DIAGNOSTICS will define two namespaces within the namespace
+  \lstinline$::example$, namely \lstinline$::example::testing$ and a
+  dedicated and further nested namespace for the individual unittest
+  %
+  (\lstinline$::example::testing::COMPONENT_bit_count$).
+  %
+  \lstinline$::example::testing$ is used for code to be shared by
+  several unittests while
+  \lstinline$::example::testing::COMPONENT_bit_count$ is used
+  exclusively for the procedures of the local unittest.
+
+  These namespaces are opened in the lines 8-10. The macro
+  \lstinline$EXAMPLE_NAMESPACE_BEGIN$ comes from
+  \lstinline$exmaple.hpp$ while 
+  \lstinline$TEST_NAMESPACE_BEGIN$ and
+  \lstinline$TEST_COMPONENT_TEST_NAMESPACE_BEGIN$ are defined by
+  \lstinline$<diagnostics/unittest.hpp$ based on the two macros defined
+  before. 
+
+\item \textbf{Individual Tests.} 
+  %
+  Inside the right namespace, we write our unittests. Each unittest is
+  defined by a procedure with the signature
+  %
+  \lstinline$void test_XXXX(::diagnostics::unittest::Test_Data & test_data)$
+  %
+  (there are also more advanced ways to define unittests, see
+  \TODO{ref}). 
+  %
+  %
+  In our unittest, as in most other unittests, we add for convenience
+  %
+  \lstinline$using ::diagnostics::unittest::Test_Data;$ 
+  %
+  directly after entering the unittest namespace.
+  %
+  Thus, our first unittest starts with \lstinline$void test_misc(Test_Data & test_data)$.
+  %
+  Apart from the declaration, please ignore \lstinline$Test_Data$ for
+  the time being. 
+
+  \lstinline$test_misc$ asserts three properties for testing purposes
+  in line 15-17, e.g., the first one asserts that
+  \lstinline$bit_count(5)==2$ holds. 
+
+
+\item \textbf{Leaving the Test-Namespace.}
+  In lines 20-22, we leave the namespace again. 
+
+\item \textbf{Test Suite Construction.} Lines 24-26 define the
+  test-suite contained in the unittest. Each test-suite definition
+  starts with \lstinline$TEST_SUITE_BEGIN$ and ends with
+  \lstinline$TEST_SUITE_END$. Between these two statements, each
+  individual test is added with a macro call. In our case, we have one
+  test, which is added with
+  \lstinline$TEST_NORMAL_CASE(&test_misc,LEVEL_PROD);$. 
+
+\item \textbf{Main.} Each unittest ends with a main that builds the
+  test suite and starts the test environment. And is almost every
+  test, this is done with a macro call, namely
+  \lstinline$STREAM_TEST_SYSTEM_MAIN;$. 
+\end{itemize} 
+
+which contains a number of unittests and a \lstinline$main$ procedure.
+%
+Each indidunittests
+%
+This \lstinline$main$ procedure starts builds the test-suite contained
+in the unittest and starts the test environment accordingly.
+%
+As in our case, there is usually no need to provide a \lstinline$main$
+procedure on our own. But instead, you can use a couple of macros to
+start the testing environment. 
+%
+%
+\lstinputlisting[caption=bit\_count1.t.cpp,label=lst:bitcount1.t]{../example/bit_count1.t.cpp}
+%
+
+%
+
 %%% Local Variables: 
 %%% mode: latex
 %%% ispell-local-dictionary: "american"
