@@ -47,6 +47,18 @@ using ::diagnostics::unittest::Test_Data;
  */
 void test_misc(Test_Data & test_data)
 {
+	List<int> int_list;
+	List<int>::iterator begin(int_list.begin());
+	List<int>::iterator end(int_list.end());
+	TEST_ASSERT(begin==end);
+	
+	int_list.push_front(5);
+	begin=int_list.begin();
+	end=int_list.end();
+	TEST_ASSERT(begin!=end);
+	TEST_ASSERT_RELATION(*begin,==,5);
+	++begin;
+	TEST_ASSERT(begin==end);
 }
 
 

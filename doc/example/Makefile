@@ -4,16 +4,23 @@ LIBS= -L../../diagnostics/.libs -ldiagnostics
 COMPILE=g++ -I../.. -pedantic -c
 PREPROCESS=g++ -I../.. -pedantic -E
 
-all: list.t
+CPP_FILES=list.t
+EXEC_FILES=$(CPP_FILES:.cpp=)
+OBJECT_FILES=$(CPP_FILES:.cpp=.o)
 
-list.t: list.t.o 
+all: $(EXEC_FILES)
+
+list.t.o: list.t.cpp list.hpp
+
+clean:
+	rm -f $(EXEC_FILES) $(OBJECT_FILES)
+
+%.t: %.t.o 
 	$(LINK) $< $(LIBS) -o $@
 
-%.o: %.cpp
+%.o: %.cpp 
 	$(COMPILE) $< -o $@
 
 %.E.cpp: %.cpp
 	$(PREPROCESS) $< -o $@
 
-clean:
-	rm -f list.t list.t.o
