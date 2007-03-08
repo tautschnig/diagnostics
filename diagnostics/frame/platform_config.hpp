@@ -116,9 +116,12 @@
  * ==1.
  */
 #ifndef DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING
-#  define DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING 0
+#  define DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING 1
 #endif
 
+#if DIAGNOSTICS_SWITCH_CHECK_FOR_NESTING == 0 && DIAGNOSTICS_SWITCH_MEMORY_ANALYSIS_ENABLED == 1
+#  error Check for nested logging is necessary for memory analysis.
+#endif
 
 
 /**
