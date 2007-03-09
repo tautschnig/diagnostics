@@ -32,6 +32,8 @@
  * only used internally but must be available in the interface for
  * some inlined code. Do not use directly.
  *
+ * @todo make available as part of the interface
+ *
  * @test none
  */
 
