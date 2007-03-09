@@ -52,6 +52,28 @@
 
 #include <exception>
 
+
+/**
+ * @brief basis for all logging -- adds the empty string for basefile
+ * and file and 0 for line and sends calls @ref
+ * diagnostics::Logging_Facility::log.
+ *
+ * @param LEVEL must be of type @ref diagnostics::Level_t
+ * @param TYPE must of type @ref diagnostics::Type_t
+ * @param NR_WHAT must be convertible to int (numerical field which is uninterpreted by the frame)
+ * @param STR_WHAT must be convertible to ::std::string (string field which is uninterpreted by the frame)
+ */
+#define DIAGNOSTICS_ANONYMOUS_LOG(LEVEL,TYPE,NR_WHAT,STR_WHAT) \
+::DIAGNOSTICS_NAMESPACE::Logging_Facility::log( \
+(LEVEL), \
+(TYPE),  \
+(NR_WHAT), \
+(STR_WHAT), \
+"", \
+"", \
+0)
+
+
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
 
@@ -120,19 +142,19 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
     Test_Logger logger(m_build_level,target_level,m_results);
     internal::Current_Test_Logger::push_logger(&logger);
 	
-    DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"CASE=\""+test_case_path+"\"");
+    DIAGNOSTICS_ANONYMOUS_LOG(LEVEL_TEST,TYPE_TESTCASE_ENTER,0,"CASE=\""+test_case_path+"\"");
     try {
 		test_case.run(test_data);
     }
     catch(Test_System_Exception & e){
-		DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_EXIT,0,"CASE=\""+test_case_path+"\"");
+		DIAGNOSTICS_ANONYMOUS_LOG(LEVEL_TEST,TYPE_TESTCASE_EXIT,0,"CASE=\""+test_case_path+"\"");
 		internal::Current_Test_Logger::pop_logger();
 		throw; // ok, that's our problem -- handled at a higher level
     }
     catch(Exception & e) {
 		// It is an error to end a test case with an exception. 
 		// We know the type, we report.
-		DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
+		DIAGNOSTICS_ANONYMOUS_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
 							 "at the end of CASE=\"" + test_case_path
 							 + " EXCEPTION=\"" + e.name()
 							 + " WHAT=\"" + e.what()
@@ -141,7 +163,7 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
     catch(::std::exception & e) {
 		// It is an error to end a test case with an exception. 
 		// We know the type, we report.
-		DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
+		DIAGNOSTICS_ANONYMOUS_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
 							 "at the end of CASE=\"" + test_case_path
 							 + " ::std::exception"
 							 + " WHAT=\"" + e.what()
@@ -150,10 +172,10 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
     catch(...){
 		// It is an error to end a test case with an exception.
 		// However, it some custom exception, we do not know about.
-		DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
+		DIAGNOSTICS_ANONYMOUS_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
 							 "at the end of CASE=\"" + test_case_path+"\"");
     }
-    DIAGNOSTICS_BASE_LOG(LEVEL_TEST,TYPE_TESTCASE_EXIT,0,test_case_path);
+    DIAGNOSTICS_ANONYMOUS_LOG(LEVEL_TEST,TYPE_TESTCASE_EXIT,0,test_case_path);
     internal::Current_Test_Logger::pop_logger();
 }
 
