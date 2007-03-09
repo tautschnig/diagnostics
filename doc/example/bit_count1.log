@@ -1,0 +1,26 @@
+schallha@beat:example$ ./bit_count1.t run "/*" 2
+
+********************************************************************************
+Started RUN with mask /*
+            and level AUD
+     with build Level AUD
+  in test application ./bit_count1.t
+--------------------------------------------------------------------------------
+Test_Run_Result: CASE="/bit_count/fct/normal/test_misc" (build: AUD target: PRO)
+  FAILED_ASSERTION [TES]: CONDITION="((bit_count(-1)) == (32))" EXCEPTION="::diagnostics::unittest::Test_Exception" WHAT="(bit_count(-1))==(32) EVALUATES TO (0)==(32)" [bit_count1.t.cpp bit_count1.t.cpp 16]
+  UNEXPECTED_EXCEPTION [TES]: at the end of CASE="/bit_count/fct/normal/test_misc EXCEPTION="Test_Exception WHAT="(bit_count(-1))==(32) EVALUATES TO (0)==(32)" [run_test_suite_traversal.cpp run_test_suite_traversal.cpp 139]
+FAILED: 2 failure(s) counted.
+
+
+--------------------------------------------------------------------------------
+Finished RUN with mask /*
+             and level AUD
+      with build Level AUD
+   in test application ./bit_count1.t
+SUCCESS         0 (  0%)
+FAILURES        1 (100%)
+INVALIDATIONS   0 (  0%)
+TOTAL           1
+********************************************************************************
+
+schallha@beat:example$ 

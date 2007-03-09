@@ -6,15 +6,15 @@
 
 
 
-\section{A first Example: Counting Bits}
+\section{An Example: Counting Bits}
 \label{sec:first-exampl-count}
 
 Assume, you need a procedure which counts the number of bits in
 integral types. Since you need to count the number of bits as
-efficient as possible, come up with the solution shown in Listing
-\ref{lst:bitcount1}. 
+efficiently as possible, come up with the solution shown in Listing
+\ref{lst:bitcount1}.
 %
-\lstinputlisting[caption=bit\_count1.hpp,label=lst:bitcount1]{../example/bit_count1.hpp}
+\lstinputlisting[float,caption=bit\_count1.hpp,label=lst:bitcount1]{../example/bit_count1.hpp}
 %
 The example starts with a standard include guard and includes
 thereupon a file \lstinline$example.hpp$. \lstinline$example.hpp$
@@ -25,20 +25,21 @@ exiting the \lstinline$example$ namespace:
 namespace and \lstinline$EXAMPLE_NAMESPACE_END$ closes the namespace
 again. Both macros must be followed by a semicolon. 
 %
-Then comes the procedure \lstinline$template<typename T> inline int bit_count(T t)$. 
-It takes a single argument of type \lstinline$T$ and
-returns the number of bits, occurring in its argument, as
-\lstinline$int$. The procedure is supposed to work with every integral
-data type.
+Then comes the procedure
+%
+\lstinline$template<typename T> inline int bit_count(T t)$. It takes
+a single argument of type \lstinline$T$ and returns the number of set
+bits in its argument. The procedure is supposed to work with every
+integral data type.
 
 \lstinline$bit_count$ relies on the observation that decrementing a
 binary number by one flips the least significant bits up to the first
 occurring 1. For example \lstinline$110100$ decremented by
-\lstinline$1$ gives \lstinline$110011$. Combining this result by a
-bitwise and with the original value, we flush the least significant
+\lstinline$1$ gives \lstinline$110011$. Combining the original value
+and this result with a bitwise and, we flush the least significant
 bits up to first originally occurring \lstinline$1$ to \lstinline$0$:
 \lstinline$110100 & 110011$ results in \lstinline$110000$. In the next
-iteration, we get come from \lstinline$110000 & (110000-1)$ to
+iteration, we come from \lstinline$110000 & (110000-1)$ to
 \lstinline$110000 & 101111$ and finally obtain \lstinline$100000$.
 After one more iteration, we arrive a \lstinline$0$.
 
@@ -47,14 +48,27 @@ number of \lstinline$1$ in the binary representation of the input.
 %
 Since we want to exemplify a logging and testing framework, this
 procedure is far from perfect. In particular, it cannot deal with
-negative values. But let's pretend we don't know---we start to write
-our unittest since we ought to do so. 
+negative values. But let's pretend we don't know. Thus we start to
+write our unittest as part of our routine.
+
+
+\subsection{Writing a first Unittest}
+\label{sec:writ-first-unitt}
+
+Besides logging and monitoring, \DIAGNOSTICS facilitates the
+construction and execution of unittests.  For flexibility,
+\DIAGNOSTICS provides a broad interface for this task. However, almost
+all unittests follow the same structure and therefore \DIAGNOSTICS
+also provides a set of macros to handle these cases as efficiently as
+possible. In this example, we only use this simple but mostly
+sufficient interface.
 
 In Listing \ref{lst:bitcount1.t}, we show the unittest for our small
 procedure. 
 %
-This unittest, such as almost every other unittest based upon
-\DIAGNOSTICS, is setup as an individual cpp-file which is structured
+\lstinputlisting[float,caption=bit\_count1.t.cpp,label=lst:bitcount1.t]{../example/bit_count1.t.cpp}
+%
+This unittest is setup as an individual cpp-file which is structured
 as follows:
 \begin{itemize}
 \item \textbf{Headers.} The first part (here line 1-3) contain the
@@ -103,72 +117,155 @@ as follows:
 
   These namespaces are opened in the lines 8-10. The macro
   \lstinline$EXAMPLE_NAMESPACE_BEGIN$ comes from
-  \lstinline$exmaple.hpp$ while 
+  \lstinline$#include "exmaple.hpp"$ while 
   \lstinline$TEST_NAMESPACE_BEGIN$ and
   \lstinline$TEST_COMPONENT_TEST_NAMESPACE_BEGIN$ are defined by
-  \lstinline$<diagnostics/unittest.hpp$ based on the two macros defined
+  \lstinline$#include <diagnostics/unittest.hpp>$ based on the two macros defined
   before. 
 
 \item \textbf{Individual Tests.} 
   %
-  Inside the right namespace, we write our unittests. Each unittest is
-  defined by a procedure with the signature
+  Inside the namespace for the unittest, we write our test-suite. Each
+  test is defined by an individual procedure with the signature
   %
   \lstinline$void test_XXXX(::diagnostics::unittest::Test_Data & test_data)$
   %
   (there are also more advanced ways to define unittests, see
-  \TODO{ref}). 
+  \TODO{ref}).
   %
+  In our unittest, we add for convenience
   %
-  In our unittest, as in most other unittests, we add for convenience
+  \lstinline$using ::diagnostics::unittest::Test_Data;$ directly after
+  entering the unittest namespace. Thus, our first unittest starts
+  with
+  % 
+  \lstinline$void test_misc(Test_Data & test_data)$. Apart from the
+  declaration, please ignore \lstinline$Test_Data$ for the time being.
   %
-  \lstinline$using ::diagnostics::unittest::Test_Data;$ 
-  %
-  directly after entering the unittest namespace.
-  %
-  Thus, our first unittest starts with \lstinline$void test_misc(Test_Data & test_data)$.
-  %
-  Apart from the declaration, please ignore \lstinline$Test_Data$ for
-  the time being. 
-
   \lstinline$test_misc$ asserts three properties for testing purposes
   in line 15-17, e.g., the first one asserts that
-  \lstinline$bit_count(5)==2$ holds. 
+  %
+  \lstinline$bit_count(5)==2$ holds.
 
 
-\item \textbf{Leaving the Test-Namespace.}
-  In lines 20-22, we leave the namespace again. 
+\item \textbf{Leaving the Test-Namespace.}  In lines 20-22, we leave
+  the unittest namespace again.
 
 \item \textbf{Test Suite Construction.} Lines 24-26 define the
-  test-suite contained in the unittest. Each test-suite definition
-  starts with \lstinline$TEST_SUITE_BEGIN$ and ends with
+  test-suite contained in the unittest. A test-suite definition starts
+  with \lstinline$TEST_SUITE_BEGIN$ and ends with
   \lstinline$TEST_SUITE_END$. Between these two statements, each
   individual test is added with a macro call. In our case, we have one
   test, which is added with
-  \lstinline$TEST_NORMAL_CASE(&test_misc,LEVEL_PROD);$. 
+  \lstinline$TEST_NORMAL_CASE(&test_misc,LEVEL_PROD);$.
 
-\item \textbf{Main.} Each unittest ends with a main that builds the
-  test suite and starts the test environment. And is almost every
-  test, this is done with a macro call, namely
-  \lstinline$STREAM_TEST_SYSTEM_MAIN;$. 
+\item \textbf{Main.} Each unittest ends with a \lstinline$main$
+  procedure which builds the test suite and starts the test
+  environment. We use a macro call to do so, namely
+  %
+  \lstinline$STREAM_TEST_SYSTEM_MAIN;$.
 \end{itemize} 
 
-which contains a number of unittests and a \lstinline$main$ procedure.
-%
-Each indidunittests
-%
-This \lstinline$main$ procedure starts builds the test-suite contained
-in the unittest and starts the test environment accordingly.
-%
-As in our case, there is usually no need to provide a \lstinline$main$
-procedure on our own. But instead, you can use a couple of macros to
-start the testing environment. 
-%
-%
-\lstinputlisting[caption=bit\_count1.t.cpp,label=lst:bitcount1.t]{../example/bit_count1.t.cpp}
-%
 
+\subsection{Executing the Unittest}
+\label{sec:executing-unittest}
+
+Compiling and linking this unittest does not require any specific
+settings, just provide the \DIAGNOSTICS-library to the linker.
 %
+Once having the executable ready, you can run it as shown in Listing
+\ref{lst:bitcount1.2.log}.
+%
+\lstinputlisting[language={},breaklines=true,basicstyle=\small,float,
+caption=bit\_count1: list,label=lst:bitcount1.2.log]{../example/bit_count1.2.log}
+%
+In this list, there is only one test case, namely
+\lstinline[language={},breaklines=true,basicstyle=\small]$/bit_count/fct/normal/test_misc$.
+The
+\lstinline[language={},breaklines=true,basicstyle=\small]$/bit_count/$
+is derived from \lstinline$#define TEST_COMPONENT_NAME bit_count1$ and
+\lstinline[language={},breaklines=true,basicstyle=\small]$fct/normal$
+part stems from the macro
+\lstinline[language={},breaklines=true,basicstyle=\small]$TEST_NORMAL_CASE$
+which we used to integrate the test case into the test-suite.
+Finally, the
+\lstinline[language={},breaklines=true,basicstyle=\small]$test_misc$
+is taken from the procedure name. This testcase has a number of
+properties, i.e., the testcase should not run longer than 3 seconds,
+it can be executed repeatedly by the same process\footnote{Some
+  testcase can only be executed once by process. For example, if you
+  test something related to the static initialization prior to the
+  execution of your main procedure, then some of your testcases might
+  only work once.}, and it is designated to work at audit, debug, and
+production level. \DIAGNOSTICS is organized to cater projects which
+feature these three different ``debug levels''. While a production
+level built maintain only a minimal set of checks and asserts, debug
+level builts contain more such checks. Finally, audit level builts are
+even more defensive than debug level builts. 
+
+The rule of thumb is that all checks which deal with the environment,
+such as user-input or system calls, remain in a production level built
+while all other checks which are related to programming errors are
+deactivated.
+%
+If a component is built at debug level, it checks all its inputs,
+i.e., it defends itself against misuse by other components. Rephrased,
+at debug level, preconditions are checked but postconditions and
+invariances are not checked. 
+%
+At last, if a components is built at audit level, it also checks its
+own correctness. For example, classes which are compiled at audit
+level should assert their invariances and complex loops should assert
+their invariances.
+%
+We will discuss the built levels and their use with \DIAGNOSTICS later
+in detail.
+
+In general, not all testcases are applicable at every built level. For
+example, if a testcases relies on a precondition check, then it will
+not work if built at production level. But our testcase works at all
+levels---and is designated accordingly. 
+
+At this point, we can explain the arguments of the call to the unittest:
+%
+The first argument,
+\lstinline[language={},breaklines=true,basicstyle=\small]$list$ is the
+command to be executed.
+\lstinline[language={},breaklines=true,basicstyle=\small]$"/*"$ is a
+mask to select testcases. 
+%
+The double quotes are only there to prevent the shell from expanding the asterisk. 
+%
+\lstinline[language={},breaklines=true,basicstyle=\small]$"/*"$ selects all testcases, 
+but for example \lstinline[language={},breaklines=true,basicstyle=\small]$"/*/a/*"$
+%
+would select
+\lstinline[language={},breaklines=true,basicstyle=\small]$"/foo/a/bar"$
+and
+\lstinline[language={},breaklines=true,basicstyle=\small]$"/plok/a/plok/plok"$
+but it would neither select
+\lstinline[language={},breaklines=true,basicstyle=\small]$"/plok/aa/plok"$
+nor
+\lstinline[language={},breaklines=true,basicstyle=\small]$"/plok"$.
+%
+The 2, as used in the example, selects all testcases which are
+applicable at audit level, the 1 selects all testcases which are
+applicable at debug level, and 0 selects the testcases for production
+level.
+%
+Additionally, if you specify a 3, then all testcases are selected. 
+
+
+Besides listing the tests with the
+\lstinline[language={},breaklines=true,basicstyle=\small]$list$
+command, you can also run the contained testcases with
+\lstinline[language={},breaklines=true,basicstyle=\small]$run$, see
+Listing \ref{lst:bitcount1.log}.
+%
+\lstinputlisting[language={},breaklines=true,basicstyle=\small,float,
+caption=bit\_count1: run,label=lst:bitcount1.log]{../example/bit_count1.log}
+
+
 
 %%% Local Variables: 
 %%% mode: latex
