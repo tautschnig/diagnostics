@@ -22,7 +22,7 @@
 
 
 /**
- * @file diagnostics/macros/lib_front_end.hpp
+ * @file diagnostics/lib_annotations.hpp
  *
  * $Id: lib_front_end.hpp,v 1.18 2005/06/23 09:54:22 esdentem Exp $
  *
