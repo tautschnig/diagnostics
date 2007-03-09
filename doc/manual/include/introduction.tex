@@ -17,34 +17,34 @@ efficiently as possible, come up with the solution shown in Listing
 \lstinputlisting[float,caption=bit\_count1.hpp,label=lst:bitcount1]{../example/bit_count1.hpp}
 %
 The example starts with a standard include guard and includes
-thereupon a file \lstinline$example.hpp$. \lstinline$example.hpp$
+thereupon a file \codeinline$example.hpp$. \codeinline$example.hpp$
 contains a couple of definitions which we will use throughout of our
 example code. Right now, we only use two macros for entering and
-exiting the \lstinline$example$ namespace:
-\lstinline$EXAMPLE_NAMESPACE_BEGIN$ opens the \lstinline$example$
-namespace and \lstinline$EXAMPLE_NAMESPACE_END$ closes the namespace
+exiting the \codeinline$example$ namespace:
+\codeinline$EXAMPLE_NAMESPACE_BEGIN$ opens the \codeinline$example$
+namespace and \codeinline$EXAMPLE_NAMESPACE_END$ closes the namespace
 again. Both macros must be followed by a semicolon. 
 %
 Then comes the procedure
 %
-\lstinline$template<typename T> inline int bit_count(T t)$. It takes
-a single argument of type \lstinline$T$ and returns the number of set
+\codeinline$template<typename T> inline int bit_count(T t)$. It takes
+a single argument of type \codeinline$T$ and returns the number of set
 bits in its argument. The procedure is supposed to work with every
 integral data type.
 
-\lstinline$bit_count$ relies on the observation that decrementing a
+\codeinline$bit_count$ relies on the observation that decrementing a
 binary number by one flips the least significant bits up to the first
-occurring 1. For example \lstinline$110100$ decremented by
-\lstinline$1$ gives \lstinline$110011$. Combining the original value
+occurring 1. For example \codeinline$110100$ decremented by
+\codeinline$1$ gives \codeinline$110011$. Combining the original value
 and this result with a bitwise and, we flush the least significant
-bits up to first originally occurring \lstinline$1$ to \lstinline$0$:
-\lstinline$110100 & 110011$ results in \lstinline$110000$. In the next
-iteration, we come from \lstinline$110000 & (110000-1)$ to
-\lstinline$110000 & 101111$ and finally obtain \lstinline$100000$.
-After one more iteration, we arrive a \lstinline$0$.
+bits up to first originally occurring \codeinline$1$ to \codeinline$0$:
+\codeinline$110100 & 110011$ results in \codeinline$110000$. In the next
+iteration, we come from \codeinline$110000 & (110000-1)$ to
+\codeinline$110000 & 101111$ and finally obtain \codeinline$100000$.
+After one more iteration, we arrive a \codeinline$0$.
 
 Thus, counting the number of iterations, the small procedure finds the
-number of \lstinline$1$ in the binary representation of the input. 
+number of \codeinline$1$ in the binary representation of the input. 
 %
 Since we want to exemplify a logging and testing framework, this
 procedure is far from perfect. In particular, it cannot deal with
@@ -76,7 +76,7 @@ as follows:
   %
   We always start with 
   %
-  \lstinline$#include <diagnostics/unittest.hpp>$
+  \codeinline$#include <diagnostics/unittest.hpp>$
   %
   in order to give \DIAGNOSTICS a chance to manipulate preprocessor
   switches, to set pragmas, or to include some extra code before any
@@ -84,7 +84,7 @@ as follows:
 
   Next, we include the header of the component to be tested, i.e., 
   %
-  \lstinline$#include "bit_count1.hpp"$.
+  \codeinline$#include "bit_count1.hpp"$.
   %
   After that we would include any further headers we need.
 
@@ -93,34 +93,34 @@ as follows:
   tested. This name is configured with a macro definition, as shown in
   line 5 in our example:
   %
-  \lstinline$#define TEST_COMPONENT_NAME bit_count1$.
+  \codeinline$#define TEST_COMPONENT_NAME bit_count1$.
   %
 
   \DIAGNOSTICS assumes that each test component lives some namespace
   and does not live at the global scope. This namespace must be
   specified as macro, too, see line 6: 
   %
-  \lstinline$#define TEST_COMPONENT_NAMESPACE example$.
+  \codeinline$#define TEST_COMPONENT_NAMESPACE example$.
   %
 
 \item \textbf{Entering the Test-Namespace.} Using the macros defined
   before, \DIAGNOSTICS will define two namespaces within the namespace
-  \lstinline$::example$, namely \lstinline$::example::testing$ and a
+  \codeinline$::example$, namely \codeinline$::example::testing$ and a
   dedicated and further nested namespace for the individual unittest
   %
-  (\lstinline$::example::testing::COMPONENT_bit_count$).
+  (\codeinline$::example::testing::COMPONENT_bit_count$).
   %
-  \lstinline$::example::testing$ is used for code to be shared by
+  \codeinline$::example::testing$ is used for code to be shared by
   several unittests while
-  \lstinline$::example::testing::COMPONENT_bit_count$ is used
+  \codeinline$::example::testing::COMPONENT_bit_count$ is used
   exclusively for the procedures of the local unittest.
 
   These namespaces are opened in the lines 8-10. The macro
-  \lstinline$EXAMPLE_NAMESPACE_BEGIN$ comes from
-  \lstinline$#include "exmaple.hpp"$ while 
-  \lstinline$TEST_NAMESPACE_BEGIN$ and
-  \lstinline$TEST_COMPONENT_TEST_NAMESPACE_BEGIN$ are defined by
-  \lstinline$#include <diagnostics/unittest.hpp>$ based on the two macros defined
+  \codeinline$EXAMPLE_NAMESPACE_BEGIN$ comes from
+  \codeinline$#include "exmaple.hpp"$ while 
+  \codeinline$TEST_NAMESPACE_BEGIN$ and
+  \codeinline$TEST_COMPONENT_TEST_NAMESPACE_BEGIN$ are defined by
+  \codeinline$#include <diagnostics/unittest.hpp>$ based on the two macros defined
   before. 
 
 \item \textbf{Individual Tests.} 
@@ -128,24 +128,24 @@ as follows:
   Inside the namespace for the unittest, we write our test-suite. Each
   test is defined by an individual procedure with the signature
   %
-  \lstinline$void test_XXXX(::diagnostics::unittest::Test_Data & test_data)$
+  \codeinline$void test_XXXX(::diagnostics::unittest::Test_Data & test_data)$
   %
   (there are also more advanced ways to define unittests, see
   \TODO{ref}).
   %
   In our unittest, we add for convenience
   %
-  \lstinline$using ::diagnostics::unittest::Test_Data;$ directly after
+  \codeinline$using ::diagnostics::unittest::Test_Data;$ directly after
   entering the unittest namespace. Thus, our first unittest starts
   with
   % 
-  \lstinline$void test_misc(Test_Data & test_data)$. Apart from the
-  declaration, please ignore \lstinline$Test_Data$ for the time being.
+  \codeinline$void test_misc(Test_Data & test_data)$. Apart from the
+  declaration, please ignore \codeinline$Test_Data$ for the time being.
   %
-  \lstinline$test_misc$ asserts three properties for testing purposes
+  \codeinline$test_misc$ asserts three properties for testing purposes
   in line 15-17, e.g., the first one asserts that
   %
-  \lstinline$bit_count(5)==2$ holds.
+  \codeinline$bit_count(5)==2$ holds.
 
 
 \item \textbf{Leaving the Test-Namespace.}  In lines 20-22, we leave
@@ -153,17 +153,17 @@ as follows:
 
 \item \textbf{Test Suite Construction.} Lines 24-26 define the
   test-suite contained in the unittest. A test-suite definition starts
-  with \lstinline$TEST_SUITE_BEGIN$ and ends with
-  \lstinline$TEST_SUITE_END$. Between these two statements, each
+  with \codeinline$TEST_SUITE_BEGIN$ and ends with
+  \codeinline$TEST_SUITE_END$. Between these two statements, each
   individual test is added with a macro call. In our case, we have one
   test, which is added with
-  \lstinline$TEST_NORMAL_CASE(&test_misc,LEVEL_PROD);$.
+  \codeinline$TEST_NORMAL_CASE(&test_misc,LEVEL_PROD);$.
 
-\item \textbf{Main.} Each unittest ends with a \lstinline$main$
+\item \textbf{Main.} Each unittest ends with a \codeinline$main$
   procedure which builds the test suite and starts the test
   environment. We use a macro call to do so, namely
   %
-  \lstinline$STREAM_TEST_SYSTEM_MAIN;$.
+  \codeinline$STREAM_TEST_SYSTEM_MAIN;$.
 \end{itemize} 
 
 
@@ -180,16 +180,16 @@ Once having the executable ready, you can run it as shown in Listing
 caption=bit\_count1: list,label=lst:bitcount1.2.log]{../example/bit_count1.2.log}
 %
 In this list, there is only one test case, namely
-\lstinline[language={},breaklines=true,basicstyle=\small]$/bit_count/fct/normal/test_misc$.
+\loginline$/bit_count/fct/normal/test_misc$.
 The
-\lstinline[language={},breaklines=true,basicstyle=\small]$/bit_count/$
-is derived from \lstinline$#define TEST_COMPONENT_NAME bit_count1$ and
-\lstinline[language={},breaklines=true,basicstyle=\small]$fct/normal$
+\loginline$/bit_count/$
+is derived from \codeinline$#define TEST_COMPONENT_NAME bit_count1$ and
+\loginline$fct/normal$
 part stems from the macro
-\lstinline[language={},breaklines=true,basicstyle=\small]$TEST_NORMAL_CASE$
+\codeinline$TEST_NORMAL_CASE$
 which we used to integrate the test case into the test-suite.
 Finally, the
-\lstinline[language={},breaklines=true,basicstyle=\small]$test_misc$
+\loginline$test_misc$
 is taken from the procedure name. This testcase has a number of
 properties, i.e., the testcase should not run longer than 3 seconds,
 it can be executed repeatedly by the same process\footnote{Some
@@ -229,43 +229,119 @@ levels---and is designated accordingly.
 At this point, we can explain the arguments of the call to the unittest:
 %
 The first argument,
-\lstinline[language={},breaklines=true,basicstyle=\small]$list$ is the
+\loginline$list$ is the
 command to be executed.
-\lstinline[language={},breaklines=true,basicstyle=\small]$"/*"$ is a
+\loginline$"/*"$ is a
 mask to select testcases. 
 %
 The double quotes are only there to prevent the shell from expanding the asterisk. 
 %
-\lstinline[language={},breaklines=true,basicstyle=\small]$"/*"$ selects all testcases, 
-but for example \lstinline[language={},breaklines=true,basicstyle=\small]$"/*/a/*"$
+\loginline$"/*"$ selects all testcases, 
+but for example \loginline$"/*/a/*"$
 %
 would select
-\lstinline[language={},breaklines=true,basicstyle=\small]$"/foo/a/bar"$
+\loginline$"/foo/a/bar"$
 and
-\lstinline[language={},breaklines=true,basicstyle=\small]$"/plok/a/plok/plok"$
+\loginline$"/plok/a/plok/plok"$
 but it would neither select
-\lstinline[language={},breaklines=true,basicstyle=\small]$"/plok/aa/plok"$
+\loginline$"/plok/aa/plok"$
 nor
-\lstinline[language={},breaklines=true,basicstyle=\small]$"/plok"$.
+\loginline$"/plok"$.
 %
-The 2, as used in the example, selects all testcases which are
-applicable at audit level, the 1 selects all testcases which are
-applicable at debug level, and 0 selects the testcases for production
-level.
+The 2 as third argument, as used in the example, selects all testcases
+which are applicable at audit level, the 1 selects all testcases which
+are applicable at debug level, and 0 selects the testcases for
+production level.
 %
 Additionally, if you specify a 3, then all testcases are selected. 
 
 
 Besides listing the tests with the
-\lstinline[language={},breaklines=true,basicstyle=\small]$list$
+\loginline$list$
 command, you can also run the contained testcases with
-\lstinline[language={},breaklines=true,basicstyle=\small]$run$, see
+\loginline$run$, see
 Listing \ref{lst:bitcount1.log}.
 %
 \lstinputlisting[language={},breaklines=true,basicstyle=\small,float,
 caption=bit\_count1: run,label=lst:bitcount1.log]{../example/bit_count1.log}
+%
+The selection of the testcases to be executed follows the same syntax
+as in case of the
+\loginline$list$
+command.
+%
+Listing \ref{lst:bitcount1.log} starts with a header with the
+following pieces of information: The first two lines with the mask and
+the level reflect the arguments and therefore describe the set of
+testcases to be executed. Next we see the build level of the unittest,
+i.e., whether the unittest has been built at production, debug, or
+audit level. To conclude the header, the name of the unittest
+(\codeinline$argv[0]$)
+is shown.
 
+Now the log of the unittest execution is shown. Line 9 says that the
+log starts with the results of the testcase
+\loginline$"/bit_count/fct/normal/test_misc"$
+and that the testcase is built at audit level and is targeted at
+production level. The target level of a testcase is the lowest
+testable level (production being the lowest level). 
+%
+In line 10 comes the first failure:
+\loginline$FAILED_ASSERTION [TES]$ 
+means that the failure is due to a failed assertion which is part of the test code (therefore the 
+\loginline$[TES]$). 
+%
+Then we get a description of the failed assertion: 
+The condition 
+%
+\loginline$CONDITION="((bit_count(-1)) == (32))"$
+%
+failed and caused an exception which is provided by \DIAGNOSTICS, namely
+%
+\loginline$EXCEPTION="::diagnostics::unittest::Test_Exception"$. 
+%
+Using \DIAGNOSTICS, every failed assertion causes an exception to be
+thrown (except configured otherwise). All test annotations throw
+\codeinline$Test_Exception$
+(again, if not configured otherwise).
+%
+The exception comes with a what string, which says that
+%
+\loginline$"(bit_count(-1))==(32) EVALUATES TO (0)==(32)$.
+%
+Thus we do not only see the failed asserted relation but we also see
+the evaluated operands causing the failure. 
+%
+\codeinline$bit_count(-1)$ evaluates to 
+\codeinline$0$ which is wrong. 
+%
+At end of line 10, we get a description of the location of the failed
+assertion within the source:
+%
+In \loginline$[bit_count1.t.cpp bit_count1.t.cpp 16]$ 
+%
+the first
+\loginline$bit_count1.t.cpp$
+reflects the base file of the source location, i.e., the file which
+was given to the compiler to produce an object file. This file is not
+possibly but not necessarily identical to the file which contains the
+assertion, e.g., they differ if the assertion is stated in an included
+file. In our case, the two files are identical, and so we have a
+second
+\loginline$bit_count1.t.cpp$.
+At last, the line number of the source location is given, i.e., 16. 
+%
+Indeed, we find the corresponding assertion in Listing
+\vref{lst:bitcount1.t} at line 16: 
+\codeinline$TEST_ASSERT_RELATION(bit_count(-1),==,32);$. 
 
+Line 11 indicates a second failure, namely an unexpected exception:
+\DIAGNOSTICS expects that each testcase returns ordinarily without
+throwing an exception. The assertion at line 16 failed and
+consequently threw a \codeinline$Test_Exception$. Again, the name of
+the exception and its what string are output, as well as a dummy
+source location. Since the exception is caught within \DIAGNOSTICS
+itself, this source location is not relevant for the tester. 
 
 %%% Local Variables: 
 %%% mode: latex
