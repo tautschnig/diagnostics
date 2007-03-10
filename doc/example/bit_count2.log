@@ -1,0 +1,24 @@
+schallha@beat:example$ ./bit_count2.t run "/*" 2
+
+********************************************************************************
+Started RUN with mask /*
+            and level AUD
+     with build Level AUD
+  in test application ./bit_count2.t
+--------------------------------------------------------------------------------
+Test_Run_Result: CASE="/bit_count1/fct/normal/test_misc" (build: AUD target: PRO)
+SUCCEEDED
+
+
+--------------------------------------------------------------------------------
+Finished RUN with mask /*
+             and level AUD
+      with build Level AUD
+   in test application ./bit_count2.t
+SUCCESS         1 (100%)
+FAILURES        0 (  0%)
+INVALIDATIONS   0 (  0%)
+TOTAL           1
+********************************************************************************
+
+schallha@beat:example$ 

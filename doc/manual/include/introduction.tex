@@ -340,8 +340,73 @@ Line 11 indicates a second failure, namely an unexpected exception:
 throwing an exception. The assertion at line 16 failed and
 consequently threw a \codeinline$Test_Exception$. Again, the name of
 the exception and its what string are output, as well as a dummy
-source location. Since the exception is caught within \DIAGNOSTICS
-itself, this source location is not relevant for the tester. 
+source location. The exception is caught within \DIAGNOSTICS itself,
+and therefore this source location is not relevant for the tester and
+is blinded to disable any reference to this location. 
+
+The exception also aborts the testcase and therefore the next
+assertion---which would also fail---is not executed anymore.
+%
+In line 12 we find the verdict on the current testcase. \DIAGNOSTICS
+encountered 2 failures.
+
+The tail of the log repeats the arguments of the invocation, the built
+level, and the collected statistics of the unittest: There was no
+succeeding testcase, one testcase failed, and none was invalidated.
+The latter third category refers to testcases which neither succeed
+nor fail. For example, if a testcase is unable to open a required
+input file, then the testcase cannot be driven to success or failure.
+Instead, the verdict on such a testcase is ``invalidated''. 
+
+
+\subsection{Fixing the Bug and Generating some Log-Output}
+\label{sec:fixing-bug}
+
+So let's fix our procedure and let's use further features of
+\DIAGNOSTICS to annotate the code. In Listing \ref{lst:bitcount2}
+%
+\lstinputlisting[float,caption=bit\_count2.hpp,label=lst:bitcount2]{../example/bit_count2.hpp}
+%
+we replaced the \codeinline$t>0$ with \codeinline$t!=0$.
+%
+Now, the initial testcase runs through successfully, as shown in
+Listing \ref{lst:bitcount2.log}.
+%
+\lstinputlisting[language={},breaklines=true,basicstyle=\small,float,
+caption=bit\_count2: run,label=lst:bitcount2.log]{../example/bit_count2.log}
+%
+
+We also added our first two annotations in Listing \ref{lst:bitcount2}
+to produce some logging output. Logging? Logging where? In the example
+directory, you find a subdirectory {\tt test}. This directory
+contains, among other files, two log files (again, this path is
+configurable). In {\tt diagnostic.log} you find a trace of your
+executions. 
+
+Listing \ref{lst:bitcount2.diagnostic.log},
+%
+\lstinputlisting[language={},breaklines=true,basicstyle=\tiny,float,numberstyle=\tiny,
+caption=bit\_count2: diagnostic log,label=lst:bitcount2.diagnostic.log]{../example/bit_count2.diagnostic.log}
+%
+shows the logging output produced by {\tt bit\_count2.t}.
+%
+Each line contains a single log message and has the following
+structure (like many other things, you can configure the layout of the
+output freely---you can also produce several different log files with
+different layouts):
+\begin{itemize}
+\item \textbf{Annotation Level.} Each message is produced by an
+  annotation. And each annotation has a level. 
+\item \textbf{Type.}
+\item \textbf{Number What.}
+\item \textbf{String What.}
+\end{itemize}
+
+%% in line 11
+%% \codeinline$EXP_AUDIT_PROCEDURE_GUARD(to_string(t));$ causes a log messages on entry and 
+%
+
+
 
 %%% Local Variables: 
 %%% mode: latex

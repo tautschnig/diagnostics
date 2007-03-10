@@ -1,0 +1,77 @@
+SYS log_open 0 Starting Logging Framework: 
+PRO procedure_enter 0 procedure="int main(int, char**)" argv[0]="./bit_count2.t"
+  TES testcase_enter 0 CASE="/bit_count1/fct/normal/test_misc"
+    AUD procedure_enter 0 PROCEDURE="int example::bit_count(T) [with T = int]" 5
+      AUD trace 0 5
+      AUD trace 0 4
+    AUD procedure_exit 0 PROCEDURE="int example::bit_count(T) [with T = int]" 5
+    AUD procedure_enter 0 PROCEDURE="int example::bit_count(T) [with T = int]" -1
+      AUD trace 0 -1
+      AUD trace 0 -2
+      AUD trace 0 -4
+      AUD trace 0 -8
+      AUD trace 0 -16
+      AUD trace 0 -32
+      AUD trace 0 -64
+      AUD trace 0 -128
+      AUD trace 0 -256
+      AUD trace 0 -512
+      AUD trace 0 -1024
+      AUD trace 0 -2048
+      AUD trace 0 -4096
+      AUD trace 0 -8192
+      AUD trace 0 -16384
+      AUD trace 0 -32768
+      AUD trace 0 -65536
+      AUD trace 0 -131072
+      AUD trace 0 -262144
+      AUD trace 0 -524288
+      AUD trace 0 -1048576
+      AUD trace 0 -2097152
+      AUD trace 0 -4194304
+      AUD trace 0 -8388608
+      AUD trace 0 -16777216
+      AUD trace 0 -33554432
+      AUD trace 0 -67108864
+      AUD trace 0 -134217728
+      AUD trace 0 -268435456
+      AUD trace 0 -536870912
+      AUD trace 0 -1073741824
+      AUD trace 0 -2147483648
+    AUD procedure_exit 0 PROCEDURE="int example::bit_count(T) [with T = int]" -1
+    AUD procedure_enter 0 PROCEDURE="int example::bit_count(T) [with T = int]" -2
+      AUD trace 0 -2
+      AUD trace 0 -4
+      AUD trace 0 -8
+      AUD trace 0 -16
+      AUD trace 0 -32
+      AUD trace 0 -64
+      AUD trace 0 -128
+      AUD trace 0 -256
+      AUD trace 0 -512
+      AUD trace 0 -1024
+      AUD trace 0 -2048
+      AUD trace 0 -4096
+      AUD trace 0 -8192
+      AUD trace 0 -16384
+      AUD trace 0 -32768
+      AUD trace 0 -65536
+      AUD trace 0 -131072
+      AUD trace 0 -262144
+      AUD trace 0 -524288
+      AUD trace 0 -1048576
+      AUD trace 0 -2097152
+      AUD trace 0 -4194304
+      AUD trace 0 -8388608
+      AUD trace 0 -16777216
+      AUD trace 0 -33554432
+      AUD trace 0 -67108864
+      AUD trace 0 -134217728
+      AUD trace 0 -268435456
+      AUD trace 0 -536870912
+      AUD trace 0 -1073741824
+      AUD trace 0 -2147483648
+    AUD procedure_exit 0 PROCEDURE="int example::bit_count(T) [with T = int]" -2
+  TES testcase_exit 0 /bit_count1/fct/normal/test_misc
+PRO procedure_exit 0 procedure="int main(int, char**)" argv[0]="./bit_count2.t"
+SYS log_close 0 Stopping Logging Framework
