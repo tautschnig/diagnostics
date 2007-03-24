@@ -17,7 +17,7 @@ EXTRA_DIST = $(DX_CONFIG) debian test/test.dat
 MAINTAINERCLEANFILES += aclocal.m4 configure config.h.in $(AUX_DIST)
 # add features.h here, like 
 # DISTCLEANFILES = config.h.in~ _configs.sed shared/config/features.h
-DISTCLEANFILES = config.h.in~ _configs.sed diagnostics/features.h
+DISTCLEANFILES = config.h.in~ _configs.sed diagnostics/features.hpp
 
 maintainer-clean-local:
 	$(RM) -rf $(DX_DOCDIR)
