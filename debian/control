@@ -8,7 +8,7 @@ Section: libs
 Package: libdiagnostics-dev
 Section: libdevel
 Architecture: any
-Depends: libdiagnostics0 (= ${source:Version})
+Depends: libdiagnostics0 (= ${binary:Version})
 Description: A framework for logging, unittesting, and runtime diagnostics
  Diagnostics is a unified framework for code annotation, logging,
  program monitoring, and unit-testing.
