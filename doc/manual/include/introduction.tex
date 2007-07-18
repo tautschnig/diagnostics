@@ -12,18 +12,18 @@
 Assume, you need a procedure which counts the number of bits in
 integral types. Since you need to count the number of bits as
 efficiently as possible, come up with the solution shown in Listing
-\ref{lst:bitcount1}.
+\vref{lst:bitcount1}.
 %
 \lstinputlisting[float,caption=bit\_count1.hpp,label=lst:bitcount1]{../example/bit_count1.hpp}
 %
 The example starts with a standard include guard and includes
 thereupon a file \codeinline$example.hpp$. \codeinline$example.hpp$
-contains a couple of definitions which we will use throughout of our
+contains a couple of definitions which we will use throughout our
 example code. Right now, we only use two macros for entering and
 exiting the \codeinline$example$ namespace:
 \codeinline$EXAMPLE_NAMESPACE_BEGIN$ opens the \codeinline$example$
 namespace and \codeinline$EXAMPLE_NAMESPACE_END$ closes the namespace
-again. Both macros must be followed by a semicolon. 
+again. Both macros must be followed by a semicolon.
 %
 Then comes the procedure
 %
@@ -71,12 +71,13 @@ procedure.
 This unittest is setup as an individual cpp-file which is structured
 as follows:
 \begin{itemize}
-\item \textbf{Headers.} The first part (here line 1-3) contain the
-  necessary headers. 
+\item \textbf{Headers.} The first part (here lines 1--3) contains the
+  necessary headers.
   %
   We always start with 
   %
-  \codeinline$#include <diagnostics/unittest.hpp>$
+  \codeinline$#include <diagnostics/unittest.hpp>$\TODO{MT:
+    typesetting in codeinline?}
   %
   in order to give \DIAGNOSTICS a chance to manipulate preprocessor
   switches, to set pragmas, or to include some extra code before any
@@ -96,9 +97,9 @@ as follows:
   \codeinline$#define TEST_COMPONENT_NAME bit_count1$.
   %
 
-  \DIAGNOSTICS assumes that each test component lives some namespace
-  and does not live at the global scope. This namespace must be
-  specified as macro, too, see line 6: 
+  \DIAGNOSTICS assumes that each test component lives in some
+  namespace and does not live at the global scope. This namespace must
+  be specified as macro, too, see line 6, where we write
   %
   \codeinline$#define TEST_COMPONENT_NAMESPACE example$.
   %
@@ -115,9 +116,9 @@ as follows:
   \codeinline$::example::testing::COMPONENT_bit_count$ is used
   exclusively for the procedures of the local unittest.
 
-  These namespaces are opened in the lines 8-10. The macro
+  These namespaces are opened in the lines 8--10. The macro
   \codeinline$EXAMPLE_NAMESPACE_BEGIN$ comes from
-  \codeinline$#include "exmaple.hpp"$ while 
+  \codeinline$#include "example.hpp"$ while 
   \codeinline$TEST_NAMESPACE_BEGIN$ and
   \codeinline$TEST_COMPONENT_TEST_NAMESPACE_BEGIN$ are defined by
   \codeinline$#include <diagnostics/unittest.hpp>$ based on the two macros defined
@@ -140,18 +141,19 @@ as follows:
   with
   % 
   \codeinline$void test_misc(Test_Data & test_data)$. Apart from the
-  declaration, please ignore \codeinline$Test_Data$ for the time being.
+  declaration, in this first example, we do not make use of
+  \codeinline$Test_Data$.
   %
   \codeinline$test_misc$ asserts three properties for testing purposes
-  in line 15-17, e.g., the first one asserts that
+  in line 15--17, e.g., the first one asserts that
   %
   \codeinline$bit_count(5)==2$ holds.
 
 
-\item \textbf{Leaving the Test-Namespace.}  In lines 20-22, we leave
+\item \textbf{Leaving the Test-Namespace.}  In lines 20--22, we leave
   the unittest namespace again.
 
-\item \textbf{Test Suite Construction.} Lines 24-26 define the
+\item \textbf{Test Suite Construction.} Lines 24--26 define the
   test-suite contained in the unittest. A test-suite definition starts
   with \codeinline$TEST_SUITE_BEGIN$ and ends with
   \codeinline$TEST_SUITE_END$. Between these two statements, each
@@ -174,37 +176,34 @@ Compiling and linking this unittest does not require any specific
 settings, just provide the \DIAGNOSTICS-library to the linker.
 %
 Once having the executable ready, you can run it as shown in Listing
-\ref{lst:bitcount1.2.log}.
+\vref{lst:bitcount1.2.log}.
 %
 \lstinputlisting[language={},breaklines=true,basicstyle=\small,float,
 caption=bit\_count1: list,label=lst:bitcount1.2.log]{../example/bit_count1.2.log}
 %
-In this list, there is only one test case, namely
-\loginline$/bit_count/fct/normal/test_misc$.
-The
-\loginline$/bit_count/$
-is derived from \codeinline$#define TEST_COMPONENT_NAME bit_count1$ and
-\loginline$fct/normal$
-part stems from the macro
-\codeinline$TEST_NORMAL_CASE$
-which we used to integrate the test case into the test-suite.
-Finally, the
-\loginline$test_misc$
-is taken from the procedure name. This testcase has a number of
-properties, i.e., the testcase should not run longer than 3 seconds,
-it can be executed repeatedly by the same process\footnote{Some
-  testcase can only be executed once by process. For example, if you
-  test something related to the static initialization prior to the
-  execution of your main procedure, then some of your testcases might
-  only work once.}, and it is designated to work at audit, debug, and
-production level. \DIAGNOSTICS is organized to cater projects which
-feature these three different ``debug levels''. While a production
-level built maintain only a minimal set of checks and asserts, debug
-level builts contain more such checks. Finally, audit level builts are
-even more defensive than debug level builts. 
+In the list output by the executable, there is only one test case,
+namely \loginline$/bit_count/fct/normal/test_misc$.  The
+\loginline$/bit_count/$ is derived from 
+%
+\codeinline$#define TEST_COMPONENT_NAME bit_count1$ and \loginline$fct/normal$ part stems
+from the macro \codeinline$TEST_NORMAL_CASE$ which we used to
+integrate the test case into the test-suite.  Finally, the
+\loginline$test_misc$ is taken from the procedure name. This testcase
+has a number of properties, i.e., the testcase should not run longer
+than 3 seconds, it can be executed repeatedly by the same
+process\footnote{Some testcase can only be executed once by a process.
+  For example, if you test something related to the static
+  initialization prior to the execution of your main procedure, then
+  some of your testcases might only work once.}, and it is designated
+to work at audit, debug, and production level. \DIAGNOSTICS is
+organized to cater projects which feature these three different
+``debug levels''. While a production level build maintains only a
+minimal set of checks and asserts, debug level builds contain more
+such checks. Finally, audit level builds are even more defensive than
+debug level builds.
 
 The rule of thumb is that all checks which deal with the environment,
-such as user-input or system calls, remain in a production level built
+such as user-input or system calls, remain in a production level build
 while all other checks which are related to programming errors are
 deactivated.
 %
@@ -213,15 +212,15 @@ i.e., it defends itself against misuse by other components. Rephrased,
 at debug level, preconditions are checked but postconditions and
 invariances are not checked. 
 %
-At last, if a components is built at audit level, it also checks its
+At last, if a component is built at audit level, it also checks its
 own correctness. For example, classes which are compiled at audit
 level should assert their invariances and complex loops should assert
 their invariances.
 %
-We will discuss the built levels and their use with \DIAGNOSTICS later
-in detail.
+We will discuss the build levels and their use with \DIAGNOSTICS later
+in detail (see Section \ref{to-be-written}).
 
-In general, not all testcases are applicable at every built level. For
+In general, not all testcases are applicable at every build level. For
 example, if a testcases relies on a precondition check, then it will
 not work if built at production level. But our testcase works at all
 levels---and is designated accordingly. 
@@ -301,13 +300,13 @@ failed and caused an exception which is provided by \DIAGNOSTICS, namely
 \loginline$EXCEPTION="::diagnostics::unittest::Test_Exception"$. 
 %
 Using \DIAGNOSTICS, every failed assertion causes an exception to be
-thrown (except configured otherwise). All test annotations throw
-\codeinline$Test_Exception$
-(again, if not configured otherwise).
+thrown (except configured otherwise, see Section \ref{to-be-written}). All
+test annotations throw \codeinline$Test_Exception$ (again, if not
+configured otherwise).
 %
 The exception comes with a what string, which says that
 %
-\loginline$"(bit_count(-1))==(32) EVALUATES TO (0)==(32)$.
+\loginline$"(bit_count(-1))==(32) EVALUATES TO (0)==(32)"$.
 %
 Thus we do not only see the failed asserted relation but we also see
 the evaluated operands causing the failure. 
@@ -320,16 +319,14 @@ assertion within the source:
 %
 In \loginline$[bit_count1.t.cpp bit_count1.t.cpp 16]$ 
 %
-the first
-\loginline$bit_count1.t.cpp$
-reflects the base file of the source location, i.e., the file which
-was given to the compiler to produce an object file. This file is not
-possibly but not necessarily identical to the file which contains the
-assertion, e.g., they differ if the assertion is stated in an included
-file. In our case, the two files are identical, and so we have a
-second
-\loginline$bit_count1.t.cpp$.
-At last, the line number of the source location is given, i.e., 16. 
+the first \loginline$bit_count1.t.cpp$ reflects the base file of the
+source location, i.e., the file which was given to the compiler to
+produce an object file. This file is possibly but not necessarily
+identical to the file which contains the assertion, e.g., they differ
+if the assertion is stated in an included file. In our case, the two
+files are identical, and so we have a second
+\loginline$bit_count1.t.cpp$.  At last, the line number of the source
+location is given, i.e., 16.
 %
 Indeed, we find the corresponding assertion in Listing
 \vref{lst:bitcount1.t} at line 16: 
@@ -350,7 +347,7 @@ assertion---which would also fail---is not executed anymore.
 In line 12 we find the verdict on the current testcase. \DIAGNOSTICS
 encountered 2 failures.
 
-The tail of the log repeats the arguments of the invocation, the built
+The tail of the log repeats the arguments of the invocation, the build
 level, and the collected statistics of the unittest: There was no
 succeeding testcase, one testcase failed, and none was invalidated.
 The latter third category refers to testcases which neither succeed
@@ -363,27 +360,27 @@ Instead, the verdict on such a testcase is ``invalidated''.
 \label{sec:fixing-bug}
 
 So let's fix our procedure and let's use further features of
-\DIAGNOSTICS to annotate the code. In Listing \ref{lst:bitcount2}
+\DIAGNOSTICS to annotate the code. In Listing \vref{lst:bitcount2}
 %
 \lstinputlisting[float,caption=bit\_count2.hpp,label=lst:bitcount2]{../example/bit_count2.hpp}
 %
 we replaced the \codeinline$t>0$ with \codeinline$t!=0$.
 %
 Now, the initial testcase runs through successfully, as shown in
-Listing \ref{lst:bitcount2.log}.
+Listing \vref{lst:bitcount2.log}.
 %
 \lstinputlisting[language={},breaklines=true,basicstyle=\small,float,
 caption=bit\_count2: run,label=lst:bitcount2.log]{../example/bit_count2.log}
 %
 
 We also added our first two annotations in Listing \ref{lst:bitcount2}
-to produce some logging output. Logging? Logging where? In the example
+to produce some logging output---but where are the log files? In the example
 directory, you find a subdirectory {\tt test}. This directory
 contains, among other files, two log files (again, this path is
 configurable). In {\tt diagnostic.log} you find a trace of your
 executions. 
 
-Listing \ref{lst:bitcount2.diagnostic.log},
+Listing \vref{lst:bitcount2.diagnostic.log},
 %
 \lstinputlisting[language={},breaklines=true,basicstyle=\tiny,float,numberstyle=\tiny,
 caption=bit\_count2: diagnostic log,label=lst:bitcount2.diagnostic.log]{../example/bit_count2.diagnostic.log}
@@ -396,7 +393,40 @@ output freely---you can also produce several different log files with
 different layouts):
 \begin{itemize}
 \item \textbf{Annotation Level.} Each message is produced by an
-  annotation. And each annotation has a level. 
+  annotation. And each annotation has a level. This level is reported
+  for each log messages and can have one of the following values:
+  \begin{itemize}
+  \item \textbf{SYS}: A log message at the \emph{system level} is
+    produced by the diagnostics framework itself and reports on the
+    status of the diagnostics framework. In this example, there are
+    only two messages at system level, namely a message on starting
+    and stopping the diagnostics framework.
+  \item \textbf{TES}: Log messages at \emph{test level} are produced
+    by annotations at test level. On entering and exiting a testcase, a
+    corresponding log message is produced. In addition, test code can
+    contain further annotations at test level which produce
+    corresponding log messages. 
+  \item \textbf{PRO}: Log messages at \emph{production level} are
+    produced by annotations at production level within the production
+    code. In contrast to annotations at debug or audit level,
+    annotations at production level are intended to remain active in
+    the final build.
+  \item \textbf{DEB}: Log messages at \emph{debug level} originate
+    from annotations at debug level---these annotations are part of
+    the production code but will be deactivated for the final
+    production build. Debug annotations are active at the debug and
+    audit level. 
+  \item \textbf{AUD}: Similar to annotations at debug level,
+    annotations at audit level are part of the production code are
+    deactivated at production level. Audit annotations are only active
+    at audit level.  
+
+
+  \end{itemize}
+
+
+  The difference between debug and audit level is a bit subtle, and we
+  will explain these difference 
 \item \textbf{Type.}
 \item \textbf{Number What.}
 \item \textbf{String What.}

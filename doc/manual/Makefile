@@ -140,6 +140,9 @@ endif
 clean:
 	rm -f $(clean_files)
 
+%.pdf: %.ps
+	ps2pdf $<
+
 %.ps: %.dvi
 	dvips -o $@ $<
 
