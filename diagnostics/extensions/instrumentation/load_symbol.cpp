@@ -28,6 +28,7 @@
 #include <diagnostics/util/to_string.hpp>
 
 #include <dlfcn.h>
+#include <cstdlib>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 INTERNAL_NAMESPACE_BEGIN;
@@ -44,7 +45,7 @@ void * load_symbol(char const * const lib_name,
 		::std::string const msg(to_string("INST: Opening '",lib_name,"' FAILED: '",err,"'"));
 		DIAGNOSTICS_BASE_LOG(LEVEL_SYSTEM,TYPE_TRACE,0, msg);
 		DIAGNOSTICS_PANIC_LOG(msg);
-		exit (1);
+		::std::exit (1);
     }
 	
     void * const result(dlsym(handle,sym_name));
@@ -52,7 +53,7 @@ void * load_symbol(char const * const lib_name,
 		::std::string const msg(to_string("INST: Loading: '",sym_name,"' FAILED: '",err,"'"));
 		DIAGNOSTICS_BASE_LOG(LEVEL_SYSTEM,TYPE_TRACE,0, msg);
 		DIAGNOSTICS_PANIC_LOG(msg);
-		exit (1);
+		::std::exit (1);
     }
     return result;
 }

@@ -28,7 +28,7 @@ check-local::
 	mkdir -p $(top_srcdir)/test
 	for t in $(check_PROGRAMS) ; do \
 	  ( check_path=`pwd` ; cd $(top_srcdir) ; \
-		  $$check_path/$$t run "/*" $(DIAGNOSTICSLEVEL) ) ; \
+		  $$check_path/$$t run "/*" $(DIAGNOSTICSLEVEL) ) || exit $$? ; \
   done
 
 debug audit debug-check audit-check: CXXFLAGS += -g

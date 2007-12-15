@@ -1,9 +1,10 @@
 Source: diagnostics
 Priority: extra
-Maintainer: Michael Tautschnig <tautschn@model.in.tum.de>
+Maintainer: Michael Tautschnig <mt@debian.org>
 Build-Depends: debhelper (>= 5), automake1.9, pkg-config, libtool, libace-dev
-Standards-Version: 3.7.2
+Standards-Version: 3.7.3
 Section: libs
+Vcs-Browser: https://svn.model.in.tum.de/projects/diagnostics/browser/trunk
 
 Package: libdiagnostics-dev
 Section: libdevel

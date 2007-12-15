@@ -127,6 +127,15 @@ bool Stream_Test_Data_Adaptor::p_mismatching_test_data(::std::string const & id,
 
     if(m_mode==MODE_ACCEPT) return true;
     if(m_mode==MODE_REJECT) return false;
+	    
+    char const * proceed_text( 
+            "Possible entries:\n" 
+		    " 'a': Accept the difference and save.\n"
+		    " 'r': Reject the difference and do not save.\n"
+		    " 'o': Print the old output.\n"
+		    " 'n': Print the new output.\n"
+		    " 'd': Print the diff between the old and new output\n"
+		    "Proceed? [a|r|o|n|d]: " );
 
     m_output << "MISSMATCHING ENTRY: ID='" << id << "'\n"
 	     << "Diff:\n"
@@ -135,7 +144,7 @@ bool Stream_Test_Data_Adaptor::p_mismatching_test_data(::std::string const & id,
 	     << "--------------------------------------------------------------------------------"
 	     << ::std::endl;
     
-    m_output << "Proceed? [a|r|o|n|d]: ";
+    m_output << proceed_text;
     
     char c_prev, c = '\n';
     bool first_run = true;
@@ -175,7 +184,7 @@ bool Stream_Test_Data_Adaptor::p_mismatching_test_data(::std::string const & id,
 			 << "--------------------------------------------------------------------------------"
 			 << ::std::endl;
 		    	
-		m_output << "Proceed? [a|r|o|n|d]: ";
+		m_output << proceed_text;
 	    }
 	}else if((c_prev=='\n') && (c=='N' || c=='n')){
 	    c_prev = c;
@@ -188,7 +197,7 @@ bool Stream_Test_Data_Adaptor::p_mismatching_test_data(::std::string const & id,
 			 << "--------------------------------------------------------------------------------"
 			 << ::std::endl;
 		    	
-		m_output << "Proceed? [a|r|o|n|d]: ";
+		m_output << proceed_text;
 	    }
 	}else if((c_prev=='\n') && (c=='D' || c=='d')){
 	    c_prev = c;
@@ -201,16 +210,10 @@ bool Stream_Test_Data_Adaptor::p_mismatching_test_data(::std::string const & id,
 			 << "--------------------------------------------------------------------------------"
 			 << ::std::endl;
 		    	
-		m_output << "Proceed? [a|r|o|n|d]: ";
+		m_output << proceed_text;
 	    }
 	}else if(c=='\n'){
-	    m_output << "Possible entries:\n" 
-		     << " 'a': Accept the difference and save.\n"
-		     << " 'r': Reject the difference and do not save.\n"
-		     << " 'o': Print the old output.\n"
-		     << " 'n': Print the new output.\n"
-		     << " 'd': Print the diff between the old and new output\n"
-		     << "Proceed? [a|r|o|n|d]: ";
+	    m_output << proceed_text;
 	}
     }
 
