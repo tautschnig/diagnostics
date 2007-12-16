@@ -70,8 +70,8 @@ void incorrect_construction(Test_Data & test_data)
 	Stream_Test_System s(LEVEL_PROD,
 			     1,
 			     argv,
-			     "test/scratch/blub.dat",
-			     "test/scratch/result_log_file",
+			     "test/blub.dat",
+			     "test/result_log_file",
 			     in,
 			     out);
     }
@@ -85,8 +85,8 @@ void incorrect_construction(Test_Data & test_data)
     Stream_Test_System s(LEVEL_TEST, // <-
 			 1,
 			 argv,
-			 "test/scratch/blub.dat",
-			 "test/scratch/result_log_file",
+			 "test/blub.dat",
+			 "test/result_log_file",
 			 in,
 			 out);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
@@ -98,8 +98,8 @@ void incorrect_construction(Test_Data & test_data)
     Stream_Test_System s(LEVEL_SYSTEM, // <-
 			 1,
 			 argv,
-			 "test/scratch/blub.dat",
-			 "test/scratch/result_log_file",
+			 "test/blub.dat",
+			 "test/result_log_file",
 			 in,
 			 out);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
@@ -113,7 +113,7 @@ void incorrect_construction(Test_Data & test_data)
 			 1,
 			 argv,
 			 "A_DIRECTORY_THAT_DOES_NOT_EXIST/AND_A_FILE_YOU_CANNOT_OPEN", // <-
-			 "test/scratch/result_log_file",
+			 "test/result_log_file",
 			 in,
 			 out);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
@@ -126,7 +126,7 @@ void incorrect_construction(Test_Data & test_data)
     Stream_Test_System s(LEVEL_AUDIT,
 			 1,
 			 argv,
-			 "test/scratch/blub.dat",
+			 "test/blub.dat",
 			 "A_DIRECTORY_THAT_DOES_NOT_EXIST/AND_A_FILE_YOU_CANNOT_OPEN", // <-
 			 in,
 			 out);
@@ -144,8 +144,8 @@ void incorrect_construction(Test_Data & test_data)
 	Stream_Test_System s(LEVEL_AUDIT,
 			     4,
 			     argv,
-			     "test/scratch/blub.dat",
-			     "test/scratch/result_log_file",
+			     "test/blub.dat",
+			     "test/result_log_file",
 			     in,
 			     out);
     }
@@ -162,8 +162,8 @@ void incorrect_construction(Test_Data & test_data)
     Stream_Test_System s(LEVEL_AUDIT,
 			 2, // <-
 			 argv,
-			 "test/scratch/blub.dat",
-			 "test/scratch/result_log_file",
+			 "test/blub.dat",
+			 "test/result_log_file",
 			 in,
 			 out);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
@@ -178,8 +178,8 @@ void incorrect_construction(Test_Data & test_data)
     Stream_Test_System s(LEVEL_AUDIT,
 			 3, // <-
 			 argv,
-			 "test/scratch/blub.dat",
-			 "test/scratch/result_log_file",
+			 "test/blub.dat",
+			 "test/result_log_file",
 			 in,
 			 out);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
@@ -196,8 +196,8 @@ void incorrect_construction(Test_Data & test_data)
     Stream_Test_System s(LEVEL_AUDIT,
 			 4,
 			 argv,
-			 "test/scratch/blub.dat",
-			 "test/scratch/result_log_file",
+			 "test/blub.dat",
+			 "test/result_log_file",
 			 in,
 			 out);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
@@ -212,8 +212,8 @@ void incorrect_construction(Test_Data & test_data)
     Stream_Test_System s(LEVEL_AUDIT,
 			 4,
 			 argv,
-			 "test/scratch/blub.dat",
-			 "test/scratch/result_log_file",
+			 "test/blub.dat",
+			 "test/result_log_file",
 			 in,
 			 out);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
@@ -231,8 +231,8 @@ void incorrect_construction(Test_Data & test_data)
     Stream_Test_System s(LEVEL_AUDIT,
 			 4,
 			 argv,
-			 "test/scratch/blub.dat",
-			 "test/scratch/result_log_file",
+			 "test/blub.dat",
+			 "test/result_log_file",
 			 in,
 			 out);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
@@ -249,8 +249,8 @@ void incorrect_construction(Test_Data & test_data)
     Stream_Test_System s(LEVEL_AUDIT,
 			 4,
 			 argv,
-			 "test/scratch/blub.dat",
-			 "test/scratch/result_log_file",
+			 "test/blub.dat",
+			 "test/result_log_file",
 			 in,
 			 out);
     TEST_THROWING_BLOCK_EXIT(Test_System_Exception);
@@ -281,8 +281,8 @@ void call_by_commandline_return_value(Test_Data & test_data,
     Stream_Test_System s(LEVEL_DEBUG,
 						 4,
 						 argv,
-						 "test/scratch/blub.dat",
-						 "test/scratch/result_log_file",
+						 "test/blub.dat",
+						 "test/result_log_file",
 						 in,
 						 out);
 		
@@ -343,8 +343,8 @@ void call_by_commandline(Test_Data & test_data,
     Stream_Test_System s(LEVEL_DEBUG,  // test case 2 has target level DEBUG
 						 4,
 						 argv,
-						 "test/scratch/blub.dat",
-						 "test/scratch/result_log_file",
+						 "test/blub.dat",
+						 "test/result_log_file",
 						 in,
 						 out);
 		
@@ -424,7 +424,7 @@ void calling_by_interactively(Test_Data & test_data)
 				"run /test_case_2 0\n"
 				"run /* 0\n");
 	::std::ostringstream out;
-	Stream_Test_System s(LEVEL_DEBUG,1,argv,"test/scratch/blub.dat","test/scratch/result_log_file",in,out);
+	Stream_Test_System s(LEVEL_DEBUG,1,argv,"test/blub.dat","test/result_log_file",in,out);
 	s.add(tc1);
 	s.add(tc2);
 		
@@ -446,7 +446,7 @@ void calling_by_interactively(Test_Data & test_data)
 				"quit\n"
 				"run /* 3\n");
 	::std::ostringstream out;
-	Stream_Test_System s(LEVEL_DEBUG,1,argv,"test/scratch/blub.dat","test/scratch/result_log_file",in,out);
+	Stream_Test_System s(LEVEL_DEBUG,1,argv,"test/blub.dat","test/result_log_file",in,out);
 	s.add(tc1);
 	s.add(tc2);
 		
@@ -468,7 +468,7 @@ void calling_by_interactively(Test_Data & test_data)
 				"thiscommanddoesnotexist\n"
 				"run /* 3\n");
 	::std::ostringstream out;
-	Stream_Test_System s(LEVEL_DEBUG,1,argv,"test/scratch/blub.dat","test/scratch/result_log_file",in,out);
+	Stream_Test_System s(LEVEL_DEBUG,1,argv,"test/blub.dat","test/result_log_file",in,out);
 	s.add(tc1);
 	s.add(tc2);
 		
@@ -490,7 +490,7 @@ void calling_by_interactively(Test_Data & test_data)
 				"run /* 33\n"
 				"run /* 3\n");
 	::std::ostringstream out;
-	Stream_Test_System s(LEVEL_DEBUG,1,argv,"test/scratch/blub.dat","test/scratch/result_log_file",in,out);
+	Stream_Test_System s(LEVEL_DEBUG,1,argv,"test/blub.dat","test/result_log_file",in,out);
 	s.add(tc1);
 	s.add(tc2);
 		
@@ -513,7 +513,7 @@ void calling_by_interactively(Test_Data & test_data)
 				"run /*h 3\n"
 				"run /* 3\n");
 	::std::ostringstream out;
-	Stream_Test_System s(LEVEL_DEBUG,1,argv,"test/scratch/blub.dat","test/scratch/result_log_file",in,out);
+	Stream_Test_System s(LEVEL_DEBUG,1,argv,"test/blub.dat","test/result_log_file",in,out);
 	s.add(tc1);
 	s.add(tc2);
 		
