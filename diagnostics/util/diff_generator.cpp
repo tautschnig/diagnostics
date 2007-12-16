@@ -42,12 +42,13 @@
  * DO NOT EVER USE THIS IN A PRODUCTION BUILD!
  */
 #if 0
-#	include <diagnostics/macros/front_end.hpp>
+#   include <iostream>
+#	include <diagnostics/annotations.hpp>
 #	define DIFF_GENERATOR_AUDIT 1
 #	define DIFF_GENERATOR_AUDIT_BLOCK_GUARD(TXT) DIAGNOSTICS_AUDIT_BLOCK_GUARD(TXT)
 #	define DIFF_GENERATOR_AUDIT_TRACE(TXT) DIAGNOSTICS_AUDIT_TRACE(TXT)
 #else
-#	define DIFF_GERERATOR_AUDIT 0
+#	define DIFF_GENERATOR_AUDIT 0
 #	define DIFF_GENERATOR_AUDIT_BLOCK_GUARD(TXT)
 #	define DIFF_GENERATOR_AUDIT_TRACE(TXT)
 #endif
@@ -107,9 +108,13 @@ void Diff_Generator::p_split_hash(VText_t & vtext, Hash_t & hashmap, ::std::stri
 
     // If text is empty leave vtext and hashmap empty
     DIFF_GENERATOR_AUDIT_TRACE("check if input empty");
-    if(text.size()==0){
+    if(text.empty()){
 	return;
     }
+
+    // insert a blank line at the beginning to simplify the LCSS code
+    vtext.push_back("\n");
+    hashmap.push_back(0);
 
     // @todo slow loop -- improve
     DIFF_GENERATOR_AUDIT_TRACE("main loop");
@@ -117,7 +122,7 @@ void Diff_Generator::p_split_hash(VText_t & vtext, Hash_t & hashmap, ::std::stri
 	if(*begin=='\n'){
 	    DIFF_GENERATOR_AUDIT_TRACE("adding line: \"" + line + "\"");
 	    // insert a new string
-	    vtext.push_back(line);
+	    vtext.push_back(line + '\n');
 	    line.clear();
 	    // insert string hashvalue and reset hash algorithm
 	    hashmap.push_back(h%hash_prime);
@@ -134,13 +139,17 @@ void Diff_Generator::p_split_hash(VText_t & vtext, Hash_t & hashmap, ::std::stri
 	}
     }
 
-    vtext.push_back(line);
-    hashmap.push_back(h%hash_prime);
+    if(!line.empty()) // in case of a missing final newline
+    {
+        // add a newline
+        vtext.push_back(line + '\n');
+        hashmap.push_back(h%hash_prime);
+    }
 }
 
 /* Use Largest Common Subsequence algorithm to create a diff
  */
-void Diff_Generator::p_do_diff() const 
+void Diff_Generator::p_do_diff() 
 {
     DIFF_GENERATOR_AUDIT_BLOCK_GUARD("p_do_diff");
 
@@ -158,6 +167,85 @@ void Diff_Generator::p_do_diff() const
     if(m_vtexta.size() == 0) return;
     if(m_vtextb.size() == 0) return;
 
+    // LCSS matrix
+    /// @todo this may overflow, do some checking ...
+    ::std::vector< int > lcss_matrix( m_vtexta.size() * m_vtextb.size() );
+    int const row_length( m_vtexta.size() );
+    int const col_count( m_vtextb.size() );
+
+    // LCSS -- fill the matrix
+    for( int i = 0; i < row_length; ++i )
+        for( int j = 0; j < col_count; ++j )
+            if( m_hasha[ i ] == m_hashb[ j ] && m_vtexta[ i ] == m_vtextb[ j ] )
+            {
+                lcss_matrix[ i + j*row_length ] = 1;
+                if( j > 0 && i > 0 )
+                    lcss_matrix[ i + j*row_length ] += lcss_matrix[ (i-1) + (j-1)*row_length ];
+            }
+            else
+            {
+                lcss_matrix[ i + j*row_length ] = 0;
+                if( j > 0 )
+                    lcss_matrix[ i + j*row_length ] = lcss_matrix[ i + (j-1)*row_length ];
+                if( i > 0 )
+                    lcss_matrix[ i + j*row_length ] = ::std::max( lcss_matrix[ i + j*row_length ],
+                            lcss_matrix[ (i-1) + j*row_length ] );
+            }
+
+#if DIFF_GENERATOR_AUDIT
+    for( int j = 0; j < col_count; ++j )
+    {
+        for( int i = 0; i < row_length; ++i )
+            ::std::cerr << lcss_matrix[ i + j*row_length ] << "\t";
+        ::std::cerr << ::std::endl;
+    }
+#endif
+
+    // LCSS -- backtracking
+    // note that the order in case of multiple possible matches of the
+    // if-clauses is important to provide a convenient ordering of - and + lines
+    // (- goes before +)
+    // note that 0,0 will not be pushed, thus the initial blank lines of m_texta
+    // and m_vtextb will not be printed later on
+    int i( m_vtexta.size() - 1 ), j( m_vtextb.size() - 1 );
+    while( i > 0 || j > 0 )
+    {
+        // find next step
+        if( i == 0 )
+        {
+            m_diff_tupel.push_back(Match_t(-1, j));
+            --j;
+        }
+        else if( j == 0 )
+        {
+            m_diff_tupel.push_back(Match_t(i, -1));
+            --i;
+        }
+        else
+        {
+            if( m_hasha[ i ] == m_hashb[ j ] && m_vtexta[ i ] == m_vtextb[ j ] )
+            {
+	            m_diff_tupel.push_back(Match_t(i, j));
+                --j;
+                --i;
+            }
+            else if( lcss_matrix[ i + (j-1)*row_length ] < lcss_matrix[ i + j*row_length ] )
+            {
+	            m_diff_tupel.push_back(Match_t(i, -1));
+                --i;
+            }
+            else // yields going vertically after horizontal steps when done in-order later on
+            {
+	            m_diff_tupel.push_back(Match_t(-1, j));
+                --j;
+            }
+        }
+#if DIFF_GENERATOR_AUDIT
+        ::std::cerr << "Added " << m_diff_tupel.back().first << " " << m_diff_tupel.back().second << ::std::endl;
+#endif
+    }
+
+    /*
     // local variables
     int i, j;
     int const m(static_cast<int>(m_hasha.size()));
@@ -253,14 +341,49 @@ void Diff_Generator::p_do_diff() const
 
     // Cleanup
     delete[] bit_matrix;
+    */
 }
 
-void Diff_Generator::diff_text(::std::string & diff_text, bool const use_color) const
+void Diff_Generator::diff_text(::std::string & diff_text, bool const use_color)
 {
     DIFF_GENERATOR_AUDIT_BLOCK_GUARD("diff_text");
 
     p_do_diff();
-	
+
+    diff_text = "";
+
+    // actually we could use a const_reverse_iterator here, but some gcc
+    // versions do not support this
+    // (http://gcc.gnu.org/bugzilla/show_bug.cgi?id=11729)
+    VText_t::const_iterator vta_iter( m_vtexta.empty() ? m_vtexta.begin() : ++(m_vtexta.begin()) ); 
+    VText_t::const_iterator vtb_iter( m_vtextb.empty() ? m_vtextb.begin() : ++(m_vtextb.begin()) );
+    for( ::std::vector< Match_t >::reverse_iterator iter( m_diff_tupel.rbegin() );
+            iter != m_diff_tupel.rend(); ++iter )
+    {
+        if( iter->first != -1 && iter->second != -1 )
+        {
+            p_append_composed_line(diff_text, ' ', *vta_iter, use_color);
+            ++vta_iter;
+            ++vtb_iter;
+        }
+        else if( iter->first != -1 )
+        {
+            p_append_composed_line(diff_text, '-', *vta_iter, use_color);
+            ++vta_iter;
+        }
+        else
+        {
+            p_append_composed_line(diff_text, '+', *vtb_iter, use_color);
+            ++vtb_iter;
+        }
+    }
+    // print remaining lines
+    for(; vta_iter != m_vtexta.end(); ++vta_iter )
+        p_append_composed_line(diff_text, '-', *vta_iter, use_color);
+    for(; vtb_iter != m_vtextb.end(); ++vtb_iter )
+        p_append_composed_line(diff_text, '+', *vtb_iter, use_color);
+
+#if 0
     unsigned int first, second;
     VMatch_t::const_iterator dt_b(m_diff_tupel.begin());
     VMatch_t::const_iterator const dt_e(m_diff_tupel.end());
@@ -313,6 +436,7 @@ void Diff_Generator::diff_text(::std::string & diff_text, bool const use_color) 
 
     // Remove the last newline in the text. It is one too much
     if(!diff_text.empty()) diff_text.erase(diff_text.size()-1,1);
+#endif
 }
 
 void Diff_Generator::p_append_composed_line(::std::string &target, char prefix, ::std::string const &line, bool const use_color)
@@ -332,18 +456,18 @@ void Diff_Generator::p_append_composed_line(::std::string &target, char prefix, 
 	switch(prefix){
 	    case '+':
 		target += ansi_green;
-		target += prefixs + line + ansi_reset + "\n";
+		target += prefixs + line + ansi_reset;
 		break;
 	    case '-':
 		target += ansi_red;
-		target += prefixs + line + ansi_reset + "\n";
+		target += prefixs + line + ansi_reset;
 		break;
 	    case ' ':
-		target += prefixs + line + "\n";
+		target += prefixs + line;
 		break;
 	}
     }else{
-	target += prefixs + line + "\n";
+	target += prefixs + line;
     }
 }
 

@@ -66,6 +66,36 @@ void diff_return_value(Test_Data & test_data)
 				      diff_text("Blubb\nBlubber", "Blubb\nbalub\nBlubber", true)));
 }
 
+/**
+ * @brief [PRO] fct/normal: test proper operation of diff
+ */
+void diff_functional_test(Test_Data & test_data)
+{
+	TEST_ASSERT(test_data.compare("diff_test_simple", diff_text("A", "AA", true)));
+	
+    TEST_ASSERT(test_data.compare("diff_test_from_fortas",
+				      diff_text(
+"No source files available\n"
+"syntax error, unexpected $end, expecting TOK_PATH or TOK_C_IDENT; type \"help\" to get usage information\n"
+"file <FORTAS-query> line 1 column 66: failed to find symbol `c::y'\n"
+"Type checking failed\n"
+"Path is feasible, e.g.,  main::argc=2\n"
+"Path is infeasible\n"
+"Path is feasible, e.g.,  main::argc=2\n"
+"Bye.\n",
+"No source files available\n"
+"syntax error, unexpected $end, expecting TOK_PATH or TOK_C_IDENT; type \"help\" to get usage information\n"
+"Path is infeasible\n"
+"Path is infeasible\n"
+"Path is infeasible\n"
+"Path is infeasible\n"
+"Bye.\n",
+                        true)));
+    
+    TEST_ASSERT(test_data.compare("diff_test_simple2", diff_text("Row1\nRow2\nRow3\nRow4",
+                    "RowX\nRowX\nRow1\nRow2\nRow3\nRow4",true)));
+}
+
 TEST_COMPONENT_TEST_NAMESPACE_END;
 TEST_NAMESPACE_END;
 INTERNAL_NAMESPACE_END;
@@ -75,6 +105,7 @@ DIAGNOSTICS_NAMESPACE_END;
 TEST_SUITE_BEGIN;
 TEST_NORMAL_CASE(&diff_call_by_value,LEVEL_PROD);
 TEST_NORMAL_CASE(&diff_return_value,LEVEL_PROD);
+TEST_NORMAL_CASE(&diff_functional_test,LEVEL_PROD);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;

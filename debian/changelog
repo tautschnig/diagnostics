@@ -8,9 +8,11 @@ diagnostics (0.2) unstable; urgency=low
   * Merged back changes/improvements to lib_annotations.hpp done in several
     projects that use diagnostics
   * stream_test_data_adaptor.cpp: Added info on what the letters mean to all
-    situations (closes: #455559) 
+    situations (closes: #455559)
+  * diff_generator.cpp, diff.t.cpp: Rewrote the LCSS code to fix the broken
+    diffs (closes: #455560)
 
- -- Michael Tautschnig <mt@debian.org>  Sat, 15 Dec 2007 05:20:27 +0100
+ -- Michael Tautschnig <mt@debian.org>  Sun, 16 Dec 2007 18:55:07 +0100
 
 diagnostics (0.1) unstable; urgency=low
 

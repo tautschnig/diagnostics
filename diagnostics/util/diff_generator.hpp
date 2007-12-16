@@ -64,12 +64,12 @@ public:
     
     void texta(::std::string const & texta);
     void textb(::std::string const & textb);
-    void diff_text(::std::string & diff_text, bool const use_color) const;
+    void diff_text(::std::string & diff_text, bool const use_color);
     
 private:
     typedef ::std::vector< ::std::string> VText_t;
     typedef ::std::vector<unsigned long int> Hash_t;
-    typedef ::std::pair<unsigned int, unsigned int> Match_t;
+    typedef ::std::pair<int, int> Match_t;
     typedef ::std::vector<Match_t> VMatch_t;
     
     VText_t m_vtexta;
@@ -77,12 +77,12 @@ private:
     Hash_t m_hasha;
     Hash_t m_hashb;
     
-    mutable bool m_diff_done;
+    bool m_diff_done;
     
-    mutable VMatch_t m_diff_tupel;
+    VMatch_t m_diff_tupel;
 
     /* the diff algorithm itself */
-    void p_do_diff() const; 
+    void p_do_diff(); 
     
     /* helper functions */
     static void p_split_hash(VText_t & vtext, 
