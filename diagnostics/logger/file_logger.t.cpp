@@ -65,7 +65,7 @@
     Record r2(LEVEL_AUDIT,TYPE_TESTCASE_EXIT,1,"what1","base1","file1",2)
 #endif
 
-#define TEST_FILENAME "test/scratch/file_logger.log"
+#define TEST_FILENAME "test/file_logger.log"
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 TEST_NAMESPACE_BEGIN;
