@@ -11,8 +11,10 @@ diagnostics (0.2) unstable; urgency=low
     situations (closes: #455559)
   * diff_generator.cpp, diff.t.cpp: Rewrote the LCSS code to fix the broken
     diffs (closes: #455560)
+  * stream_test_system.cpp: Test for a sufficient number of arguments before
+    calling strcmp, added -h and help message (closes: #455558)
 
- -- Michael Tautschnig <mt@debian.org>  Sun, 16 Dec 2007 18:55:07 +0100
+ -- Michael Tautschnig <mt@debian.org>  Sun, 16 Dec 2007 21:04:41 +0100
 
 diagnostics (0.1) unstable; urgency=low
 

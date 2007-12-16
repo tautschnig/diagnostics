@@ -137,30 +137,35 @@ Stream_Test_System_Implementation(Level_t const build_level,
 				    "' failed to one of PRO,DEB, or AUD");
 
     // checking arguments ///////////////////////////////////////////////
-    if(m_argc!=1) {
+    if(m_argc>1) {
 	int cmd_offset(0);
-	if(!::std::strcmp(m_argv[1],"-i") 
-	   || !::std::strcmp(m_argv[1],"-a") 
-	   || !::std::strcmp(m_argv[1],"-r")){
-	    cmd_offset=1;
-	}
-	if(!::std::strcmp(m_argv[1+cmd_offset],"list") 
-	   || !::std::strcmp(m_argv[1+cmd_offset],"run")) {
-	    using ::diagnostics::internal::from_string;
-	    using ::diagnostics::internal::to_string;
-	    if(m_argc!=4+cmd_offset)
-		throw Test_System_Exception(::std::string(m_argv[1+cmd_offset])+" requires <mask> <level>");
-	    if(!mask_adheres_convention(m_argv[2+cmd_offset]))
-		throw Test_System_Exception(::std::string("Invalid mask '") + argv[2+cmd_offset] + "'");
-			
-	    int const level(from_string<int>(m_argv[3+cmd_offset]));
-	    if(level<0 || level>LEVEL_TEST)
-		throw Test_System_Exception
-		    (::std::string("Level '") 
-		     + level_to_string(static_cast<Level_t>(level)) + "' (numerically: " 
-		     + to_string(level) + ") failed to one of PRO,DEB,AUD, or TES");
-	}
-	else throw Test_System_Exception(::std::string("unkown command: '")+m_argv[1+cmd_offset]+"'");
+	if(::std::strcmp(m_argv[1],"-h"))
+    {
+        if(!::std::strcmp(m_argv[1],"-i") 
+                || !::std::strcmp(m_argv[1],"-a") 
+                || !::std::strcmp(m_argv[1],"-r")){
+            cmd_offset=1;
+            if(m_argc!=5)
+                throw Test_System_Exception(::std::string(m_argv[1])+" requires list|run <mask> <level>");
+        }
+        if(!::std::strcmp(m_argv[1+cmd_offset],"list") 
+           || !::std::strcmp(m_argv[1+cmd_offset],"run")) {
+            using ::diagnostics::internal::from_string;
+            using ::diagnostics::internal::to_string;
+            if(m_argc!=4+cmd_offset)
+            throw Test_System_Exception(::std::string(m_argv[1+cmd_offset])+" requires <mask> <level>");
+            if(!mask_adheres_convention(m_argv[2+cmd_offset]))
+            throw Test_System_Exception(::std::string("Invalid mask '") + argv[2+cmd_offset] + "'");
+                
+            int const level(from_string<int>(m_argv[3+cmd_offset]));
+            if(level<0 || level>LEVEL_TEST)
+            throw Test_System_Exception
+                (::std::string("Level '") 
+                 + level_to_string(static_cast<Level_t>(level)) + "' (numerically: " 
+                 + to_string(level) + ") failed to one of PRO,DEB,AUD, or TES");
+        }
+        else throw Test_System_Exception(::std::string("unkown command: '")+m_argv[1+cmd_offset]+"'");
+    }
     }
 
     // opening the result log /////////////////////////////////////////////////////////////
@@ -378,7 +383,20 @@ int Stream_Test_System_Implementation::run()
     else {
 		m_interactive_test_data.mode(Stream_Test_Data_Adaptor::MODE_REJECT);
 
-		int cmd_offset(0);
+		if(!::std::strcmp(m_argv[1],"-h")) {
+            m_out
+                << "Diagnostics test suite" << ::std::endl << ::std::endl
+                << "    -h                      Print this help message" << ::std::endl
+                << "    -i <command spec>       Ask in case of new data" << ::std::endl
+                << "    -r <command spec>       Default to reject new data" << ::std::endl
+                << "    -a <command spec>       Default to accept new data" << ::std::endl
+                << "  command spec:" << ::std::endl
+                << "    run <mask> <level>      Run the tests <mask> of <level> non-interactively" << ::std::endl
+                << "    list <mask> <level>     List the available tests matching <mask> from <level>" << ::std::endl;
+            return 0;
+		}
+		
+        int cmd_offset(0);
 		if(!::std::strcmp(m_argv[1],"-i")) {
 			m_interactive_test_data.mode(Stream_Test_Data_Adaptor::MODE_INTERACTIVE);
 			cmd_offset=1;
