@@ -41,7 +41,7 @@
 #include <diagnostics/unittest/test_system/test_data_source.ts.hpp>
 
 #define NONEXISTINGTESTFILENAME "test/file_test_data_source.nonexisting.testfile"
-#define TESTFILENAME "test/scratch/file_test_data_source.testfile"
+#define TESTFILENAME "test/file_test_data_source.testfile"
 
 #define TEST_COMPONENT_NAME File_Test_Data_Source
 #define TEST_COMPONENT_NAMESPACE diagnostics::unittest
