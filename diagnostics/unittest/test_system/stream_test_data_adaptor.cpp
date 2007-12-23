@@ -36,6 +36,7 @@
 
 #include <diagnostics/unittest/test_exception.hpp>
 #include <diagnostics/util/diff.hpp>
+#include <diagnostics/util/diff_exception.hpp>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
 UNITTEST_NAMESPACE_BEGIN;
@@ -137,6 +138,8 @@ bool Stream_Test_Data_Adaptor::p_mismatching_test_data(::std::string const & id,
 		    " 'd': Print the diff between the old and new output\n"
 		    "Proceed? [a|r|o|n|d]: " );
 
+    try
+    {
     m_output << "MISSMATCHING ENTRY: ID='" << id << "'\n"
 	     << "Diff:\n"
 	     << "--------------------------------------------------------------------------------\n"
@@ -145,6 +148,12 @@ bool Stream_Test_Data_Adaptor::p_mismatching_test_data(::std::string const & id,
 	     << ::std::endl;
     
     m_output << proceed_text;
+    }
+    catch(::diagnostics::internal::Diff_Exception const& e)
+    {
+    m_output << "MISSMATCHING ENTRY: ID='" << id << "'\n"
+         << e.what() << ::std::endl;
+    }
     
     char c_prev, c = '\n';
     bool first_run = true;
@@ -203,12 +212,20 @@ bool Stream_Test_Data_Adaptor::p_mismatching_test_data(::std::string const & id,
 	    c_prev = c;
 	    m_input.get(c);
 	    if(c == '\n'){
+        try
+        {
 		m_output << "MISSMATCHING ENTRY: ID='" << id << "'\n"
 			 << "Diff:\n"
 			 << "--------------------------------------------------------------------------------\n"
 			 << diff_text(data, new_data, true) << "\n"
 			 << "--------------------------------------------------------------------------------"
 			 << ::std::endl;
+        }
+        catch(::diagnostics::internal::Diff_Exception const& e)
+        {
+		m_output << "MISSMATCHING ENTRY: ID='" << id << "'\n"
+             << e.what() << ::std::endl;
+        }
 		    	
 		m_output << proceed_text;
 	    }

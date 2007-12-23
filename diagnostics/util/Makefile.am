@@ -9,8 +9,8 @@ include $(top_srcdir)/model.am
 SUBDIRS =
 
 noinst_LTLIBRARIES = libutil.la
-libutil_la_SOURCES = diff.cpp diff_generator.cpp marshaling.cpp 
-pkginclude_HEADERS = assert_record.ts.hpp blind_test_run_result.ts.hpp compilation_mode.ts.hpp diff.hpp diff_generator.hpp dummy_logger.ts.hpp dummy_test_case.ts.hpp dummy_test_data.ts.hpp dummy_test_data_source.ts.hpp dummy_test_suite_traversal.ts.hpp dummy_values_for_tid_pid.ts.hpp dump_test_suite.ts.hpp from_string.hpp marshaling.hpp preprocessor.hpp record_vectors.ts.hpp test_suites.ts.hpp to_string.hpp 
+libutil_la_SOURCES = diff.cpp diff_generator.cpp marshaling.cpp diff_exception.cpp
+pkginclude_HEADERS = assert_record.ts.hpp blind_test_run_result.ts.hpp compilation_mode.ts.hpp diff.hpp diff_generator.hpp dummy_logger.ts.hpp dummy_test_case.ts.hpp dummy_test_data.ts.hpp dummy_test_data_source.ts.hpp dummy_test_suite_traversal.ts.hpp dummy_values_for_tid_pid.ts.hpp dump_test_suite.ts.hpp from_string.hpp marshaling.hpp preprocessor.hpp record_vectors.ts.hpp test_suites.ts.hpp to_string.hpp diff_exception.hpp 
 check_PROGRAMS = diff diff_generator 
 diff_SOURCES = diff.t.cpp
 # add additional objects required to build diff here, like 

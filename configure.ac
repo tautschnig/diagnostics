@@ -6,7 +6,7 @@
 # useful
 
 AC_PREREQ(2.59)
-AC_INIT([diagnostics],[0.2],[schallha@model.in.tum.de])
+AC_INIT([diagnostics],[0.2.1],[schallha@model.in.tum.de])
 AC_CONFIG_SRCDIR([diagnostics/annotations.hpp])
 AC_CONFIG_AUX_DIR(config)
 AC_CONFIG_HEADER(config.h)
@@ -84,6 +84,8 @@ AC_CHECK_HEADERS([string \
                   sstream \
                   iostream \
                   utility \
+                  limits \
+                  cmath \
                   vector],
                   [],
                   AC_MSG_ERROR([Essential header $ac_header missing]))

@@ -1,9 +1,17 @@
+diagnostics (0.2.1) unstable; urgency=low
+
+  * Shortened changelog line 4 in 0.2 (thanks, lintian)
+  * diff_generator.cpp: Check for possible overflows
+
+ -- Michael Tautschnig <mt@debian.org>  Sun, 23 Dec 2007 17:23:59 +0100
+
 diagnostics (0.2) unstable; urgency=low
 
   * libdiagnostics-dev Recommends: libace-dev
   * Updated maintainer address
   * Bumped standards version (no changes required)
-  * load_symbol.cpp: #include cstdlib to fix FTBFS with gcc 4.3 (closes: #455649)
+  * load_symbol.cpp: #include cstdlib to fix FTBFS with gcc 4.3
+    (closes: #455649)
   * Added Vcs-Brower link
   * Merged back changes/improvements to lib_annotations.hpp done in several
     projects that use diagnostics

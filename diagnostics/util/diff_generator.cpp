@@ -33,6 +33,9 @@
  */
 
 #include <diagnostics/util/diff_generator.hpp>
+#include <diagnostics/util/diff_exception.hpp>
+#include <limits>
+#include <cmath>
 
 /*
  * This is a hack: diagnostics is not allowed to log itself.
@@ -168,7 +171,14 @@ void Diff_Generator::p_do_diff()
     if(m_vtextb.size() == 0) return;
 
     // LCSS matrix
-    /// @todo this may overflow, do some checking ...
+    // this may overflow, do some checking ...
+    int const mva_b( ::log2( m_vtexta.size() ) );
+    int const mvb_b( ::log2( m_vtextb.size() ) );
+    if( mva_b + mvb_b + 1 > static_cast< int >( sizeof( int ) * 8 ) ) throw Diff_Exception( "Text too large for diff" );
+    if( m_vtexta.size() > static_cast< ::std::vector<int>::size_type >( 
+                ::std::numeric_limits< int >::max() ) ) throw Diff_Exception( "Text too large for diff" );
+    if( m_vtextb.size() > static_cast< ::std::vector<int>::size_type >( 
+                ::std::numeric_limits< int >::max() ) ) throw Diff_Exception( "Text too large for diff" );
     ::std::vector< int > lcss_matrix( m_vtexta.size() * m_vtextb.size() );
     int const row_length( m_vtexta.size() );
     int const col_count( m_vtextb.size() );
