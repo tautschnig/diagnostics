@@ -6,7 +6,7 @@
 # useful
 
 AC_PREREQ(2.59)
-AC_INIT([diagnostics],[0.2.1],[schallha@model.in.tum.de])
+AC_INIT([diagnostics],[0.2.2],[schallha@model.in.tum.de])
 AC_CONFIG_SRCDIR([diagnostics/annotations.hpp])
 AC_CONFIG_AUX_DIR(config)
 AC_CONFIG_HEADER(config.h)
