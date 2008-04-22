@@ -46,7 +46,9 @@ build-stamp:  config.status
 	# Add here commands to compile the package.
 	$(MAKE)
 	# run all internal tests
+ifeq (,$(findstring nocheck,$(DEB_BUILD_OPTIONS)))
 	$(MAKE) check
+endif
 
 	touch $@
 

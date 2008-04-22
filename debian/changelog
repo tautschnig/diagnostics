@@ -1,3 +1,9 @@
+diagnostics (0.2.3) unstable; urgency=low
+
+  * Do make check only if nocheck is not set 
+
+ -- Michael Tautschnig <mt@debian.org>  Tue, 22 Apr 2008 16:50:45 +0200
+
 diagnostics (0.2.2) unstable; urgency=low
 
   * stream_test_system.cpp: #include cstring to fix FTBFS with gcc 4.3
