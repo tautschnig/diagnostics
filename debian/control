@@ -2,7 +2,7 @@ Source: diagnostics
 Priority: extra
 Maintainer: Michael Tautschnig <mt@debian.org>
 Build-Depends: debhelper (>= 5), automake1.9, pkg-config, libtool, libace-dev
-Standards-Version: 3.7.3
+Standards-Version: 3.8.0
 Section: libs
 Vcs-Browser: https://svn.model.in.tum.de/projects/diagnostics/browser/trunk
 
