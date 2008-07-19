@@ -2,12 +2,13 @@ diagnostics (0.2.3-1) unstable; urgency=low
 
   * Do make check only if nocheck is not set
   * Cleanup config.guess,config.sub as suggested in autotools-dev bug 482716
-  * Removed postinst, postrm (thanks, lintian)
+  * Removed postinst, postrm templates (thanks, lintian)
+  * Added symbols control file
   * Bumped standards version to 3.8.0 (no changes)
   * Acknowledge NMU (closes: #489386)
   * Not maintained as Debian-native anymore
 
- -- Michael Tautschnig <mt@debian.org>  Tue, 22 Apr 2008 16:50:45 +0200
+ -- Michael Tautschnig <mt@debian.org>  Fri, 18 Jul 2008 22:41:35 +0200
 
 diagnostics (0.2.2+nmu1) unstable; urgency=low
 

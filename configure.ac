@@ -41,7 +41,7 @@ PKG_CHECK_MODULES(ACE,ACE,
                   [
                    AC_DEFINE([HAVE_ACE], [1],
                              [Define to 1, if ACE is available on your system])
-                  LDFLAGS="$LDFLAGS -lACE -lpthread -lrt"],
+                  LDFLAGS="$LDFLAGS -lACE -lpthread"],
                   [
                    AC_DEFINE([HAVE_ACE], [0],
                              [Define to 1, if ACE is available on your system])
