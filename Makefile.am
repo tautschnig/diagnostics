@@ -17,7 +17,9 @@ EXTRA_DIST = $(DX_CONFIG) debian test/test.dat
 MAINTAINERCLEANFILES += aclocal.m4 configure config.h.in $(AUX_DIST)
 # add features.h here, like 
 # DISTCLEANFILES = config.h.in~ _configs.sed shared/config/features.h
-DISTCLEANFILES = config.h.in~ _configs.sed diagnostics/features.hpp
+DISTCLEANFILES = config.h.in~ _configs.sed diagnostics/features.hpp \
+	test/blub.dat test/file_test_data_source.testfile test/file_test_data_source.testfile2 \
+	test/diagnostic.log test/file_logger.log test/result.log test/result_log_file
 
 maintainer-clean-local:
 	$(RM) -rf $(DX_DOCDIR)
@@ -29,6 +31,7 @@ dist-hook:
 	(cd $(distdir) && mkdir -p $(ac_aux_dir))
 	for file in $(AUX_DIST) $(AUX_DIST_EXTRA) ; do cp $$file $(distdir)/$$file ; done
 	rm -rf `find $(distdir)/debian -name .svn`
+	rm -f $(distdir)/diagnostics/features.hpp
 
 # add the source directories here, like
 # $(top_srcdir)/config/update-makefiles @enable_install_headers@ @disable_update_makefiles@ main/ shared/

@@ -1,0 +1,3 @@
+libdiagnostics.so.0 libdiagnostics0 #MINVER#
+#include "libdiagnostics0.symbols.common"
+#include "libdiagnostics0.symbols.amd64"
