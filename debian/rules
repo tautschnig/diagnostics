@@ -69,7 +69,7 @@ ifneq "$(wildcard /usr/share/misc/config.sub)" ""
 	rm -f config.sub
 endif
 ifneq "$(wildcard /usr/share/misc/config.guess)" ""
-	rm -f config.sub
+	rm -f config.guess
 endif
 
 	dh_clean 

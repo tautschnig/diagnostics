@@ -5,6 +5,7 @@ Build-Depends: debhelper (>= 5), automake1.9, pkg-config, libtool, libace-dev
 Standards-Version: 3.8.0
 Section: libs
 Vcs-Browser: https://svn.model.in.tum.de/projects/diagnostics/browser/trunk
+Homepage: http://code.forsyte.de/diagnostics
 
 Package: libdiagnostics-dev
 Section: libdevel

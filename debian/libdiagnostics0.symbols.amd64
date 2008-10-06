@@ -1,5 +1,6 @@
 libdiagnostics.so.0 libdiagnostics0 #MINVER#
 #include "libdiagnostics0.symbols.common"
+#include "libdiagnostics0.symbols.not_so_common_1"
  _ZN11diagnostics6memory19Allocation_Database18unallocated_blocksEmPmS2_@Base 0.1
  _ZN11diagnostics6memory19Allocation_Database19register_allocationEPvm@Base 0.1
  _ZN11diagnostics6memory19Allocation_Database7balanceERmS2_@Base 0.1

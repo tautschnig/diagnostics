@@ -1,3 +1,23 @@
+2008-01-23	Michael Tautschnig	<mt@debian.org>
+
+	* stream_test_system.cpp: #include cstring to fix FTBFS with gcc 4.3
+
+2007-12-23	Michael Tautschnig	<mt@debian.org>
+
+	* diff_generator.cpp: Check for possible overflows
+
+2007-12-16	Michael Tautschnig	<mt@debian.org>
+
+	* load_symbol.cpp: #include cstdlib to fix FTBFS with gcc 4.3
+	* lib_annotations.hpp: Merged back changes/improvements done in several
+		projects that use diagnostics
+	* stream_test_data_adaptor.cpp: Added info on what the letters mean to all
+		situations
+	* diff_generator.cpp, diff.t.cpp: Rewrote the LCSS code to fix the broken
+		diffs
+	* stream_test_system.cpp: Test for a sufficient number of arguments before
+		calling strcmp, added -h and help message
+
 2007-03-07  Michael Tautschnig  <tautschn@model.in.tum.de>
 
 	* Prepared for first public release
