@@ -1,6 +1,7 @@
 
-LINK=g++ -static
-LIBS= -L../../diagnostics/.libs -ldiagnostics
+LINK=g++
+#LIBS= -L../../diagnostics/.libs -ldiagnostics
+LIBS= ../../diagnostics/.libs/libdiagnostics.a
 COMPILE=g++ -I../.. -pedantic -c
 PREPROCESS=g++ -I../.. -pedantic -E
 

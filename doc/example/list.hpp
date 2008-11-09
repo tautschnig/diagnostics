@@ -35,19 +35,21 @@
 
 #include "example.hpp"
 
+#include <iostream>
+
 EXAMPLE_NAMESPACE_BEGIN;
 
 // forward declaration for operator declaration
 template<typename T> class List;
 // forward declaration for friend declaration
-template<typename T> bool operator==(List<T> const & left, List<T> const & right);
+template<typename T> void swap(List<T> & left, List<T>  & right);
 
 INTERNAL_NAMESPACE_BEGIN;
 
 // forward declaration for operator declaration
-template<typename T> class Iterator;
+template<typename T,typename V> class Iterator;
 // forward declaration for friend declaration
-template<typename T> bool operator==(Iterator<T> const & left,Iterator<T> const & right);
+template<typename T,typename V> bool operator==(Iterator<T,V> const & left,Iterator<T,V> const & right);
 
 template<typename T>
 class Node
@@ -75,11 +77,11 @@ private:
 	Self * m_next;
 };
 
-template<typename T>
+template<typename T,typename V>
 class Iterator
 {
 public:
-	typedef T Value_Type_t;
+	typedef V Value_Type_t;
 private:
 	typedef Iterator Self;
 public:
@@ -104,9 +106,10 @@ class List
 {
 public:
 	typedef T Value_Type_t;
-	typedef internal::Node<Value_Type_t> Node_t;
-	typedef internal::Iterator<Value_Type_t> iterator;
+	typedef internal::Iterator<Value_Type_t,Value_Type_t> iterator;
+	typedef internal::Iterator<Value_Type_t,Value_Type_t const> const_iterator;
 private:
+	typedef internal::Node<Value_Type_t> Node_t;
 	typedef List Self;
 
 public:
@@ -114,29 +117,29 @@ public:
 	inline ~List();
 	inline List(Self const & other);
 	inline Self & operator=(Self const & other);
-	friend bool operator==<>(Self const & lhs, Self const & rhs);
+
+	friend void swap<>(Self& lhs, Self & rhs);
 
 public:
 	void push_front(Value_Type_t const & value);
 	void insert(iterator const & iterator,Value_Type_t const & value);
 	inline iterator begin();
 	inline iterator end();	
-	
-private:
-	void p_copy(Self const & other);
-	void p_delete();
+	inline const_iterator begin() const;
+	inline const_iterator end() const;
+	int size() const;
 private:
 	Node_t * m_start;
 	int m_size;
 
-#if XXX_DEBUG__LEVEL__ > 1
+#if EXP_DEBUG__LEVEL__ > 1
 public:
 	void m_class_invariance() const
 	{
-		//XXX_AUDIT_ASSERT_LOG();
-		//Node_t * cur(m_start);
-		//int count(0);
-		
+		Node_t * cur(m_start);
+		int count(0);
+		for(;cur!=NULL;cur=cur->next(),++count);
+		EXP_AUDIT_ASSERT_LOG1(Violated_Invariance,m_size==count,to_string("checekd for ", m_size,"==",count));		
 	}
 #endif
 };
@@ -145,14 +148,14 @@ public:
 
 INTERNAL_NAMESPACE_BEGIN;
 
-template<typename T>
-inline bool operator==(Iterator<T> const & lhs, Iterator<T> const & rhs)
+template<typename T,typename V>
+inline bool operator==(Iterator<T,V> const & lhs, Iterator<T,V> const & rhs)
 {
 	return lhs.m_next==rhs.m_next;
 }
 
-template<typename T>
-inline bool operator!=(Iterator<T> const & lhs,Iterator<T> const & rhs)
+template<typename T,typename V>
+inline bool operator!=(Iterator<T,V> const & lhs,Iterator<T,V> const & rhs)
 {
 	return !operator==(lhs,rhs);
 }
@@ -161,44 +164,56 @@ INTERNAL_NAMESPACE_END;
 
 ////////////////////////////////////////////////////////////////////////////////
 
+
+template<typename T>
+void swap(List<T> & lhs, List<T> & rhs)
+{
+	EXP_AUDIT_PROCEDURE_GUARD("");
+	typename List<T>::Node_t * const start(lhs.m_start);
+	int const size(lhs.m_size);
+	lhs.m_start=rhs.m_start;
+	lhs.m_size=rhs.m_size;
+	rhs.m_start=start;
+	rhs.m_size=size;
+}
+
+
+template<typename T>
+::std::ostream & operator<<(::std::ostream & out, List<T> const & data)
+{
+	EXP_AUDIT_PROCEDURE_GUARD("");
+	typename List<T>::const_iterator begin(data.begin());
+	typename List<T>::const_iterator end(data.end());
+	
+	if(begin==end) 
+		out << "[]";
+	else {
+		out << '[' << (*begin); 
+		for(++begin;begin!=end;++begin) 
+			out << ',' << (*begin);
+		out << ']';
+	}
+	return out;
+}
+
+
+////////////////////////////////////////////////////////////////////////////////
+
 template<typename T>
 List<T>::List()
-	: m_start(NULL)
+	: m_start(NULL),
+	  m_size(0)
 {
-	XXX_AUDIT_METHOD_GUARD("");
+	EXP_AUDIT_METHOD_GUARD("");
 	
-	XXX_AUDIT_CLASS_INVARIANCE_ASSERT;
+	EXP_AUDIT_CLASS_INVARIANCE_ASSERT;
 }
 
 template<typename T>
 List<T>::~List()
 {
-	XXX_AUDIT_METHOD_GUARD("");
-	XXX_AUDIT_CLASS_INVARIANCE_ASSERT;
-	p_delete();
-}
-
-template<typename T>
-List<T>::List(Self const & other)
-{
-	XXX_AUDIT_METHOD_GUARD("");
-	p_copy(other);
-	XXX_AUDIT_CLASS_INVARIANCE_ASSERT;
-}
-
-template<typename T>
-List<T>& List<T>::operator=(Self const & other)
-{
-	XXX_METHOD_GUARD("");
-	p_delete();
-	p_copy(other);
-}
-
-template<typename T>
-void List<T>::p_delete()
-{
-	XXX_AUDIT_METHOD_GUARD("");
-	XXX_AUDIT_CLASS_INVARIANCE_ASSERT;
+	EXP_AUDIT_METHOD_GUARD("");
+	EXP_AUDIT_CLASS_INVARIANCE_ASSERT;
 	Node_t * cur(m_start);
 	while(cur!=NULL){
 		Node_t * const next(cur->next());
@@ -208,17 +223,15 @@ void List<T>::p_delete()
 }
 
 template<typename T>
-void List<T>::p_copy(Self const & other)
+List<T>::List(Self const & other)
+	: m_start(NULL),
+	  m_size(other.m_size)
 {
-	XXX_AUDIT_METHOD_GUARD("");
-
+	EXP_AUDIT_METHOD_GUARD("");
 	Node_t * other_cur(other.m_start);
 
-	if(other_cur==NULL) {
-		m_start=NULL;
-		return;
-	}
-	
+	if(other_cur==NULL) return;
+
 	Node_t * cur(m_start=new Node_t(other_cur->value()));
 	other_cur=other_cur->next();
 
@@ -229,59 +242,93 @@ void List<T>::p_copy(Self const & other)
 		other_cur=other_cur->next();
 	}
 
-	XXX_AUDIT_CLASS_INVARIANCE_ASSERT;
+	EXP_AUDIT_CLASS_INVARIANCE_ASSERT;
+}
+
+template<typename T>
+List<T>& List<T>::operator=(Self const & other)
+{
+	EXP_METHOD_GUARD("");
+	List const tmp(other);
+	swap(tmp,*this);
+	return *this;
 }
 
 template<typename T>
 typename List<T>::iterator List<T>::begin()
 {
-	XXX_METHOD_GUARD("");
+	EXP_METHOD_GUARD("");
 	return iterator(m_start);
 }
 
 template<typename T>
 typename List<T>::iterator List<T>::end()
 {
-	XXX_METHOD_GUARD("");
+	EXP_METHOD_GUARD("");
 	return iterator(NULL);
 }
 
 template<typename T>
+typename List<T>::const_iterator List<T>::begin() const
+{
+	EXP_METHOD_GUARD("");
+	return const_iterator(m_start);
+}
+
+template<typename T>
+typename List<T>::const_iterator List<T>::end() const
+{
+	EXP_METHOD_GUARD("");
+	return const_iterator(NULL);
+}
+
+template<typename T>
+int List<T>::size() const
+{
+	EXP_METHOD_GUARD("");
+	return m_size;
+}
+
+
+template<typename T>
 void List<T>::push_front(Value_Type_t const & value)
 {
-	XXX_METHOD_GUARD("");
+	EXP_METHOD_GUARD("");
 	m_start=new Node_t(value,m_start);
+	++m_size;
 }
 
 template<typename T>
 void List<T>::insert(iterator const & iterator, Value_Type_t const & value)
 {
-	XXX_METHOD_GUARD("");
+	EXP_METHOD_GUARD("");
 	Node_t * const cur(iterator.m_next);
 	cur->next(new Node_t(cur->value(),cur->next()));
 	cur->value(value);
+	++m_size;
 }
 
 
 template<typename T>
 bool operator==(List<T> const & lhs, List<T> const & rhs)
 {
-	XXX_AUDIT_PROCEDURE_GUARD("");
-	typename List<T>::Node_t * lhs_cur(lhs->m_start);
-	typename List<T>::Node_t * rhs_cur(rhs->m_start);
-	for(;;){
-		if(lhs_cur==NULL) return rhs_cur==NULL;
-		if(rhs_cur==NULL) return false;
-		if(lhs_cur->value()!=rhs_cur->value()) return false;
+	EXP_AUDIT_PROCEDURE_GUARD("");
+	typename List<T>::const_iterator lhs_begin(lhs.begin());
+	typename List<T>::const_iterator rhs_begin(rhs.begin());
+	typename List<T>::const_iterator const lhs_end(lhs.end());
+	typename List<T>::const_iterator const rhs_end(rhs.end());
+	for(;;++lhs_begin,++rhs_begin){
+		if(lhs_begin==lhs_end) return rhs_begin==rhs_end;
+		if(rhs_begin==rhs_end) return false;
+		if(*lhs_begin!=*rhs_begin) return false;
 	}
-
 	return true;
 }
 
 template<typename T>
 inline bool operator!=(List<T> const & lhs, List<T> const & rhs)
 {
-	XXX_AUDIT_PROCEDURE_GUARD("");
+	EXP_AUDIT_PROCEDURE_GUARD("");
 	return !operator==(lhs,rhs);
 }
  

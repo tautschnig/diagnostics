@@ -32,7 +32,11 @@
 
 #include <diagnostics/unittest.hpp>
 
+#include <diagnostics/util/to_string.hpp>
+
 #include "list.hpp"
+
+#include <sstream>
 
 #define TEST_COMPONENT_NAME List
 #define TEST_COMPONENT_NAMESPACE example
@@ -41,6 +45,120 @@ EXAMPLE_NAMESPACE_BEGIN;
 TEST_NAMESPACE_BEGIN;
 TEST_COMPONENT_TEST_NAMESPACE_BEGIN;
 using ::diagnostics::unittest::Test_Data;
+using ::diagnostics::internal::to_string;
+
+
+void test_default_cstr(Test_Data & test_data)
+{
+	List<int> l1;
+	::std::ostringstream out;
+	out << l1;
+	TEST_ASSERT(test_data.compare("empty",out.str()));
+	TEST_ASSERT_RELATION(l1.size(),==,0);
+	TEST_ASSERT(l1.begin()==l1.end());
+	List<int> const * l1_prt(&l1);
+	TEST_ASSERT(l1.begin()==l1.end());
+}
+
+
+void test_default_cstr_push_front(Test_Data & test_data)
+{
+	List<int> l1;
+	List<int> const * l1_prt(&l1);
+	::std::ostringstream out;
+
+	out << l1;
+	TEST_ASSERT(test_data.compare("empty",out.str()));
+	
+	for(int i=0;i<11;++i) {
+		out.str("");
+		l1.push_front(i);
+		out << l1;
+		TEST_ASSERT(test_data.compare(to_string(i),out.str()));
+
+		TEST_ASSERT_RELATION(l1.size(),==,i+1);
+
+		{
+			List<int>::iterator begin(l1.begin());
+			List<int>::iterator const end(l1.end());
+			for(int j=i;j>=0;--j) {
+				TEST_ASSERT(begin!=end);
+				TEST_ASSERT_RELATION(*begin,==,j);
+				++begin;
+			}
+			TEST_ASSERT(begin==end);
+		}
+		
+
+		{
+			List<int>::const_iterator begin(l1_prt->begin());
+			List<int>::const_iterator const end(l1_prt->end());
+			for(int j=i;j>=0;--j) {
+				TEST_ASSERT(begin!=end);
+				TEST_ASSERT_RELATION(*begin,==,j);
+				++begin;
+			}
+			TEST_ASSERT(begin==end);
+		}
+	}
+}
+
+
+void test_copy_cstr_cmp(Test_Data & test_data)
+{
+	List<int> l1;
+	::std::ostringstream out;
+
+	for(int i=0;i<11;++i) l1.push_front(i);
+
+	List<int> l2(l1);
+
+	out << l1;
+	TEST_ASSERT(test_data.compare("l1",out.str()));
+	out.str("");
+	out << l2;
+	TEST_ASSERT(test_data.compare("l2",out.str()));
+	
+	TEST_ASSERT_RELATION(l1,==,l2);
+
+	List<int> l3;
+	TEST_ASSERT_RELATION(l1,==,l2);
+}
+
+void test_insert(Test_Data & test_data)
+{
+	List<int> l1;
+	::std::ostringstream out;
+	int i;
+	
+	for(i=0;i<11;++i) l1.push_front(i);
+	out << l1;
+	TEST_ASSERT(test_data.compare("10",out.str()));
+	TEST_ASSERT_RELATION(l1.size(),==,11);
+
+	List<int>::iterator begin(l1.begin());
+	List<int>::iterator const end(l1.end());
+	TEST_ASSERT(begin!=end);
+	TEST_ASSERT_RELATION(*begin,==,10);
+
+
+	for(i=12;begin!=end;) {
+		l1.insert(begin,i);
+
+		TEST_ASSERT(begin!=end);
+
+		out.str(""); out << l1;
+		TEST_ASSERT(test_data.compare(to_string(i),out.str()));
+		TEST_ASSERT_RELATION(*begin,==,i);
+		TEST_ASSERT_RELATION(l1.size(),==,i);	
+
+		++begin; 
+		TEST_ASSERT(begin!=end);
+		++begin; 
+		++i;
+	}
+}
+
 
 void test_misc(Test_Data & test_data)
 {
@@ -102,6 +220,10 @@ EXAMPLE_NAMESPACE_END;
 
 TEST_SUITE_BEGIN;
 TEST_NORMAL_CASE(&test_misc,LEVEL_PROD);
+TEST_NORMAL_CASE(&test_default_cstr,LEVEL_PROD);
+TEST_NORMAL_CASE(&test_default_cstr_push_front,LEVEL_PROD);
+TEST_NORMAL_CASE(&test_copy_cstr_cmp,LEVEL_PROD);
+TEST_NORMAL_CASE(&test_insert,LEVEL_PROD);
 //TEST_NONFCT_CASE(&log_1024_1024,30);
 TEST_SUITE_END;
 
