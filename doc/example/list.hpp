@@ -44,6 +44,9 @@ template<typename T> class List;
 // forward declaration for friend declaration
 template<typename T> void swap(List<T> & left, List<T>  & right);
 
+
+////////////////////////////////////////////////////////////////////////////////
+
 INTERNAL_NAMESPACE_BEGIN;
 
 // forward declaration for operator declaration
@@ -84,6 +87,8 @@ public:
 	typedef V Value_Type_t;
 private:
 	typedef Iterator Self;
+	friend class List<Value_Type_t>;
+	friend bool operator==<>(Iterator const & lhs, Iterator const & rhs);
 public:
 	inline Iterator() : m_next(NULL) {}
 	inline Iterator(Self const & other) : m_next(other.m_next) {}
@@ -92,18 +97,31 @@ public:
 	inline Self & operator=(Self const & other) { m_next=other.m_next;}
 	inline Self & operator++() { m_next=m_next->next(); return *this; }
 	inline Value_Type_t & operator*() const { return m_next->value(); }
-	friend bool operator==<>(Iterator const & lhs, Iterator const & rhs);
 private:
-	friend class List<Value_Type_t>;
 	Node<T> * m_next;
 };
 
 INTERNAL_NAMESPACE_END;
 
+////////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @class List<T>
+ *
+ * @brief A linked list to demonstrate diagnostics
+ *
+ * class external procedures: operator==, operator!=, swap
+ * 
+ * @nosubgrouping
+ */
 template<typename T>
 class List
 {
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Types and Friends
+     * @{
+     */
 public:
 	typedef T Value_Type_t;
 	typedef internal::Iterator<Value_Type_t,Value_Type_t> iterator;
@@ -111,27 +129,51 @@ public:
 private:
 	typedef internal::Node<Value_Type_t> Node_t;
 	typedef List Self;
+	friend void swap<>(Self& lhs, Self & rhs);
+	// @}
 
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Object as a Whole
+     * @{
+     */
 public:
 	inline List();
 	inline ~List();
 	inline List(Self const & other);
 	inline Self & operator=(Self const & other);
+	// @}
 
-	friend void swap<>(Self& lhs, Self & rhs);
-
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Element Access and Manipulation
+     * @{
+     */
 public:
-	void push_front(Value_Type_t const & value);
-	void insert(iterator const & iterator,Value_Type_t const & value);
 	inline iterator begin();
 	inline iterator end();	
 	inline const_iterator begin() const;
 	inline const_iterator end() const;
 	int size() const;
+	void push_front(Value_Type_t const & value);
+	void insert(iterator const & iterator,Value_Type_t const & value);
+	// @}
+
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name State
+     * @{
+     */
 private:
 	Node_t * m_start;
 	int m_size;
+	// @}
 
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Audit Code
+     * @{
+     */
 #if EXP_DEBUG__LEVEL__ > 1
 public:
 	void m_class_invariance() const
@@ -142,6 +184,7 @@ public:
 		EXP_AUDIT_ASSERT_LOG1(Violated_Invariance,m_size==count,to_string("checekd for ", m_size,"==",count));		
 	}
 #endif
+	// @}
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -249,7 +292,7 @@ template<typename T>
 List<T>& List<T>::operator=(Self const & other)
 {
 	EXP_METHOD_GUARD("");
-	List const tmp(other);
+	List tmp(other);
 	swap(tmp,*this);
 	return *this;
 }
