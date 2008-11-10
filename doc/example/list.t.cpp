@@ -273,12 +273,12 @@ void test_misc(Test_Data & test_data)
 	++begin;
 	TEST_ASSERT(begin==end);
 
+
 	begin=int_list.begin();
 	*begin=10;
 	begin=int_list.begin();
 	TEST_ASSERT_RELATION(*begin,==,10);
-
-
+	
 	begin=int_list.begin();
 	int_list.insert(begin,3);
 	TEST_ASSERT_RELATION(*begin,==,3);
@@ -286,7 +286,6 @@ void test_misc(Test_Data & test_data)
 	TEST_ASSERT_RELATION(*begin,==,10);
 	++begin;
 	TEST_ASSERT(begin==end);
-
 
 	begin=int_list.begin();
 	++begin;
@@ -300,6 +299,7 @@ void test_misc(Test_Data & test_data)
 	++begin;
 	TEST_ASSERT(begin==end);
 
+
 	List<int> int_list2(int_list);
 
 	begin=int_list2.begin();
@@ -309,7 +309,7 @@ void test_misc(Test_Data & test_data)
 	++begin;
 	TEST_ASSERT_RELATION(*begin,==,10);
 	++begin;
-	TEST_ASSERT(begin==end);
+	TEST_ASSERT(begin==int_list2.end());
 }
 
 

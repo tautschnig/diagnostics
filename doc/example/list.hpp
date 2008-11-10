@@ -39,71 +39,139 @@
 
 EXAMPLE_NAMESPACE_BEGIN;
 
-// forward declaration for operator declaration
-template<typename T> class List;
-// forward declaration for friend declaration
-template<typename T> void swap(List<T> & left, List<T>  & right);
-
 
 ////////////////////////////////////////////////////////////////////////////////
 
 INTERNAL_NAMESPACE_BEGIN;
 
-// forward declaration for operator declaration
-template<typename T,typename V> class Iterator;
-// forward declaration for friend declaration
-template<typename T,typename V> bool operator==(Iterator<T,V> const & left,Iterator<T,V> const & right);
 
 template<typename T>
 class Node
 {
 public:
-	typedef T Value_Type_t;
+	typedef T value_type;
 private:
 	typedef Node Self;
-private:
+public:
 	Node();
 	Node(Self const & other);
 	Self & operator=(Self const & other);
-public:
-	inline Node(Value_Type_t const & value,Self * const next)
-		: m_value(value),m_next(next){}
-	inline explicit Node(Value_Type_t const & value)
-		: m_value(value),m_next(NULL){}
 	inline ~Node() {}
-	inline Value_Type_t & value() { return m_value; }
-	inline void value(Value_Type_t const & value) { m_value=value; }
+public:
+	inline Node(value_type const & value,Self * const next) : m_value(value),m_next(next){}
+	inline explicit Node(value_type const & value) : m_value(value),m_next(NULL){}
+	inline value_type & value() { return m_value; }
+	inline void value(value_type const & value) { m_value=value; }
 	inline Self * next() { return m_next; }
 	inline void next(Self * const next) { m_next=next; }
 private:
-	Value_Type_t m_value;
+	value_type m_value;
 	Self * m_next;
 };
 
+INTERNAL_NAMESPACE_END;
+
+
+////////////////////////////////////////////////////////////////////////////////
+
+// forward declaration for friend declaration in Iterator<T,V>
+template<typename T> class List;
+
+INTERNAL_NAMESPACE_BEGIN;
+
+// forward declaration for operator declaration in operator==
+template<typename T,typename V> class Iterator; 
+// forward declaration for friend declaration in Iterator<T,V>
+template<typename T,typename V> bool operator==(Iterator<T,V> const & left,Iterator<T,V> const & right);
+
+
+/**
+ * @class Iterator<T,V>
+ *
+ * @brief The class behind List<T>::iterator --  Iterator<T,T>
+ *                     and List<T>::const_iterator -- Iterator<T,T const>
+ *
+ * @nosubgrouping
+ */
 template<typename T,typename V>
 class Iterator
 {
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Types and Friend
+     * @{
+     */
 public:
-	typedef V Value_Type_t;
+	typedef V value_type;
 private:
 	typedef Iterator Self;
-	friend class List<Value_Type_t>;
+	typedef List<T> List_t;
+	typedef Node<T> Node_t;
 	friend bool operator==<>(Iterator const & lhs, Iterator const & rhs);
-public:
-	inline Iterator() : m_next(NULL) {}
-	inline Iterator(Self const & other) : m_next(other.m_next) {}
-	inline explicit Iterator(Node<T> * const next) : m_next(next) {}
-	inline ~Iterator() {}
-	inline Self & operator=(Self const & other) { m_next=other.m_next;}
-	inline Self & operator++() { m_next=m_next->next(); return *this; }
-	inline Value_Type_t & operator*() const { return m_next->value(); }
+	friend class List<T>;
+	template <typename T1,typename V1> friend class Iterator;
+	// @}
+
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Object as a Whole
+     * @{
+     */
 private:
-	Node<T> * m_next;
+#if EXP_DEBUG__LEVEL__ > 0
+	inline explicit Iterator(Node_t * const next,List_t const * const list);
+#else
+	inline explicit Iterator(Node_t * const next);
+#endif
+public:
+	inline Iterator();
+	inline Iterator(Self const & other);
+	inline ~Iterator();
+	inline Self & operator=(Self const & other);
+
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Iterator Movement and Element Access
+     * @{
+     */
+public:
+	inline Self & operator++();
+	inline value_type & operator*() const;
+	// @}
+
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name State
+     * @{
+     */
+private:
+	Node_t * m_next;
+	// @}
+
+	////////////////////////////////////////////////////////////////////////////////
+    /**
+     * @name Audit Code
+     * @{
+     */
+#if EXP_DEBUG__LEVEL__ > 0
+private:
+	List_t const * m_list;
+	bool p_is_valid() const;
+#endif
+
+#if EXP_DEBUG__LEVEL__ > 1
+public:
+	void m_class_invariance() const;
+#endif
+	// @}
 };
 
 INTERNAL_NAMESPACE_END;
 
 ////////////////////////////////////////////////////////////////////////////////
+
+// forward declaration for friend declaration in List<T>
+template<typename T> void swap(List<T> & left, List<T>  & right);
 
 /**
  * @class List<T>
@@ -123,11 +191,11 @@ class List
      * @{
      */
 public:
-	typedef T Value_Type_t;
-	typedef internal::Iterator<Value_Type_t,Value_Type_t> iterator;
-	typedef internal::Iterator<Value_Type_t,Value_Type_t const> const_iterator;
+	typedef T value_type;
+	typedef internal::Iterator<value_type,value_type> iterator;
+	typedef internal::Iterator<value_type,value_type const> const_iterator;
 private:
-	typedef internal::Node<Value_Type_t> Node_t;
+	typedef internal::Node<value_type> Node_t;
 	typedef List Self;
 	friend void swap<>(Self& lhs, Self & rhs);
 	// @}
@@ -155,8 +223,8 @@ public:
 	inline const_iterator begin() const;
 	inline const_iterator end() const;
 	int size() const;
-	void push_front(Value_Type_t const & value);
-	void insert(iterator const & iterator,Value_Type_t const & value);
+	void push_front(value_type const & value);
+	void insert(iterator const & iterator,value_type const & value);
 	// @}
 
 	////////////////////////////////////////////////////////////////////////////////
@@ -176,36 +244,24 @@ private:
      */
 #if EXP_DEBUG__LEVEL__ > 1
 public:
-	void m_class_invariance() const
-	{
-		Node_t * cur(m_start);
-		int count(0);
-		for(;cur!=NULL;cur=cur->next(),++count);
-		EXP_AUDIT_ASSERT_LOG1(Violated_Invariance,m_size==count,to_string("checekd for ", m_size,"==",count));		
-	}
+	void m_class_invariance() const;
 #endif
 	// @}
 };
 
-////////////////////////////////////////////////////////////////////////////////
-
-INTERNAL_NAMESPACE_BEGIN;
-
-template<typename T,typename V>
-inline bool operator==(Iterator<T,V> const & lhs, Iterator<T,V> const & rhs)
-{
-	return lhs.m_next==rhs.m_next;
-}
-
-template<typename T,typename V>
-inline bool operator!=(Iterator<T,V> const & lhs,Iterator<T,V> const & rhs)
-{
-	return !operator==(lhs,rhs);
-}
-
-INTERNAL_NAMESPACE_END;
 
 ////////////////////////////////////////////////////////////////////////////////
+
+#if EXP_DEBUG__LEVEL__ > 1
+template<typename T>
+void List<T>::m_class_invariance() const
+{
+	Node_t * cur(m_start);
+	int count(0);
+	for(;cur!=NULL;cur=cur->next(),++count);
+	EXP_AUDIT_ASSERT_LOG1(Violated_Invariance,m_size==count,to_string("checekd for ", m_size,"==",count));		
+}
+#endif
 
 
 template<typename T>
@@ -240,8 +296,6 @@ template<typename T>
 }
 
 
-////////////////////////////////////////////////////////////////////////////////
-
 template<typename T>
 List<T>::List()
 	: m_start(NULL),
@@ -251,6 +305,7 @@ List<T>::List()
 	
 	EXP_AUDIT_CLASS_INVARIANCE_ASSERT;
 }
+
 
 template<typename T>
 List<T>::~List()
@@ -264,6 +319,7 @@ List<T>::~List()
 		cur=next;
 	}
 }
+
 
 template<typename T>
 List<T>::List(Self const & other)
@@ -288,6 +344,7 @@ List<T>::List(Self const & other)
 	EXP_AUDIT_CLASS_INVARIANCE_ASSERT;
 }
 
+
 template<typename T>
 List<T>& List<T>::operator=(Self const & other)
 {
@@ -297,33 +354,54 @@ List<T>& List<T>::operator=(Self const & other)
 	return *this;
 }
 
+
 template<typename T>
 typename List<T>::iterator List<T>::begin()
 {
 	EXP_METHOD_GUARD("");
+#if EXP_DEBUG__LEVEL__ > 0
+	return iterator(m_start,this);
+#else
 	return iterator(m_start);
+#endif
 }
+
 
 template<typename T>
 typename List<T>::iterator List<T>::end()
 {
 	EXP_METHOD_GUARD("");
+#if EXP_DEBUG__LEVEL__ > 0
+	return iterator(NULL,this);
+#else
 	return iterator(NULL);
+#endif
 }
+
 
 template<typename T>
 typename List<T>::const_iterator List<T>::begin() const
 {
 	EXP_METHOD_GUARD("");
+#if EXP_DEBUG__LEVEL__ > 0
+	return const_iterator(m_start,this);
+#else
 	return const_iterator(m_start);
+#endif
 }
+
 
 template<typename T>
 typename List<T>::const_iterator List<T>::end() const
 {
 	EXP_METHOD_GUARD("");
+#if EXP_DEBUG__LEVEL__ > 0
+	return const_iterator(NULL,this);
+#else
 	return const_iterator(NULL);
+#endif
 }
+
 
 template<typename T>
 int List<T>::size() const
@@ -334,15 +412,16 @@ int List<T>::size() const
 
 
 template<typename T>
-void List<T>::push_front(Value_Type_t const & value)
+void List<T>::push_front(value_type const & value)
 {
 	EXP_METHOD_GUARD("");
 	m_start=new Node_t(value,m_start);
 	++m_size;
 }
 
+
 template<typename T>
-void List<T>::insert(iterator const & iterator, Value_Type_t const & value)
+void List<T>::insert(iterator const & iterator, value_type const & value)
 {
 	EXP_METHOD_GUARD("");
 	Node_t * const cur(iterator.m_next);
@@ -368,12 +447,146 @@ bool operator==(List<T> const & lhs, List<T> const & rhs)
 	return true;
 }
 
+
 template<typename T>
 inline bool operator!=(List<T> const & lhs, List<T> const & rhs)
 {
 	EXP_AUDIT_PROCEDURE_GUARD("");
 	return !operator==(lhs,rhs);
 }
+
+
+
+INTERNAL_NAMESPACE_BEGIN;
+
+template<typename T,typename V>
+Iterator<T,V>::Iterator() 
+	: m_next(NULL)
+#if EXP_DEBUG__LEVEL__ > 0
+	, m_list(NULL)
+#endif
+{
+	EXP_AUDIT_METHOD_GUARD("");
+	EXP_AUDIT_CLASS_INVARIANCE_ASSERT;
+}
+
+
+template<typename T,typename V>
+Iterator<T,V>::Iterator(Self const & other) 
+	: m_next(other.m_next)
+#if EXP_DEBUG__LEVEL__ > 0
+	, m_list(other.m_list)
+#endif
+{
+	EXP_AUDIT_METHOD_GUARD("");
+	EXP_AUDIT_CLASS_INVARIANCE_ASSERT;
+
+}
+
+
+#if EXP_DEBUG__LEVEL__ > 0
+template<typename T,typename V>
+Iterator<T,V>::Iterator(Node<T> * const next, List<T> const * const list)
+	: m_next(next), 
+	  m_list(list)
+{
+	EXP_AUDIT_METHOD_GUARD("");
+	EXP_AUDIT_CLASS_INVARIANCE_ASSERT;
+}
+#else
+template<typename T,typename V>
+Iterator<T,V>::Iterator(Node<T> * const next)
+	: m_next(next), 
+{
+	EXP_AUDIT_METHOD_GUARD("");
+	EXP_AUDIT_CLASS_INVARIANCE_ASSERT;
+}
+#endif
+
+
+template<typename T,typename V>
+Iterator<T,V>::~Iterator()
+{
+	EXP_AUDIT_METHOD_GUARD("");
+	EXP_AUDIT_CLASS_INVARIANCE_ASSERT;
+}
+
+
+template<typename T,typename V>
+Iterator<T,V> & Iterator<T,V>::operator=(Self const & other)
+{
+	EXP_METHOD_GUARD("");
+	m_next=other.m_next;
+#if EXP_DEBUG__LEVEL__ > 0
+	m_list=other.m_list;
+#endif
+	return *this;
+}
+
+
+template<typename T,typename V>
+Iterator<T,V> & Iterator<T,V>::operator++()
+{
+	EXP_METHOD_GUARD("");
+	EXP_DEBUG_CHECK(Invalid_Protocol,p_is_valid());
+	EXP_DEBUG_CHECK(Invalid_Protocol,m_next!=NULL);
+	m_next=m_next->next();
+	return *this;
+}
+
+
+template<typename T,typename V>
+typename Iterator<T,V>::value_type & Iterator<T,V>::operator*() const
+{
+	EXP_METHOD_GUARD("");
+	EXP_DEBUG_CHECK(Invalid_Protocol,p_is_valid());
+	EXP_DEBUG_CHECK(Invalid_Protocol,m_next!=NULL);
+	return m_next->value();
+}
+
+
+template<typename T,typename V>
+inline bool operator==(Iterator<T,V> const & lhs, Iterator<T,V> const & rhs)
+{
+	// one could debate whether an iterator must be initialized
+	// before being compared. 
+	EXP_DEBUG_CHECK(Invalid_Protocol,lhs.p_is_valid()); 
+	EXP_DEBUG_CHECK(Invalid_Protocol,rhs.p_is_valid());
+	EXP_DEBUG_CHECK(Invalid_Argument,lhs.m_list==rhs.m_list);
+	return lhs.m_next==rhs.m_next;
+}
+
+template<typename T,typename V>
+inline bool operator!=(Iterator<T,V> const & lhs,Iterator<T,V> const & rhs)
+{
+	return !operator==(lhs,rhs);
+}
+
+template<typename T,typename V>
+void Iterator<T,V>::m_class_invariance() const
+{
+	// we cannot check for validity, since an iterator might exist,
+	// while the list is already destroyed.
+}
+
+template<typename T,typename V>
+bool Iterator<T,V>::p_is_valid() const
+{
+	// no EXP_METHOD_GUARD
+	if(m_list==NULL) return false;
+	if(m_next==NULL) return true;
+
+	Node_t * cur(m_list->begin().m_next);
+	for(;cur!=NULL;cur=cur->next()) {
+		if(cur==m_next) return true;
+	}
+	return false;
+}
+
+
+INTERNAL_NAMESPACE_END;
+
+
  
 EXAMPLE_NAMESPACE_END;
 
