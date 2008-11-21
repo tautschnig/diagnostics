@@ -116,7 +116,8 @@ void test_successful_and_failing_assert(Test_Data & data)
 
 /**
  * @brief test the number of evaluations of the arguments in case of
- * an error. Right now, they are evaluated twice; it should be once.
+ * an error. Right now, they are evaluated three times; it should be
+ * once.
  */ 
 void test_number_of_evaluations(Test_Data & data)
 {
@@ -168,7 +169,8 @@ void test_number_of_evaluations(Test_Data & data)
     Iter_t current(records.begin()); 
     TEST_ASSERT(current->type()==TYPE_LOG_OPEN);
     ++current;
-	TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_FAILED_ASSERTION,0,r_11_le_6); // LOG MSG DIFFERS
+	// LOG MSG DIFFERS FROM EXCEPTION WHAT!!
+	TEST_ASSERT_RECORD1(LEVEL_PROD,TYPE_FAILED_ASSERTION,0,r_11_le_6); 
 }
 
 
