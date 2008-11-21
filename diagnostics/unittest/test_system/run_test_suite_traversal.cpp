@@ -175,7 +175,7 @@ void Run_Test_Suite_Traversal::visit_hook(Test_Case const & test_case,
 		DIAGNOSTICS_ANONYMOUS_LOG(LEVEL_TEST,TYPE_UNEXPECTED_EXCEPTION,0,
 							 "at the end of CASE=\"" + test_case_path+"\"");
     }
-    DIAGNOSTICS_ANONYMOUS_LOG(LEVEL_TEST,TYPE_TESTCASE_EXIT,0,test_case_path);
+    DIAGNOSTICS_ANONYMOUS_LOG(LEVEL_TEST,TYPE_TESTCASE_EXIT,0,"CASE=\""+test_case_path+"\"");
     internal::Current_Test_Logger::pop_logger();
 }
 
