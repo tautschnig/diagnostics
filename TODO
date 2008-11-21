@@ -1,0 +1,3 @@
+
+GT01 evaluate *_RELATION only once: use a template function to evaluate
+               the arguments, and call the BASE_ASSSERT from within there
