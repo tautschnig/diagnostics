@@ -172,8 +172,8 @@ void Diff_Generator::p_do_diff()
 
     // LCSS matrix
     // this may overflow, do some checking ...
-    int const mva_b( ::log2( m_vtexta.size() ) );
-    int const mvb_b( ::log2( m_vtextb.size() ) );
+	int const mva_b( ::log( static_cast<double>(m_vtexta.size()) ) / ::log(2.0) );
+	int const mvb_b( ::log( static_cast<double>(m_vtextb.size()) ) / ::log(2.0) );
     if( mva_b + mvb_b + 1 > static_cast< int >( sizeof( int ) * 8 ) ) throw Diff_Exception( "Text too large for diff" );
     if( m_vtexta.size() > static_cast< ::std::vector<int>::size_type >( 
                 ::std::numeric_limits< int >::max() ) ) throw Diff_Exception( "Text too large for diff" );

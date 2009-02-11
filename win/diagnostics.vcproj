@@ -308,6 +308,14 @@
 				<Filter
 					Name="instrumentation"
 					>
+					<File
+						RelativePath="..\diagnostics\extensions\instrumentation\annotations.hpp"
+						>
+					</File>
+					<File
+						RelativePath="..\diagnostics\extensions\instrumentation\load_symbol.hpp"
+						>
+					</File>
 				</Filter>
 				<Filter
 					Name="memory"
@@ -330,6 +338,10 @@
 					</File>
 					<File
 						RelativePath="..\diagnostics\extensions\memory\annotations.hpp"
+						>
+					</File>
+					<File
+						RelativePath="..\diagnostics\extensions\memory\dummy.ts.cpp"
 						>
 					</File>
 					<File
@@ -709,11 +721,27 @@
 						>
 					</File>
 					<File
+						RelativePath="..\diagnostics\unittest\test_system\test_data_adaptor.ts.cpp"
+						>
+					</File>
+					<File
+						RelativePath="..\diagnostics\unittest\test_system\test_data_adaptor.ts.hpp"
+						>
+					</File>
+					<File
 						RelativePath="..\diagnostics\unittest\test_system\test_data_source.cpp"
 						>
 					</File>
 					<File
 						RelativePath="..\diagnostics\unittest\test_system\test_data_source.hpp"
+						>
+					</File>
+					<File
+						RelativePath="..\diagnostics\unittest\test_system\test_data_source.ts.cpp"
+						>
+					</File>
+					<File
+						RelativePath="..\diagnostics\unittest\test_system\test_data_source.ts.hpp"
 						>
 					</File>
 					<File
@@ -762,6 +790,22 @@
 				Name="util"
 				>
 				<File
+					RelativePath="..\diagnostics\util\assert_record.ts.hpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\blind_test_run_result.ts.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\blind_test_run_result.ts.hpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\compilation_mode.ts.hpp"
+					>
+				</File>
+				<File
 					RelativePath="..\diagnostics\util\diff.cpp"
 					>
 				</File>
@@ -770,11 +814,71 @@
 					>
 				</File>
 				<File
+					RelativePath="..\diagnostics\util\diff_exception.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\diff_exception.hpp"
+					>
+				</File>
+				<File
 					RelativePath="..\diagnostics\util\diff_generator.cpp"
 					>
 				</File>
 				<File
 					RelativePath="..\diagnostics\util\diff_generator.hpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\dummy_logger.ts.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\dummy_logger.ts.hpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\dummy_test_case.ts.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\dummy_test_case.ts.hpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\dummy_test_data.ts.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\dummy_test_data.ts.hpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\dummy_test_data_source.ts.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\dummy_test_data_source.ts.hpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\dummy_test_suite_traversal.ts.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\dummy_test_suite_traversal.ts.hpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\dummy_values_for_tid_pid.ts.hpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\dump_test_suite.ts.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\dump_test_suite.ts.hpp"
 					>
 				</File>
 				<File
@@ -791,6 +895,22 @@
 				</File>
 				<File
 					RelativePath="..\diagnostics\util\preprocessor.hpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\record_vectors.ts.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\record_vectors.ts.hpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\test_suites.ts.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\diagnostics\util\test_suites.ts.hpp"
 					>
 				</File>
 				<File

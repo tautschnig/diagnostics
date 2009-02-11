@@ -18,4 +18,4 @@ Visual Studio Project Files
 
 
 * Windows specific TODOs: *
-  -- Check whether the DLL-profiles work correctly
+  -- win32 implementation of load_symbol() (extensions/instrumentation/load_symbol.cpp)
