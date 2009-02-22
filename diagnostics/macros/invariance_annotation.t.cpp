@@ -157,7 +157,7 @@ public:
 private:
     mutable int m_class_invariance_called;
 
-    bool m_throw;
+    volatile bool m_throw; // this is actually a bug in gcc (PR39115), volatile should not be necessary
 };
 
 
