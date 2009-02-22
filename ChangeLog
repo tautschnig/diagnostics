@@ -1,3 +1,9 @@
+2009-02-22  Michael Tautschnig  <mt@debian.org>
+
+	* basic_exceptions/: Added useful exceptions for users of diagnostics
+	* invariance_annotation.t.cpp: Made m_throw volatile to fix FTBFS on s390
+		because of (reported) bug in GCC
+
 2008-01-23	Michael Tautschnig	<mt@debian.org>
 
 	* stream_test_system.cpp: #include cstring to fix FTBFS with gcc 4.3

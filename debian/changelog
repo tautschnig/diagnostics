@@ -1,3 +1,9 @@
+diagnostics (0.2.6-1) unstable; urgency=low
+
+  * New upstream release (user exceptions, WIN32 compatibility)
+
+ -- Michael Tautschnig <mt@debian.org>  Sun, 22 Feb 2009 17:52:19 +0100
+
 diagnostics (0.2.5-1) unstable; urgency=low
 
   * New upstream release (merged symbol files)
