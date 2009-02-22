@@ -22,5 +22,3 @@ libdiagnostics_la_SOURCES =
 libdiagnostics_la_LIBADD = extensions/instrumentation/libinstrumentation.la extensions/memory/libmemory.la frame/libframe.la logger/liblogger.la unittest/libunittest.la unittest/test_system/libtest_system.la util/libutil.la basic_exceptions/libbasic_exceptions.la
 														
 libdiagnostics_la_LDFLAGS = -version-info 1:2:1
-
-TESTS = lib_annotations
