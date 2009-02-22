@@ -6,7 +6,7 @@ include $(top_srcdir)/model.am
 
 # Add all desired subdirectories here, like
 # SUBDIRS = dir1 dir2 dirX
-SUBDIRS = extensions frame logger macros unittest util
+SUBDIRS = extensions frame logger macros unittest util basic_exceptions
 
 check_PROGRAMS = lib_annotations 
 lib_annotations_SOURCES = lib_annotations.t.cpp
@@ -19,7 +19,8 @@ include_diagnostics_HEADERS = annotations.hpp configuration.hpp features.hpp ins
 
 lib_LTLIBRARIES = libdiagnostics.la
 libdiagnostics_la_SOURCES =
-libdiagnostics_la_LIBADD = extensions/instrumentation/libinstrumentation.la extensions/memory/libmemory.la frame/libframe.la logger/liblogger.la unittest/libunittest.la unittest/test_system/libtest_system.la util/libutil.la
+libdiagnostics_la_LIBADD = extensions/instrumentation/libinstrumentation.la extensions/memory/libmemory.la frame/libframe.la logger/liblogger.la unittest/libunittest.la unittest/test_system/libtest_system.la util/libutil.la basic_exceptions/libbasic_exceptions.la
 														
-libdiagnostics_la_LDFLAGS = -version-info 0:1:0
+libdiagnostics_la_LDFLAGS = -version-info 1:2:1
 
+TESTS = lib_annotations
