@@ -6,6 +6,13 @@
  _ZN11diagnostics11File_LoggerD0Ev@Base 0.1
  _ZN11diagnostics11File_LoggerD1Ev@Base 0.1
  _ZN11diagnostics11File_LoggerD2Ev@Base 0.1
+ _ZN11diagnostics11Parse_ErrorC1ERKS0_@Base 0.2.6
+ _ZN11diagnostics11Parse_ErrorC1ERKSs@Base 0.2.6
+ _ZN11diagnostics11Parse_ErrorC2ERKS0_@Base 0.2.6
+ _ZN11diagnostics11Parse_ErrorC2ERKSs@Base 0.2.6
+ _ZN11diagnostics11Parse_ErrorD0Ev@Base 0.2.6
+ _ZN11diagnostics11Parse_ErrorD1Ev@Base 0.2.6
+ _ZN11diagnostics11Parse_ErrorD2Ev@Base 0.2.6
  _ZN11diagnostics13Std_ExceptionC1ERKS0_@Base 0.1
  _ZN11diagnostics13Std_ExceptionC1ERKSs@Base 0.1
  _ZN11diagnostics13Std_ExceptionC1Ev@Base 0.1
@@ -26,9 +33,43 @@
  _ZN11diagnostics14Logging_Config17unregister_loggerEPNS_6LoggerE@Base 0.1
  _ZN11diagnostics14Logging_Config4initEv@Base 0.1
  _ZN11diagnostics14type_to_stringENS_6Type_tE@Base 0.1
- _ZN11diagnostics15level_to_stringENS_7Level_tE@Base 0.1
+ _ZN11diagnostics15Not_ImplementedC1ERKS0_@Base 0.2.6
+ _ZN11diagnostics15Not_ImplementedC1ERKSs@Base 0.2.6
+ _ZN11diagnostics15Not_ImplementedC2ERKS0_@Base 0.2.6
+ _ZN11diagnostics15Not_ImplementedC2ERKSs@Base 0.2.6
+ _ZN11diagnostics15Not_ImplementedD0Ev@Base 0.2.6
+ _ZN11diagnostics15Not_ImplementedD1Ev@Base 0.2.6
+ _ZN11diagnostics15Not_ImplementedD2Ev@Base 0.2.6
+ _ZN11diagnostics16Invalid_ArgumentC1ERKS0_@Base 0.2.6
+ _ZN11diagnostics16Invalid_ArgumentC1ERKSs@Base 0.2.6
+ _ZN11diagnostics16Invalid_ArgumentC2ERKS0_@Base 0.2.6
+ _ZN11diagnostics16Invalid_ArgumentC2ERKSs@Base 0.2.6
+ _ZN11diagnostics16Invalid_ArgumentD0Ev@Base 0.2.6
+ _ZN11diagnostics16Invalid_ArgumentD1Ev@Base 0.2.6
+ _ZN11diagnostics16Invalid_ArgumentD2Ev@Base 0.2.6
+ _ZN11diagnostics16Invalid_ProtocolC1ERKS0_@Base 0.2.6
+ _ZN11diagnostics16Invalid_ProtocolC1ERKSs@Base 0.2.6
+ _ZN11diagnostics16Invalid_ProtocolC2ERKS0_@Base 0.2.6
+ _ZN11diagnostics16Invalid_ProtocolC2ERKSs@Base 0.2.6
+ _ZN11diagnostics16Invalid_ProtocolD0Ev@Base 0.2.6
+ _ZN11diagnostics16Invalid_ProtocolD1Ev@Base 0.2.6
+ _ZN11diagnostics16Invalid_ProtocolD2Ev@Base 0.2.6
  _ZN11diagnostics16Logging_Facility3logENS_7Level_tENS_6Type_tEiRKSsPKcS6_i@Base 0.1
  _ZN11diagnostics16Logging_Facility9panic_logERKSsPKcS4_i@Base 0.1
+ _ZN11diagnostics19Low_Level_ExceptionC1ERKS0_@Base 0.2.6
+ _ZN11diagnostics19Low_Level_ExceptionC1ERKSs@Base 0.2.6
+ _ZN11diagnostics19Low_Level_ExceptionC2ERKS0_@Base 0.2.6
+ _ZN11diagnostics19Low_Level_ExceptionC2ERKSs@Base 0.2.6
+ _ZN11diagnostics19Low_Level_ExceptionD0Ev@Base 0.2.6
+ _ZN11diagnostics19Low_Level_ExceptionD1Ev@Base 0.2.6
+ _ZN11diagnostics19Low_Level_ExceptionD2Ev@Base 0.2.6
+ _ZN11diagnostics19Violated_InvarianceC1ERKS0_@Base 0.2.6
+ _ZN11diagnostics19Violated_InvarianceC1ERKSs@Base 0.2.6
+ _ZN11diagnostics19Violated_InvarianceC2ERKS0_@Base 0.2.6
+ _ZN11diagnostics19Violated_InvarianceC2ERKSs@Base 0.2.6
+ _ZN11diagnostics19Violated_InvarianceD0Ev@Base 0.2.6
+ _ZN11diagnostics19Violated_InvarianceD1Ev@Base 0.2.6
+ _ZN11diagnostics19Violated_InvarianceD2Ev@Base 0.2.6
  _ZN11diagnostics21Intending_File_Logger5closeEv@Base 0.1
  _ZN11diagnostics21Intending_File_LoggerC1ERKSs@Base 0.1
  _ZN11diagnostics21Intending_File_LoggerC1ERKSsSt13_Ios_Openmode@Base 0.1
@@ -263,7 +304,12 @@
  _ZN11diagnostics9ExceptionD0Ev@Base 0.1
  _ZN11diagnostics9ExceptionD1Ev@Base 0.1
  _ZN11diagnostics9ExceptionD2Ev@Base 0.1
+ _ZNK11diagnostics11Parse_Error4nameEv@Base 0.2.6
  _ZNK11diagnostics13Std_Exception4whatEv@Base 0.1
+ _ZNK11diagnostics15Not_Implemented4nameEv@Base 0.2.6
+ _ZNK11diagnostics16Invalid_Argument4nameEv@Base 0.2.6
+ _ZNK11diagnostics16Invalid_Protocol4nameEv@Base 0.2.6
+ _ZNK11diagnostics19Violated_Invariance4nameEv@Base 0.2.6
  _ZNK11diagnostics24Logging_Config_Exception4nameEv@Base 0.1
  _ZNK11diagnostics6RecordeqERKS0_@Base 0.1
  _ZNK11diagnostics8internal14Diff_Exception4nameEv@Base 0.2.1
@@ -314,8 +360,14 @@
  _ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_PKS3_@Base 0.1
  _ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_@Base 0.1
  _ZTIN11diagnostics11File_LoggerE@Base 0.1
+ _ZTIN11diagnostics11Parse_ErrorE@Base 0.2.6
  _ZTIN11diagnostics13Std_ExceptionE@Base 0.1
  _ZTIN11diagnostics13Stream_LoggerE@Base 0.1
+ _ZTIN11diagnostics15Not_ImplementedE@Base 0.2.6
+ _ZTIN11diagnostics16Invalid_ArgumentE@Base 0.2.6
+ _ZTIN11diagnostics16Invalid_ProtocolE@Base 0.2.6
+ _ZTIN11diagnostics19Low_Level_ExceptionE@Base 0.2.6
+ _ZTIN11diagnostics19Violated_InvarianceE@Base 0.2.6
  _ZTIN11diagnostics21Intending_File_LoggerE@Base 0.1
  _ZTIN11diagnostics23Intending_Stream_LoggerE@Base 0.1
  _ZTIN11diagnostics24Logging_Config_ExceptionE@Base 0.1
@@ -341,8 +393,14 @@
  _ZTIN11diagnostics8unittest9Test_DataE@Base 0.1
  _ZTIN11diagnostics9ExceptionE@Base 0.1
  _ZTSN11diagnostics11File_LoggerE@Base 0.1
+ _ZTSN11diagnostics11Parse_ErrorE@Base 0.2.6
  _ZTSN11diagnostics13Std_ExceptionE@Base 0.1
  _ZTSN11diagnostics13Stream_LoggerE@Base 0.1
+ _ZTSN11diagnostics15Not_ImplementedE@Base 0.2.6
+ _ZTSN11diagnostics16Invalid_ArgumentE@Base 0.2.6
+ _ZTSN11diagnostics16Invalid_ProtocolE@Base 0.2.6
+ _ZTSN11diagnostics19Low_Level_ExceptionE@Base 0.2.6
+ _ZTSN11diagnostics19Violated_InvarianceE@Base 0.2.6
  _ZTSN11diagnostics21Intending_File_LoggerE@Base 0.1
  _ZTSN11diagnostics23Intending_Stream_LoggerE@Base 0.1
  _ZTSN11diagnostics24Logging_Config_ExceptionE@Base 0.1
@@ -368,8 +426,14 @@
  _ZTSN11diagnostics8unittest9Test_DataE@Base 0.1
  _ZTSN11diagnostics9ExceptionE@Base 0.1
  _ZTVN11diagnostics11File_LoggerE@Base 0.1
+ _ZTVN11diagnostics11Parse_ErrorE@Base 0.2.6
  _ZTVN11diagnostics13Std_ExceptionE@Base 0.1
  _ZTVN11diagnostics13Stream_LoggerE@Base 0.1
+ _ZTVN11diagnostics15Not_ImplementedE@Base 0.2.6
+ _ZTVN11diagnostics16Invalid_ArgumentE@Base 0.2.6
+ _ZTVN11diagnostics16Invalid_ProtocolE@Base 0.2.6
+ _ZTVN11diagnostics19Low_Level_ExceptionE@Base 0.2.6
+ _ZTVN11diagnostics19Violated_InvarianceE@Base 0.2.6
  _ZTVN11diagnostics21Intending_File_LoggerE@Base 0.1
  _ZTVN11diagnostics23Intending_Stream_LoggerE@Base 0.1
  _ZTVN11diagnostics24Logging_Config_ExceptionE@Base 0.1
