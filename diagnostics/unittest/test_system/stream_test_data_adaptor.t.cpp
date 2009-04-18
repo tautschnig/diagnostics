@@ -2,8 +2,11 @@
  * Diagnostics - a unified framework for code annotation, logging,
  * program monitoring, and unit-testing.
  *
- * Copyright (C) 2002-2005 Christian Schallhart
+ * Copyright (C) 2009 Christian Schallhart <christian@schallhart.net>,
+ *                    Michael Tautschnig <tautschnig@forsyte.de>
+ *               2008 model.in.tum.de group, FORSYTE group
  *               2006-2007 model.in.tum.de group
+ *               2002-2005 Christian Schallhart
  *  
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
