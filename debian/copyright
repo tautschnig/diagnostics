@@ -1,9 +1,11 @@
 This is the Debian GNU/Linux package diagnostics -- unified framework for code
 annotation, logging, program monitoring, and unit-testing.
 
-Copyright (C) 2002-2005 Christian Schallhart
-              2006-2007 model.in.tum.de group
+Copyright (C) 2009 Christian Schallhart <christian@schallhart.net>,
+                   Michael Tautschnig <tautschnig@forsyte.de>
               2008 model.in.tum.de group, FORSYTE group
+              2006-2007 model.in.tum.de group
+              2002-2005 Christian Schallhart
  
 License:
     This library is free software; you can redistribute it and/or
@@ -22,6 +24,6 @@ License:
     MA  02110-1301  USA
 
 On Debian GNU/Linux systems, the complete text of the GNU General
-Public License can be found in `/usr/share/common-licenses/GPL'
-and `/usr/share/common-licenses/LGPL'.
+Public License can be found in `/usr/share/common-licenses/GPL-2'
+and `/usr/share/common-licenses/LGPL-2.1'.
 

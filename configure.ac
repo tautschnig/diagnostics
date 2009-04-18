@@ -6,12 +6,12 @@
 # useful
 
 AC_PREREQ(2.59)
-AC_INIT([diagnostics],[0.2.6],[schallha@model.in.tum.de])
+AC_INIT([diagnostics],[0.2.7],[christian@schallhart.net])
 AC_CONFIG_SRCDIR([diagnostics/annotations.hpp])
 AC_CONFIG_AUX_DIR(config)
 AC_CONFIG_HEADER(config.h)
 # suppress -I. -I. -I../.., includes explicitly set
-AM_INIT_AUTOMAKE([1.9 nostdinc])
+AM_INIT_AUTOMAKE([1.9 nostdinc -Wall -Wno-portability])
 AC_CONFIG_MACRO_DIR([m4])
 
 AC_SUBST(ac_aux_dir)

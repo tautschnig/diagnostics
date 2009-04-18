@@ -1,3 +1,9 @@
+2009-04-18  Michael Tautschnig  <mt@debian.org>
+
+	* *.hpp, *.cpp: Updated copyright information
+	* configure.ac: Added -Wno-portability to autoreconf options to silence GNU
+		make warnings
+
 2009-02-22  Michael Tautschnig  <mt@debian.org>
 
 	* basic_exceptions/: Added useful exceptions for users of diagnostics

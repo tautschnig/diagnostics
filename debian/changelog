@@ -1,3 +1,12 @@
+diagnostics (0.2.7-1) unstable; urgency=low
+
+  * New upstream release (updated copyright information)
+  * Bumped Standards-Version (no changes)
+  * Fixed watch file
+  * Improved descriptions
+
+ -- Michael Tautschnig <mt@debian.org>  Sat, 18 Apr 2009 18:49:46 +0200
+
 diagnostics (0.2.6-1) unstable; urgency=low
 
   * New upstream release (user exceptions, WIN32 compatibility)

@@ -2,9 +2,9 @@ Source: diagnostics
 Priority: extra
 Maintainer: Michael Tautschnig <mt@debian.org>
 Build-Depends: debhelper (>= 5), automake1.9, pkg-config, libtool, libace-dev
-Standards-Version: 3.8.0
+Standards-Version: 3.8.1
 Section: libs
-Vcs-Browser: https://svn.model.in.tum.de/projects/diagnostics/browser/trunk
+Vcs-Browser: http://code.forsyte.de/diagnostics/browser/trunk
 Homepage: http://code.forsyte.de/diagnostics
 
 Package: libdiagnostics-dev
@@ -12,7 +12,7 @@ Section: libdevel
 Architecture: any
 Depends: libdiagnostics0 (= ${binary:Version})
 Recommends: libace-dev
-Description: A framework for logging, unittesting, and runtime diagnostics
+Description: Logging, unittesting, and runtime diagnostics for C++ - development files
  Diagnostics is a unified framework for code annotation, logging,
  program monitoring, and unit-testing.
  .
@@ -24,12 +24,14 @@ Description: A framework for logging, unittesting, and runtime diagnostics
  The annotations raise events which are can be observed and monitored. 
  Using different loggers, the stream of logging events is used for 
  logging or testing.
+ .
+ The package contains the needed headers and libraries for
+ developing software using Diagnostics.
 
 Package: libdiagnostics0
-Section: libs
 Architecture: any
 Depends: ${shlibs:Depends}
-Description: A framework for logging, unittesting, and runtime diagnostics
+Description: Logging, unittesting, and runtime diagnostics for C++ - library
  Diagnostics is a unified framework for code annotation, logging,
  program monitoring, and unit-testing.
  .
@@ -41,3 +43,6 @@ Description: A framework for logging, unittesting, and runtime diagnostics
  The annotations raise events which are can be observed and monitored. 
  Using different loggers, the stream of logging events is used for 
  logging or testing.
+ .
+ The package contains the libraries for running software linked against
+ Diagnostics.
