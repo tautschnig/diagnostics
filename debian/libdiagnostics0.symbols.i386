@@ -7,10 +7,7 @@ libdiagnostics.so.0 libdiagnostics0 #MINVER#
  _ZN11diagnostics6memory19Allocation_Database7balanceEjRjS2_@Base 0.2.3
  _ZN11diagnostics6memory34Allocation_Database_Implementation19register_allocationEPvj@Base 0.2.3
  _ZN11diagnostics8internal9to_stringIjEESsRKT_@Base 0.2.3
- _ZNKSt6vectorIPN11diagnostics6LoggerESaIS2_EE12_M_check_lenEjPKc@Base 0.2.3
  _ZNSt11_Deque_baseISt4pairIPN11diagnostics6LoggerEbESaIS4_EE17_M_initialize_mapEj@Base 0.2.3
- _ZNSt12_Vector_baseIPN11diagnostics6LoggerESaIS2_EE11_M_allocateEj@Base 0.2.3
- _ZNSt5dequeISt4pairIPN11diagnostics6LoggerEbESaIS4_EE17_M_reallocate_mapEjb@Base 0.2.3
  _ZNSt6vectorIPN11diagnostics6LoggerESaIS2_EE14_M_fill_insertEN9__gnu_cxx17__normal_iteratorIPS2_S4_EEjRKS2_@Base 0.2.3
  _ZSt13__adjust_heapIPjijEvT_T0_S2_T1_@Base 0.2.3
  _ZSt16__insertion_sortIPjEvT_S1_@Base 0.2.3

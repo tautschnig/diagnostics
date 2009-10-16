@@ -1,3 +1,16 @@
+diagnostics (0.2.7-3) unstable; urgency=low
+
+  * Bumped Standards-Version (no changes)
+  * Updated symbols files (thanks Andreas Moog <amoog@ubuntu.com>)
+
+ -- Michael Tautschnig <mt@debian.org>  Fri, 16 Oct 2009 11:23:30 +0200
+
+diagnostics (0.2.7-2) unstable; urgency=low
+
+  * Updated symbols file for alpha (grrrr)
+
+ -- Michael Tautschnig <mt@debian.org>  Tue, 21 Apr 2009 10:02:11 +0200
+
 diagnostics (0.2.7-1) unstable; urgency=low
 
   * New upstream release (updated copyright information)
