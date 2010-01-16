@@ -32,7 +32,6 @@
  _ZN11diagnostics14Logging_Config15register_loggerEPNS_6LoggerE@Base 0.1
  _ZN11diagnostics14Logging_Config17unregister_loggerEPNS_6LoggerE@Base 0.1
  _ZN11diagnostics14Logging_Config4initEv@Base 0.1
- _ZN11diagnostics14type_to_stringENS_6Type_tE@Base 0.1
  _ZN11diagnostics15Not_ImplementedC1ERKS0_@Base 0.2.6
  _ZN11diagnostics15Not_ImplementedC1ERKSs@Base 0.2.6
  _ZN11diagnostics15Not_ImplementedC2ERKS0_@Base 0.2.6

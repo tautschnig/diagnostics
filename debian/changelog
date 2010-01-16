@@ -1,9 +1,11 @@
 diagnostics (0.2.7-3) unstable; urgency=low
 
+  * Switch to dpkg-source 3.0 (quilt) format
   * Bumped Standards-Version (no changes)
   * Updated symbols files (thanks Andreas Moog <amoog@ubuntu.com>)
+    (closes: #562397)
 
- -- Michael Tautschnig <mt@debian.org>  Fri, 16 Oct 2009 11:23:30 +0200
+ -- Michael Tautschnig <mt@debian.org>  Sat, 16 Jan 2010 22:27:03 +0100
 
 diagnostics (0.2.7-2) unstable; urgency=low
 
