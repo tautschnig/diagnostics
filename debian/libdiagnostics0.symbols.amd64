@@ -12,3 +12,7 @@ libdiagnostics.so.0 libdiagnostics0 #MINVER#
  _ZSt13__adjust_heapIPmlmEvT_T0_S2_T1_@Base 0.1
  _ZSt16__insertion_sortIPmEvT_S1_@Base 0.1
  _ZSt16__introsort_loopIPmlEvT_S1_T0_@Base 0.1
+ _ZN11diagnostics6RecordC1ENS_7Level_tENS_6Type_tEiRKSsPKcS6_iimllS6_@Base 0.1
+ _ZN11diagnostics6RecordC2ENS_7Level_tENS_6Type_tEiRKSsPKcS6_iimllS6_@Base 0.1
+ _ZN11diagnostics6memory34Allocation_Database_Implementation8instanceEv@Base 0.1
+ _ZN11diagnostics8internal10Lock_Guard7m_mutexE@Base 0.1

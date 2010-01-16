@@ -10,7 +10,7 @@ Homepage: http://code.forsyte.de/diagnostics
 Package: libdiagnostics-dev
 Section: libdevel
 Architecture: any
-Depends: libdiagnostics0 (= ${binary:Version})
+Depends: libdiagnostics0 (= ${binary:Version}), ${misc:Depends}
 Recommends: libace-dev
 Description: Logging, unittesting, and runtime diagnostics for C++ - development files
  Diagnostics is a unified framework for code annotation, logging,
@@ -30,7 +30,7 @@ Description: Logging, unittesting, and runtime diagnostics for C++ - development
 
 Package: libdiagnostics0
 Architecture: any
-Depends: ${shlibs:Depends}
+Depends: ${shlibs:Depends}, ${misc:Depends}
 Description: Logging, unittesting, and runtime diagnostics for C++ - library
  Diagnostics is a unified framework for code annotation, logging,
  program monitoring, and unit-testing.

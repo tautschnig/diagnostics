@@ -1,11 +1,13 @@
-diagnostics (0.2.7-3) unstable; urgency=low
+diagnostics (0.2.8-1) unstable; urgency=low
 
+  * New upstream version
   * Switch to dpkg-source 3.0 (quilt) format
   * Bumped Standards-Version (no changes)
   * Updated symbols files (thanks Andreas Moog <amoog@ubuntu.com>)
     (closes: #562397)
+  * Added ${misc:Depends} to all binary packages
 
- -- Michael Tautschnig <mt@debian.org>  Sat, 16 Jan 2010 22:27:03 +0100
+ -- Michael Tautschnig <mt@debian.org>  Sat, 16 Jan 2010 23:27:48 +0100
 
 diagnostics (0.2.7-2) unstable; urgency=low
 
