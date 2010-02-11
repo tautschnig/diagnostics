@@ -30,7 +30,7 @@
 #include <diagnostics/macros/block_annotation.hpp>
 #include <diagnostics/util/to_string.hpp>
 
-#include <dlfcn.h>
+#include <ltdl.h>
 #include <cstdlib>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -42,17 +42,23 @@ void * load_symbol(char const * const lib_name,
 	DIAGNOSTICS_BASE_BLOCK_GUARD(LEVEL_SYSTEM,TYPE_BLOCK_ENTER,TYPE_BLOCK_EXIT,0, 
 								 to_string("INST: Loading '",sym_name,"' from '",lib_name,"'"));
 
-	void * const handle(dlopen(lib_name, RTLD_LAZY));
+    if((0!=lt_dlinit())) {
+		::std::string const msg(to_string("INST: Initializing LTDL failed"));
+		DIAGNOSTICS_BASE_LOG(LEVEL_SYSTEM,TYPE_TRACE,0, msg);
+		DIAGNOSTICS_PANIC_LOG(msg);
+		::std::exit (1);
+    }
+	const lt_dlhandle handle(lt_dlopen(lib_name));
     char const *err;
-    if((err=dlerror())) {
+    if((err=lt_dlerror())) {
 		::std::string const msg(to_string("INST: Opening '",lib_name,"' FAILED: '",err,"'"));
 		DIAGNOSTICS_BASE_LOG(LEVEL_SYSTEM,TYPE_TRACE,0, msg);
 		DIAGNOSTICS_PANIC_LOG(msg);
 		::std::exit (1);
     }
 	
-    void * const result(dlsym(handle,sym_name));
-    if((err=dlerror())) {
+    void * const result(lt_dlsym(handle,sym_name));
+    if((err=lt_dlerror())) {
 		::std::string const msg(to_string("INST: Loading: '",sym_name,"' FAILED: '",err,"'"));
 		DIAGNOSTICS_BASE_LOG(LEVEL_SYSTEM,TYPE_TRACE,0, msg);
 		DIAGNOSTICS_PANIC_LOG(msg);
