@@ -8,4 +8,8 @@ include $(top_srcdir)/model.am
 # SUBDIRS = dir1 dir2 dirX
 SUBDIRS = instrumentation memory
 
+if STACKTRACE
+SUBDIRS += stacktrace
+endif
+
 include_diagnostics_extensionsdir = $(includedir)/diagnostics/extensions

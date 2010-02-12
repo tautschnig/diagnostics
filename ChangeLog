@@ -1,3 +1,15 @@
+2010-02-12  Michael Tautschnig  <mt@debian.org>
+
+	* extensions/stacktrace/: Added Florian Weimer's stacktrace generation code
+		(Linux-only)
+
+2010-02-11  Michael Tautschnig  <mt@debian.org>
+
+	* load_symbol.cpp, configure.ac: Use libltdl API instead of directly using
+		dlopen
+	* pp_config: MinGW compatibility
+	* configure.ac: Don't fail if pkg-config is not found, just disable ACE
+
 2010-01-16  Michael Tautschnig  <mt@debian.org>
 
 	* stream_test_system.cpp: Fixed typo "unkown"
