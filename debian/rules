@@ -46,6 +46,7 @@ endif
 		--prefix=/usr --mandir=\$${prefix}/share/man \
 		--infodir=\$${prefix}/share/info \
 		--disable-update-makefiles \
+		--with-ltdl-include=/usr/include --with-ltdl-lib=/usr/lib \
 		CFLAGS="$(CFLAGS)" # LDFLAGS="-Wl,-z,defs"
 
 

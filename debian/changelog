@@ -1,3 +1,9 @@
+diagnostics (0.3-1) unstable; urgency=low
+
+  * New upstream version (uses libltdl instead of native dlopen)
+
+ -- Michael Tautschnig <mt@debian.org>  Fri, 12 Feb 2010 14:07:50 +0100
+
 diagnostics (0.2.8-1) unstable; urgency=low
 
   * New upstream version

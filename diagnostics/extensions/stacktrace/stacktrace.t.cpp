@@ -55,7 +55,7 @@
 /**
  * @file diagnostics/extensions/stacktrace/stacktrace.t.cpp
  *
- * $Id: level.t.cpp,v 1.11 2005/06/23 09:54:19 esdentem Exp $
+ * $Id$
  *
  * @author Michael Tautschnig
  */
@@ -217,15 +217,6 @@ void test_traceback(Test_Data & test_data)
   TEST_ASSERT_RELATION(v.loc.at(1).function, ==, "call_my_visitor_1");
 }
 
-// Demonstration of the traceback facility
-void use_case(Test_Data & test_data)
-{
-    ::diagnostics::stacktrace::Traceback::InstallHandler();
-    std::vector<int> v;
-    v.at(0);
-}
-
-
 TEST_COMPONENT_TEST_NAMESPACE_END;
 TEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
@@ -234,7 +225,6 @@ TEST_SUITE_BEGIN;
 TEST_NORMAL_CASE(&test_posix,LEVEL_PROD);
 TEST_NORMAL_CASE(&test_posix_process,LEVEL_PROD);
 TEST_NORMAL_CASE(&test_traceback,LEVEL_PROD);
-TEST_NORMAL_CASE(&use_case,LEVEL_PROD);
 TEST_SUITE_END;
 
 STREAM_TEST_SYSTEM_MAIN;

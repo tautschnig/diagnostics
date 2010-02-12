@@ -1,7 +1,7 @@
 Source: diagnostics
 Priority: extra
 Maintainer: Michael Tautschnig <mt@debian.org>
-Build-Depends: debhelper (>= 5), automake1.9, pkg-config, libtool, libace-dev
+Build-Depends: debhelper (>= 5), automake1.9, pkg-config, libtool, lbltdl-dev, ibace-dev
 Standards-Version: 3.8.3
 Section: libs
 Vcs-Browser: http://code.forsyte.de/diagnostics/browser/trunk
