@@ -20,5 +20,9 @@ include_diagnostics_HEADERS = annotations.hpp configuration.hpp features.hpp ins
 lib_LTLIBRARIES = libdiagnostics.la
 libdiagnostics_la_SOURCES =
 libdiagnostics_la_LIBADD = extensions/instrumentation/libinstrumentation.la extensions/memory/libmemory.la frame/libframe.la logger/liblogger.la unittest/libunittest.la unittest/test_system/libtest_system.la util/libutil.la basic_exceptions/libbasic_exceptions.la
-														
-libdiagnostics_la_LDFLAGS = -version-info 1:2:1
+
+if STACKTRACE
+libdiagnostics_la_LIBADD += extensions/stacktrace/libstacktrace.la
+endif
+
+libdiagnostics_la_LDFLAGS = -version-info 1:2:1 $(LIBLTDL)

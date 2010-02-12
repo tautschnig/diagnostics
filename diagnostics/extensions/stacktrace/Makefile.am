@@ -17,10 +17,10 @@ check_PROGRAMS = stacktrace use_case
 stacktrace_SOURCES = stacktrace.t.cpp
 # add additional objects required to build stacktrace here, like 
 # stacktrace_LDADD = ../base/libbase.la libbla.la
-stacktrace_LDADD =
+stacktrace_LDADD = $(top_builddir)/diagnostics/libdiagnostics.la ../../unittest/test_system/libtest_system_ts.la ../../util/libutil_ts.la
 
 use_case_SOURCES = use_case.t.cpp
 # add additional objects required to build use_case here, like 
 # use_case_LDADD = ../base/libbase.la libbla.la
-use_case_LDADD =
+use_case_LDADD = $(top_builddir)/diagnostics/libdiagnostics.la
 

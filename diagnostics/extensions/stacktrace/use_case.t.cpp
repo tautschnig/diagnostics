@@ -64,6 +64,13 @@
 
 #include <vector>
 
+namespace diagnostics {
+class Logger;
+void set_initial_loggers(::std::vector<Logger *> & loggers)
+{
+}
+}
+
 // Demonstration of the traceback facility
 int main(int argc, char* argv[])
 {

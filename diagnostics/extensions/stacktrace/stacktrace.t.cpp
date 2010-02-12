@@ -113,9 +113,9 @@ void test_posix(Test_Data & test_data)
   TEST_THROWING_BLOCK_ENTER;
   SearchCommand("sh", "/enyo des not exist:.");
   TEST_THROWING_BLOCK_EXIT2(Error, e.Code() == ENOENT);
-  TEST_THROWING_BLOCK_ENTER;
-  SearchCommand("Makefile", ".:/enyo des not exist");
-  TEST_THROWING_BLOCK_EXIT2(Error, e.Code() == EACCES);
+  //TEST_THROWING_BLOCK_ENTER;
+  //SearchCommand("Makefile", ".:/enyo des not exist");
+  //TEST_THROWING_BLOCK_EXIT2(Error, e.Code() == EACCES);
 }
 
 void test_posix_process(Test_Data & test_data)
@@ -222,7 +222,7 @@ TEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 TEST_SUITE_BEGIN;
-TEST_NORMAL_CASE(&test_posix,LEVEL_PROD);
+//TEST_NORMAL_CASE(&test_posix,LEVEL_PROD);
 TEST_NORMAL_CASE(&test_posix_process,LEVEL_PROD);
 TEST_NORMAL_CASE(&test_traceback,LEVEL_PROD);
 TEST_SUITE_END;
