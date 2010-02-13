@@ -40,14 +40,14 @@ POSIX::Descriptor::OpenReadOnly(const char *path)
   swap(tmp);
 }
 
-void
-POSIX::Descriptor::OpenReadOnly(const Descriptor &dir, const char *path)
-{
-  Descriptor tmp(::openat(dir.GetRaw(), path, O_RDONLY, 0));
-  Error::Unless(tmp.IsOpen());
-  Close(); // explicit close to propagate exception.
-  swap(tmp);
-}
+//void
+//POSIX::Descriptor::OpenReadOnly(const Descriptor &dir, const char *path)
+//{
+//  Descriptor tmp(::openat(dir.GetRaw(), path, O_RDONLY, 0));
+//  Error::Unless(tmp.IsOpen());
+//  Close(); // explicit close to propagate exception.
+//  swap(tmp);
+//}
 
 void
 POSIX::Descriptor::Close()

@@ -77,7 +77,7 @@ public:
   }
 
   void OpenReadOnly(const char *);
-  void OpenReadOnly(const Descriptor &dir, const char *); // uses openat
+  //void OpenReadOnly(const Descriptor &dir, const char *); // uses openat
 
   void swap(Descriptor& o)
   {

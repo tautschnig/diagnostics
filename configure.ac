@@ -98,8 +98,11 @@ AC_CHECK_HEADERS([string \
                   [],
                   AC_MSG_ERROR([Essential header $ac_header missing]))
 
-AC_CHECK_HEADER([link.h])
-AM_CONDITIONAL(STACKTRACE, test x$ac_cv_header_link_h = xyes)
+AC_CHECK_PROG([enable_stacktrace],[addr2line],[yes],[no])
+if test x$enable_stacktrace = xyes ; then
+  AC_CHECK_HEADERS([link.h], [enable_stacktrace=yes ; break], [enable_stacktrace=no])
+fi
+AM_CONDITIONAL(STACKTRACE, test x$enable_stacktrace = xyes)
 
 # Checks for typedefs, structures, and compiler characteristics.
 AC_TYPE_PID_T
