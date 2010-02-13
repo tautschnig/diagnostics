@@ -1,4 +1,8 @@
-2010-02-13  Michael Tautschnig  <tautschn@model.in.tum.de>
+2010-02-14  Michael Tautschnig  <mt@debian.org>
+
+	* file_test_data_source.cpp: Open test.dat in binary mode
+
+2010-02-13  Michael Tautschnig  <mt@debian.org>
 
 	* config/runtest.sh: Use automake TESTS target with wrapper script instead of
 		check-local:: override
