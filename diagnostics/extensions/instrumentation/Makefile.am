@@ -8,6 +8,8 @@ include $(top_srcdir)/model.am
 # SUBDIRS = dir1 dir2 dirX
 SUBDIRS =
 
+AM_CPPFLAGS += $(LTDLINCL)
+
 noinst_LTLIBRARIES = libinstrumentation.la
 libinstrumentation_la_SOURCES = load_symbol.cpp 
 pkginclude_HEADERS = annotations.hpp load_symbol.hpp 
