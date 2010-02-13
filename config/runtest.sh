@@ -7,6 +7,11 @@ t=$3
 mkdir -p $top_srcdir/test
 check_path="`pwd`"
 cd $top_srcdir
-$check_path/$t run "/*" $DIAGNOSTICSLEVEL
-exit $?
+if test x`uname -o` = xMsys ; then
+  $check_path/$t run "//*" $DIAGNOSTICSLEVEL || exit $?
+else
+  $check_path/$t run "/*" $DIAGNOSTICSLEVEL || exit $?
+fi
+
+exit 0
 
