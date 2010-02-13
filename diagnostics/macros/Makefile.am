@@ -52,3 +52,4 @@ throwing_block_annotation_LDADD = $(top_builddir)/diagnostics/libdiagnostics.la 
 
 include_diagnostics_macrosdir = $(includedir)/diagnostics/macros
 include_diagnostics_macros_HEADERS = assert_annotation.hpp block_annotation.hpp check_annotation.hpp exceptionless_block_annotation.hpp invariance_annotation.hpp relation_modifier.hpp test_front_end.hpp throwing_block_annotation.hpp 
+TESTS = assert_annotation block_annotation check_annotation exceptionless_block_annotation invariance_annotation relation_modifier test_front_end throwing_block_annotation 

@@ -105,17 +105,15 @@ void test_posix(Test_Data & test_data)
   TEST_ASSERT_RELATION(SearchCommand("sh", ":/bin:/usr/bin"), ==, "/bin/sh");
   TEST_ASSERT_RELATION(SearchCommand("test", ":/bin:/usr/bin"), ==,
              Cwd() + "/test");
-  TEST_ASSERT_RELATION(SearchCommand("test", "/enyo des not exist:"), ==,
+  TEST_ASSERT_RELATION(SearchCommand("test", "/enyo does not exist:"), ==,
              Cwd() + "/test");
-  TEST_ASSERT_RELATION(SearchCommand("build/test/run", "/bin:/usr/bin"), ==,
-             Cwd() + "/build/test/run");
 
   TEST_THROWING_BLOCK_ENTER;
-  SearchCommand("sh", "/enyo des not exist:.");
+  SearchCommand("sh", "/enyo does not exist:.");
   TEST_THROWING_BLOCK_EXIT2(Error, e.Code() == ENOENT);
-  //TEST_THROWING_BLOCK_ENTER;
-  //SearchCommand("Makefile", ".:/enyo des not exist");
-  //TEST_THROWING_BLOCK_EXIT2(Error, e.Code() == EACCES);
+  TEST_THROWING_BLOCK_ENTER;
+  SearchCommand("Makefile", ".:/enyo does not exist");
+  TEST_THROWING_BLOCK_EXIT2(Error, e.Code() == EACCES);
 }
 
 void test_posix_process(Test_Data & test_data)
@@ -222,7 +220,7 @@ TEST_NAMESPACE_END;
 DIAGNOSTICS_NAMESPACE_END;
 
 TEST_SUITE_BEGIN;
-//TEST_NORMAL_CASE(&test_posix,LEVEL_PROD);
+TEST_NORMAL_CASE(&test_posix,LEVEL_PROD);
 TEST_NORMAL_CASE(&test_posix_process,LEVEL_PROD);
 TEST_NORMAL_CASE(&test_traceback,LEVEL_PROD);
 TEST_SUITE_END;

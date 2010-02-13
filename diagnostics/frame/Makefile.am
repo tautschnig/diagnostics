@@ -39,3 +39,4 @@ type_LDADD = $(top_builddir)/diagnostics/libdiagnostics.la ../unittest/test_syst
 
 include_diagnostics_framedir = $(includedir)/diagnostics/frame
 include_diagnostics_frame_HEADERS = exception.hpp level.hpp logger.hpp logging_config.hpp logging_config_exception.hpp logging_facility.hpp logging_implementation.hpp logging_mutex.hpp namespace.hpp platform.hpp platform_config.hpp pp_config.hpp record.hpp set_initial_loggers.hpp std_exception.hpp type.hpp version.hpp 
+TESTS = level logging_config logging_facility record type 

@@ -7,6 +7,7 @@ vpath %.hh $(srcdir)
 vpath %.h $(srcdir)
 
 DIAGNOSTICSLEVEL ?= @DIAGNOSTICSLEVEL@
+TESTS_ENVIRONMENT = $(top_srcdir)/config/runtest.sh $(top_srcdir) $(DIAGNOSTICSLEVEL)
 
 AM_CPPFLAGS = -I$(top_srcdir) -DDEBUG__LEVEL__=$(DIAGNOSTICSLEVEL)
 
@@ -23,13 +24,6 @@ diag_stamp_$(level_suffix):
 	-rm -f *.$(OBJEXT) *.lo *.la
 	-rm -f diag_stamp_*
 	touch diag_stamp_$(level_suffix)
-
-check-local::
-	mkdir -p $(top_srcdir)/test
-	for t in $(check_PROGRAMS) ; do \
-	  ( check_path=`pwd` ; cd $(top_srcdir) ; \
-		  $$check_path/$$t run "/*" $(DIAGNOSTICSLEVEL) ) || exit $$? ; \
-  done
 
 debug audit debug-check audit-check: CXXFLAGS += -g
 debug audit debug-check audit-check:

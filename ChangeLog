@@ -1,3 +1,8 @@
+2010-02-13  Michael Tautschnig  <tautschn@model.in.tum.de>
+
+	* config/runtest.sh: Use automake TESTS target with wrapper script instead of
+		check-local:: override
+
 2010-02-12  Michael Tautschnig  <mt@debian.org>
 
 	* extensions/stacktrace/: Added Florian Weimer's stacktrace generation code

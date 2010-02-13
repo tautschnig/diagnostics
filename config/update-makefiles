@@ -181,9 +181,11 @@ entry="TESTS"
 grep "^$entry" $tmpmf | cut -f2 -d"=" | tr ' ' '\n' | sed '/^$/d' | \
   sort | uniq > $tmp1
 grep -l '^#!/bin/sh' * | sort | uniq > $tmp2
+ls *.t.cpp 2>/dev/null | sed 's/\.t\.cpp$//' | sort | uniq >> $tmp2
 if diff -q $tmp1 $tmp2 > /dev/null ; then : ; else
   grep "^$entry" $tmpmf > /dev/null || echo "$entry =" >> $tmpmf
   sed -i "s#^$entry.*\$#$entry = `cat $tmp2 | tr '\n' ' '`#" $tmpmf
+  update=1
 fi
 
 # update check_PROGRAMS and generate code to build the tests from *.t.cpp, if

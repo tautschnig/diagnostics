@@ -63,3 +63,4 @@ include_diagnostics_unittest_test_system_HEADERS = current_test_logger.hpp file_
 noinst_LTLIBRARIES += libtest_system_ts.la
 libtest_system_ts_la_SOURCES = test_data_adaptor.ts.cpp test_data_source.ts.cpp
 
+TESTS = file_test_data_source filter_test_data list_test_suite_traversal stream_test_data_adaptor stream_test_system test_list_result test_logger test_run_result test_suite_traversal 

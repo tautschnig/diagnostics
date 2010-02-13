@@ -26,3 +26,4 @@ libdiagnostics_la_LIBADD += extensions/stacktrace/libstacktrace.la
 endif
 
 libdiagnostics_la_LDFLAGS = -version-info 1:2:1 $(LIBLTDL)
+TESTS = lib_annotations 

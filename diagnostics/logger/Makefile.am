@@ -24,3 +24,4 @@ stream_logger_LDADD = $(top_builddir)/diagnostics/libdiagnostics.la ../unittest/
 
 include_diagnostics_loggerdir = $(includedir)/diagnostics/logger
 include_diagnostics_logger_HEADERS = file_logger.hpp intending_file_logger.hpp intending_stream_logger.hpp stream_logger.hpp 
+TESTS = file_logger stream_logger 

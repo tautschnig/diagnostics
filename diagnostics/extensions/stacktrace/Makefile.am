@@ -12,7 +12,9 @@ noinst_LTLIBRARIES = libstacktrace.la
 libstacktrace_la_SOURCES = posix.cpp posix_descriptor.cpp posix_error.cpp posix_error_string.cpp posix_pipe.cpp posix_process.cpp traceback_addr2line.cpp traceback_handler.cpp traceback_resolve.cpp traceback_walk.cpp 
 include_diagnostics_extensions_stacktracedir = $(includedir)/diagnostics/extensions/stacktrace
 include_diagnostics_extensions_stacktrace_HEADERS = descriptor.hpp error.hpp frame_visitor.hpp handler.hpp namespace.hpp posix.hpp process.hpp raw_process.hpp signal.hpp 
-check_PROGRAMS = stacktrace use_case 
+check_PROGRAMS = stacktrace use_case
+TESTS = stacktrace use_case
+XFAIL_TESTS = use_case
 
 stacktrace_SOURCES = stacktrace.t.cpp
 # add additional objects required to build stacktrace here, like 

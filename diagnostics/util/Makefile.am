@@ -28,3 +28,4 @@ include_diagnostics_util_HEADERS = diff.hpp diff_exception.hpp diff_generator.hp
 noinst_LTLIBRARIES += libutil_ts.la
 libutil_ts_la_SOURCES = blind_test_run_result.ts.cpp dummy_logger.ts.cpp dummy_test_case.ts.cpp dummy_test_data_source.ts.cpp dummy_test_data.ts.cpp dummy_test_suite_traversal.ts.cpp dump_test_suite.ts.cpp record_vectors.ts.cpp test_suites.ts.cpp
 
+TESTS = diff diff_generator 

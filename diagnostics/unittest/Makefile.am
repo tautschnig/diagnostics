@@ -39,3 +39,4 @@ test_suite_LDADD = $(top_builddir)/diagnostics/libdiagnostics.la test_system/lib
 
 include_diagnostics_unittestdir = $(includedir)/diagnostics/unittest
 include_diagnostics_unittest_HEADERS = build_test_suite.hpp func_test_case.hpp name_separators.hpp namespace.hpp std_test_case.hpp stream_test_system_main.hpp test_case.hpp test_case_cstr.hpp test_data.hpp test_exception.hpp test_suite.hpp test_system_exception.hpp testing_namespaces.hpp 
+TESTS = func_test_case name_separators std_test_case test_case_cstr test_suite 
