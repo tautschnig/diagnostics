@@ -70,15 +70,12 @@ void Dummy_Test_Case::run(::diagnostics::unittest::Test_Data & test_data) const
     ++m_run_count;
 	TEST_TRACE((m_invalid ? "invalid" : "valid"));
 	TEST_TRACE((m_failure ? "failure" : "success"));
-	if(m_failure)
-		DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_TEST,
-								0,"Dummy_Test_Case which should fail",false,\
-								((void)0));
+	if(m_failure) DIAGNOSTICS_BASE_ASSERT(::diagnostics::LEVEL_TEST, 0,"Dummy_Test_Case which should fail",false, ((void)0));
 	
-	if(m_invalid)
-		DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_TEST,
-							   0,"Dummy_Test_Case which should be invalid",false,\
-							   ((void)0));
+	
+    
+    
+    if(m_invalid) DIAGNOSTICS_BASE_CHECK(::diagnostics::LEVEL_TEST, 0,"Dummy_Test_Case which should be invalid",false, ((void)0));
 }
 
 
