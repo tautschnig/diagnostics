@@ -1,0 +1,537 @@
+libdiagnostics.so.0 libdiagnostics0 #MINVER#
+ (c++)"diagnostics::diagnostics_library_version(bool)@Base" 0.1
+ (c++)"diagnostics::Exception::~Exception()@Base" 0.1
+ (c++)"diagnostics::Exception::~Exception()@Base" 0.1
+ (c++)"diagnostics::Exception::~Exception()@Base" 0.1
+ (c++)"diagnostics::File_Logger::close()@Base" 0.1
+ (c++)"diagnostics::File_Logger::~File_Logger()@Base" 0.1
+ (c++)"diagnostics::File_Logger::~File_Logger()@Base" 0.1
+ (c++)"diagnostics::File_Logger::~File_Logger()@Base" 0.1
+ (c++)"diagnostics::File_Logger::File_Logger(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::File_Logger::File_Logger(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::File_Logger::File_Logger(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::_Ios_Openmode)@Base" 0.1
+ (c++)"diagnostics::File_Logger::File_Logger(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::_Ios_Openmode)@Base" 0.1
+ (c++)"diagnostics::Intending_File_Logger::close()@Base" 0.1
+ (c++)"diagnostics::Intending_File_Logger::~Intending_File_Logger()@Base" 0.1
+ (c++)"diagnostics::Intending_File_Logger::~Intending_File_Logger()@Base" 0.1
+ (c++)"diagnostics::Intending_File_Logger::~Intending_File_Logger()@Base" 0.1
+ (c++)"diagnostics::Intending_File_Logger::Intending_File_Logger(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::Intending_File_Logger::Intending_File_Logger(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::Intending_File_Logger::Intending_File_Logger(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::_Ios_Openmode)@Base" 0.1
+ (c++)"diagnostics::Intending_File_Logger::Intending_File_Logger(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::_Ios_Openmode)@Base" 0.1
+ (c++)"diagnostics::Intending_Stream_Logger::close()@Base" 0.1
+ (c++)"diagnostics::Intending_Stream_Logger::~Intending_Stream_Logger()@Base" 0.1
+ (c++)"diagnostics::Intending_Stream_Logger::~Intending_Stream_Logger()@Base" 0.1
+ (c++)"diagnostics::Intending_Stream_Logger::~Intending_Stream_Logger()@Base" 0.1
+ (c++)"diagnostics::Intending_Stream_Logger::Intending_Stream_Logger(std::basic_ostream<char, std::char_traits<char> >&)@Base" 0.1
+ (c++)"diagnostics::Intending_Stream_Logger::Intending_Stream_Logger(std::basic_ostream<char, std::char_traits<char> >&)@Base" 0.1
+ (c++)"diagnostics::Intending_Stream_Logger::log(diagnostics::Record const&)@Base" 0.1
+ (c++)"diagnostics::internal::Block_Guard<(diagnostics::Type_t)0, (diagnostics::Type_t)1, (diagnostics::Level_t)4, 0, 43>::~Block_Guard()@Base" 0.2
+ (c++)"diagnostics::internal::Diff_Exception::~Diff_Exception()@Base" 0.2.1
+ (c++)"diagnostics::internal::Diff_Exception::~Diff_Exception()@Base" 0.2.1
+ (c++)"diagnostics::internal::Diff_Exception::~Diff_Exception()@Base" 0.2.1
+ (c++)"diagnostics::internal::Diff_Exception::name() const@Base" 0.2.1
+ (c++)"diagnostics::internal::Diff_Generator::~Diff_Generator()@Base" 0.1
+ (c++)"diagnostics::internal::Diff_Generator::~Diff_Generator()@Base" 0.1
+ (c++)"diagnostics::internal::Diff_Generator::Diff_Generator()@Base" 0.1
+ (c++)"diagnostics::internal::Diff_Generator::Diff_Generator()@Base" 0.1
+ (c++)"diagnostics::internal::Diff_Generator::diff_text(std::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool)@Base" 0.2
+ (c++)"diagnostics::internal::Diff_Generator::p_append_composed_line(std::basic_string<char, std::char_traits<char>, std::allocator<char> >&, char, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)@Base" 0.1
+ (c++)"diagnostics::internal::Diff_Generator::p_do_diff()@Base" 0.2
+ (c++)"diagnostics::internal::Diff_Generator::p_split_hash(std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&, std::vector<unsigned long, std::allocator<unsigned long> >&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::internal::Diff_Generator::texta(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::internal::Diff_Generator::textb(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::internal::diff_text(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)@Base" 0.1
+ (c++)"diagnostics::internal::diff_text(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool)@Base" 0.1
+ (c++)"diagnostics::internal::load_symbol(char const*, char const*)@Base" 0.1
+ (c++)"diagnostics::internal::Lock_Guard::~Lock_Guard()@Base" 0.2
+ (c++)"diagnostics::internal::Lock_Guard::m_mutex@Base" 0.1
+ (c++)"diagnostics::internal::Lock_Guard::m_nesting_count@Base" 0.1
+ (c++)"diagnostics::internal::Logging_Implementation::atexit_handler()@Base" 0.1
+ (c++)"diagnostics::internal::Logging_Implementation::~Logging_Implementation()@Base" 0.1
+ (c++)"diagnostics::internal::Logging_Implementation::~Logging_Implementation()@Base" 0.1
+ (c++)"diagnostics::internal::Logging_Implementation::Logging_Implementation()@Base" 0.1
+ (c++)"diagnostics::internal::Logging_Implementation::Logging_Implementation()@Base" 0.1
+ (c++)"diagnostics::internal::Logging_Implementation::m_instance@Base" 0.1
+ (c++)"diagnostics::internal::Logging_Implementation::panic_log(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*, char const*, int)@Base" 0.1
+ (c++)"diagnostics::internal::Logging_Implementation::register_logger(diagnostics::Logger*)@Base" 0.1
+ (c++)"diagnostics::internal::Logging_Implementation::setup_instance()@Base" 0.1
+ (c++)"diagnostics::internal::Logging_Implementation::unregister_logger(diagnostics::Logger*)@Base" 0.1
+ (c++)"diagnostics::internal::read(std::basic_istream<char, std::char_traits<char> >&, std::basic_string<char, std::char_traits<char>, std::allocator<char> >&)@Base" 0.1
+ (c++)"diagnostics::internal::read(std::basic_istream<char, std::char_traits<char> >&, std::map<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >&)@Base" 0.1
+ (c++)"diagnostics::internal::read(std::basic_istream<char, std::char_traits<char> >&, unsigned long&)@Base" 0.1
+ (c++)"diagnostics::internal::write(std::basic_ostream<char, std::char_traits<char> >&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::internal::write(std::basic_ostream<char, std::char_traits<char> >&, std::map<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&)@Base" 0.1
+ (c++)"diagnostics::internal::write(std::basic_ostream<char, std::char_traits<char> >&, unsigned long)@Base" 0.1
+ (c++)"diagnostics::Invalid_Argument::~Invalid_Argument()@Base" 0.2.6
+ (c++)"diagnostics::Invalid_Argument::~Invalid_Argument()@Base" 0.2.6
+ (c++)"diagnostics::Invalid_Argument::~Invalid_Argument()@Base" 0.2.6
+ (c++)"diagnostics::Invalid_Argument::Invalid_Argument(diagnostics::Invalid_Argument const&)@Base" 0.2.6
+ (c++)"diagnostics::Invalid_Argument::Invalid_Argument(diagnostics::Invalid_Argument const&)@Base" 0.2.6
+ (c++)"diagnostics::Invalid_Argument::Invalid_Argument(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.2.6
+ (c++)"diagnostics::Invalid_Argument::Invalid_Argument(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.2.6
+ (c++)"diagnostics::Invalid_Argument::name() const@Base" 0.2.6
+ (c++)"diagnostics::Invalid_Protocol::~Invalid_Protocol()@Base" 0.2.6
+ (c++)"diagnostics::Invalid_Protocol::~Invalid_Protocol()@Base" 0.2.6
+ (c++)"diagnostics::Invalid_Protocol::~Invalid_Protocol()@Base" 0.2.6
+ (c++)"diagnostics::Invalid_Protocol::Invalid_Protocol(diagnostics::Invalid_Protocol const&)@Base" 0.2.6
+ (c++)"diagnostics::Invalid_Protocol::Invalid_Protocol(diagnostics::Invalid_Protocol const&)@Base" 0.2.6
+ (c++)"diagnostics::Invalid_Protocol::Invalid_Protocol(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.2.6
+ (c++)"diagnostics::Invalid_Protocol::Invalid_Protocol(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.2.6
+ (c++)"diagnostics::Invalid_Protocol::name() const@Base" 0.2.6
+ (c++)"diagnostics::Logger::~Logger()@Base" 0.1
+ (c++)"diagnostics::Logger::~Logger()@Base" 0.1
+ (c++)"diagnostics::Logger::~Logger()@Base" 0.1
+ (c++)"diagnostics::Logging_Config_Exception::~Logging_Config_Exception()@Base" 0.1
+ (c++)"diagnostics::Logging_Config_Exception::~Logging_Config_Exception()@Base" 0.1
+ (c++)"diagnostics::Logging_Config_Exception::~Logging_Config_Exception()@Base" 0.1
+ (c++)"diagnostics::Logging_Config_Exception::Logging_Config_Exception(diagnostics::Logging_Config_Exception const&)@Base" 0.1
+ (c++)"diagnostics::Logging_Config_Exception::Logging_Config_Exception(diagnostics::Logging_Config_Exception const&)@Base" 0.1
+ (c++)"diagnostics::Logging_Config_Exception::Logging_Config_Exception(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::Logging_Config_Exception::Logging_Config_Exception(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::Logging_Config_Exception::name() const@Base" 0.1
+ (c++)"diagnostics::Logging_Config::init()@Base" 0.1
+ (c++)"diagnostics::Logging_Config::register_logger(diagnostics::Logger*)@Base" 0.1
+ (c++)"diagnostics::Logging_Config::unregister_logger(diagnostics::Logger*)@Base" 0.1
+ (c++)"diagnostics::Logging_Facility::log(diagnostics::Level_t, diagnostics::Type_t, int, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*, char const*, int)@Base" 0.1
+ (c++)"diagnostics::Logging_Facility::panic_log(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*, char const*, int)@Base" 0.1
+ (c++)"diagnostics::Low_Level_Exception::~Low_Level_Exception()@Base" 0.2.6
+ (c++)"diagnostics::Low_Level_Exception::~Low_Level_Exception()@Base" 0.2.6
+ (c++)"diagnostics::Low_Level_Exception::~Low_Level_Exception()@Base" 0.2.6
+ (c++)"diagnostics::Low_Level_Exception::Low_Level_Exception(diagnostics::Low_Level_Exception const&)@Base" 0.2.6
+ (c++)"diagnostics::Low_Level_Exception::Low_Level_Exception(diagnostics::Low_Level_Exception const&)@Base" 0.2.6
+ (c++)"diagnostics::Low_Level_Exception::Low_Level_Exception(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.2.6
+ (c++)"diagnostics::Low_Level_Exception::Low_Level_Exception(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.2.6
+ (c++)"diagnostics::memory::Allocation_Database::analysis_off(bool)@Base" 0.1
+ (c++)"diagnostics::memory::Allocation_Database::analysis_on(bool)@Base" 0.1
+ (c++)"diagnostics::memory::Allocation_Database::balance(unsigned long&, unsigned long&)@Base" 0.1
+ (c++)"diagnostics::memory::Allocation_Database::balance(unsigned long, unsigned long&, unsigned long&)@Base" 0.1
+ (c++)"diagnostics::memory::Allocation_Database::creation_tick()@Base" 0.1
+ (c++)"diagnostics::memory::Allocation_Database_Implementation::instance()@Base" 0.1
+ (c++)"diagnostics::memory::Allocation_Database_Implementation::m_check_nesting@Base" 0.1
+ (c++)"diagnostics::memory::Allocation_Database_Implementation::m_instance@Base" 0.1
+ (c++)"diagnostics::memory::Allocation_Database_Implementation::register_allocation(void*, unsigned long)@Base" 0.1
+ (c++)"diagnostics::memory::Allocation_Database_Implementation::register_deallocation(void*)@Base" 0.1
+ (c++)"diagnostics::memory::Allocation_Database_Implementation::reset()@Base" 0.1
+ (c++)"diagnostics::memory::Allocation_Database::register_allocation(void*, unsigned long)@Base" 0.1
+ (c++)"diagnostics::memory::Allocation_Database::register_deallocation(void*)@Base" 0.1
+ (c++)"diagnostics::memory::Allocation_Database::reset()@Base" 0.1
+ (c++)"diagnostics::memory::Allocation_Database::unallocated_blocks(unsigned long, unsigned long*, unsigned long*)@Base" 0.1
+ (c++)"diagnostics::memory::internal::Allocation_Balance_Guard::~Allocation_Balance_Guard()@Base" 0.1
+ (c++)"diagnostics::memory::internal::Allocation_Balance_Guard::~Allocation_Balance_Guard()@Base" 0.1
+ (c++)"diagnostics::memory::internal::Allocation_Balance_Guard::Allocation_Balance_Guard(char const*, char const*, diagnostics::Level_t, int, bool, bool, diagnostics::Type_t)@Base" 0.1
+ (c++)"diagnostics::memory::internal::Allocation_Balance_Guard::Allocation_Balance_Guard(char const*, char const*, diagnostics::Level_t, int, bool, bool, diagnostics::Type_t)@Base" 0.1
+ (c++)"diagnostics::memory::internal::Allocation_Balance_Guard::assert_balance(int, diagnostics::Type_t)@Base" 0.1
+ (c++)"diagnostics::memory::internal::Allocation_Balance_Guard::log_balance(int)@Base" 0.1
+ (c++)"diagnostics::memory::internal::Allocation_Balance_Guard::log_total_balance(int)@Base" 0.1
+ (c++)"diagnostics::Not_Implemented::name() const@Base" 0.2.6
+ (c++)"diagnostics::Not_Implemented::~Not_Implemented()@Base" 0.2.6
+ (c++)"diagnostics::Not_Implemented::~Not_Implemented()@Base" 0.2.6
+ (c++)"diagnostics::Not_Implemented::~Not_Implemented()@Base" 0.2.6
+ (c++)"diagnostics::Not_Implemented::Not_Implemented(diagnostics::Not_Implemented const&)@Base" 0.2.6
+ (c++)"diagnostics::Not_Implemented::Not_Implemented(diagnostics::Not_Implemented const&)@Base" 0.2.6
+ (c++)"diagnostics::Not_Implemented::Not_Implemented(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.2.6
+ (c++)"diagnostics::Not_Implemented::Not_Implemented(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.2.6
+ (c++)"diagnostics::Parse_Error::name() const@Base" 0.2.6
+ (c++)"diagnostics::Parse_Error::~Parse_Error()@Base" 0.2.6
+ (c++)"diagnostics::Parse_Error::~Parse_Error()@Base" 0.2.6
+ (c++)"diagnostics::Parse_Error::~Parse_Error()@Base" 0.2.6
+ (c++)"diagnostics::Parse_Error::Parse_Error(diagnostics::Parse_Error const&)@Base" 0.2.6
+ (c++)"diagnostics::Parse_Error::Parse_Error(diagnostics::Parse_Error const&)@Base" 0.2.6
+ (c++)"diagnostics::Parse_Error::Parse_Error(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.2.6
+ (c++)"diagnostics::Parse_Error::Parse_Error(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.2.6
+ (c++)"diagnostics::Record::operator=(diagnostics::Record const&)@Base" 0.1
+ (c++)"diagnostics::Record::operator==(diagnostics::Record const&) const@Base" 0.1
+ (c++)"diagnostics::Record::~Record()@Base" 0.1
+ (c++)"diagnostics::Record::Record(diagnostics::Level_t, diagnostics::Type_t, int, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*, char const*, int, int, unsigned long, long, long, char const*)@Base" 0.1
+ (c++)"diagnostics::Record::Record(diagnostics::Level_t, diagnostics::Type_t, int, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*, char const*, int, int, unsigned long, long, long, char const*)@Base" 0.1
+ (c++)"diagnostics::Record::Record(diagnostics::Record const&)@Base" 0.1
+ (c++)"diagnostics::Record::Record(diagnostics::Record const&)@Base" 0.1
+ (c++)"diagnostics::stacktrace::POSIX::CreateSafely(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Cwd()@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Descriptor::Close()@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Descriptor::CloseNoThrow()@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Descriptor::OpenReadOnly(char const*)@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Descriptor::read(void*, unsigned long)@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Descriptor::SetCloseOnExec(bool)@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Descriptor::SetNonBlocking(bool)@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Error::~Error()@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Error::~Error()@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Error::~Error()@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Error::Error()@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Error::Error()@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Error::Error(int)@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Error::Error(int)@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Error::name() const@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::ErrorString(int)@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Error::Throw()@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Exists(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::IsAbsolute(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::IsExecutable(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Pipe::~Pipe()@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Pipe::~Pipe()@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Pipe::Pipe()@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Pipe::Pipe()@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::ProcessResult::~ProcessResult()@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::ProcessResult::~ProcessResult()@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::ProcessResult::ProcessResult()@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::ProcessResult::ProcessResult()@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::RealPath(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Rename(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::Run(char const*, char* const*, char* const*, diagnostics::stacktrace::POSIX::ProcessResult&)@Base" 0.3
+ (c++)"diagnostics::stacktrace::POSIX::SearchCommand(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
+ (c++)"diagnostics::stacktrace::Traceback::FrameVisitor::~FrameVisitor()@Base" 0.3
+ (c++)"diagnostics::stacktrace::Traceback::FrameVisitor::~FrameVisitor()@Base" 0.3
+ (c++)"diagnostics::stacktrace::Traceback::FrameVisitor::~FrameVisitor()@Base" 0.3
+ (c++)"diagnostics::stacktrace::Traceback::FrameVisitor::frame(void*)@Base" 0.3
+ (c++)"diagnostics::stacktrace::Traceback::FrameVisitor::Walk()@Base" 0.3
+ (c++)"diagnostics::stacktrace::Traceback::InstallHandler()@Base" 0.3
+ (c++)"diagnostics::stacktrace::Traceback::SourceVisitor::~SourceVisitor()@Base" 0.3
+ (c++)"diagnostics::stacktrace::Traceback::SourceVisitor::~SourceVisitor()@Base" 0.3
+ (c++)"diagnostics::stacktrace::Traceback::SourceVisitor::~SourceVisitor()@Base" 0.3
+ (c++)"diagnostics::stacktrace::Traceback::SourceVisitor::WalkSource(char const*, void*)@Base" 0.3
+ (c++)"diagnostics::stacktrace::Traceback::TerminateHandler()@Base" 0.3
+ (c++)"diagnostics::Std_Exception::~Std_Exception()@Base" 0.1
+ (c++)"diagnostics::Std_Exception::~Std_Exception()@Base" 0.1
+ (c++)"diagnostics::Std_Exception::~Std_Exception()@Base" 0.1
+ (c++)"diagnostics::Std_Exception::Std_Exception()@Base" 0.1
+ (c++)"diagnostics::Std_Exception::Std_Exception()@Base" 0.1
+ (c++)"diagnostics::Std_Exception::Std_Exception(diagnostics::Std_Exception const&)@Base" 0.1
+ (c++)"diagnostics::Std_Exception::Std_Exception(diagnostics::Std_Exception const&)@Base" 0.1
+ (c++)"diagnostics::Std_Exception::Std_Exception(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::Std_Exception::Std_Exception(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::Std_Exception::what() const@Base" 0.1
+ (c++)"diagnostics::Stream_Logger::close()@Base" 0.1
+ (c++)"diagnostics::Stream_Logger::log(diagnostics::Record const&)@Base" 0.1
+ (c++)"diagnostics::Stream_Logger::~Stream_Logger()@Base" 0.1
+ (c++)"diagnostics::Stream_Logger::~Stream_Logger()@Base" 0.1
+ (c++)"diagnostics::Stream_Logger::~Stream_Logger()@Base" 0.1
+ (c++)"diagnostics::Stream_Logger::Stream_Logger(std::basic_ostream<char, std::char_traits<char> >&)@Base" 0.1
+ (c++)"diagnostics::Stream_Logger::Stream_Logger(std::basic_ostream<char, std::char_traits<char> >&)@Base" 0.1
+ (c++)"diagnostics::unittest::File_Test_Data_Source::exists_entry(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const@Base" 0.1
+ (c++)"diagnostics::unittest::File_Test_Data_Source::file_name() const@Base" 0.1
+ (c++)"diagnostics::unittest::File_Test_Data_Source::~File_Test_Data_Source()@Base" 0.1
+ (c++)"diagnostics::unittest::File_Test_Data_Source::~File_Test_Data_Source()@Base" 0.1
+ (c++)"diagnostics::unittest::File_Test_Data_Source::~File_Test_Data_Source()@Base" 0.1
+ (c++)"diagnostics::unittest::File_Test_Data_Source::File_Test_Data_Source()@Base" 0.1
+ (c++)"diagnostics::unittest::File_Test_Data_Source::File_Test_Data_Source()@Base" 0.1
+ (c++)"diagnostics::unittest::File_Test_Data_Source::get_entry(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const@Base" 0.1
+ (c++)"diagnostics::unittest::File_Test_Data_Source::init(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::unittest::File_Test_Data_Source::is_initialized() const@Base" 0.1
+ (c++)"diagnostics::unittest::File_Test_Data_Source::is_modified() const@Base" 0.1
+ (c++)"diagnostics::unittest::File_Test_Data_Source::load(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::unittest::File_Test_Data_Source::save(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::unittest::File_Test_Data_Source::save(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)@Base" 0.1
+ (c++)"diagnostics::unittest::File_Test_Data_Source::set_entry(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::unittest::Filter_Test_Data::attach(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, diagnostics::unittest::Test_Data*)@Base" 0.1
+ (c++)"diagnostics::unittest::Filter_Test_Data::compare(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const@Base" 0.1
+ (c++)"diagnostics::unittest::Filter_Test_Data::~Filter_Test_Data()@Base" 0.1
+ (c++)"diagnostics::unittest::Filter_Test_Data::~Filter_Test_Data()@Base" 0.1
+ (c++)"diagnostics::unittest::Filter_Test_Data::~Filter_Test_Data()@Base" 0.1
+ (c++)"diagnostics::unittest::Filter_Test_Data::Filter_Test_Data()@Base" 0.1
+ (c++)"diagnostics::unittest::Filter_Test_Data::Filter_Test_Data()@Base" 0.1
+ (c++)"diagnostics::unittest::Filter_Test_Data::get(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const@Base" 0.1
+ (c++)"diagnostics::unittest::Interactive_Test_Data_Adaptor::attach(diagnostics::unittest::Test_Data_Source*)@Base" 0.1
+ (c++)"diagnostics::unittest::Interactive_Test_Data_Adaptor::backend() const@Base" 0.1
+ (c++)"diagnostics::unittest::Interactive_Test_Data_Adaptor::compare(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const@Base" 0.1
+ (c++)"diagnostics::unittest::Interactive_Test_Data_Adaptor::get(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const@Base" 0.1
+ (c++)"diagnostics::unittest::Interactive_Test_Data_Adaptor::~Interactive_Test_Data_Adaptor()@Base" 0.1
+ (c++)"diagnostics::unittest::Interactive_Test_Data_Adaptor::~Interactive_Test_Data_Adaptor()@Base" 0.1
+ (c++)"diagnostics::unittest::Interactive_Test_Data_Adaptor::~Interactive_Test_Data_Adaptor()@Base" 0.1
+ (c++)"diagnostics::unittest::Interactive_Test_Data_Adaptor::Interactive_Test_Data_Adaptor()@Base" 0.1
+ (c++)"diagnostics::unittest::Interactive_Test_Data_Adaptor::Interactive_Test_Data_Adaptor()@Base" 0.1
+ (c++)"diagnostics::unittest::internal::Current_Test_Logger_Implementation::m_instance@Base" 0.1
+ (c++)"diagnostics::unittest::internal::Current_Test_Logger_Implementation::stack()@Base" 0.1
+ (c++)"diagnostics::unittest::internal::Current_Test_Logger::pop_logger()@Base" 0.1
+ (c++)"diagnostics::unittest::internal::Current_Test_Logger::push_logger(diagnostics::Logger*)@Base" 0.1
+ (c++)"diagnostics::unittest::internal::Current_Test_Logger::register_logger()@Base" 0.1
+ (c++)"diagnostics::unittest::internal::Current_Test_Logger::unregister_logger()@Base" 0.1
+ (c++)"diagnostics::unittest::List_Test_Suite_Traversal::~List_Test_Suite_Traversal()@Base" 0.1
+ (c++)"diagnostics::unittest::List_Test_Suite_Traversal::~List_Test_Suite_Traversal()@Base" 0.1
+ (c++)"diagnostics::unittest::List_Test_Suite_Traversal::~List_Test_Suite_Traversal()@Base" 0.1
+ (c++)"diagnostics::unittest::List_Test_Suite_Traversal::List_Test_Suite_Traversal(std::vector<diagnostics::unittest::Test_List_Result*, std::allocator<diagnostics::unittest::Test_List_Result*> >&)@Base" 0.1
+ (c++)"diagnostics::unittest::List_Test_Suite_Traversal::List_Test_Suite_Traversal(std::vector<diagnostics::unittest::Test_List_Result*, std::allocator<diagnostics::unittest::Test_List_Result*> >&)@Base" 0.1
+ (c++)"diagnostics::unittest::List_Test_Suite_Traversal::visit_hook(diagnostics::unittest::Test_Case const&, std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, diagnostics::Level_t)@Base" 0.1
+ (c++)"diagnostics::unittest::mask_adheres_convention(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::unittest::Mutexed_Test_Data::attach(diagnostics::unittest::Test_Data*)@Base" 0.1
+ (c++)"diagnostics::unittest::Mutexed_Test_Data::compare(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const@Base" 0.1
+ (c++)"diagnostics::unittest::Mutexed_Test_Data::get(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const@Base" 0.1
+ (c++)"diagnostics::unittest::Mutexed_Test_Data::~Mutexed_Test_Data()@Base" 0.1
+ (c++)"diagnostics::unittest::Mutexed_Test_Data::~Mutexed_Test_Data()@Base" 0.1
+ (c++)"diagnostics::unittest::Mutexed_Test_Data::~Mutexed_Test_Data()@Base" 0.1
+ (c++)"diagnostics::unittest::Mutexed_Test_Data::Mutexed_Test_Data()@Base" 0.1
+ (c++)"diagnostics::unittest::Mutexed_Test_Data::Mutexed_Test_Data()@Base" 0.1
+ (c++)"diagnostics::unittest::name_adheres_convention(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::unittest::path_adheres_convention(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::unittest::Run_Test_Suite_Traversal::~Run_Test_Suite_Traversal()@Base" 0.1
+ (c++)"diagnostics::unittest::Run_Test_Suite_Traversal::~Run_Test_Suite_Traversal()@Base" 0.1
+ (c++)"diagnostics::unittest::Run_Test_Suite_Traversal::~Run_Test_Suite_Traversal()@Base" 0.1
+ (c++)"diagnostics::unittest::Run_Test_Suite_Traversal::Run_Test_Suite_Traversal(diagnostics::Level_t, diagnostics::unittest::Test_Data&, std::vector<diagnostics::unittest::Test_Run_Result*, std::allocator<diagnostics::unittest::Test_Run_Result*> >&)@Base" 0.1
+ (c++)"diagnostics::unittest::Run_Test_Suite_Traversal::Run_Test_Suite_Traversal(diagnostics::Level_t, diagnostics::unittest::Test_Data&, std::vector<diagnostics::unittest::Test_Run_Result*, std::allocator<diagnostics::unittest::Test_Run_Result*> >&)@Base" 0.1
+ (c++)"diagnostics::unittest::Run_Test_Suite_Traversal::visit_hook(diagnostics::unittest::Test_Case const&, std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, diagnostics::Level_t)@Base" 0.1
+ (c++)"diagnostics::unittest::Std_Test_Case::is_rerunable() const@Base" 0.1
+ (c++)"diagnostics::unittest::Std_Test_Case::is_testable_at(diagnostics::Level_t) const@Base" 0.1
+ (c++)"diagnostics::unittest::Std_Test_Case::name() const@Base" 0.1
+ (c++)"diagnostics::unittest::Std_Test_Case::~Std_Test_Case()@Base" 0.1
+ (c++)"diagnostics::unittest::Std_Test_Case::~Std_Test_Case()@Base" 0.1
+ (c++)"diagnostics::unittest::Std_Test_Case::~Std_Test_Case()@Base" 0.1
+ (c++)"diagnostics::unittest::Std_Test_Case::Std_Test_Case(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, bool, bool, bool, bool)@Base" 0.1
+ (c++)"diagnostics::unittest::Std_Test_Case::Std_Test_Case(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, bool, bool, bool, bool)@Base" 0.1
+ (c++)"diagnostics::unittest::Std_Test_Case::timeout() const@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_Data_Adaptor::mode() const@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_Data_Adaptor::mode(diagnostics::unittest::Stream_Test_Data_Adaptor::Mode_t)@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_Data_Adaptor::p_mismatching_test_data(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> >&) const@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_Data_Adaptor::p_missing_test_data(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> >&) const@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_Data_Adaptor::~Stream_Test_Data_Adaptor()@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_Data_Adaptor::~Stream_Test_Data_Adaptor()@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_Data_Adaptor::~Stream_Test_Data_Adaptor()@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_Data_Adaptor::Stream_Test_Data_Adaptor(std::basic_istream<char, std::char_traits<char> >&, std::basic_ostream<char, std::char_traits<char> >&)@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_Data_Adaptor::Stream_Test_Data_Adaptor(std::basic_istream<char, std::char_traits<char> >&, std::basic_ostream<char, std::char_traits<char> >&)@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System::add(diagnostics::unittest::Test_Case*)@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System::add(diagnostics::unittest::Test_Suite*)@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System_Implementation::add(diagnostics::unittest::Test_Case*)@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System_Implementation::add(diagnostics::unittest::Test_Suite*)@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System_Implementation::interactive_run()@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System_Implementation::p_fraction_to_string(int, int)@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System_Implementation::p_list(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, diagnostics::Level_t)@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System_Implementation::p_run(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, diagnostics::Level_t)@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System_Implementation::run()@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System_Implementation::~Stream_Test_System_Implementation()@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System_Implementation::~Stream_Test_System_Implementation()@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System_Implementation::Stream_Test_System_Implementation(diagnostics::Level_t, int, char const* const*, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_istream<char, std::char_traits<char> >&, std::basic_ostream<char, std::char_traits<char> >&)@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System_Implementation::Stream_Test_System_Implementation(diagnostics::Level_t, int, char const* const*, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_istream<char, std::char_traits<char> >&, std::basic_ostream<char, std::char_traits<char> >&)@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System_Main::main(int, char const* const*, int, diagnostics::unittest::Test_Suite* (*)())@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System_Main::set_initial_loggers(std::vector<diagnostics::Logger*, std::allocator<diagnostics::Logger*> >&)@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System::run()@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System::~Stream_Test_System()@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System::~Stream_Test_System()@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System::~Stream_Test_System()@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System::Stream_Test_System(diagnostics::Level_t, int, char const* const*, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_istream<char, std::char_traits<char> >&, std::basic_ostream<char, std::char_traits<char> >&)@Base" 0.1
+ (c++)"diagnostics::unittest::Stream_Test_System::Stream_Test_System(diagnostics::Level_t, int, char const* const*, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_istream<char, std::char_traits<char> >&, std::basic_ostream<char, std::char_traits<char> >&)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Case::~Test_Case()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Case::~Test_Case()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Case::~Test_Case()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Data_Adaptor::~Test_Data_Adaptor()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Data_Adaptor::~Test_Data_Adaptor()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Data_Adaptor::~Test_Data_Adaptor()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Data_Source::~Test_Data_Source()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Data_Source::~Test_Data_Source()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Data_Source::~Test_Data_Source()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Data::~Test_Data()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Data::~Test_Data()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Data::~Test_Data()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Exception::name() const@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Exception::~Test_Exception()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Exception::~Test_Exception()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Exception::~Test_Exception()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_List_Result::is_testable_at(diagnostics::Level_t) const@Base" 0.1
+ (c++)"diagnostics::unittest::Test_List_Result::operator=(diagnostics::unittest::Test_List_Result const&)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_List_Result::operator==(diagnostics::unittest::Test_List_Result const&) const@Base" 0.1
+ (c++)"diagnostics::unittest::Test_List_Result::Test_List_Result(diagnostics::unittest::Test_List_Result const&)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_List_Result::Test_List_Result(diagnostics::unittest::Test_List_Result const&)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_List_Result::Test_List_Result(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, bool, bool, bool, bool)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_List_Result::Test_List_Result(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, bool, bool, bool, bool)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Logger::abstract_state() const@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Logger::close()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Logger::log(diagnostics::Record const&)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Logger::~Test_Logger()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Logger::~Test_Logger()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Logger::~Test_Logger()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Logger::Test_Logger(diagnostics::Level_t, diagnostics::Level_t, std::vector<diagnostics::unittest::Test_Run_Result*, std::allocator<diagnostics::unittest::Test_Run_Result*> >&)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Logger::Test_Logger(diagnostics::Level_t, diagnostics::Level_t, std::vector<diagnostics::unittest::Test_Run_Result*, std::allocator<diagnostics::unittest::Test_Run_Result*> >&)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Run_Result::add_record(diagnostics::Record const&)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Run_Result::operator=(diagnostics::unittest::Test_Run_Result const&)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Run_Result::operator==(diagnostics::unittest::Test_Run_Result const&) const@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Run_Result::Test_Run_Result(diagnostics::Level_t, diagnostics::Level_t)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Run_Result::Test_Run_Result(diagnostics::Level_t, diagnostics::Level_t)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Run_Result::Test_Run_Result(diagnostics::Level_t, diagnostics::Level_t, std::vector<diagnostics::Record, std::allocator<diagnostics::Record> > const&)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Run_Result::Test_Run_Result(diagnostics::Level_t, diagnostics::Level_t, std::vector<diagnostics::Record, std::allocator<diagnostics::Record> > const&)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Run_Result::Test_Run_Result(diagnostics::unittest::Test_Run_Result const&)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Run_Result::Test_Run_Result(diagnostics::unittest::Test_Run_Result const&)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite::add(diagnostics::unittest::Test_Case*)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite::add(diagnostics::unittest::Test_Suite*)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite::~Test_Suite()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite::~Test_Suite()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite::Test_Suite(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite::Test_Suite(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite_Traversal::enter_hook(diagnostics::unittest::Test_Suite const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, diagnostics::Level_t)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite_Traversal::exit_hook(diagnostics::unittest::Test_Suite const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, diagnostics::Level_t, bool)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite_Traversal::leave_hook(diagnostics::unittest::Test_Suite const&, std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, diagnostics::Level_t)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite_Traversal::p_traverse(diagnostics::unittest::Test_Case const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, diagnostics::Level_t)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite_Traversal::p_traverse(diagnostics::unittest::Test_Suite const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&, diagnostics::Level_t)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite_Traversal::~Test_Suite_Traversal()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite_Traversal::~Test_Suite_Traversal()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite_Traversal::~Test_Suite_Traversal()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite_Traversal::Test_Suite_Traversal()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite_Traversal::Test_Suite_Traversal()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite_Traversal::traverse(diagnostics::unittest::Test_Suite const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, diagnostics::Level_t)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite_Traversal::visit_hook(diagnostics::unittest::Test_Case const&, std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, diagnostics::Level_t)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_Suite_Traversal::visit_hook(diagnostics::unittest::Test_Suite const&, std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, diagnostics::Level_t)@Base" 0.1
+ (c++)"diagnostics::unittest::Test_System_Exception::name() const@Base" 0.1
+ (c++)"diagnostics::unittest::Test_System_Exception::~Test_System_Exception()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_System_Exception::~Test_System_Exception()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_System_Exception::~Test_System_Exception()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_System::~Test_System()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_System::~Test_System()@Base" 0.1
+ (c++)"diagnostics::unittest::Test_System::~Test_System()@Base" 0.1
+ (c++)"diagnostics::Violated_Invariance::name() const@Base" 0.2.6
+ (c++)"diagnostics::Violated_Invariance::~Violated_Invariance()@Base" 0.2.6
+ (c++)"diagnostics::Violated_Invariance::~Violated_Invariance()@Base" 0.2.6
+ (c++)"diagnostics::Violated_Invariance::~Violated_Invariance()@Base" 0.2.6
+ (c++)"diagnostics::Violated_Invariance::Violated_Invariance(diagnostics::Violated_Invariance const&)@Base" 0.2.6
+ (c++)"diagnostics::Violated_Invariance::Violated_Invariance(diagnostics::Violated_Invariance const&)@Base" 0.2.6
+ (c++)"diagnostics::Violated_Invariance::Violated_Invariance(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.2.6
+ (c++)"diagnostics::Violated_Invariance::Violated_Invariance(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.2.6
+ (c++)"int diagnostics::internal::from_string<int>(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.1
+ (c++)"operator<<(std::basic_ostream<char, std::char_traits<char> >&, diagnostics::Record const&)@Base" 0.1
+ (c++)"operator<<(std::basic_ostream<char, std::char_traits<char> >&, diagnostics::unittest::Test_List_Result const&)@Base" 0.1
+ (c++)"operator<<(std::basic_ostream<char, std::char_traits<char> >&, diagnostics::unittest::Test_Run_Result const&)@Base" 0.1
+ (c++)"std::basic_string<char, std::char_traits<char>, std::allocator<char> > diagnostics::internal::to_string<diagnostics::Record>(diagnostics::Record const&)@Base" 0.1
+ (c++)"std::basic_string<char, std::char_traits<char>, std::allocator<char> > diagnostics::internal::to_string<int>(int const&)@Base" 0.1
+ (c++)"std::basic_string<char, std::char_traits<char>, std::allocator<char> > diagnostics::internal::to_string<unsigned long>(unsigned long const&)@Base" 0.1
+ (c++)"std::basic_string<char, std::char_traits<char>, std::allocator<char> > diagnostics::internal::to_string<void*>(void* const&)@Base" 0.1
+ (c++)"typeinfo for diagnostics::Exception@Base" 0.1
+ (c++)"typeinfo for diagnostics::File_Logger@Base" 0.1
+ (c++)"typeinfo for diagnostics::Intending_File_Logger@Base" 0.1
+ (c++)"typeinfo for diagnostics::Intending_Stream_Logger@Base" 0.1
+ (c++)"typeinfo for diagnostics::internal::Diff_Exception@Base" 0.2.1
+ (c++)"typeinfo for diagnostics::Invalid_Argument@Base" 0.2.6
+ (c++)"typeinfo for diagnostics::Invalid_Protocol@Base" 0.2.6
+ (c++)"typeinfo for diagnostics::Logger@Base" 0.1
+ (c++)"typeinfo for diagnostics::Logging_Config_Exception@Base" 0.1
+ (c++)"typeinfo for diagnostics::Low_Level_Exception@Base" 0.2.6
+ (c++)"typeinfo for diagnostics::Not_Implemented@Base" 0.2.6
+ (c++)"typeinfo for diagnostics::Parse_Error@Base" 0.2.6
+ (c++)"typeinfo for diagnostics::stacktrace::POSIX::Error@Base" 0.3
+ (c++)"typeinfo for diagnostics::stacktrace::Traceback::FrameVisitor@Base" 0.3
+ (c++)"typeinfo for diagnostics::stacktrace::Traceback::SourceVisitor@Base" 0.3
+ (c++)"typeinfo for diagnostics::Std_Exception@Base" 0.1
+ (c++)"typeinfo for diagnostics::Stream_Logger@Base" 0.1
+ (c++)"typeinfo for diagnostics::unittest::File_Test_Data_Source@Base" 0.1
+ (c++)"typeinfo for diagnostics::unittest::Filter_Test_Data@Base" 0.1
+ (c++)"typeinfo for diagnostics::unittest::Interactive_Test_Data_Adaptor@Base" 0.1
+ (c++)"typeinfo for diagnostics::unittest::List_Test_Suite_Traversal@Base" 0.1
+ (c++)"typeinfo for diagnostics::unittest::Mutexed_Test_Data@Base" 0.1
+ (c++)"typeinfo for diagnostics::unittest::Run_Test_Suite_Traversal@Base" 0.1
+ (c++)"typeinfo for diagnostics::unittest::Std_Test_Case@Base" 0.1
+ (c++)"typeinfo for diagnostics::unittest::Stream_Test_Data_Adaptor@Base" 0.1
+ (c++)"typeinfo for diagnostics::unittest::Stream_Test_System@Base" 0.1
+ (c++)"typeinfo for diagnostics::unittest::Test_Case@Base" 0.1
+ (c++)"typeinfo for diagnostics::unittest::Test_Data_Adaptor@Base" 0.1
+ (c++)"typeinfo for diagnostics::unittest::Test_Data@Base" 0.1
+ (c++)"typeinfo for diagnostics::unittest::Test_Data_Source@Base" 0.1
+ (c++)"typeinfo for diagnostics::unittest::Test_Exception@Base" 0.1
+ (c++)"typeinfo for diagnostics::unittest::Test_Logger@Base" 0.1
+ (c++)"typeinfo for diagnostics::unittest::Test_Suite_Traversal@Base" 0.1
+ (c++)"typeinfo for diagnostics::unittest::Test_System@Base" 0.1
+ (c++)"typeinfo for diagnostics::unittest::Test_System_Exception@Base" 0.1
+ (c++)"typeinfo for diagnostics::Violated_Invariance@Base" 0.2.6
+ (c++)"typeinfo name for diagnostics::Exception@Base" 0.1
+ (c++)"typeinfo name for diagnostics::File_Logger@Base" 0.1
+ (c++)"typeinfo name for diagnostics::Intending_File_Logger@Base" 0.1
+ (c++)"typeinfo name for diagnostics::Intending_Stream_Logger@Base" 0.1
+ (c++)"typeinfo name for diagnostics::internal::Diff_Exception@Base" 0.2.1
+ (c++)"typeinfo name for diagnostics::Invalid_Argument@Base" 0.2.6
+ (c++)"typeinfo name for diagnostics::Invalid_Protocol@Base" 0.2.6
+ (c++)"typeinfo name for diagnostics::Logger@Base" 0.1
+ (c++)"typeinfo name for diagnostics::Logging_Config_Exception@Base" 0.1
+ (c++)"typeinfo name for diagnostics::Low_Level_Exception@Base" 0.2.6
+ (c++)"typeinfo name for diagnostics::Not_Implemented@Base" 0.2.6
+ (c++)"typeinfo name for diagnostics::Parse_Error@Base" 0.2.6
+ (c++)"typeinfo name for diagnostics::stacktrace::POSIX::Error@Base" 0.3
+ (c++)"typeinfo name for diagnostics::stacktrace::Traceback::FrameVisitor@Base" 0.3
+ (c++)"typeinfo name for diagnostics::stacktrace::Traceback::SourceVisitor@Base" 0.3
+ (c++)"typeinfo name for diagnostics::Std_Exception@Base" 0.1
+ (c++)"typeinfo name for diagnostics::Stream_Logger@Base" 0.1
+ (c++)"typeinfo name for diagnostics::unittest::File_Test_Data_Source@Base" 0.1
+ (c++)"typeinfo name for diagnostics::unittest::Filter_Test_Data@Base" 0.1
+ (c++)"typeinfo name for diagnostics::unittest::Interactive_Test_Data_Adaptor@Base" 0.1
+ (c++)"typeinfo name for diagnostics::unittest::List_Test_Suite_Traversal@Base" 0.1
+ (c++)"typeinfo name for diagnostics::unittest::Mutexed_Test_Data@Base" 0.1
+ (c++)"typeinfo name for diagnostics::unittest::Run_Test_Suite_Traversal@Base" 0.1
+ (c++)"typeinfo name for diagnostics::unittest::Std_Test_Case@Base" 0.1
+ (c++)"typeinfo name for diagnostics::unittest::Stream_Test_Data_Adaptor@Base" 0.1
+ (c++)"typeinfo name for diagnostics::unittest::Stream_Test_System@Base" 0.1
+ (c++)"typeinfo name for diagnostics::unittest::Test_Case@Base" 0.1
+ (c++)"typeinfo name for diagnostics::unittest::Test_Data_Adaptor@Base" 0.1
+ (c++)"typeinfo name for diagnostics::unittest::Test_Data@Base" 0.1
+ (c++)"typeinfo name for diagnostics::unittest::Test_Data_Source@Base" 0.1
+ (c++)"typeinfo name for diagnostics::unittest::Test_Exception@Base" 0.1
+ (c++)"typeinfo name for diagnostics::unittest::Test_Logger@Base" 0.1
+ (c++)"typeinfo name for diagnostics::unittest::Test_Suite_Traversal@Base" 0.1
+ (c++)"typeinfo name for diagnostics::unittest::Test_System@Base" 0.1
+ (c++)"typeinfo name for diagnostics::unittest::Test_System_Exception@Base" 0.1
+ (c++)"typeinfo name for diagnostics::Violated_Invariance@Base" 0.2.6
+ (c++)"vtable for diagnostics::Exception@Base" 0.1
+ (c++)"vtable for diagnostics::File_Logger@Base" 0.1
+ (c++)"vtable for diagnostics::Intending_File_Logger@Base" 0.1
+ (c++)"vtable for diagnostics::Intending_Stream_Logger@Base" 0.1
+ (c++)"vtable for diagnostics::internal::Diff_Exception@Base" 0.2.1
+ (c++)"vtable for diagnostics::Invalid_Argument@Base" 0.2.6
+ (c++)"vtable for diagnostics::Invalid_Protocol@Base" 0.2.6
+ (c++)"vtable for diagnostics::Logger@Base" 0.1
+ (c++)"vtable for diagnostics::Logging_Config_Exception@Base" 0.1
+ (c++)"vtable for diagnostics::Low_Level_Exception@Base" 0.2.6
+ (c++)"vtable for diagnostics::Not_Implemented@Base" 0.2.6
+ (c++)"vtable for diagnostics::Parse_Error@Base" 0.2.6
+ (c++)"vtable for diagnostics::stacktrace::POSIX::Error@Base" 0.3
+ (c++)"vtable for diagnostics::stacktrace::Traceback::FrameVisitor@Base" 0.3
+ (c++)"vtable for diagnostics::stacktrace::Traceback::SourceVisitor@Base" 0.3
+ (c++)"vtable for diagnostics::Std_Exception@Base" 0.1
+ (c++)"vtable for diagnostics::Stream_Logger@Base" 0.1
+ (c++)"vtable for diagnostics::unittest::File_Test_Data_Source@Base" 0.1
+ (c++)"vtable for diagnostics::unittest::Filter_Test_Data@Base" 0.1
+ (c++)"vtable for diagnostics::unittest::Interactive_Test_Data_Adaptor@Base" 0.1
+ (c++)"vtable for diagnostics::unittest::List_Test_Suite_Traversal@Base" 0.1
+ (c++)"vtable for diagnostics::unittest::Mutexed_Test_Data@Base" 0.1
+ (c++)"vtable for diagnostics::unittest::Run_Test_Suite_Traversal@Base" 0.1
+ (c++)"vtable for diagnostics::unittest::Std_Test_Case@Base" 0.1
+ (c++)"vtable for diagnostics::unittest::Stream_Test_Data_Adaptor@Base" 0.1
+ (c++)"vtable for diagnostics::unittest::Stream_Test_System@Base" 0.1
+ (c++)"vtable for diagnostics::unittest::Test_Case@Base" 0.1
+ (c++)"vtable for diagnostics::unittest::Test_Data_Adaptor@Base" 0.1
+ (c++)"vtable for diagnostics::unittest::Test_Data@Base" 0.1
+ (c++)"vtable for diagnostics::unittest::Test_Data_Source@Base" 0.1
+ (c++)"vtable for diagnostics::unittest::Test_Exception@Base" 0.1
+ (c++)"vtable for diagnostics::unittest::Test_Logger@Base" 0.1
+ (c++)"vtable for diagnostics::unittest::Test_Suite_Traversal@Base" 0.1
+ (c++)"vtable for diagnostics::unittest::Test_System@Base" 0.1
+ (c++)"vtable for diagnostics::unittest::Test_System_Exception@Base" 0.1
+ (c++)"vtable for diagnostics::Violated_Invariance@Base" 0.2.6
+ (c++|optional)"char* std::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_construct<char*>(char*, char*, std::allocator<char> const&, std::forward_iterator_tag)@Base" 0.3
+ (c++|optional)"char* std::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_construct<__gnu_cxx::__normal_iterator<char*, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >(__gnu_cxx::__normal_iterator<char*, std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, __gnu_cxx::__normal_iterator<char*, std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<char> const&, std::forward_iterator_tag)@Base" 0.3
+ (c++|optional)"diagnostics::Logger** std::__copy_move_a<false, diagnostics::Logger**, diagnostics::Logger**>(diagnostics::Logger**, diagnostics::Logger**, diagnostics::Logger**)@Base" 0.3
+ (c++|optional)"__gnu_cxx::__enable_if<std::__is_char<char>::__value, bool>::__type std::operator==<char>(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
+ (c++|optional)"std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::~basic_stringbuf()@Base" 0.3
+ (c++|optional)"std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(char const*, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
+ (c++|optional)"std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*)@Base" 0.3
+ (c++|optional)"std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
+ (c++|optional)"std::_Deque_base<std::pair<diagnostics::Logger*, bool>, std::allocator<std::pair<diagnostics::Logger*, bool> > >::~_Deque_base()@Base" 0.3
+ (c++|optional)"std::_Deque_base<std::pair<diagnostics::Logger*, bool>, std::allocator<std::pair<diagnostics::Logger*, bool> > >::_M_initialize_map(unsigned long)@Base" 0.3
+ (c++|optional)"std::_Rb_tree<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::_Select1st<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::_M_copy(std::_Rb_tree_node<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const*, std::_Rb_tree_node<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*)@Base" 0.3
+ (c++|optional)"std::_Rb_tree<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::_Select1st<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::_M_erase(std::_Rb_tree_node<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*)@Base" 0.3
+ (c++|optional)"std::_Rb_tree<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::_Select1st<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::_M_insert_(std::_Rb_tree_node_base const*, std::_Rb_tree_node_base const*, std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&)@Base" 0.3
+ (c++|optional)"std::_Rb_tree<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::_Select1st<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::_M_insert_unique(std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&)@Base" 0.3
+ (c++|optional)"std::_Rb_tree<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::_Select1st<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::_M_insert_unique_(std::_Rb_tree_const_iterator<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&)@Base" 0.3
+ (c++|optional)"std::_Rb_tree<void*, std::pair<void* const, diagnostics::memory::Allocation_Record>, std::_Select1st<std::pair<void* const, diagnostics::memory::Allocation_Record> >, std::less<void*>, diagnostics::memory::internal::Malloc_Allocator<std::pair<void* const, diagnostics::memory::Allocation_Record> > >::_M_copy(std::_Rb_tree_node<std::pair<void* const, diagnostics::memory::Allocation_Record> > const*, std::_Rb_tree_node<std::pair<void* const, diagnostics::memory::Allocation_Record> >*)@Base" 0.3
+ (c++|optional)"std::_Rb_tree<void*, std::pair<void* const, diagnostics::memory::Allocation_Record>, std::_Select1st<std::pair<void* const, diagnostics::memory::Allocation_Record> >, std::less<void*>, diagnostics::memory::internal::Malloc_Allocator<std::pair<void* const, diagnostics::memory::Allocation_Record> > >::_M_erase(std::_Rb_tree_node<std::pair<void* const, diagnostics::memory::Allocation_Record> >*)@Base" 0.3
+ (c++|optional)"std::_Rb_tree<void*, std::pair<void* const, diagnostics::memory::Allocation_Record>, std::_Select1st<std::pair<void* const, diagnostics::memory::Allocation_Record> >, std::less<void*>, diagnostics::memory::internal::Malloc_Allocator<std::pair<void* const, diagnostics::memory::Allocation_Record> > >::_M_insert_(std::_Rb_tree_node_base const*, std::_Rb_tree_node_base const*, std::pair<void* const, diagnostics::memory::Allocation_Record> const&)@Base" 0.3
+ (c++|optional)"std::_Rb_tree<void*, std::pair<void* const, diagnostics::memory::Allocation_Record>, std::_Select1st<std::pair<void* const, diagnostics::memory::Allocation_Record> >, std::less<void*>, diagnostics::memory::internal::Malloc_Allocator<std::pair<void* const, diagnostics::memory::Allocation_Record> > >::_M_insert_unique(std::pair<void* const, diagnostics::memory::Allocation_Record> const&)@Base" 0.3
+ (c++|optional)"std::_Rb_tree<void*, std::pair<void* const, diagnostics::memory::Allocation_Record>, std::_Select1st<std::pair<void* const, diagnostics::memory::Allocation_Record> >, std::less<void*>, diagnostics::memory::internal::Malloc_Allocator<std::pair<void* const, diagnostics::memory::Allocation_Record> > >::_M_insert_unique_(std::_Rb_tree_const_iterator<std::pair<void* const, diagnostics::memory::Allocation_Record> >, std::pair<void* const, diagnostics::memory::Allocation_Record> const&)@Base" 0.3
+ (c++|optional)"std::vector<diagnostics::Logger*, std::allocator<diagnostics::Logger*> >::_M_fill_insert(__gnu_cxx::__normal_iterator<diagnostics::Logger**, std::vector<diagnostics::Logger*, std::allocator<diagnostics::Logger*> > >, unsigned long, diagnostics::Logger* const&)@Base" 0.3
+ (c++|optional)"std::vector<diagnostics::Logger*, std::allocator<diagnostics::Logger*> >::_M_insert_aux(__gnu_cxx::__normal_iterator<diagnostics::Logger**, std::vector<diagnostics::Logger*, std::allocator<diagnostics::Logger*> > >, diagnostics::Logger* const&)@Base" 0.3
+ (c++|optional)"std::vector<diagnostics::Record, std::allocator<diagnostics::Record> >::_M_insert_aux(__gnu_cxx::__normal_iterator<diagnostics::Record*, std::vector<diagnostics::Record, std::allocator<diagnostics::Record> > >, diagnostics::Record const&)@Base" 0.3
+ (c++|optional)"std::vector<diagnostics::Record, std::allocator<diagnostics::Record> >::operator=(std::vector<diagnostics::Record, std::allocator<diagnostics::Record> > const&)@Base" 0.3
+ (c++|optional)"std::vector<diagnostics::Record, std::allocator<diagnostics::Record> >::push_back(diagnostics::Record const&)@Base" 0.3
+ (c++|optional)"std::vector<diagnostics::Record, std::allocator<diagnostics::Record> >::~vector()@Base" 0.3
+ (c++|optional)"std::vector<diagnostics::unittest::Test_Case*, std::allocator<diagnostics::unittest::Test_Case*> >::_M_insert_aux(__gnu_cxx::__normal_iterator<diagnostics::unittest::Test_Case**, std::vector<diagnostics::unittest::Test_Case*, std::allocator<diagnostics::unittest::Test_Case*> > >, diagnostics::unittest::Test_Case* const&)@Base" 0.3
+ (c++|optional)"std::vector<diagnostics::unittest::Test_List_Result*, std::allocator<diagnostics::unittest::Test_List_Result*> >::_M_insert_aux(__gnu_cxx::__normal_iterator<diagnostics::unittest::Test_List_Result**, std::vector<diagnostics::unittest::Test_List_Result*, std::allocator<diagnostics::unittest::Test_List_Result*> > >, diagnostics::unittest::Test_List_Result* const&)@Base" 0.3
+ (c++|optional)"std::vector<diagnostics::unittest::Test_Run_Result*, std::allocator<diagnostics::unittest::Test_Run_Result*> >::_M_insert_aux(__gnu_cxx::__normal_iterator<diagnostics::unittest::Test_Run_Result**, std::vector<diagnostics::unittest::Test_Run_Result*, std::allocator<diagnostics::unittest::Test_Run_Result*> > >, diagnostics::unittest::Test_Run_Result* const&)@Base" 0.3
+ (c++|optional)"std::vector<diagnostics::unittest::Test_Suite*, std::allocator<diagnostics::unittest::Test_Suite*> >::_M_insert_aux(__gnu_cxx::__normal_iterator<diagnostics::unittest::Test_Suite**, std::vector<diagnostics::unittest::Test_Suite*, std::allocator<diagnostics::unittest::Test_Suite*> > >, diagnostics::unittest::Test_Suite* const&)@Base" 0.3
+ (c++|optional)"std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_M_insert_aux(__gnu_cxx::__normal_iterator<std::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
+ (c++|optional)"std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::~vector()@Base" 0.3
+ (c++|optional)"std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >::_M_insert_aux(__gnu_cxx::__normal_iterator<std::pair<int, int>*, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > >, std::pair<int, int> const&)@Base" 0.3
+ (c++|optional)"std::vector<unsigned long, std::allocator<unsigned long> >::_M_insert_aux(__gnu_cxx::__normal_iterator<unsigned long*, std::vector<unsigned long, std::allocator<unsigned long> > >, unsigned long const&)@Base" 0.3
+ (c++|optional)"void std::__adjust_heap<unsigned long*, long, unsigned long>(unsigned long*, long, long, unsigned long)@Base" 0.3
+ (c++|optional)"void std::__insertion_sort<unsigned long*>(unsigned long*, unsigned long*)@Base" 0.3
+ (c++|optional)"void std::__introsort_loop<unsigned long*, long>(unsigned long*, unsigned long*, long)@Base" 0.3

@@ -1,4 +1,0 @@
-libdiagnostics.so.0 libdiagnostics0 #MINVER#
-#include "libdiagnostics0.symbols.common"
-#include "libdiagnostics0.symbols.not_so_common_1"
-#include "libdiagnostics0.symbols.i386"
