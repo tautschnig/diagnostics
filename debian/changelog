@@ -1,3 +1,9 @@
+diagnostics (0.3-3) unstable; urgency=low
+
+  * Fix symbol files for 32bit architectures, once again
+
+ -- Michael Tautschnig <mt@debian.org>  Thu, 22 Apr 2010 13:14:29 +0200
+
 diagnostics (0.3-2) unstable; urgency=low
 
   * Fix symbol files for 32bit architectures
