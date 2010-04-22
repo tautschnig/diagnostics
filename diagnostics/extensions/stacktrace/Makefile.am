@@ -4,6 +4,12 @@
 # detected.
 include $(top_srcdir)/model.am
 
+# the tests will only work reliably if optimization is set to -O1
+AM_CXXFLAGS := ${CXXFLAGS}
+override CXXFLAGS =
+AM_CXXFLAGS ?= @CXXFLAGS@
+stacktrace_CXXFLAGS = -g -O1
+
 # Add all desired subdirectories here, like
 # SUBDIRS = dir1 dir2 dirX
 SUBDIRS =

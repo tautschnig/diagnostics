@@ -104,19 +104,19 @@ libdiagnostics.so.0 libdiagnostics0 #MINVER#
  (c++)"diagnostics::Low_Level_Exception::Low_Level_Exception(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.2.6
  (c++)"diagnostics::memory::Allocation_Database::analysis_off(bool)@Base" 0.1
  (c++)"diagnostics::memory::Allocation_Database::analysis_on(bool)@Base" 0.1
- (c++)"diagnostics::memory::Allocation_Database::balance(unsigned long&, unsigned long&)@Base" 0.1
- (c++)"diagnostics::memory::Allocation_Database::balance(unsigned long, unsigned long&, unsigned long&)@Base" 0.1
+ (c++|regex)"^diagnostics::memory::Allocation_Database::balance\(unsigned (long|int)&, unsigned (long|int)&\)@Base$" 0.1
+ (c++|regex)"^diagnostics::memory::Allocation_Database::balance\(unsigned (long|int), unsigned (long|int)&, unsigned (long|int)&\)@Base$" 0.1
  (c++)"diagnostics::memory::Allocation_Database::creation_tick()@Base" 0.1
  (c++)"diagnostics::memory::Allocation_Database_Implementation::instance()@Base" 0.1
  (c++)"diagnostics::memory::Allocation_Database_Implementation::m_check_nesting@Base" 0.1
  (c++)"diagnostics::memory::Allocation_Database_Implementation::m_instance@Base" 0.1
- (c++)"diagnostics::memory::Allocation_Database_Implementation::register_allocation(void*, unsigned long)@Base" 0.1
+ (c++|regex)"^diagnostics::memory::Allocation_Database_Implementation::register_allocation\(void\*, unsigned (long|int)\)@Base$" 0.1
  (c++)"diagnostics::memory::Allocation_Database_Implementation::register_deallocation(void*)@Base" 0.1
  (c++)"diagnostics::memory::Allocation_Database_Implementation::reset()@Base" 0.1
- (c++)"diagnostics::memory::Allocation_Database::register_allocation(void*, unsigned long)@Base" 0.1
+ (c++|regex)"^diagnostics::memory::Allocation_Database::register_allocation\(void\*, unsigned (long|int)\)@Base$" 0.1
  (c++)"diagnostics::memory::Allocation_Database::register_deallocation(void*)@Base" 0.1
  (c++)"diagnostics::memory::Allocation_Database::reset()@Base" 0.1
- (c++)"diagnostics::memory::Allocation_Database::unallocated_blocks(unsigned long, unsigned long*, unsigned long*)@Base" 0.1
+ (c++|regex)"^diagnostics::memory::Allocation_Database::unallocated_blocks\(unsigned (long|int), unsigned (long|int)\*, unsigned (long|int)\*\)@Base$" 0.1
  (c++)"diagnostics::memory::internal::Allocation_Balance_Guard::~Allocation_Balance_Guard()@Base" 0.1
  (c++)"diagnostics::memory::internal::Allocation_Balance_Guard::~Allocation_Balance_Guard()@Base" 0.1
  (c++)"diagnostics::memory::internal::Allocation_Balance_Guard::Allocation_Balance_Guard(char const*, char const*, diagnostics::Level_t, int, bool, bool, diagnostics::Type_t)@Base" 0.1
@@ -152,7 +152,7 @@ libdiagnostics.so.0 libdiagnostics0 #MINVER#
  (c++)"diagnostics::stacktrace::POSIX::Descriptor::Close()@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::Descriptor::CloseNoThrow()@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::Descriptor::OpenReadOnly(char const*)@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Descriptor::read(void*, unsigned long)@Base" 0.3
+ (c++|regex)"^diagnostics::stacktrace::POSIX::Descriptor::read\(void\*, unsigned (long|int)\)@Base$" 0.3
  (c++)"diagnostics::stacktrace::POSIX::Descriptor::SetCloseOnExec(bool)@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::Descriptor::SetNonBlocking(bool)@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::Error::~Error()@Base" 0.3
@@ -388,7 +388,7 @@ libdiagnostics.so.0 libdiagnostics0 #MINVER#
  (c++)"operator<<(std::basic_ostream<char, std::char_traits<char> >&, diagnostics::unittest::Test_Run_Result const&)@Base" 0.1
  (c++)"std::basic_string<char, std::char_traits<char>, std::allocator<char> > diagnostics::internal::to_string<diagnostics::Record>(diagnostics::Record const&)@Base" 0.1
  (c++)"std::basic_string<char, std::char_traits<char>, std::allocator<char> > diagnostics::internal::to_string<int>(int const&)@Base" 0.1
- (c++)"std::basic_string<char, std::char_traits<char>, std::allocator<char> > diagnostics::internal::to_string<unsigned long>(unsigned long const&)@Base" 0.1
+ (c++|regex)"^std::basic_string<char, std::char_traits<char>, std::allocator<char> > diagnostics::internal::to_string<unsigned long>\(unsigned (long|int) const&\)@Base$" 0.1
  (c++)"std::basic_string<char, std::char_traits<char>, std::allocator<char> > diagnostics::internal::to_string<void*>(void* const&)@Base" 0.1
  (c++)"typeinfo for diagnostics::Exception@Base" 0.1
  (c++)"typeinfo for diagnostics::File_Logger@Base" 0.1
@@ -507,7 +507,7 @@ libdiagnostics.so.0 libdiagnostics0 #MINVER#
  (c++|optional)"std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*)@Base" 0.3
  (c++|optional)"std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
  (c++|optional)"std::_Deque_base<std::pair<diagnostics::Logger*, bool>, std::allocator<std::pair<diagnostics::Logger*, bool> > >::~_Deque_base()@Base" 0.3
- (c++|optional)"std::_Deque_base<std::pair<diagnostics::Logger*, bool>, std::allocator<std::pair<diagnostics::Logger*, bool> > >::_M_initialize_map(unsigned long)@Base" 0.3
+ (c++|regex|optional)"^std::_Deque_base<std::pair<diagnostics::Logger\*, bool>, std::allocator<std::pair<diagnostics::Logger\*, bool> > >::_M_initialize_map\(unsigned (long|int)\)@Base$" 0.3
  (c++|optional)"std::_Rb_tree<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::_Select1st<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::_M_copy(std::_Rb_tree_node<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const*, std::_Rb_tree_node<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*)@Base" 0.3
  (c++|optional)"std::_Rb_tree<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::_Select1st<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::_M_erase(std::_Rb_tree_node<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*)@Base" 0.3
  (c++|optional)"std::_Rb_tree<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::_Select1st<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::_M_insert_(std::_Rb_tree_node_base const*, std::_Rb_tree_node_base const*, std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&)@Base" 0.3
@@ -518,7 +518,7 @@ libdiagnostics.so.0 libdiagnostics0 #MINVER#
  (c++|optional)"std::_Rb_tree<void*, std::pair<void* const, diagnostics::memory::Allocation_Record>, std::_Select1st<std::pair<void* const, diagnostics::memory::Allocation_Record> >, std::less<void*>, diagnostics::memory::internal::Malloc_Allocator<std::pair<void* const, diagnostics::memory::Allocation_Record> > >::_M_insert_(std::_Rb_tree_node_base const*, std::_Rb_tree_node_base const*, std::pair<void* const, diagnostics::memory::Allocation_Record> const&)@Base" 0.3
  (c++|optional)"std::_Rb_tree<void*, std::pair<void* const, diagnostics::memory::Allocation_Record>, std::_Select1st<std::pair<void* const, diagnostics::memory::Allocation_Record> >, std::less<void*>, diagnostics::memory::internal::Malloc_Allocator<std::pair<void* const, diagnostics::memory::Allocation_Record> > >::_M_insert_unique(std::pair<void* const, diagnostics::memory::Allocation_Record> const&)@Base" 0.3
  (c++|optional)"std::_Rb_tree<void*, std::pair<void* const, diagnostics::memory::Allocation_Record>, std::_Select1st<std::pair<void* const, diagnostics::memory::Allocation_Record> >, std::less<void*>, diagnostics::memory::internal::Malloc_Allocator<std::pair<void* const, diagnostics::memory::Allocation_Record> > >::_M_insert_unique_(std::_Rb_tree_const_iterator<std::pair<void* const, diagnostics::memory::Allocation_Record> >, std::pair<void* const, diagnostics::memory::Allocation_Record> const&)@Base" 0.3
- (c++|optional)"std::vector<diagnostics::Logger*, std::allocator<diagnostics::Logger*> >::_M_fill_insert(__gnu_cxx::__normal_iterator<diagnostics::Logger**, std::vector<diagnostics::Logger*, std::allocator<diagnostics::Logger*> > >, unsigned long, diagnostics::Logger* const&)@Base" 0.3
+ (c++|regex|optional)"^std::vector<diagnostics::Logger\*, std::allocator<diagnostics::Logger\*> >::_M_fill_insert\(__gnu_cxx::__normal_iterator<diagnostics::Logger\*\*, std::vector<diagnostics::Logger\*, std::allocator<diagnostics::Logger\*> > >, unsigned (long|int), diagnostics::Logger\* const&\)@Base$" 0.3
  (c++|optional)"std::vector<diagnostics::Logger*, std::allocator<diagnostics::Logger*> >::_M_insert_aux(__gnu_cxx::__normal_iterator<diagnostics::Logger**, std::vector<diagnostics::Logger*, std::allocator<diagnostics::Logger*> > >, diagnostics::Logger* const&)@Base" 0.3
  (c++|optional)"std::vector<diagnostics::Record, std::allocator<diagnostics::Record> >::_M_insert_aux(__gnu_cxx::__normal_iterator<diagnostics::Record*, std::vector<diagnostics::Record, std::allocator<diagnostics::Record> > >, diagnostics::Record const&)@Base" 0.3
  (c++|optional)"std::vector<diagnostics::Record, std::allocator<diagnostics::Record> >::operator=(std::vector<diagnostics::Record, std::allocator<diagnostics::Record> > const&)@Base" 0.3
@@ -532,6 +532,6 @@ libdiagnostics.so.0 libdiagnostics0 #MINVER#
  (c++|optional)"std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::~vector()@Base" 0.3
  (c++|optional)"std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >::_M_insert_aux(__gnu_cxx::__normal_iterator<std::pair<int, int>*, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > >, std::pair<int, int> const&)@Base" 0.3
  (c++|optional)"std::vector<unsigned long, std::allocator<unsigned long> >::_M_insert_aux(__gnu_cxx::__normal_iterator<unsigned long*, std::vector<unsigned long, std::allocator<unsigned long> > >, unsigned long const&)@Base" 0.3
- (c++|optional)"void std::__adjust_heap<unsigned long*, long, unsigned long>(unsigned long*, long, long, unsigned long)@Base" 0.3
- (c++|optional)"void std::__insertion_sort<unsigned long*>(unsigned long*, unsigned long*)@Base" 0.3
- (c++|optional)"void std::__introsort_loop<unsigned long*, long>(unsigned long*, unsigned long*, long)@Base" 0.3
+ (c++|regex|optional)"^void std::__adjust_heap<unsigned (long|int)\*, (long|int), unsigned (long|int)>\(unsigned (long|int)\*, (long|int), (long|int), unsigned (long|int)\)@Base$" 0.3
+ (c++|regex|optional)"^void std::__insertion_sort<unsigned long\*>\(unsigned (long|int)\*, unsigned (long|int)\*\)@Base$" 0.3
+ (c++|regex|optional)"^void std::__introsort_loop<unsigned long\*, long>\(unsigned (long|int)\*, unsigned (long|int)\*, (long|int)\)@Base$" 0.3
