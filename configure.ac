@@ -6,7 +6,7 @@
 # useful
 
 AC_PREREQ(2.59)
-AC_INIT([diagnostics],[0.3],[christian@schallhart.net])
+AC_INIT([diagnostics],[0.3.1],[christian@schallhart.net])
 AC_CONFIG_SRCDIR([diagnostics/annotations.hpp])
 AC_CONFIG_AUX_DIR(config)
 AC_CONFIG_HEADER(config.h)
@@ -101,6 +101,10 @@ AC_CHECK_HEADERS([string \
 AC_CHECK_PROG([enable_stacktrace],[addr2line],[yes],[no])
 if test x$enable_stacktrace = xyes ; then
   AC_CHECK_HEADERS([link.h], [enable_stacktrace=yes ; break], [enable_stacktrace=no])
+fi
+# unwinding doesn't work properly on ARM
+if test x$build = xarm-unknown-linux-gnueabi ; then
+  enable_stacktrace=no
 fi
 AM_CONDITIONAL(STACKTRACE, test x$enable_stacktrace = xyes)
 

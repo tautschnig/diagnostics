@@ -1,3 +1,7 @@
+2010-05-27  Michael Tautschnig  <mt@debian.org>
+
+	* configure.ac: Forcibly disable stacktrace on ARM
+
 2010-02-14  Michael Tautschnig  <mt@debian.org>
 
 	* file_test_data_source.cpp: Open test.dat in binary mode
