@@ -147,50 +147,6 @@ libdiagnostics.so.0 libdiagnostics0 #MINVER#
  (c++)"diagnostics::Record::Record(diagnostics::Level_t, diagnostics::Type_t, int, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*, char const*, int, int, unsigned long, long, long, char const*)@Base" 0.1
  (c++)"diagnostics::Record::Record(diagnostics::Record const&)@Base" 0.1
  (c++)"diagnostics::Record::Record(diagnostics::Record const&)@Base" 0.1
- (c++)"diagnostics::stacktrace::POSIX::CreateSafely(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Cwd()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Descriptor::Close()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Descriptor::CloseNoThrow()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Descriptor::OpenReadOnly(char const*)@Base" 0.3
- (c++|regex)"^diagnostics::stacktrace::POSIX::Descriptor::read\(void\*, unsigned (long|int)\)@Base$" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Descriptor::SetCloseOnExec(bool)@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Descriptor::SetNonBlocking(bool)@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Error::~Error()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Error::~Error()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Error::~Error()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Error::Error()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Error::Error()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Error::Error(int)@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Error::Error(int)@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Error::name() const@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::ErrorString(int)@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Error::Throw()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Exists(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::IsAbsolute(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::IsExecutable(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Pipe::~Pipe()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Pipe::~Pipe()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Pipe::Pipe()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Pipe::Pipe()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::ProcessResult::~ProcessResult()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::ProcessResult::~ProcessResult()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::ProcessResult::ProcessResult()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::ProcessResult::ProcessResult()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::RealPath(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Rename(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Run(char const*, char* const*, char* const*, diagnostics::stacktrace::POSIX::ProcessResult&)@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::SearchCommand(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
- (c++)"diagnostics::stacktrace::Traceback::FrameVisitor::~FrameVisitor()@Base" 0.3
- (c++)"diagnostics::stacktrace::Traceback::FrameVisitor::~FrameVisitor()@Base" 0.3
- (c++)"diagnostics::stacktrace::Traceback::FrameVisitor::~FrameVisitor()@Base" 0.3
- (c++)"diagnostics::stacktrace::Traceback::FrameVisitor::frame(void*)@Base" 0.3
- (c++)"diagnostics::stacktrace::Traceback::FrameVisitor::Walk()@Base" 0.3
- (c++)"diagnostics::stacktrace::Traceback::InstallHandler()@Base" 0.3
- (c++)"diagnostics::stacktrace::Traceback::SourceVisitor::~SourceVisitor()@Base" 0.3
- (c++)"diagnostics::stacktrace::Traceback::SourceVisitor::~SourceVisitor()@Base" 0.3
- (c++)"diagnostics::stacktrace::Traceback::SourceVisitor::~SourceVisitor()@Base" 0.3
- (c++)"diagnostics::stacktrace::Traceback::SourceVisitor::WalkSource(char const*, void*)@Base" 0.3
- (c++)"diagnostics::stacktrace::Traceback::TerminateHandler()@Base" 0.3
  (c++)"diagnostics::Std_Exception::~Std_Exception()@Base" 0.1
  (c++)"diagnostics::Std_Exception::~Std_Exception()@Base" 0.1
  (c++)"diagnostics::Std_Exception::~Std_Exception()@Base" 0.1
@@ -402,9 +358,6 @@ libdiagnostics.so.0 libdiagnostics0 #MINVER#
  (c++)"typeinfo for diagnostics::Low_Level_Exception@Base" 0.2.6
  (c++)"typeinfo for diagnostics::Not_Implemented@Base" 0.2.6
  (c++)"typeinfo for diagnostics::Parse_Error@Base" 0.2.6
- (c++)"typeinfo for diagnostics::stacktrace::POSIX::Error@Base" 0.3
- (c++)"typeinfo for diagnostics::stacktrace::Traceback::FrameVisitor@Base" 0.3
- (c++)"typeinfo for diagnostics::stacktrace::Traceback::SourceVisitor@Base" 0.3
  (c++)"typeinfo for diagnostics::Std_Exception@Base" 0.1
  (c++)"typeinfo for diagnostics::Stream_Logger@Base" 0.1
  (c++)"typeinfo for diagnostics::unittest::File_Test_Data_Source@Base" 0.1
@@ -438,9 +391,6 @@ libdiagnostics.so.0 libdiagnostics0 #MINVER#
  (c++)"typeinfo name for diagnostics::Low_Level_Exception@Base" 0.2.6
  (c++)"typeinfo name for diagnostics::Not_Implemented@Base" 0.2.6
  (c++)"typeinfo name for diagnostics::Parse_Error@Base" 0.2.6
- (c++)"typeinfo name for diagnostics::stacktrace::POSIX::Error@Base" 0.3
- (c++)"typeinfo name for diagnostics::stacktrace::Traceback::FrameVisitor@Base" 0.3
- (c++)"typeinfo name for diagnostics::stacktrace::Traceback::SourceVisitor@Base" 0.3
  (c++)"typeinfo name for diagnostics::Std_Exception@Base" 0.1
  (c++)"typeinfo name for diagnostics::Stream_Logger@Base" 0.1
  (c++)"typeinfo name for diagnostics::unittest::File_Test_Data_Source@Base" 0.1
@@ -474,9 +424,6 @@ libdiagnostics.so.0 libdiagnostics0 #MINVER#
  (c++)"vtable for diagnostics::Low_Level_Exception@Base" 0.2.6
  (c++)"vtable for diagnostics::Not_Implemented@Base" 0.2.6
  (c++)"vtable for diagnostics::Parse_Error@Base" 0.2.6
- (c++)"vtable for diagnostics::stacktrace::POSIX::Error@Base" 0.3
- (c++)"vtable for diagnostics::stacktrace::Traceback::FrameVisitor@Base" 0.3
- (c++)"vtable for diagnostics::stacktrace::Traceback::SourceVisitor@Base" 0.3
  (c++)"vtable for diagnostics::Std_Exception@Base" 0.1
  (c++)"vtable for diagnostics::Stream_Logger@Base" 0.1
  (c++)"vtable for diagnostics::unittest::File_Test_Data_Source@Base" 0.1

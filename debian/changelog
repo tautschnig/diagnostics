@@ -1,3 +1,9 @@
+diagnostics (0.3.1-2) unstable; urgency=low
+
+  * Mark stacktrace related symbols arch=!armel
+
+ -- Michael Tautschnig <mt@debian.org>  Sat, 29 May 2010 09:33:52 +0200
+
 diagnostics (0.3.1-1) unstable; urgency=low
 
   * New upstream version
