@@ -1,4 +1,5 @@
 libdiagnostics.so.0 libdiagnostics0 #MINVER#
+ (arch=!armel)#include "libdiagnostics0.symbols.stacktrace"
  (c++)"diagnostics::diagnostics_library_version(bool)@Base" 0.1
  (c++)"diagnostics::Exception::~Exception()@Base" 0.1
  (c++)"diagnostics::Exception::~Exception()@Base" 0.1
