@@ -7,11 +7,7 @@
  (c++)"diagnostics::stacktrace::POSIX::Descriptor::SetCloseOnExec(bool)@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::Descriptor::SetNonBlocking(bool)@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::Error::~Error()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Error::~Error()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Error::~Error()@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::Error::Error()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Error::Error()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Error::Error(int)@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::Error::Error(int)@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::Error::name() const@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::ErrorString(int)@Base" 0.3
@@ -20,25 +16,17 @@
  (c++)"diagnostics::stacktrace::POSIX::IsAbsolute(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::IsExecutable(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::Pipe::~Pipe()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Pipe::~Pipe()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::Pipe::Pipe()@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::Pipe::Pipe()@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::ProcessResult::~ProcessResult()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::ProcessResult::~ProcessResult()@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::ProcessResult::ProcessResult()@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::ProcessResult::ProcessResult()@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::RealPath(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::Rename(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::Run(char const*, char* const*, char* const*, diagnostics::stacktrace::POSIX::ProcessResult&)@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::SearchCommand(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
  (c++)"diagnostics::stacktrace::Traceback::FrameVisitor::~FrameVisitor()@Base" 0.3
- (c++)"diagnostics::stacktrace::Traceback::FrameVisitor::~FrameVisitor()@Base" 0.3
- (c++)"diagnostics::stacktrace::Traceback::FrameVisitor::~FrameVisitor()@Base" 0.3
  (c++)"diagnostics::stacktrace::Traceback::FrameVisitor::frame(void*)@Base" 0.3
  (c++)"diagnostics::stacktrace::Traceback::FrameVisitor::Walk()@Base" 0.3
  (c++)"diagnostics::stacktrace::Traceback::InstallHandler()@Base" 0.3
- (c++)"diagnostics::stacktrace::Traceback::SourceVisitor::~SourceVisitor()@Base" 0.3
- (c++)"diagnostics::stacktrace::Traceback::SourceVisitor::~SourceVisitor()@Base" 0.3
  (c++)"diagnostics::stacktrace::Traceback::SourceVisitor::~SourceVisitor()@Base" 0.3
  (c++)"diagnostics::stacktrace::Traceback::SourceVisitor::WalkSource(char const*, void*)@Base" 0.3
  (c++)"diagnostics::stacktrace::Traceback::TerminateHandler()@Base" 0.3

@@ -1,10 +1,12 @@
-diagnostics (0.3.1-3) UNRELEASED; urgency=low
+diagnostics (0.3.1-3) unstable; urgency=low
 
   * Bumped Standards-Version to 3.9.1 (removed shlibs.local)
   * Mark stacktrace related symbols arch=!armel without hack (requires
-    dpkg-dev >= 1.15.8)
+    dpkg-dev >= 1.15.8), removed duplicates in symbol files
+  * Force HAVE_ACE to 1 in configure.ac because of #591610
+    (closes: #593044)
 
- -- Michael Tautschnig <mt@debian.org>  Tue, 27 Jul 2010 09:11:23 +0200
+ -- Michael Tautschnig <mt@debian.org>  Mon, 16 Aug 2010 11:17:13 +0200
 
 diagnostics (0.3.1-2) unstable; urgency=low
 
