@@ -1,3 +1,8 @@
+2009-09-09  Michael Tautschnig  <mt@debian.org>
+
+	* invariance_annotation.t.cpp: Reverted "m_throw is volatile" as it doesn't
+		affect recent GCC anymore
+
 2010-05-27  Michael Tautschnig  <mt@debian.org>
 
 	* configure.ac: Forcibly disable stacktrace on ARM
