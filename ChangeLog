@@ -1,3 +1,9 @@
+2011-01-11  Michael Tautschnig  <mt@debian.org>
+
+	* blind_test_run_result.ts.cpp: Use string::size_type instead of int for
+	proper unsigned comparison
+	* throwing_block_annotation.t.cpp: Use strcmp for char* comparison
+
 2009-09-09  Michael Tautschnig  <mt@debian.org>
 
 	* invariance_annotation.t.cpp: Reverted "m_throw is volatile" as it doesn't
