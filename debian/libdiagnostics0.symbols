@@ -74,7 +74,7 @@ libdiagnostics.so.0 libdiagnostics0 #MINVER#
  (c++|optional)"diagnostics::memory::Allocation_Database_Implementation::instance()@Base" 0.1
  (c++)"diagnostics::memory::Allocation_Database_Implementation::m_check_nesting@Base" 0.1
  (c++)"diagnostics::memory::Allocation_Database_Implementation::m_instance@Base" 0.1
- (c++|regex)"^diagnostics::memory::Allocation_Database_Implementation::register_allocation\(void\*, unsigned (long|int)\)@Base$" 0.1
+ (c++|regex|optional)"^diagnostics::memory::Allocation_Database_Implementation::register_allocation\(void\*, unsigned (long|int)\)@Base$" 0.1
  (c++)"diagnostics::memory::Allocation_Database_Implementation::register_deallocation(void*)@Base" 0.1
  (c++)"diagnostics::memory::Allocation_Database_Implementation::reset()@Base" 0.1
  (c++|regex)"^diagnostics::memory::Allocation_Database::register_allocation\(void\*, unsigned (long|int)\)@Base$" 0.1

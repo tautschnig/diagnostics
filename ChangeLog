@@ -1,3 +1,7 @@
+2011-02-28  Michael Tautschnig  <mt@debian.org>
+
+	* platform.hpp: Proper #include for current ACE
+
 2011-01-11  Michael Tautschnig  <mt@debian.org>
 
 	* blind_test_run_result.ts.cpp: Use string::size_type instead of int for
