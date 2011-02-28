@@ -28,7 +28,7 @@ libdiagnostics.so.0 libdiagnostics0 #MINVER#
  (c++)"diagnostics::internal::diff_text(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)@Base" 0.1
  (c++)"diagnostics::internal::diff_text(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool)@Base" 0.1
  (c++)"diagnostics::internal::load_symbol(char const*, char const*)@Base" 0.1
- (c++)"diagnostics::internal::Lock_Guard::~Lock_Guard()@Base" 0.2
+ (c++|optional)"diagnostics::internal::Lock_Guard::~Lock_Guard()@Base" 0.2
  (c++)"diagnostics::internal::Lock_Guard::m_mutex@Base" 0.1
  (c++)"diagnostics::internal::Lock_Guard::m_nesting_count@Base" 0.1
  (c++)"diagnostics::internal::Logging_Implementation::atexit_handler()@Base" 0.1
@@ -71,7 +71,7 @@ libdiagnostics.so.0 libdiagnostics0 #MINVER#
  (c++|regex)"^diagnostics::memory::Allocation_Database::balance\(unsigned (long|int)&, unsigned (long|int)&\)@Base$" 0.1
  (c++|regex)"^diagnostics::memory::Allocation_Database::balance\(unsigned (long|int), unsigned (long|int)&, unsigned (long|int)&\)@Base$" 0.1
  (c++)"diagnostics::memory::Allocation_Database::creation_tick()@Base" 0.1
- (c++)"diagnostics::memory::Allocation_Database_Implementation::instance()@Base" 0.1
+ (c++|optional)"diagnostics::memory::Allocation_Database_Implementation::instance()@Base" 0.1
  (c++)"diagnostics::memory::Allocation_Database_Implementation::m_check_nesting@Base" 0.1
  (c++)"diagnostics::memory::Allocation_Database_Implementation::m_instance@Base" 0.1
  (c++|regex)"^diagnostics::memory::Allocation_Database_Implementation::register_allocation\(void\*, unsigned (long|int)\)@Base$" 0.1
