@@ -1,0 +1,40 @@
+Description: Upstream changes introduced in version 0.3.2-2
+ This patch has been created by dpkg-source during the package build.
+ Here's the last changelog entry, hopefully it gives details on why
+ those changes were made:
+ .
+ diagnostics (0.3.2-2) unstable; urgency=low
+ .
+   * Fix non-portable use of realpath (closes: #618461)
+ .
+ The person named in the Author field signed this changelog entry.
+Author: Michael Tautschnig <mt@debian.org>
+Bug-Debian: http://bugs.debian.org/618461
+
+---
+The information above should follow the Patch Tagging Guidelines, please
+checkout http://dep.debian.net/deps/dep3/ to learn about the format. Here
+are templates for supplementary fields that you might want to add:
+
+Origin: <vendor|upstream|other>, <url of original patch>
+Bug: <url in upstream bugtracker>
+Bug-Debian: http://bugs.debian.org/<bugnumber>
+Bug-Ubuntu: https://launchpad.net/bugs/<bugnumber>
+Forwarded: <no|not-needed|url proving that it has been forwarded>
+Reviewed-By: <name and email of someone who approved the patch>
+Last-Update: <YYYY-MM-DD>
+
+--- diagnostics-0.3.2.orig/diagnostics/extensions/stacktrace/posix.cpp
++++ diagnostics-0.3.2/diagnostics/extensions/stacktrace/posix.cpp
+@@ -158,9 +158,9 @@ POSIX::Rename(const std::string& from, c
+ std::string
+ POSIX::RealPath(const std::string &path)
+ {
+-  char *p = ::realpath(path.c_str(), 0);
++  char p[PATH_MAX];
++  ::realpath(path.c_str(), p);
+   std::string result(p);
+-  free(p);
+   return result;
+ }
+ 

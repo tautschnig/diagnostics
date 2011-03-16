@@ -1,3 +1,9 @@
+diagnostics (0.3.2-2) unstable; urgency=low
+
+  * Fix non-portable use of realpath (closes: #618461)
+
+ -- Michael Tautschnig <mt@debian.org>  Wed, 16 Mar 2011 15:11:13 +0100
+
 diagnostics (0.3.2-1) unstable; urgency=low
 
   * New upstream version
