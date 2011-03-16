@@ -1,3 +1,9 @@
+diagnostics (0.3.2-3) unstable; urgency=low
+
+  * Cleanup symbol files, making all internal stuff optional.
+
+ -- Michael Tautschnig <mt@debian.org>  Wed, 16 Mar 2011 18:59:38 +0100
+
 diagnostics (0.3.2-2) unstable; urgency=low
 
   * Fix non-portable use of realpath (closes: #618461)
