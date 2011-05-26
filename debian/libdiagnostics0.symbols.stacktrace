@@ -22,10 +22,10 @@
  (c++)"diagnostics::stacktrace::POSIX::RealPath(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::Rename(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
  (c++)"diagnostics::stacktrace::POSIX::Run(char const*, char* const*, char* const*, diagnostics::stacktrace::POSIX::ProcessResult&)@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::SaveSigProcMask::~SaveSigProcMask()@Base" 0.3.2
+ (c++|optional)"diagnostics::stacktrace::POSIX::SaveSigProcMask::~SaveSigProcMask()@Base" 0.3.2
  (c++)"diagnostics::stacktrace::POSIX::SearchCommand(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@Base" 0.3
- (c++)"diagnostics::stacktrace::POSIX::SpawnAttr::~SpawnAttr()@Base" 0.3.2
- (c++)"diagnostics::stacktrace::POSIX::SpawnFileActions::~SpawnFileActions()@Base" 0.3.2
+ (c++|optional)"diagnostics::stacktrace::POSIX::SpawnAttr::~SpawnAttr()@Base" 0.3.2
+ (c++|optional)"diagnostics::stacktrace::POSIX::SpawnFileActions::~SpawnFileActions()@Base" 0.3.2
  (c++)"diagnostics::stacktrace::Traceback::FrameVisitor::~FrameVisitor()@Base" 0.3
  (c++)"diagnostics::stacktrace::Traceback::FrameVisitor::frame(void*)@Base" 0.3
  (c++)"diagnostics::stacktrace::Traceback::FrameVisitor::Walk()@Base" 0.3

@@ -158,9 +158,9 @@ POSIX::Rename(const std::string& from, const std::string& to)
 std::string
 POSIX::RealPath(const std::string &path)
 {
-  char *p = ::realpath(path.c_str(), 0);
+  char p[PATH_MAX];
+  ::realpath(path.c_str(), p);
   std::string result(p);
-  free(p);
   return result;
 }
 
