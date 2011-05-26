@@ -1,6 +1,7 @@
 diagnostics (0.3.3-2) unstable; urgency=low
 
   * Added new symbols
+  * Don't use ACE on hurd-i386, it isn't available
 
  -- Michael Tautschnig <mt@debian.org>  Thu, 26 May 2011 18:48:56 +0100
 
