@@ -6,7 +6,7 @@
 # useful
 
 AC_PREREQ(2.59)
-AC_INIT([diagnostics],[0.3.2],[christian@schallhart.net])
+AC_INIT([diagnostics],[0.3.3],[christian@schallhart.net])
 AC_CONFIG_SRCDIR([diagnostics/annotations.hpp])
 AC_CONFIG_AUX_DIR(config)
 AC_CONFIG_HEADER(config.h)

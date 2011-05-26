@@ -63,7 +63,6 @@
 #include <cstdio>
 #include <exception>
 #include <stdexcept>
-#include <exception_defines.h>
 #include <cxxabi.h>
 
 DIAGNOSTICS_NAMESPACE_BEGIN;
@@ -152,7 +151,7 @@ Traceback::TerminateHandler()
 
     // If the exception is derived from std::exception, we can
     // give more information.
-    try { __throw_exception_again; }
+    try { throw; }
     catch (std::bad_alloc &exc) {
       char const *w = exc.what();
       fputs(": ", stderr);

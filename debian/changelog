@@ -1,3 +1,11 @@
+diagnostics (0.3.3-1) unstable; urgency=low
+
+  * New upstream version (closes: #625163)
+  * Merged all bugfixes
+  * Bumped Standards-Version (no changes)
+
+ -- Michael Tautschnig <mt@debian.org>  Thu, 26 May 2011 16:08:46 +0100
+
 diagnostics (0.3.2-4) unstable; urgency=low
 
   * More work on symbol files.

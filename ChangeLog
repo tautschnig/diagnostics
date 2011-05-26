@@ -1,3 +1,9 @@
+2011-05-26  Michael Tautschnig  <mt@debian.org>
+
+	* traceback_handler.cpp: don't use GCC private header
+	* posix.cpp: portable use of realpath
+	* stacktrace.t.cpp: Disable one test on kfreebsd
+
 2011-02-28  Michael Tautschnig  <mt@debian.org>
 
 	* platform.hpp: Proper #include for current ACE
