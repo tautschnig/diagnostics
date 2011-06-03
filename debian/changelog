@@ -1,9 +1,18 @@
 diagnostics (0.3.3-2) unstable; urgency=low
 
+  * Acknowledge NMU (closes: #621225) - thanks a lot Luk for fixing the bug!
   * Added new symbols
   * Don't use ACE on hurd-i386, it isn't available
 
- -- Michael Tautschnig <mt@debian.org>  Thu, 26 May 2011 18:48:56 +0100
+ -- Michael Tautschnig <mt@debian.org>  Sat, 04 Jun 2011 00:09:09 +0100
+
+diagnostics (0.3.3-1.1) unstable; urgency=low
+
+  * Non-maintainer upload.
+  * Remove references to other libraries from dependency_libs field
+    (closes: #621225)
+
+ -- Luk Claes <luk@debian.org>  Sun, 29 May 2011 19:26:27 +0200
 
 diagnostics (0.3.3-1) unstable; urgency=low
 

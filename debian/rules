@@ -87,6 +87,7 @@ install: build
 
 	# Add here commands to install the package into debian/tmp
 	$(MAKE) DESTDIR=$(CURDIR)/debian/tmp install
+	sed -i "/dependency_libs/ s/'.*'/''/" `find . -name '*.la'`
 	
 	#pkg-config .pc install:
 	install -d $(CURDIR)/debian/tmp/usr/lib/pkgconfig
